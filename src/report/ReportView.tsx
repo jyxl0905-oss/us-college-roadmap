@@ -35,6 +35,7 @@ import type { Activity, Honor } from '../app/appData'
 import { majorLabel } from '../data/majors'
 import { tierLabels } from '../onboarding/labels'
 import RadarChart from './RadarChart'
+import ReadinessCard from '../app/ReadinessCard'
 import InstallPrompt from './InstallPrompt'
 import { loadPlans, plannedScores, type Plan } from '../app/plans'
 import type { AxisScores } from '../lib/score'
@@ -89,6 +90,7 @@ export default function ReportView({ userId, profile, onLogout, onOpenGuide, dem
   const [overrides, setOverrides] = useState<RecordOverrides>({ spike: null, leadership: null, validation: null })
   const [courseRecords, setCourseRecords] = useState<CourseLike[]>([]) // rigor 축 실기록 계산용 (학업 탭 과목·성적)
   const [plans, setPlans] = useState<Plan[]>([]) // F6 내 계획 → 6축 점선
+  const [radarOpen, setRadarOpen] = useState(() => { try { return localStorage.getItem('radar_open') === '1' } catch { return false } }) // 6축 차트는 접어 두고, 원서 준비도를 먼저 보여줌
 
   useEffect(() => {
     if (!supabase || demo) return
@@ -451,10 +453,20 @@ export default function ReportView({ userId, profile, onLogout, onOpenGuide, dem
         </div>
       )}
 
-      {/* 4. 6축 밸런스 + 약한 축 진단 */}
+      {/* 📋 원서 준비도 — 첫 화면의 중심. 기록할수록 %가 올라가고 지금 할 일을 알려줌 */}
+      {!graduated && <div className="mt-5"><ReadinessCard userId={userId} profile={profile} /></div>}
+
+      {/* 4. 6축 밸런스 + 약한 축 진단 — 차트는 접어 둠(인쇄할 때는 항상 보임) */}
       <div className="print-flat mt-5 rounded-xl border-2 border-gray-200 bg-white px-4 py-4">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <p className="font-semibold text-gray-900">{t('6축 밸런스', '6-axis balance')}</p>
+          <button
+            onClick={() => { const v = !radarOpen; setRadarOpen(v); try { localStorage.setItem('radar_open', v ? '1' : '0') } catch { /* ignore */ } }}
+            aria-expanded={radarOpen}
+            className="no-print ml-auto text-xs font-medium text-blue-600 underline"
+          >
+            {radarOpen ? t('차트 접기', 'Hide chart') : t('차트 보기', 'Show chart')}
+          </button>
           {recordBased && (
             <span
               className="rounded-full bg-green-100 px-2 py-0.5 text-[11px] font-medium text-green-700"
@@ -464,6 +476,7 @@ export default function ReportView({ userId, profile, onLogout, onOpenGuide, dem
             </span>
           )}
         </div>
+        <div className={radarOpen ? '' : 'radar-collapsed'}>
         <div className="mt-2">
           <RadarChart scores={scores} planned={planned ?? undefined} />
         </div>
@@ -486,6 +499,7 @@ export default function ReportView({ userId, profile, onLogout, onOpenGuide, dem
             {t('대표 활동·리더십·교외 인정 축은 자가진단 대신 내 원서 기록으로 계산됐어요.', 'Spike, leadership and validation are computed from your records instead of self-assessment.')}
           </p>
         )}
+        </div>
         <p className="mt-2 rounded-lg bg-blue-50 px-3 py-2.5 text-sm text-blue-900">
           <strong>{axisKo[weakest]}</strong>{' '}
           {weakest === 'story' ? t('축은 아직 채워지는 중이에요.', 'axis is still filling in.') : t('축이 가장 약해요.', 'axis is your weakest.')} {prescription}

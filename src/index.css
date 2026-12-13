@@ -263,3 +263,7 @@ h1.text-xl, h1.text-2xl { font-weight: 800; }
 
 /* 왼쪽 메뉴 목록 스크롤 — 얇은 스크롤바 */
 .side-scroll { scrollbar-width: thin; overscroll-behavior: contain; }
+
+/* 리포트의 6축 차트 — 화면에서는 접어 두고 인쇄·PDF에서는 항상 보임 */
+.radar-collapsed { display: none; }
+@media print { .radar-collapsed { display: block; } }

@@ -12,6 +12,7 @@ import { t } from '../i18n'
 import { gpaBandLabels } from '../onboarding/labels'
 import { loadAppRecords, ACTIVITY_MAX, HONOR_MAX, essayStatusKo, type AppRecords } from './appData'
 import { loadPlans, cycleSeasons, type Plan } from './plans'
+import ReadinessCard from './ReadinessCard'
 
 const GUIDE_KEY = 'commonapp_guide_collapsed'
 
@@ -105,6 +106,9 @@ export default function AppHome({ userId, profile, onProfileChange }: AppHomePro
         ))}
         <span className="text-[11px] text-gray-400">{t('부모님이면 화면 문구가 "자녀" 기준으로 바뀌어요', 'Parents see wording about “your child”')}</span>
       </div>
+
+      {/* 📋 원서 준비도 — 기록할수록 올라가는 %, 지금 할 일 */}
+      {rec && <div className="mt-4"><ReadinessCard userId={userId} profile={profile} records={rec} /></div>}
 
       {!rec ? (
         <PageSkeleton compact />
