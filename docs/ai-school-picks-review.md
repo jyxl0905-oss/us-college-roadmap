@@ -59,3 +59,8 @@
 
 ## 바뀐 파일
 `src/app/TestingTab.tsx`, `DashboardStats.tsx`(새), `AppHome.tsx`, `AppShell.tsx`, `readiness.ts`, `ReadinessCard.tsx`, `src/report/QuickAppPanel.tsx`, `AiSchoolPicks.tsx`(새), `TargetsPage.tsx`, `ReportView.tsx`, `ReportGate.tsx`, `SharedReportPage.tsx`, `src/home/MainHome.tsx`, `src/assistant/aiProfile.ts`, `src/about/LegalPage.tsx`, `src/App.tsx`(개발용 `?hometest`), `supabase/functions/ask/index.ts`(추천 모드).
+
+## 배포 기록 (2026-12-13, 사용자 승인)
+- 화면: 커밋 1bb8db8, 사이트 반영 확인.
+- 서버 함수 ask v10: Supabase에는 GitHub의 이 커밋 파일을 그대로 가져오는 한 줄짜리 파일만 올렸어요(긴 파일을 옮겨 적다 틀리는 것을 막으려고). 함수를 고치면 커밋·push 뒤 그 줄의 커밋 번호를 바꿔 다시 배포해요.
+- 확인한 것: 함수가 켜지고 로그인 없는 요청을 거절하는 것까지. **AI 학교 추천을 실제 계정으로 돌려 보는 것은 아직 안 했어요.**
