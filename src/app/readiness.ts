@@ -2,6 +2,7 @@ import { t } from '../i18n'
 import type { ProfileRow } from '../lib/profile'
 import { profileGrade } from '../lib/profile'
 import type { AppRecords, EssayStatus } from './appData'
+import { currentSeason } from '../lib/academics'
 
 // 📋 원서 준비도 — 내 원서에 기록한 것만 세어서 "원서에 넣을 것이 얼마나 갖춰졌는지"를 %로 보여줌
 // 규칙 기반(프로필·기록을 세기만 함). 합격 가능성과는 관계없음 — 화면에도 그렇게 적음.
@@ -27,6 +28,7 @@ export interface ReadyInput {
   recommenders: RecLike[]
   targetCount: number // 목표 학교 수 (학교를 직접 고른 경우)
   assigned: number // 지원 라운드를 정한 학교 수
+  season?: 'fall' | 'spring' | 'summer' // 기본: 오늘 기준 시즌 (테스트용으로만 넘김)
 }
 
 export const READY_DONE_PCT = 90 // 이 이상이면 "준비 끝" 안내
@@ -43,8 +45,10 @@ const ORDER: Record<'early' | 'g11' | 'g12', ReadyKey[]> = {
   g12: ['essay', 'rounds', 'supp', 'recs', 'sat', 'english', 'actDetail', 'activities', 'honors', 'courses', 'targets', 'gpa', 'planCourses'],
 }
 
-export function computeReadiness({ profile, rec, recommenders, targetCount, assigned }: ReadyInput) {
-  const grade = Math.min(12, Math.max(9, profileGrade(profile)))
+export function computeReadiness({ profile, rec, recommenders, targetCount, assigned, season = currentSeason() }: ReadyInput) {
+  // 학년: 프로필에 졸업연도가 있으면 그걸로, 없으면(설문을 안 한 경우) 적어 둔 과목의 가장 높은 학년으로 짐작
+  const gradeKnown = profile.grad_year != null
+  const grade = gradeKnown ? Math.min(12, Math.max(9, profileGrade(profile))) : Math.min(12, Math.max(9, ...rec.courses.map((c) => Number(c.grade) || 9)))
   const intl = profile.applicant_status !== 'domestic'
   const items: ReadyItem[] = []
   const add = (key: ReadyKey, weight: number, done: number, label: string, hint: string, path: string) =>
@@ -77,7 +81,8 @@ export function computeReadiness({ profile, rec, recommenders, targetCount, assi
   }
 
   // 3) GPA
-  add('gpa', 5, profile.gpa_band ? 1 : 0, 'GPA', t('GPA 구간을 프로필에 적기', 'Add your GPA band to your profile'), '/app/education')
+  const gradedCount = rec.courses.filter((c) => c.letter_grade !== null || c.percent !== null).length
+  add('gpa', 5, profile.gpa_band || gradedCount >= 3 ? 1 : gradedCount / 3, 'GPA', t('과목에 성적을 적어 GPA 계산하기', 'Enter course grades to calculate your GPA'), '/app/education')
 
   // 4) 활동 개수  5) 활동 설명·시간
   add('activities', 10, rec.activities.length / ACTIVITIES_FULL, t('활동 기록', 'Activities listed'),
@@ -98,14 +103,16 @@ export function computeReadiness({ profile, rec, recommenders, targetCount, assi
 
   // 7) SAT/ACT
   const hasSat = rec.tests.some((x) => (x.kind === 'sat' || x.kind === 'act') && x.total !== null) || profile.sat_status === 'taken'
-  add('sat', 10, hasSat ? 1 : profile.sat_status === 'studying' ? 0.3 : 0, t('SAT·ACT 점수', 'SAT / ACT score'),
-    t('SAT나 ACT 점수를 기록하기 (준비 중이면 응시 계획 세우기)', 'Record an SAT or ACT score (or plan a test date)'), '/app/testing')
+  const satPlanned = rec.tests.some((x) => (x.kind === 'sat' || x.kind === 'act') && x.total === null && x.taken_on !== null)
+  add('sat', 10, hasSat ? 1 : satPlanned ? 0.5 : profile.sat_status === 'studying' ? 0.3 : 0, t('SAT·ACT 점수', 'SAT / ACT score'),
+    satPlanned ? t('SAT·ACT를 본 뒤 점수 기록하기', 'Record your SAT / ACT score after the test') : t('SAT·ACT 응시 예정일을 정해 적어 두기', 'Pick an SAT / ACT test date and add it'), '/app/testing')
 
   // 8) 영어 시험 — 국제학생만
   if (intl && !profile.school_in_us && profile.toefl_status !== 'exempt') {
     const hasEng = rec.tests.some((x) => (x.kind === 'toefl' || x.kind === 'ielts') && x.total !== null) || profile.toefl_status === 'scored'
-    add('english', 5, hasEng ? 1 : profile.toefl_status === 'studying' ? 0.3 : 0, t('영어 시험 점수', 'English test score'),
-      t('TOEFL·IELTS 등 영어 시험 점수 기록하기', 'Record a TOEFL / IELTS score'), '/app/testing')
+    const engPlanned = rec.tests.some((x) => (x.kind === 'toefl' || x.kind === 'ielts') && x.total === null && x.taken_on !== null)
+    add('english', 5, hasEng ? 1 : engPlanned ? 0.5 : profile.toefl_status === 'studying' ? 0.3 : 0, t('영어 시험 점수', 'English test score'),
+      engPlanned ? t('영어 시험을 본 뒤 점수 기록하기', 'Record your English test score after the test') : t('TOEFL·IELTS 응시 예정일을 정해 적어 두기', 'Pick a TOEFL / IELTS test date and add it'), '/app/testing')
   }
 
   // 9) 목표 학교  10) 지원 라운드
@@ -136,11 +143,16 @@ export function computeReadiness({ profile, rec, recommenders, targetCount, assi
 
   const total = items.reduce((s, i) => s + i.weight, 0)
   const pct = Math.round((items.reduce((s, i) => s + i.weight * i.done, 0) / total) * 100)
-  const order = ORDER[grade >= 12 ? 'g12' : grade === 11 ? 'g11' : 'early']
+  // 11학년 여름방학(6~7월)부터는 지원할 학교가 정해져 있어야 함 — 아직 안 골랐으면 그걸 맨 먼저 권함
+  const pickSchools: 'summer11' | 'g12' | null = targetCount > 0 ? null : grade === 11 && season === 'summer' ? 'summer11' : grade >= 12 ? 'g12' : null
+  const base = ORDER[grade >= 12 ? 'g12' : grade === 11 ? 'g11' : 'early']
+  const order: ReadyKey[] = pickSchools ? ['targets', ...base.filter((k) => k !== 'targets')] : base
   const next = items
     .filter((i) => i.done < 1)
     .sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key))
     .slice(0, 3)
     .map((i) => ({ ...i, gain: Math.max(1, Math.round(((i.weight * (1 - i.done)) / total) * 100)) }))
-  return { pct, items, next, grade, ready: pct >= READY_DONE_PCT }
+  return { pct, items, next, grade, gradeKnown, ready: pct >= READY_DONE_PCT, pickSchools }
 }
+
+export type ReadyResult = ReturnType<typeof computeReadiness>

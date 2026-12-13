@@ -9,10 +9,11 @@ import SchoolLogo from '../browse/SchoolLogo'
 import schoolsIndex from '../data/schools.index.json'
 import type { School } from '../lib/types'
 import { dDay, roundLabels, type Round } from '../board/boardLogic'
+import ReadinessCard, { useReadiness } from '../app/ReadinessCard'
 
 const schools = schoolsIndex as School[]
 
-// 온보딩 전 로그인 유저의 메인 화면 — 중심은 기록(내 원서). 랜딩의 약속("기록하는 곳")과 일치.
+// 온보딩 전 로그인 유저의 메인 화면 — 중심은 원서 준비도와 기록(내 원서). 6축 설문(12문항)은 선택 사항.
 // 온보딩 완료 유저는 이 화면을 거치지 않고 기존처럼 바로 리포트('/')를 봄.
 export default function MainHome({ userId, profile }: { userId: string; profile: ProfileRow }) {
   const [counts, setCounts] = useState<{ act: number; hon: number; test: number; essay: number } | null>(null)
@@ -45,6 +46,7 @@ export default function MainHome({ userId, profile }: { userId: string; profile:
   const targets = profile.target_mode === 'schools' ? profile.target_school_ids : []
   const targetSchools = targets.map((id) => schools.find((s) => s.id === id)).filter((s): s is School => !!s).slice(0, 4)
   const nickname = profile.nickname?.trim()
+  const readiness = useReadiness(userId, profile)
 
   const total = counts ? counts.act + counts.hon + counts.test + counts.essay : null
 
@@ -54,6 +56,9 @@ export default function MainHome({ userId, profile }: { userId: string; profile:
         <h1 className="text-xl font-bold text-gray-900">
           {nickname ? t(`${nickname}님의 기록`, `${nickname}'s record`) : t('내 기록', 'My record')}
         </h1>
+
+        {/* 📋 원서 준비도 — 메인. 설문 없이도 내 원서를 채우면 올라감 */}
+        {readiness && <div className="mt-4"><ReadinessCard r={readiness} /></div>}
 
         {/* 내 원서 요약 — 기록이 중심 */}
         <div className="mt-4 rounded-2xl border-2 border-gray-200 bg-white p-4">
@@ -145,8 +150,8 @@ export default function MainHome({ userId, profile }: { userId: string; profile:
 
         {/* 리포트 유도 — 작게, 하단에만 */}
         <button onClick={() => navigate('/report')} className="mt-6 w-full rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-left active:bg-blue-100">
-          <p className="flex items-center gap-1.5 text-sm font-semibold text-blue-900"><BarChart3 size={16} strokeWidth={2} />{t('입시 리포트 · 시즌 체크리스트', 'Admissions report · season checklist')}</p>
-          <p className="mt-0.5 text-xs text-blue-800/70">{t('학년·전공을 알려주면 너에게 맞는 것만 골라서 보여줄게 (5분)', 'Tell us your grade and major, and we’ll show only what fits you (5 min)')}</p>
+          <p className="flex items-center gap-1.5 text-sm font-semibold text-blue-900"><BarChart3 size={16} strokeWidth={2} />{t('더 자세히 보고 싶다면 (선택)', 'Want more detail? (optional)')}</p>
+          <p className="mt-0.5 text-xs text-blue-800/70">{t('학년·전공 등 12가지를 알려주면 6축 밸런스와 시즌 체크리스트를 볼 수 있어요 (5분). 안 해도 원서 준비도와 내 원서는 그대로 쓸 수 있어요.', 'Answer 12 quick questions (grade, major…) to see your 6-axis balance and season checklist (5 min). Readiness and My App work without it.')}</p>
         </button>
       </div>
     </div>

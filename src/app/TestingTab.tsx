@@ -1,11 +1,11 @@
-import { X } from 'lucide-react'
+import { X, CalendarPlus, Check, Hourglass } from 'lucide-react'
 import { PageSkeleton } from '../ui/Skeleton'
 import { useEffect, useRef, useState } from 'react'
 import AppShell from './AppShell'
 import { t } from '../i18n'
 import { saveProfile, type ProfileRow } from '../lib/profile'
 import {
-  insertRow, deleteRow, loadAppRecords, bestSat, satBandFromScore,
+  insertRow, updateRow, deleteRow, loadAppRecords, bestSat, satBandFromScore,
   type TestScore, type TestKind,
 } from './appData'
 
@@ -16,6 +16,17 @@ interface TestingTabProps {
 }
 
 const kindKo: Record<TestKind, string> = { sat: 'SAT', act: 'ACT', toefl: 'TOEFL', ielts: 'IELTS', ap: 'AP' }
+
+// 한 줄의 뜻: 점수 있음(total) = 본 시험 / 점수 없이 날짜만 = 응시 예정 / 둘 다 없음 = "준비 중" 표시
+const isPlanned = (x: TestScore) => x.total === null && x.taken_on !== null
+const isPrep = (x: TestScore) => x.total === null && x.taken_on === null
+const today = () => new Date().toLocaleDateString('sv-SE') // YYYY-MM-DD (내 시간대)
+const daysUntil = (d: string) => Math.round((new Date(`${d}T00:00:00`).getTime() - new Date(`${today()}T00:00:00`).getTime()) / 86400000)
+// 공식 시험 일정 (날짜는 매년 바뀌어서 직접 적지 않고 공식 페이지로 연결)
+const DATE_LINKS: Partial<Record<TestKind, string>> = {
+  sat: 'https://satsuite.collegeboard.org/sat/dates-deadlines',
+  ap: 'https://apcentral.collegeboard.org/exam-administration-ordering-scores/exam-dates',
+}
 
 // ACT 영역 표기 (컴포지트는 4영역 평균이라 합계 검증은 하지 않음)
 const ACT_SECTIONS = [
@@ -29,6 +40,8 @@ const ACT_SECTIONS = [
 export default function TestingTab({ userId, profile, onProfileChange }: TestingTabProps) {
   const [tests, setTests] = useState<TestScore[] | null>(null)
   const [adding, setAdding] = useState<TestKind | null>(null)
+  const [planning, setPlanning] = useState<TestKind | null>(null) // 응시 예정일 입력 중인 시험
+  const [scoring, setScoring] = useState<number | null>(null) // 점수를 입력 중인 응시 예정 줄
   const busyRef = useRef(false) // 저장·삭제 중복 요청 방지 (더블탭)
 
   useEffect(() => {
@@ -39,12 +52,15 @@ export default function TestingTab({ userId, profile, onProfileChange }: Testing
   const syncProfile = async (list: TestScore[]) => {
     const best = bestSat(list)
     const hasToefl = list.some((t) => (t.kind === 'toefl' || t.kind === 'ielts') && t.total !== null)
+    // 점수는 없지만 "준비 중" 표시나 응시 예정일이 있으면 프로필도 '공부 중'으로
+    const satOpen = list.some((t) => (t.kind === 'sat' || t.kind === 'act') && t.total === null)
+    const engOpen = list.some((t) => (t.kind === 'toefl' || t.kind === 'ielts') && t.total === null)
     const apCount = list.filter((t) => t.kind === 'ap' && t.total !== null).length
     const next: ProfileRow = {
       ...profile,
-      sat_status: best ? 'taken' : profile.sat_status,
+      sat_status: best ? 'taken' : satOpen && profile.sat_status !== 'taken' ? 'studying' : profile.sat_status,
       sat_band: best && best.total !== null ? satBandFromScore(Number(best.total)) : profile.sat_band,
-      toefl_status: hasToefl ? 'scored' : profile.toefl_status,
+      toefl_status: hasToefl ? 'scored' : engOpen && profile.toefl_status !== 'scored' && profile.toefl_status !== 'exempt' ? 'studying' : profile.toefl_status,
       ap_completed: apCount > 0 ? Math.max(apCount, profile.ap_completed ?? 0) : profile.ap_completed,
     }
     if (JSON.stringify(next) !== JSON.stringify(profile)) {
@@ -60,9 +76,13 @@ export default function TestingTab({ userId, profile, onProfileChange }: Testing
 
   if (!tests) return <AppShell tab="testing" title={t('시험', 'Testing')}><PageSkeleton compact /></AppShell>
 
-  // 응시일 내림차순 (loadAppRecords와 같은 순서, 미입력은 뒤로)
+  // 응시 예정(가까운 날짜부터) → 점수 기록(최근 응시일부터, 미입력은 뒤로)
   const sortTests = (list: TestScore[]) =>
-    [...list].sort((a, b) => (b.taken_on ?? '').localeCompare(a.taken_on ?? '') || b.id - a.id)
+    [...list].sort((a, b) => {
+      if (isPlanned(a) !== isPlanned(b)) return isPlanned(a) ? -1 : 1
+      if (isPlanned(a)) return (a.taken_on ?? '').localeCompare(b.taken_on ?? '')
+      return (b.taken_on ?? '').localeCompare(a.taken_on ?? '') || b.id - a.id
+    })
 
   const add = async (row: Omit<TestScore, 'id'>) => {
     if (busyRef.current) return
@@ -73,15 +93,44 @@ export default function TestingTab({ userId, profile, onProfileChange }: Testing
         const list = sortTests([saved, ...tests])
         setTests(list)
         setAdding(null)
+        setPlanning(null)
         await syncProfile(list)
       } else {
         setAdding(null)
+        setPlanning(null)
       }
     } catch { /* insertRow가 이미 alert — 폼 유지 */ } finally { busyRef.current = false }
   }
+  // 응시 예정 줄에 점수를 적어 '본 시험'으로 바꿈
+  const fillScore = async (id: number, row: Omit<TestScore, 'id'>) => {
+    if (busyRef.current) return
+    busyRef.current = true
+    try {
+      await updateRow<TestScore>('test_scores', id, row)
+      const list = sortTests(tests.map((x) => (x.id === id ? { ...x, ...row } : x)))
+      setTests(list)
+      setScoring(null)
+      await syncProfile(list)
+    } catch { /* updateRow가 이미 alert — 폼 유지 */ } finally { busyRef.current = false }
+  }
+  // "준비 중이에요" 켜기/끄기 (묻지 않고 바로)
+  const togglePrep = async (k: TestKind) => {
+    if (busyRef.current) return
+    busyRef.current = true
+    try {
+      const mark = tests.find((x) => x.kind === k && isPrep(x))
+      if (mark) {
+        await deleteRow('test_scores', mark.id)
+        setTests(tests.filter((x) => x.id !== mark.id))
+      } else {
+        const saved = await insertRow<TestScore>('test_scores', userId, { kind: k, taken_on: null, total: null, section_scores: null, subject: null })
+        if (saved) { const list = sortTests([saved, ...tests]); setTests(list); await syncProfile(list) }
+      }
+    } catch { /* 이미 alert */ } finally { busyRef.current = false }
+  }
   const remove = async (id: number) => {
     if (busyRef.current) return
-    if (!confirm(t('이 기록을 삭제할까요?', 'Delete this score?'))) return
+    if (!confirm(t('이 기록을 삭제할까요?', 'Delete this entry?'))) return
     busyRef.current = true
     try {
       await deleteRow('test_scores', id)
@@ -97,7 +146,7 @@ export default function TestingTab({ userId, profile, onProfileChange }: Testing
   return (
     <AppShell tab="testing" title={t('시험', 'Testing')}>
       <p className="mt-3 text-sm text-gray-500">
-        {t('실제 점수와 응시일을 기록해요. 기록이 생기면 리포트의 SAT 위치·밴드가 자동으로 바뀌어요.', 'Record your actual scores and test dates. Once recorded, the SAT position and band in your report update automatically.')}
+        {t('앞으로 볼 시험 날짜를 미리 적어 두고, 본 뒤에는 점수를 기록해요. 아직 날짜가 없으면 "준비 중이에요"만 눌러도 돼요. 점수가 생기면 리포트의 SAT 위치·밴드가 자동으로 바뀌어요.', 'Add upcoming test dates ahead of time, then record scores after. No date yet? Just tap “I’m preparing.” Once a score is recorded, the SAT position and band in your report update automatically.')}
       </p>
 
       {best && best.total !== null && (
@@ -109,17 +158,49 @@ export default function TestingTab({ userId, profile, onProfileChange }: Testing
       )}
 
       {groups.map((k) => {
-        const rows = tests.filter((t) => t.kind === k)
+        const rows = tests.filter((t) => t.kind === k && !isPrep(t))
+        const prep = tests.some((t) => t.kind === k && isPrep(t))
+        const chip = 'inline-flex items-center gap-1 rounded-full border-2 px-3 py-1.5 text-[13px] font-semibold'
         return (
           <div key={k} className="mt-6">
-            <div className="flex items-baseline justify-between">
+            <div className="flex items-center gap-2">
               <h2 className="font-semibold text-gray-900">{kindKo[k]}</h2>
-              <button onClick={() => setAdding(k)} className="text-sm text-blue-600">{t('＋ 기록 추가', '＋ Add score')}</button>
+              {prep && <span data-prep={k} className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800"><Hourglass size={11} strokeWidth={2.5} />{t('준비 중', 'Preparing')}</span>}
             </div>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              <button onClick={() => void togglePrep(k)} aria-pressed={prep} className={`${chip} ${prep ? 'border-amber-400 bg-amber-50 text-amber-900' : 'border-gray-200 bg-white text-gray-700'}`}>
+                {prep ? <Check size={14} strokeWidth={2.5} /> : <Hourglass size={14} strokeWidth={2} />}{t('준비 중이에요', 'I’m preparing')}
+              </button>
+              <button onClick={() => { setPlanning(planning === k ? null : k); setAdding(null) }} className={`${chip} border-gray-200 bg-white text-gray-700`}>
+                <CalendarPlus size={14} strokeWidth={2} />{t('응시 예정일', 'Planned date')}
+              </button>
+              <button onClick={() => { setAdding(adding === k ? null : k); setPlanning(null) }} className={`${chip} border-blue-200 bg-blue-50 text-blue-700`}>{t('＋ 점수 기록', '＋ Add score')}</button>
+            </div>
+            {planning === k && <PlanForm kind={k} onSave={add} onCancel={() => setPlanning(null)} />}
             {adding === k && <ScoreForm kind={k} onSave={add} onCancel={() => setAdding(null)} />}
             <div className="mt-2 flex flex-col gap-2">
-              {rows.length === 0 && adding !== k && <p className="text-xs text-gray-400">{t('아직 없음', 'None yet')}</p>}
-              {rows.map((ts) => (
+              {rows.length === 0 && adding !== k && planning !== k && <p className="text-xs text-gray-400">{prep ? t('준비 중으로 표시했어요. 날짜가 정해지면 응시 예정일을 적어 두세요.', 'Marked as preparing. Add a planned date once you pick one.') : t('아직 없음', 'None yet')}</p>}
+              {rows.map((ts) => {
+                if (isPlanned(ts)) {
+                  const d = daysUntil(ts.taken_on!)
+                  if (scoring === ts.id) return <ScoreForm key={ts.id} kind={k} initialDate={ts.taken_on!} initialSubject={ts.subject ?? ''} onSave={(r) => fillScore(ts.id, r)} onCancel={() => setScoring(null)} />
+                  return (
+                    <div key={ts.id} data-planned={ts.id} className={`flex items-center justify-between gap-2 rounded-xl border-2 border-dashed px-4 py-3 ${d < 0 ? 'border-amber-300 bg-amber-50' : 'border-blue-200 bg-blue-50/50'}`}>
+                      <div className="min-w-0">
+                        <p className="font-semibold text-gray-900">
+                          {t('응시 예정', 'Planned')}{ts.kind === 'ap' && ts.subject ? ` · ${ts.subject}` : ''}
+                          <span className={`ml-2 rounded-full px-1.5 py-0.5 text-[11px] font-bold tabular-nums ${d < 0 ? 'bg-amber-200 text-amber-900' : 'bg-blue-100 text-blue-700'}`}>{d > 0 ? `D-${d}` : d === 0 ? t('오늘', 'Today') : t('날짜 지남', 'Date passed')}</span>
+                        </p>
+                        <p className="text-xs text-gray-500">{ts.taken_on}{d < 0 ? t(' · 시험을 봤으면 점수를 적어 주세요', ' · taken it? add your score') : ''}</p>
+                      </div>
+                      <div className="flex shrink-0 items-center gap-2">
+                        {d <= 0 && <button onClick={() => setScoring(ts.id)} className="rounded-lg bg-blue-600 px-2.5 py-1.5 text-xs font-semibold text-white">{t('점수 입력', 'Add score')}</button>}
+                        <button onClick={() => remove(ts.id)} aria-label={t('삭제', 'Delete')} className="text-gray-300 active:text-red-500"><X size={16} strokeWidth={2} /></button>
+                      </div>
+                    </div>
+                  )
+                }
+                return (
                 <div key={ts.id} className="flex items-center justify-between rounded-xl border-2 border-gray-200 bg-white px-4 py-3">
                   <div>
                     <p className="font-semibold text-gray-900">
@@ -141,7 +222,8 @@ export default function TestingTab({ userId, profile, onProfileChange }: Testing
                   </div>
                   <button onClick={() => remove(ts.id)} aria-label={t('삭제', 'Delete')} className="text-gray-300 active:text-red-500"><X size={16} strokeWidth={2} /></button>
                 </div>
-              ))}
+                )
+              })}
             </div>
           </div>
         )
@@ -150,12 +232,52 @@ export default function TestingTab({ userId, profile, onProfileChange }: Testing
   )
 }
 
-function ScoreForm({ kind, onSave, onCancel }: { kind: TestKind; onSave: (r: Omit<TestScore, 'id'>) => Promise<void>; onCancel: () => void }) {
+// 응시 예정일 — 날짜만 고르면 끝 (AP는 과목도). 빠른 선택: 오늘부터 1~6개월 뒤
+function PlanForm({ kind, onSave, onCancel }: { kind: TestKind; onSave: (r: Omit<TestScore, 'id'>) => Promise<void>; onCancel: () => void }) {
   const [date, setDate] = useState('')
+  const [subject, setSubject] = useState('')
+  const [saving, setSaving] = useState(false)
+  const field = 'mt-1 w-full rounded-lg border-2 border-gray-200 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none'
+  const label = 'text-xs font-medium text-gray-500'
+  const valid = date !== '' && date >= today() && (kind !== 'ap' || subject.trim() !== '')
+  const link = DATE_LINKS[kind]
+  return (
+    <div className="mt-2 rounded-xl border-2 border-blue-600 bg-white px-4 py-3">
+      {kind === 'ap' && (
+        <>
+          <label className={label}>{t('과목', 'Subject')}</label>
+          <input value={subject} onChange={(e) => setSubject(e.target.value)} placeholder={t('예: AP Calculus BC', 'e.g. AP Calculus BC')} className={field} />
+        </>
+      )}
+      <label className={`${label} ${kind === 'ap' ? 'mt-2 block' : ''}`}>{t('시험 볼 날짜', 'Test date')}</label>
+      <input type="date" value={date} min={today()} onChange={(e) => setDate(e.target.value)} className={field} aria-label={t('시험 볼 날짜', 'Test date')} />
+      {link && (
+        <a href={link} target="_blank" rel="noreferrer" className="mt-1.5 inline-block text-xs text-blue-600 underline">{t(`${kindKo[kind]} 공식 시험 일정 보기`, `See official ${kindKo[kind]} test dates`)}</a>
+      )}
+      <div className="mt-3 flex gap-2">
+        <button
+          disabled={!valid || saving}
+          onClick={async () => {
+            if (saving) return
+            setSaving(true)
+            try { await onSave({ kind, taken_on: date, total: null, section_scores: null, subject: kind === 'ap' ? subject.trim() : null }) } finally { setSaving(false) }
+          }}
+          className="flex-1 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white disabled:bg-gray-300"
+        >
+          {saving ? t('저장 중…', 'Saving…') : t('예정일 저장', 'Save date')}
+        </button>
+        <button onClick={onCancel} className="rounded-xl border-2 border-gray-200 px-4 py-2.5 text-sm text-gray-600">{t('취소', 'Cancel')}</button>
+      </div>
+    </div>
+  )
+}
+
+function ScoreForm({ kind, onSave, onCancel, initialDate = '', initialSubject = '' }: { kind: TestKind; onSave: (r: Omit<TestScore, 'id'>) => Promise<void>; onCancel: () => void; initialDate?: string; initialSubject?: string }) {
+  const [date, setDate] = useState(initialDate)
   const [total, setTotal] = useState('')
   const [ebrw, setEbrw] = useState('')
   const [math, setMath] = useState('')
-  const [subject, setSubject] = useState('')
+  const [subject, setSubject] = useState(initialSubject)
   const [act, setAct] = useState<Record<string, string>>({ english: '', math: '', reading: '', science: '' })
   const [saving, setSaving] = useState(false)
   const field = 'mt-1 w-full rounded-lg border-2 border-gray-200 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none'
@@ -193,7 +315,7 @@ function ScoreForm({ kind, onSave, onCancel }: { kind: TestKind; onSave: (r: Omi
         </div>
         <div>
           <label className={label}>{t('응시일', 'Test date')}</label>
-          <input type="date" value={date} max={new Date().toISOString().slice(0, 10)} onChange={(e) => setDate(e.target.value)} className={field} />
+          <input type="date" value={date} max={today()} onChange={(e) => setDate(e.target.value)} className={field} />
         </div>
       </div>
       {kind === 'sat' && (

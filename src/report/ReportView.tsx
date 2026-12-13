@@ -35,7 +35,7 @@ import type { Activity, Honor } from '../app/appData'
 import { majorLabel } from '../data/majors'
 import { tierLabels } from '../onboarding/labels'
 import RadarChart from './RadarChart'
-import ReadinessCard from '../app/ReadinessCard'
+import ReadinessCard, { useReadiness } from '../app/ReadinessCard'
 import InstallPrompt from './InstallPrompt'
 import { loadPlans, plannedScores, type Plan } from '../app/plans'
 import type { AxisScores } from '../lib/score'
@@ -113,6 +113,7 @@ export default function ReportView({ userId, profile, onLogout, onOpenGuide, dem
   const seasonLabel = currentSeasonLabel()
   const grade = profileGrade(profile)
   const graduated = !!profile.graduated
+  const readiness = useReadiness(userId, profile) // 원서 준비도 (카드 + 데스크톱 내 원서 패널의 '할 일' 표시)
   const [isAdmin, setIsAdmin] = useState(false)
   useEffect(() => { if (!demo) supabase?.auth.getUser().then(({ data }) => checkIsAdmin(data.user?.id)).then(setIsAdmin) }, [demo])
   // 결과 설문: 졸업 모드이거나, 12학년 3~7월(결과 발표 이후)
@@ -361,6 +362,9 @@ export default function ReportView({ userId, profile, onLogout, onOpenGuide, dem
   return (
     <div className="pb-10 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-8">
     <div className="min-w-0">
+      {/* 📋 원서 준비도 — 화면 맨 위. 기록할수록 %가 올라가고 지금 할 일을 알려줌 (기존 사용자에게는 새 기능 안내 한 번) */}
+      {!graduated && readiness && <div className="mb-5"><ReadinessCard r={readiness} intro /></div>}
+
       {/* 1. 프로필 헤더 */}
       <div className="flex items-start justify-between">
         <div>
@@ -452,9 +456,6 @@ export default function ReportView({ userId, profile, onLogout, onOpenGuide, dem
           </p>
         </div>
       )}
-
-      {/* 📋 원서 준비도 — 첫 화면의 중심. 기록할수록 %가 올라가고 지금 할 일을 알려줌 */}
-      {!graduated && <div className="mt-5"><ReadinessCard userId={userId} profile={profile} /></div>}
 
       {/* 4. 6축 밸런스 + 약한 축 진단 — 차트는 접어 둠(인쇄할 때는 항상 보임) */}
       <div className="print-flat mt-5 rounded-xl border-2 border-gray-200 bg-white px-4 py-4">
@@ -701,7 +702,7 @@ export default function ReportView({ userId, profile, onLogout, onOpenGuide, dem
       <aside className="no-print hidden lg:sticky lg:top-28 lg:block"><DemoCta /></aside>
     ) : (
     <aside className="no-print hidden lg:sticky lg:top-16 lg:block">
-      <QuickAppPanel userId={userId} />
+      <QuickAppPanel userId={userId} todo={graduated ? null : readiness} />
       <div className="mt-3 rounded-2xl border border-gray-100 bg-white p-4 text-sm">
         <p className="font-semibold text-gray-900">{t('바로 가기', 'Shortcuts')}</p>
         <div className="mt-2 flex flex-col gap-1.5">

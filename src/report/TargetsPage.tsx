@@ -1,3 +1,4 @@
+import AiSchoolPicks from './AiSchoolPicks'
 import { PageSkeleton } from '../ui/Skeleton'
 import { isDemoUser, demoStore } from '../demo/demoData'
 import { Target, Search, Scale, MapIcon, ClipboardList, MessageCircle } from 'lucide-react'
@@ -105,6 +106,7 @@ export default function TargetsPage({ userId, profile }: { userId: string; profi
           </p>
         )}
 
+        <AiSchoolPicks userId={userId} profile={profile} className="mt-3" />
         <ArtSchoolRecs profile={profile} className="mt-3" />
         <MusicSchoolRecs profile={profile} className="mt-3" />
 

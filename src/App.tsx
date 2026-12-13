@@ -743,6 +743,8 @@ function AppRoutes() {
   if (!isSupabaseConfigured) return <OnboardingFlow />
   // 개발 전용: ?obtest 로 로그인 없이 온보딩 화면 확인 (저장 안 함, 프로덕션 빌드에서 제거됨)
   if (import.meta.env.DEV && window.location.search.includes('obtest')) return <OnboardingFlow />
+  // 개발 전용: /?hometest 로 설문 전(스텁 프로필) 메인 화면 확인 (예시 기록, 저장 안 함, 프로덕션 빌드에서 제거됨)
+  if (import.meta.env.DEV && window.location.search.includes('hometest')) return <MainHome userId={DEMO_USER_ID} profile={{ ...demoProfile(), grad_year: null }} />
   // 개발 전용: ?rectest 로 추천서 탭 화면 확인 (로그인 없이 — 저장은 실패함, 프로덕션 빌드에서 제거됨)
   if (import.meta.env.DEV && window.location.search.includes('rectest')) return <DevRecTest />
   if (import.meta.env.DEV && window.location.search.includes('interesttest')) return <DevInterestTest />

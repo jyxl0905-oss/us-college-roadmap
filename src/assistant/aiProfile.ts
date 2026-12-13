@@ -49,7 +49,7 @@ export async function buildAiProfile(userId: string, p: ProfileRow): Promise<Rec
     [ko ? '온보딩_SAT' : 'onboarding_sat']: p.sat_status === 'taken' && p.sat_band ? p.sat_band : p.sat_status ? satStatusLabels[p.sat_status] : null,
     [ko ? '온보딩_영어시험' : 'onboarding_english']: p.toefl_status ? toeflStatusLabels[p.toefl_status] : null,
     [ko ? 'AP_이수_수강중' : 'ap_done_current']: [p.ap_completed, p.ap_current],
-    [ko ? '시험_점수' : 'test_scores']: tests.map((x) => ({ 종류: x.kind, 과목: x.subject, 총점: x.total, 영역: x.section_scores, 날짜: x.taken_on })),
+    [ko ? '시험_점수' : 'test_scores']: tests.map((x) => ({ 종류: x.kind, 과목: x.subject, 총점: x.total, 영역: x.section_scores, 날짜: x.taken_on, ...(x.total == null ? { 상태: x.taken_on ? '응시 예정' : '준비 중' } : {}) })),
     [ko ? '과목과_성적' : 'courses']: courses.sort((a, b) => Number(a.grade) - Number(b.grade)).map((c) => ({ 학년: c.grade, 과목: c.name, 수준: c.level, 성적: c.letter_grade ?? c.percent })),
     [ko ? '활동' : 'activities']: acts.sort((a, b) => Number(a.sort_order) - Number(b.sort_order)).map((a) => ({ 분야: a.category, 역할: a.position, 단체: a.organization, 설명: clip(a.description as string, 150), 학년: a.grades, 주당시간: a.hours_per_week, 연간주수: a.weeks_per_year })),
     [ko ? '수상' : 'honors']: honors.sort((a, b) => Number(a.sort_order) - Number(b.sort_order)).map((h) => ({ 이름: h.title, 학년: h.grade, 수준: h.level })),

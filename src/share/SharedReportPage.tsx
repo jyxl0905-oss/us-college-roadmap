@@ -163,11 +163,11 @@ export default function SharedReportPage({ token }: { token: string }) {
         )}
 
         {/* 시험 점수 */}
-        {data.tests.length > 0 && (
+        {data.tests.some((s) => s.total != null) && (
           <section className={card}>
             <p className={h2}><FileText size={17} className="text-blue-600" />{t('시험 점수', 'Test scores')}</p>
             <ul className="mt-2 flex flex-col gap-1.5">
-              {data.tests.map((s, i) => (
+              {data.tests.filter((s) => s.total != null).map((s, i) => (
                 <li key={i} className="flex items-center gap-2 text-sm">
                   <span className="font-semibold text-gray-900">{TEST_NAMES[s.kind] ?? s.kind}{s.subject ? ` ${s.subject}` : ''}</span>
                   <span className="font-bold tabular-nums text-gray-900">{s.total ?? '—'}</span>

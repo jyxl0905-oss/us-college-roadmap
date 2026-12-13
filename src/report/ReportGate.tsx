@@ -6,7 +6,7 @@ import { t } from '../i18n'
 export default function ReportGate({ onStart }: { onStart: () => void }) {
   return (
     <div className="mx-auto max-w-md px-5 py-8">
-      <h1 className="flex items-center gap-2 text-xl font-bold text-gray-900"><BarChart3 size={22} strokeWidth={2} className="text-blue-600" />{t('입시 리포트 · 시즌 체크리스트', 'Admissions report · season checklist')}</h1>
+      <h1 className="flex items-center gap-2 text-xl font-bold text-gray-900"><BarChart3 size={22} strokeWidth={2} className="text-blue-600" />{t('6축 밸런스 · 시즌 체크리스트', '6-axis balance · season checklist')}</h1>
 
       {/* 블러 샘플 — 실제 리포트 구성(진행률·6축·체크리스트)을 흉내낸 정적 미리보기 */}
       <div className="relative mt-5 overflow-hidden rounded-2xl border-2 border-gray-200 bg-white">
@@ -44,6 +44,9 @@ export default function ReportGate({ onStart }: { onStart: () => void }) {
         {t('학년·전공을 알려주면,', 'Tell us your grade and major,')}
         <br />
         {t('너에게 맞는 것만 골라서 보여줄게 (5분)', 'and we’ll show only what fits you (5 min)')}
+      </p>
+      <p className="mt-2 text-center text-xs text-gray-500">
+        {t('선택 사항이에요. 안 해도 원서 준비도와 내 원서는 그대로 쓸 수 있어요.', 'This is optional. Readiness and My App work without it.')}
       </p>
       <p className="mt-2 text-center text-xs text-gray-400">
         {t('무료입니다 · 입력한 정보는 본인만 볼 수 있어요', 'It’s free · what you enter is visible only to you')}
