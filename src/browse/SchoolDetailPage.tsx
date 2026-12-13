@@ -7,6 +7,9 @@ import { majorLabel } from '../data/majors'
 import { saveProfile, type ProfileRow } from '../lib/profile'
 import AidBlock from './AidBlock'
 import IntlStatsBlock from './IntlStatsBlock'
+import DomStatsBlock from './DomStatsBlock'
+import ViewAsToggle from './ViewAsToggle'
+import { useViewAs } from '../lib/viewAs'
 import CostBlock from './CostBlock'
 import SchoolPrograms from './SchoolPrograms'
 import EnglishBlock from './EnglishBlock'
@@ -46,6 +49,7 @@ const artProgramLabel = (k: string): string =>
 export default function SchoolDetailPage({ slug, userId, profile, onProfileChange }: SchoolDetailPageProps) {
   const [school, setSchool] = useState<School | null | 'loading'>('loading')
   const [togglePending, setTogglePending] = useState(false)
+  const [viewAs, setViewAs] = useViewAs(profile) // 국제학생용 / 시민권·영주권자용 보기
   const [compareIds, setCompareIds] = useState<number[]>(readCompareIds) // F2: 상세에서도 비교 담기
   const [fitPrompt, setFitPrompt] = useState(false) // 방금 목표에 추가함 — 티어 선택 유도 (훅은 조기 return보다 위)
 
@@ -287,16 +291,19 @@ export default function SchoolDetailPage({ slug, userId, profile, onProfileChang
         {/* 💰 재정지원 — 지원 신분에 맞는 부분만 (인재상 카드와 별개로 항상 표시) */}
         <div className="mt-4 flex flex-col gap-3 empty:hidden">
           {/* 🌍 국제학생 숫자 — 지원·합격·입학, 재학생 수, 재정지원 받은 비율 (CDS) */}
-          {profile?.applicant_status !== 'domestic' && <IntlStatsBlock school={s} />}
-          <AidBlock school={s} status={profile ? (profile.applicant_status === 'domestic' ? 'domestic' : 'intl') : null} />
+          <ViewAsToggle value={viewAs} onChange={setViewAs} />
+          {viewAs === 'intl'
+            ? <IntlStatsBlock school={s} onSeeAll={() => setViewAs('domestic')} />
+            : <DomStatsBlock schoolId={s.id} schoolState={s.state} myState={profile?.us_state && profile.us_state !== 'outside' ? profile.us_state : null} />}
+          <AidBlock school={s} status={viewAs} />
         </div>
         <div className="mt-3">
           <CostBlock schoolId={s.id} />
         </div>
         <div className="mt-3 empty:hidden">
-          <UsStudentBlock schoolId={s.id} profile={profile} />
+          <UsStudentBlock schoolId={s.id} profile={profile} viewDomestic={viewAs === 'domestic'} />
         </div>
-        {profile?.applicant_status !== 'domestic' && (
+        {viewAs === 'intl' && (
           <div className="mt-3 empty:hidden">
             <EnglishBlock schoolId={s.id} inUs={!!profile?.school_in_us} />
           </div>
@@ -305,7 +312,7 @@ export default function SchoolDetailPage({ slug, userId, profile, onProfileChang
           <RequirementsBlock schoolId={s.id} userId={userId} profile={profile} />
         </div>
         <div className="mt-3 empty:hidden">
-          <InterviewBlock schoolId={s.id} domestic={profile?.applicant_status === 'domestic'} />
+          <InterviewBlock schoolId={s.id} domestic={viewAs === 'domestic'} />
         </div>
         <div className="mt-3 empty:hidden">
           <ApCreditBlock schoolId={s.id} />

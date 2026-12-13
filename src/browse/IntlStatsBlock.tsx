@@ -2,10 +2,11 @@ import type { School } from '../lib/types'
 import { t } from '../i18n'
 import { Globe2 } from 'lucide-react'
 import { intlStatsFor, intlAdmitRate, intlAidShare } from '../lib/intlStats'
+import { domStatsFor } from '../lib/domStats'
 
 // 🌍 국제학생 숫자 — 지원·합격·입학 인원, 재학 중인 국제학생 수, 재정지원을 받은 비율
 // 전부 각 대학 공식 Common Data Set(C1·B2·H6) 숫자 그대로. 없는 칸은 표시하지 않고, 데이터가 전혀 없으면 렌더하지 않음
-export default function IntlStatsBlock({ school: s }: { school: School }) {
+export default function IntlStatsBlock({ school: s, onSeeAll }: { school: School; onSeeAll?: () => void }) {
   const st = intlStatsFor(s.id)
   const hasAid = s.intl_aid_count != null
   if (!st && !hasAid) return null
@@ -90,6 +91,14 @@ export default function IntlStatsBlock({ school: s }: { school: School }) {
       ) : s.intl_aid_count === 0 ? (
         <p className="mt-3 text-sm text-gray-500">{t('공식 자료(CDS) 기준으로 학교 재정지원을 받은 국제학생이 0명이에요.', 'The CDS reports 0 international students receiving aid from the school.')}</p>
       ) : null}
+
+      {/* need 기반 / 성적 장학금을 나눈 숫자는 전체 학생 기준으로만 공개됨 → 시민권·영주권자용 보기로 연결 */}
+      {onSeeAll && hasAid && domStatsFor(s.id)?.e != null && (
+        <p className="mt-2 text-xs text-gray-600">
+          {t('가정 형편 기준 장학금과 성적 장학금을 나눈 숫자는 국제학생만 따로 공개되지 않아요. ', 'Schools do not publish a need-based vs. merit split for international students alone. ')}
+          <button onClick={onSeeAll} className="font-semibold text-blue-600 underline">{t('전체 학생 기준으로 나눠 보기 →', 'See the split for all students →')}</button>
+        </p>
+      )}
 
       <p className="mt-2.5 text-[11px] leading-relaxed text-gray-400">
         {t('각 대학이 공개한 Common Data Set 숫자 그대로예요. 지원·합격 인원은 학교가 공개한 경우에만 나와요. ', 'Numbers are taken as published in each college’s Common Data Set. Applied/admitted counts appear only when the school publishes them. ')}

@@ -20,7 +20,7 @@ export const loadUsData = () => (cache ??= import('../data/usData.json').then((m
 const usd = (n: number | null) => (n == null ? '—' : n <= 0 ? t('$0 이하', '$0 or less') : `$${n.toLocaleString('en-US')}`)
 const BRACKETS = ['$0–30K', '$30–48K', '$48–75K', '$75–110K', '$110K+']
 
-export default function UsStudentBlock({ schoolId, profile }: { schoolId: number; profile: ProfileRow | null }) {
+export default function UsStudentBlock({ schoolId, profile, viewDomestic }: { schoolId: number; profile: ProfileRow | null; viewDomestic?: boolean }) {
   const [d, setD] = useState<{ s: UsSchool; auto: AutoAdmit | null; meta: UsData } | null>(null)
   useEffect(() => {
     let alive = true
@@ -32,7 +32,7 @@ export default function UsStudentBlock({ schoolId, profile }: { schoolId: number
   }, [schoolId])
   if (!d) return null
   const { s, auto, meta } = d
-  const intl = profile ? profile.applicant_status !== 'domestic' : getLang() === 'ko' // 비로그인: 한국어 방문자는 국제학생으로 가정
+  const intl = viewDomestic != null ? !viewDomestic : profile ? profile.applicant_status !== 'domestic' : getLang() === 'ko' // 비로그인: 한국어 방문자는 국제학생으로 가정
   const myState = profile?.us_state && profile.us_state !== 'outside' ? profile.us_state : null
   const resident = myState === s.state
   const maxNet = Math.max(1, ...s.net_by_income.map((v) => v ?? 0))
