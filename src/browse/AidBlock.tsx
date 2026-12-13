@@ -9,7 +9,9 @@ export default function AidBlock({ school: s, status, compact = false }: { schoo
   const showIntl = status !== 'domestic'
   const hasIntl = s.intl_aid_count != null || s.intl_aid_avg != null || s.meets_full_need_intl != null || s.merit_intl
   const hasDom = s.meets_full_need_all != null || s.no_loan != null || s.merit_note
-  if (showIntl ? !hasIntl : !hasDom) return null
+  // 상세(비 compact)에서는 인원·평균액을 '국제학생 숫자' 칸(IntlStatsBlock)이 보여주므로, 여기엔 정책·메리트만
+  const hasIntlPolicy = s.meets_full_need_intl != null || s.need_blind_intl != null || !!s.merit_intl
+  if (showIntl ? !(compact ? hasIntl : hasIntlPolicy) : !hasDom) return null
 
   const money = (n: number) => `$${n.toLocaleString('en-US')}`
 
@@ -38,16 +40,6 @@ export default function AidBlock({ school: s, status, compact = false }: { schoo
 
       {showIntl ? (
         <div className="mt-2 flex flex-col gap-1.5 text-sm text-gray-700">
-          {s.intl_aid_count != null && s.intl_aid_avg != null && s.intl_aid_count > 0 && (
-            <p>
-              {t('작년 국제학생 ', 'Last year ')}<strong>{s.intl_aid_count.toLocaleString()}{t('명이 지원받음', ' intl. students received aid')}</strong>
-              {' · '}{t('평균 ', 'avg ')}<strong>{money(s.intl_aid_avg)}</strong>
-              {s.intl_aid_year && <span className="text-xs text-gray-400"> (CDS {s.intl_aid_year} H6)</span>}
-            </p>
-          )}
-          {s.intl_aid_count === 0 && (
-            <p className="text-gray-500">{t('CDS 기준 국제학생 need 지원 기록이 없어요 — 학비 전액 부담을 전제로 계획하세요.', 'The CDS shows no need-based aid to internationals — plan on full cost.')}</p>
-          )}
           <div className="flex flex-wrap gap-1.5 text-xs">
             {s.need_blind_intl && <span className="rounded-full bg-green-100 px-2 py-0.5 font-medium text-green-800">need-blind</span>}
             {s.meets_full_need_intl && <span className="rounded-full bg-green-100 px-2 py-0.5 font-medium text-green-800">{t('need 100% 충족', 'meets 100% need')}</span>}
@@ -74,7 +66,7 @@ export default function AidBlock({ school: s, status, compact = false }: { schoo
       )}
 
       <p className="mt-2 text-[11px] text-gray-400">
-        {t('금액은 학교가 공표한 CDS 기준이고 매년 달라져요 — 지원 전 공식 페이지에서 확인하세요.', 'Figures come from the school’s published CDS and change yearly — confirm on the official page before applying.')}
+        {t('정책은 매년 달라질 수 있어요 — 지원 전 공식 페이지에서 확인하세요.', 'Policies can change yearly — confirm on the official page before applying.')}
         {s.aid_source_url && <> <a href={s.aid_source_url} target="_blank" rel="noreferrer" className="text-blue-600 underline">{t('공식 페이지 ↗', 'Official page ↗')}</a></>}
         {' '}<button onClick={() => navigate('/guide/cost?tab=aid')} className="text-blue-600 underline">{t('신분별로 받을 수 있는 지원 →', 'Aid you can get by status →')}</button>
       </p>

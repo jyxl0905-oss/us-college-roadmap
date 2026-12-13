@@ -13,6 +13,9 @@ import { costFor } from '../browse/CostBlock'
 import { loadC7, factorLabel, type C7Row, type FactorKey } from '../lib/c7'
 import SchoolLogo from '../browse/SchoolLogo'
 import { PLANS, TIMELINE, OUTCOMES, REA_RULES, SOURCES, type PlanKey } from './applyPlansContent'
+import WhatIfTab from './WhatIfTab'
+import PlanBuilderTab from './PlanBuilderTab'
+import CommonAppTab from './CommonAppTab'
 
 // 지원 방식(ED·ED2·EA·REA·RD·롤링) 가이드 + 내 목표 학교의 지원 방식 + ED 학교 고민 비교
 // 제도 설명은 Common App·College Board·각 대학 공식 페이지 기준(applyPlansContent.ts), 학교별 지원 방식은 학교 데이터(공식 입학처 확인분)
@@ -36,7 +39,7 @@ const hasPlanData = (s: School) => s.ed_offered !== undefined && s.ed_offered !=
 const edRate = (s: School) => (s.ed_applied && s.ed_admitted && s.ed_applied >= 30 ? (s.ed_admitted / s.ed_applied) * 100 : null)
 
 interface Point { ok: boolean; ko: string; en: string }
-const TABS = ['plans', 'timeline', 'mine', 'ed'] as const
+const TABS = ['plans', 'timeline', 'whatif', 'mine', 'ed', 'rank', 'commonapp'] as const
 type Tab = (typeof TABS)[number]
 
 // 규칙 기반 "맞는 점·고려할 점" — 공식 수치와 내 프로필만 사용
@@ -77,7 +80,10 @@ export default function ApplyPlansPage({ profile }: { profile: ProfileRow | null
     const u = new URL(window.location.href)
     if (v === 'plans') u.searchParams.delete('tab'); else u.searchParams.set('tab', v)
     window.history.replaceState(window.history.state, '', u.toString())
+    if (window.scrollY > 160) window.scrollTo({ top: 0 }) // 아래쪽 링크로 탭을 바꾸면 맨 위부터 보이게
   }
+  // 고른 탭이 가로 스크롤 밖에 있으면 보이게
+  useEffect(() => { document.querySelector(`[data-tab="${tab}"]`)?.scrollIntoView({ inline: 'center', block: 'nearest' }) }, [tab])
   const [schools, setSchools] = useState<School[] | null>(null)
   const [c7, setC7] = useState<Map<number, C7Row> | null>(null)
   const [picked, setPicked] = useState<number[]>([])
@@ -127,17 +133,23 @@ export default function ApplyPlansPage({ profile }: { profile: ProfileRow | null
 
         {/* 탭 — 스크롤해도 위에 붙어 있음 */}
         <div className="under-topnav sticky top-[49px] z-20 -mx-5 mt-4 border-b border-gray-200 bg-gray-50/95 px-5 py-2 backdrop-blur">
-          <div className="grid grid-cols-4 gap-1 rounded-xl bg-gray-200/70 p-1" role="tablist">
-            {([
-              ['plans', t('제도 비교', 'Plans')],
-              ['timeline', t('일정·결과', 'Timeline')],
-              ['mine', t('내 학교', 'My schools')],
-              ['ed', t('ED 고민', 'ED choice')],
-            ] as [Tab, string][]).map(([k, label]) => (
-              <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={`rounded-lg px-1 py-1.5 text-[12.5px] font-semibold ${tab === k ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600'}`}>
-                {label}{k === 'mine' && mine.length > 0 && <span className="ml-1 text-[10.5px] text-gray-400">{mine.length}</span>}
-              </button>
-            ))}
+          {/* 탭이 많아서 폰에서는 옆으로 밀어서 봄 */}
+          <div className="-mx-5 overflow-x-auto px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="flex w-max min-w-full gap-1 rounded-xl bg-gray-200/70 p-1" role="tablist">
+              {([
+                ['plans', t('제도 비교', 'Plans')],
+                ['timeline', t('일정·결과', 'Timeline')],
+                ['whatif', t('떨어지면?', 'What if…?')],
+                ['mine', t('내 학교', 'My schools')],
+                ['ed', t('ED 고민', 'ED choice')],
+                ['rank', t('지원 계획', 'My plan')],
+                ['commonapp', t('Common App 팁', 'Common App')],
+              ] as [Tab, string][]).map(([k, label]) => (
+                <button key={k} role="tab" aria-selected={tab === k} data-tab={k} onClick={() => setTab(k)} className={`flex-1 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[12.5px] font-semibold ${tab === k ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600'}`}>
+                  {label}{k === 'mine' && mine.length > 0 && <span className="ml-1 text-[10.5px] text-gray-400">{mine.length}</span>}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -231,6 +243,7 @@ export default function ApplyPlansPage({ profile }: { profile: ProfileRow | null
           ))}
         </div>
 
+        <button onClick={() => setTab('whatif')} className="mt-3 text-[12px] font-semibold text-blue-600 underline">{t('떨어지면 RD로 다시 지원할 수 있나? 보류되면? → 상황별로 보기', 'Can I reapply if denied? What if deferred? → See by situation')}</button>
         </>)}
 
         {tab === 'mine' && (<>
@@ -348,6 +361,7 @@ export default function ApplyPlansPage({ profile }: { profile: ProfileRow | null
             })}
           </div>
         )}
+        <button onClick={() => setTab('rank')} className="mt-3 text-[12px] font-semibold text-blue-600 underline">{t('1~4순위를 정해서 학교별 지원 방식 정리해 보기 → 지원 계획 탭', 'Rank your top 4 and lay out a plan for each → My plan tab')}</button>
         {compared.length > 0 && (
           <div className="mt-2 rounded-2xl bg-blue-50 px-4 py-3 text-[12.5px] leading-relaxed text-blue-950">
             <p className="font-bold">{t('ED 결정 전 스스로 확인할 것', 'Ask yourself before choosing ED')}</p>
@@ -361,6 +375,10 @@ export default function ApplyPlansPage({ profile }: { profile: ProfileRow | null
         )}
 
         </>)}
+
+        {tab === 'whatif' && <WhatIfTab />}
+        {tab === 'rank' && <PlanBuilderTab profile={profile} schools={schools} />}
+        {tab === 'commonapp' && <CommonAppTab />}
 
         <h2 className="mt-8 text-sm font-bold text-gray-900">{t('출처', 'Sources')}</h2>
         <ul className="mt-1.5 flex flex-col gap-1 text-[12px]">

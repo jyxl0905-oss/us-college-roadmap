@@ -6,6 +6,7 @@ import { navigate, slugify, goBack } from '../lib/router'
 import { majorLabel } from '../data/majors'
 import { saveProfile, type ProfileRow } from '../lib/profile'
 import AidBlock from './AidBlock'
+import IntlStatsBlock from './IntlStatsBlock'
 import CostBlock from './CostBlock'
 import SchoolPrograms from './SchoolPrograms'
 import EnglishBlock from './EnglishBlock'
@@ -284,7 +285,9 @@ export default function SchoolDetailPage({ slug, userId, profile, onProfileChang
         </div>
 
         {/* 💰 재정지원 — 지원 신분에 맞는 부분만 (인재상 카드와 별개로 항상 표시) */}
-        <div className="mt-4">
+        <div className="mt-4 flex flex-col gap-3 empty:hidden">
+          {/* 🌍 국제학생 숫자 — 지원·합격·입학, 재학생 수, 재정지원 받은 비율 (CDS) */}
+          {profile?.applicant_status !== 'domestic' && <IntlStatsBlock school={s} />}
           <AidBlock school={s} status={profile ? (profile.applicant_status === 'domestic' ? 'domestic' : 'intl') : null} />
         </div>
         <div className="mt-3">

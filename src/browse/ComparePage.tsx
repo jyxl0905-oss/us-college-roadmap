@@ -1,4 +1,5 @@
 import { PageSkeleton } from '../ui/Skeleton'
+import { intlStatsFor, intlAidShare } from '../lib/intlStats'
 import { useEffect, useState } from 'react'
 import type { School } from '../lib/types'
 import { loadSchools } from '../lib/schoolsCache'
@@ -139,6 +140,26 @@ export default function ComparePage({ profile }: ComparePageProps) {
           },
         ]
       : []),
+    {
+      // 국제학생 신입생 지원 → 합격 인원 (CDS C1, 학교가 공개한 경우만)
+      label: t('국제학생 지원 → 합격', 'Intl. applied → admitted'),
+      render: (s) => {
+        const st = intlStatsFor(s.id)
+        return st?.app != null && st.adm != null
+          ? <span className="text-xs">{st.app.toLocaleString()} → {st.adm.toLocaleString()}{t('명', '')} <span className="text-gray-400">({st.y})</span></span>
+          : <span className="text-gray-400">{t('미공개', 'Not disclosed')}</span>
+      },
+    },
+    {
+      // 학부 국제학생 중 학교 재정지원·장학금을 받은 비율 (CDS H6 ÷ B2, 대략)
+      label: t('재정지원 받은 국제학생 비율', 'Intl. students aided'),
+      render: (s) => {
+        const sh = intlAidShare(s, intlStatsFor(s.id))
+        return sh
+          ? <span className="text-xs"><strong>{t('약 ', '~')}{sh.pct < 10 ? sh.pct.toFixed(1) : Math.round(sh.pct)}%</strong> <span className="text-gray-400">({sh.total.toLocaleString()}{t('명 중 ', ' → ')}{sh.aided.toLocaleString()}{t('명', '')})</span></span>
+          : <span className="text-gray-400">{t('미확인', 'Not verified')}</span>
+      },
+    },
     {
       // 재정지원: 국제학생 CDS H6 평균 (데이터 있으면)
       label: t('국제학생 평균 지원', 'Avg. intl aid'),
