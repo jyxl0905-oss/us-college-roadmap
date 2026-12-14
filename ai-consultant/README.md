@@ -5,7 +5,7 @@
 ChatGPT, Gemini, Claude 같은 AI가 **미국 대학 입시 컨설턴트처럼** 상담하게 만드는 지침과 참고 자료예요.
 [미국 대입 로드맵](https://www.uscollegeroadmap.com)이 공식 페이지에서 확인해 둔 자료를 함께 넣었어요. 무료예요.
 
-*A free instruction set ("skill") plus reference files that make ChatGPT, Gemini or Claude act like a US college admissions counselor. Written in Korean; the AI answers in the language you use.*
+**English version:** [en/](en/README.md) — the same instructions, skill and reference files in English.
 
 ## 무엇을 해 주나요
 
@@ -86,9 +86,9 @@ Claude는 만 18세 이상만 쓸 수 있어요.
 
 ## 고치는 법 (운영자용)
 
-- 지침은 `PROMPT.md`만 고쳐요.
+- 지침은 `PROMPT.md`만 고쳐요. 영어판 지침은 `en/PROMPT.md`이고 자동으로 번역되지 않으니, 한국어 지침을 고치면 같은 곳을 영어판에도 고쳐요.
 - 참고 자료는 사이트 자료(`src/data`, `src/guide`)에서 자동으로 만들어져요. 직접 고치지 않아요.
-- 고친 뒤 저장소 맨 위 폴더에서 아래 명령을 돌리면 스킬 폴더, `knowledge-all.md`, zip이 다시 만들어져요.
+- 고친 뒤 저장소 맨 위 폴더에서 아래 명령을 돌리면 한국어·영어 스킬 폴더, `knowledge-all.md`, zip이 다시 만들어져요.
 
 ```bash
 node scripts/gen-consultant-kit.mjs

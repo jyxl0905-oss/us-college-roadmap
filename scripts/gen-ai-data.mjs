@@ -15,4 +15,6 @@ for (const f of AI_FILES) copyFileSync(new URL(`../src/data/${f}`, import.meta.u
 // AI 컨설턴트 묶음(ai-consultant/)의 내려받기 파일 — /guide/ai 화면의 버튼이 가리킴 (묶음 자체는 scripts/gen-consultant-kit.mjs가 만들어 커밋해 둠)
 copyFileSync(new URL('../ai-consultant/us-college-consultant.zip', import.meta.url), new URL('us-college-consultant.zip', out))
 copyFileSync(new URL('../ai-consultant/knowledge-all.md', import.meta.url), new URL('consultant-knowledge.md', out))
+copyFileSync(new URL('../ai-consultant/en/us-college-consultant-en.zip', import.meta.url), new URL('us-college-consultant-en.zip', out))
+copyFileSync(new URL('../ai-consultant/en/knowledge-all.md', import.meta.url), new URL('consultant-knowledge-en.md', out))
 console.log(`gen-ai-data: public/ai/ ${AI_FILES.length} files`)

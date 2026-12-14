@@ -2,13 +2,18 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Bot, ChevronDown, ClipboardCopy, Check, Download, ShieldAlert, MessageSquareText, FolderOpen, type LucideIcon } from 'lucide-react'
 import { t, getLang } from '../i18n'
 import { goBack } from '../lib/router'
-import promptText from '../../ai-consultant/PROMPT.md?raw'
+import promptKo from '../../ai-consultant/PROMPT.md?raw'
+import promptEn from '../../ai-consultant/en/PROMPT.md?raw'
 import { QUICK_PROMPTS } from './aiConsultantContent'
 
-// AI 입시 컨설턴트 — ChatGPT·Gemini·Claude에 넣어 쓰는 지침(프롬프트·스킬)과 참고 자료 내려받기 (사용자 승인 2026-12-14)
+// AI 입시 컨설턴트 — ChatGPT·Gemini·Claude에 넣어 쓰는 지침(프롬프트·스킬)과 참고 자료 내려받기 (사용자 승인 2026-12-14). 한국어·영어 두 벌
 // 사이트가 AI를 부르지 않음: 학생이 자기 AI에 직접 넣어 쓰는 파일. 플랫폼 설명은 각 회사 공식 도움말 기준(2026-12-14 확인). 나이 제한 표시는 사용자 요청으로 화면에서 뺌
-const ZIP = '/ai/us-college-consultant.zip'
-const KNOWLEDGE = '/ai/consultant-knowledge.md'
+// 묶음은 한국어·영어 두 벌(영어는 ai-consultant/en/). 화면 위 '파일 언어'에서 고른 쪽을 복사·내려받기
+type KitLang = 'ko' | 'en'
+const KIT: Record<KitLang, { prompt: string; zip: string; zipName: string; folder: string; knowledge: string; knowledgeName: string }> = {
+  ko: { prompt: promptKo, zip: '/ai/us-college-consultant.zip', zipName: 'us-college-consultant.zip', folder: 'us-college-consultant', knowledge: '/ai/consultant-knowledge.md', knowledgeName: 'consultant-knowledge.md' },
+  en: { prompt: promptEn, zip: '/ai/us-college-consultant-en.zip', zipName: 'us-college-consultant-en.zip', folder: 'us-college-consultant-en', knowledge: '/ai/consultant-knowledge-en.md', knowledgeName: 'consultant-knowledge-en.md' },
+}
 const GITHUB = 'https://github.com/jyxl0905-oss/us-college-roadmap/tree/main/ai-consultant'
 const VERIFIED = '2026-12-14'
 
@@ -41,16 +46,19 @@ interface Method { key: string; name: string; tag: string; what: string; install
 export default function AiConsultantPage() {
   const [open, setOpen] = useState<string | null>(null)
   const [quickOpen, setQuickOpen] = useState(false)
+  const [kitLang, setKitLang] = useState<KitLang>(getLang() === 'en' ? 'en' : 'ko')
+  const kit = KIT[kitLang]
+  const qi = kitLang === 'en' ? 1 : 0 // 빠른 시작 질문도 파일 언어를 따라감(AI에 붙여 넣는 글이라서)
 
   useEffect(() => {
     document.title = t('AI 입시 컨설턴트 — ChatGPT·Gemini·Claude용 무료 프롬프트·스킬 | 미국 대입 로드맵', 'AI admissions counselor — free prompt & skill for ChatGPT, Gemini, Claude | US College Roadmap')
     return () => { document.title = t('미국 대입 로드맵 — 미국 대학 입시 무료 관리 툴', 'US College Roadmap — free US college admissions planner') }
   }, [])
 
-  const copyPrompt = <CopyButton id="prompt" text={promptText} label={t('지침 복사하기', 'Copy the instructions')} />
-  const getKnowledge = <DownloadLink href={KNOWLEDGE} name="consultant-knowledge.md" label={t('참고 자료 파일', 'Reference file')} />
-  const getZip = <DownloadLink href={ZIP} name="us-college-consultant.zip" label={t('스킬 파일(zip)', 'Skill file (zip)')} />
-  const example = t('"나는 10학년이고 CS에 관심 있어. 뭐부터 하면 돼?"', '“I’m in 10th grade and interested in CS. Where do I start?”')
+  const copyPrompt = <CopyButton id="prompt" text={kit.prompt} label={t('지침 복사하기', 'Copy the instructions')} />
+  const getKnowledge = <DownloadLink href={kit.knowledge} name={kit.knowledgeName} label={t('참고 자료 파일', 'Reference file')} />
+  const getZip = <DownloadLink href={kit.zip} name={kit.zipName} label={t('스킬 파일(zip)', 'Skill file (zip)')} />
+  const example = kitLang === 'en' ? '“I’m in 10th grade and interested in CS. Where do I start?”' : '"나는 10학년이고 CS에 관심 있어. 뭐부터 하면 돼?"'
 
   const methods: Method[] = [
     {
@@ -85,7 +93,7 @@ export default function AiConsultantPage() {
       install: [
         t('[스킬 파일(zip)]을 내려받아 압축을 풀어요.', 'Download the [Skill file (zip)] and unzip it.'),
         t('Gemini 웹(gemini.google.com)이나 Mac 앱에서 스킬 만들기 → 파일 올리기를 골라요.', 'In Gemini on the web (gemini.google.com) or the Mac app, choose to create a skill → upload.'),
-        t('압축을 푼 us-college-consultant 폴더를 올려요.', 'Upload the unzipped us-college-consultant folder.'),
+        t(`압축을 푼 ${kit.folder} 폴더를 올려요.`, `Upload the unzipped ${kit.folder} folder.`),
       ],
       use: [<>{t('대화에서 스킬을 고르고 물어봐요. 예: ', 'Pick the skill in a chat and ask. E.g., ')}{example}</>],
       note: t('스킬 파일 올리기는 Gemini 웹과 Mac 앱에서만 돼요.', 'Skill upload works only on Gemini web and the Mac app.'),
@@ -119,7 +127,17 @@ export default function AiConsultantPage() {
         <p className="mt-3 text-sm leading-relaxed text-gray-600">
           {t('ChatGPT, Gemini, Claude 같은 AI가 미국 대학 입시 컨설턴트처럼 상담하게 만드는 지침이에요. 이 사이트가 공식 페이지에서 확인해 둔 자료를 함께 넣었어요. 무료예요.', 'Instructions that make ChatGPT, Gemini or Claude counsel you like a US college admissions counselor, bundled with the official-source data this site has verified. Free.')}
         </p>
-        {getLang() === 'en' && <p className="mt-2 rounded-lg bg-gray-100 px-3 py-2 text-xs text-gray-600">The instructions and reference files are written in Korean. The AI answers in the language you write in.</p>}
+        <div data-kit-lang className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="text-xs font-semibold text-gray-500">{t('파일 언어', 'File language')}</span>
+          <div className="inline-flex rounded-lg border-2 border-gray-200 bg-white p-0.5">
+            {(['ko', 'en'] as const).map((l) => (
+              <button key={l} data-kit-lang-btn={l} onClick={() => setKitLang(l)} aria-pressed={kitLang === l} className={`rounded-md px-3 py-1.5 text-sm font-semibold ${kitLang === l ? 'bg-blue-600 text-white' : 'text-gray-600 active:bg-gray-50'}`}>
+                {l === 'ko' ? '한국어' : 'English'}
+              </button>
+            ))}
+          </div>
+          <span className="text-xs text-gray-500">{t('지침과 참고 자료가 고른 언어로 나와요. AI는 내가 쓰는 언어로 답해요.', 'The instructions and reference files come in the language you pick. The AI answers in the language you write in.')}</span>
+        </div>
 
         <div className="mt-4 grid grid-cols-1 gap-2.5 lg:grid-cols-2">
           {facts.map(([Icon, title, body]) => (
@@ -166,9 +184,9 @@ export default function AiConsultantPage() {
         <div className="mt-3 flex flex-col gap-2">
           {(quickOpen ? QUICK_PROMPTS : QUICK_PROMPTS.slice(0, 3)).map((q, i) => (
             <div key={i} data-quick={i} className="rounded-xl border-2 border-gray-200 bg-white px-4 py-3">
-              <p className="text-sm font-semibold text-gray-900">{i + 1}. {t(...q.title)}</p>
-              <p className="mt-1 text-sm leading-relaxed text-gray-600">{t(...q.body)}</p>
-              <div className="mt-2"><CopyButton id={`quick-${i}`} text={t(...q.body)} label={t('질문 복사', 'Copy')} /></div>
+              <p className="text-sm font-semibold text-gray-900">{i + 1}. {q.title[qi]}</p>
+              <p className="mt-1 text-sm leading-relaxed text-gray-600">{q.body[qi]}</p>
+              <div className="mt-2"><CopyButton id={`quick-${i}`} text={q.body[qi]} label={t('질문 복사', 'Copy')} /></div>
             </div>
           ))}
           {!quickOpen && (

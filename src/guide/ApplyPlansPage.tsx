@@ -204,7 +204,7 @@ export default function ApplyPlansPage({ profile }: { profile: ProfileRow | null
                     <tbody className="divide-y divide-gray-100">
                       {REA_RULES.map((r) => (
                         <tr key={r.school}>
-                          <td className="py-1.5 pr-2 align-top font-semibold text-gray-900">{t(r.ko, r.school)}<span className="block text-[10.5px] font-medium text-gray-400">{r.plan}</span></td>
+                          <td className="py-1.5 pr-2 align-top font-semibold text-gray-900">{t(r.ko, r.school)}<span className="block text-[10.5px] font-medium text-gray-400">{t(r.plan, r.plan.replace('ED 제한', 'no ED elsewhere'))}</span></td>
                           <td className="py-1.5 align-top text-gray-700">{t(r.allows[0], r.allows[1])} <a href={r.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 text-blue-600 underline">{t('공식', 'Official')}<ExternalLink size={10} /></a></td>
                         </tr>
                       ))}

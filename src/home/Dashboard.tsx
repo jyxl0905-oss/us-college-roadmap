@@ -89,8 +89,16 @@ export default function Dashboard({ userId, profile, onOpenGuide, demo = false }
           )}
         </div>
 
-        {/* 원서 준비도 */}
-        {!graduated && readiness && <div className="mt-4"><ReadinessCard r={readiness} intro={!demo} /></div>}
+        {/* 원서 준비도 + 목표 학교 — 넓은 화면에서는 나란히, 폰에서는 바로 아래 */}
+        {(() => {
+          const targets = (cls: string) => <TargetSchoolRows schools={schools} profile={profile} mySat={mySat} satExact={best?.total != null} rounds={rounds} className={cls} />
+          return !graduated && readiness ? (
+            <div data-dash-top className="mt-4 grid gap-5 lg:grid-cols-2 lg:items-start lg:gap-4">
+              <ReadinessCard r={readiness} intro={!demo} />
+              {targets('min-w-0')}
+            </div>
+          ) : targets('mt-5')
+        })()}
         {!demo && <AiKitNotice className="mt-4" />}
         {!demo && <InstallPrompt />}
 
@@ -130,9 +138,6 @@ export default function Dashboard({ userId, profile, onOpenGuide, demo = false }
           </div>
           {rec ? <DashboardStats rec={rec} profile={profile} /> : <div className="mt-4 h-40 animate-pulse rounded-xl bg-gray-100" />}
         </section>
-
-        {/* 목표 학교 */}
-        <TargetSchoolRows schools={schools} profile={profile} mySat={mySat} satExact={best?.total != null} rounds={rounds} />
 
         {/* 이번 시즌 리포트 */}
         <section data-dash-report className="mt-6">

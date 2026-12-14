@@ -15,15 +15,16 @@ interface Props {
   mySat: number | null // 내가 적은 가장 높은 SAT (없으면 고른 구간의 가운데 값)
   satExact: boolean // 실제 점수인지(구간 대표값이면 false)
   rounds: Record<number, string> // school_id → 'ED' 같은 지원 방식 이름
+  className?: string
 }
 
-export default function TargetSchoolRows({ schools, profile, mySat, satExact, rounds }: Props) {
+export default function TargetSchoolRows({ schools, profile, mySat, satExact, rounds, className = 'mt-6' }: Props) {
   const domestic = profile.applicant_status === 'domestic'
   const tierMode = profile.target_mode === 'tier' && profile.target_tier !== null
   const shown = schools.slice(0, SHOW)
 
   return (
-    <section data-dash-targets className="mt-6">
+    <section data-dash-targets className={className}>
       <div className="flex items-baseline justify-between gap-2">
         <h2 className="flex items-center gap-1.5 font-semibold text-gray-900"><Target size={17} strokeWidth={2} />{t('목표 학교', 'Target schools')}{schools.length > 0 && !tierMode && <span className="text-sm font-medium text-gray-400">{schools.length}</span>}</h2>
         {schools.length > 0 && <button onClick={() => navigate('/targets')} className="text-sm font-medium text-blue-600">{t('전체 보기 →', 'See all →')}</button>}
