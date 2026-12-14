@@ -140,8 +140,8 @@ pair('/terms',
   ['이용약관 | 미국 대입 로드맵', '무료 미국 대입 정보·기록 도구인 미국 대입 로드맵의 이용약관이에요.'],
   ['Terms of Use | US College Roadmap', 'Terms of use for US College Roadmap, a free U.S. college admissions information and planning tool.'])
 pair('/schools/international',
-  ['국제학생을 많이 뽑은 미국 대학 — 합격·신입생·재학 인원 순위 (공식 자료) | 미국 대입 로드맵', '미국 대학이 공식 Common Data Set에 적은 국제학생 합격 인원, 신입생 수, 학부 재학 인원을 많은 순서로 보여 줘요. 종합대학·리버럴 아츠 칼리지로 나눠 볼 수 있고, 줄마다 자료 연도와 출처가 있어요.'],
-  ['US colleges that admit the most international students — official numbers | US College Roadmap', 'International students admitted, first-years enrolled and undergraduates at U.S. colleges, ranked from each college’s official Common Data Set, with the year and source on every row.'])
+  ['국제학생을 많이 뽑은 미국 대학 — 지원·합격·신입생·재학 인원 순위 (공식 자료) | 미국 대입 로드맵', '미국 대학이 공식 Common Data Set에 적은 국제학생 지원·합격 인원, 신입생 수, 학부 재학 인원을 많은 순서로 보여 줘요. 종합대학·리버럴 아츠 칼리지로 나눠 볼 수 있고, 줄마다 자료 연도와 출처가 있어요.'],
+  ['US colleges that admit the most international students — official numbers | US College Roadmap', 'International students who applied and were admitted, first-years enrolled and undergraduates at U.S. colleges, ranked from each college’s official Common Data Set, with the year and source on every row.'])
 pair('/map',
   ['미국 대학 지도 — 미국 대학 369곳 위치를 한눈에 | 미국 대입 로드맵', '미국 지도 위에서 미국 대학 369곳의 위치를 로고로 확인하세요 — 동북부·캘리포니아 확대, 순위 필터, 학교 검색 지원.'],
   ['U.S. college map — 369 colleges at a glance | US College Roadmap', 'See where 369 U.S. colleges are on a map, with logos, regional zoom, rank filters and search.'])
