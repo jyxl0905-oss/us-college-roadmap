@@ -29,9 +29,7 @@ export default function AppNav() {
 
   if (!loggedIn) return null
 
-  const first: Item = onboarded
-    ? { to: '/', label: t('리포트', 'Report'), icon: BarChart3, active: (p) => p === '/' }
-    : { to: '/', label: t('홈', 'Home'), icon: Home, active: (p) => p === '/' }
+  const first: Item = { to: '/', label: t('홈', 'Home'), icon: Home, active: (p) => p === '/' }
   const main: Item[] = [
     first,
     { to: '/targets', label: t('목표 학교', 'Targets'), icon: Target, active: (p) => p.startsWith('/targets') },
@@ -40,7 +38,9 @@ export default function AppNav() {
   ]
   // 기능이 많아져서 '더보기'를 성격별로 묶음 (기능은 그대로, 순서·묶음만)
   const allGroups: { title: string | null; items: Item[] }[] = [
-    { title: null, items: onboarded ? [] : [{ to: '/report', label: t('리포트', 'Report'), icon: BarChart3, active: (p: string) => p.startsWith('/report') }] },
+    { title: null, items: [onboarded
+      ? { to: '/reports', label: t('시즌 리포트', 'Season reports'), icon: BarChart3, active: (p: string) => p.startsWith('/reports') }
+      : { to: '/report', label: t('리포트', 'Report'), icon: BarChart3, active: (p: string) => p.startsWith('/report') }] },
     { title: t('학교·일정', 'Schools & dates'), items: [
       { to: '/guide/apply', label: t('지원 방식 가이드', 'Application plans'), icon: ListChecks, active: (p) => p === '/guide/apply' },
       { to: '/deadlines', label: t('마감 캘린더', 'Deadlines'), icon: CalendarDays, active: (p) => p.startsWith('/deadlines') },

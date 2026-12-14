@@ -16,9 +16,12 @@ export default function TopNav() {
 
   const links = loggedIn
     ? [
-        // 온보딩 미완료: '/'는 기록 중심 홈, 리포트는 게이트(/report)로 — 메뉴에서 숨기지 않음 (자물쇠 금지)
+        // '/'는 홈(대시보드), 리포트는 따로 — 온보딩 미완료는 게이트(/report)로, 메뉴에서 숨기지 않음 (자물쇠 금지)
         ...(onboarded
-          ? [{ to: '/', label: t('리포트', 'Report'), active: path === '/' }]
+          ? [
+              { to: '/', label: t('홈', 'Home'), active: path === '/' },
+              { to: '/reports', label: t('리포트', 'Reports'), active: path.startsWith('/reports') },
+            ]
           : [
               { to: '/', label: t('홈', 'Home'), active: path === '/' },
               { to: '/report', label: t('리포트', 'Report'), active: path.startsWith('/report') },

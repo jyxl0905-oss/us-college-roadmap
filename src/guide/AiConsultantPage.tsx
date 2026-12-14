@@ -80,7 +80,7 @@ export default function AiConsultantPage() {
       buttons: <>{copyPrompt}{getKnowledge}</>,
     },
     {
-      key: 'gemini', name: 'Gemini', tag: t('스킬로 넣기 · 만 18세 이상', 'Add as a skill · 18+'),
+      key: 'gemini', name: 'Gemini', tag: t('스킬로 넣기', 'Add as a skill'),
       what: t('Gemini의 스킬(skill)로 올려 두면 필요할 때 불러 쓸 수 있어요. 예전의 Gem이 스킬로 바뀌었어요.', 'Upload it as a Gemini skill and call it when you need it. Skills replaced the old Gems.'),
       install: [
         t('[스킬 파일(zip)]을 내려받아 압축을 풀어요.', 'Download the [Skill file (zip)] and unzip it.'),
@@ -88,11 +88,11 @@ export default function AiConsultantPage() {
         t('압축을 푼 us-college-consultant 폴더를 올려요.', 'Upload the unzipped us-college-consultant folder.'),
       ],
       use: [<>{t('대화에서 스킬을 고르고 물어봐요. 예: ', 'Pick the skill in a chat and ask. E.g., ')}{example}</>],
-      note: t('스킬 파일 올리기는 Gemini 웹과 Mac 앱에서만 되고, 스킬은 만 18세 이상만 쓸 수 있어요. 18세 미만이면 붙여 넣기 방법을 써요.', 'Skill upload works only on Gemini web and the Mac app, and skills are for ages 18+. If you’re under 18, use copy and paste.'),
+      note: t('스킬 파일 올리기는 Gemini 웹과 Mac 앱에서만 돼요.', 'Skill upload works only on Gemini web and the Mac app.'),
       buttons: <>{getZip}</>,
     },
     {
-      key: 'claude', name: 'Claude', tag: t('스킬로 넣기 · 만 18세 이상', 'Add as a skill · 18+'),
+      key: 'claude', name: 'Claude', tag: t('스킬로 넣기', 'Add as a skill'),
       what: t('Claude의 스킬(skill)로 올려 두면 입시 이야기를 할 때 Claude가 알아서 이 지침과 참고 자료를 써요.', 'Upload it as a Claude skill and Claude uses these instructions and reference files whenever you talk about admissions.'),
       install: [
         t('[스킬 파일(zip)]을 내려받아요. 압축은 풀지 않아요.', 'Download the [Skill file (zip)]. Don’t unzip it.'),
@@ -100,7 +100,6 @@ export default function AiConsultantPage() {
         t('설정(Settings)의 Capabilities에서 코드 실행·파일 만들기 기능이 켜져 있어야 해요.', 'Code execution / file creation must be turned on under Settings → Capabilities.'),
       ],
       use: [<>{t('새 대화에서 그냥 물어봐요. 예: ', 'Just ask in a new chat. E.g., ')}{example}</>],
-      note: t('Claude는 만 18세 이상만 쓸 수 있어요.', 'Claude is for ages 18+.'),
       buttons: <>{getZip}</>,
     },
   ]

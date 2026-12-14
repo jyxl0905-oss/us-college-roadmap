@@ -118,7 +118,7 @@ export default function DeadlinesPage({ userId, profile }: DeadlinesPageProps) {
             {t('대학 둘러보기에서 목표 정하기', 'Pick targets in Browse Colleges')}
           </button>
           <button onClick={() => navigate('/')} className="mt-4 text-sm text-gray-400 underline">
-            {t('리포트로 돌아가기', 'Back to report')}
+            {t('홈으로 돌아가기', 'Back to home')}
           </button>
         </div>
       </div>

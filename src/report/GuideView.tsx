@@ -38,7 +38,7 @@ export default function GuideView({ onBack }: { onBack: () => void }) {
   return (
     <div className="pb-10">
       <div className="flex items-center gap-3">
-        <button onClick={onBack} aria-label={t('리포트로 돌아가기', 'Back to report')} className="rounded-lg p-2 text-gray-500 active:bg-gray-100">
+        <button onClick={onBack} aria-label={t('뒤로', 'Back')} className="rounded-lg p-2 text-gray-500 active:bg-gray-100">
           ←
         </button>
         <h1 className="text-xl font-bold text-gray-900">{t('입시 기본기 · 용어집', 'Admissions Basics · Glossary')}</h1>

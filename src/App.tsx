@@ -21,7 +21,7 @@ import { getLang, t, setLang, savedLang } from './i18n'
 import TopNav from './nav/TopNav'
 import AppNav from './nav/AppNav'
 import { profileBus } from './assistant/profileBus'
-import { Eye, Compass, AlertTriangle, ClipboardList, CalendarDays, RefreshCw, PenLine, Target } from 'lucide-react'
+import { Eye, Compass, AlertTriangle, ClipboardList, CalendarDays, RefreshCw, PenLine } from 'lucide-react'
 
 // 무거운 화면(차트·리포트·보드·온보딩)은 필요할 때만 내려받음 — 둘러보기 첫 로딩을 가볍게
 const OnboardingFlow = lazy(() => import('./onboarding/OnboardingFlow'))
@@ -33,6 +33,8 @@ const DevSettings = lazy(() => import('./account/SettingsPage').then(async (m) =
 const DevGuideTest = lazy(() => import('./guide/CourseGuidePage').then(async (m) => { const d = await import('./demo/demoProfile'); return { default: () => <m.default userId={d.DEMO_USER_ID} profile={d.demoProfile()} /> } }))
 const DevRecTest = lazy(() => import('./app/RecommendersTab').then(async (m) => { const d = await import('./demo/demoProfile'); return { default: () => <m.default userId={d.DEMO_USER_ID} profile={d.demoProfile()} /> } }))
 const ReportView = lazy(() => import('./report/ReportView'))
+const ReportsListPage = lazy(() => import('./report/ReportsListPage'))
+const Dashboard = lazy(() => import('./home/Dashboard'))
 const CheckinFlow = lazy(() => import('./checkin/CheckinFlow'))
 const GuideView = lazy(() => import('./report/GuideView'))
 const DeadlinesPage = lazy(() => import('./deadlines/DeadlinesPage'))
@@ -146,11 +148,12 @@ function EnSuggestBanner() {
   )
 }
 
-// 체험 모드 상단 바 — 예시 리포트 · 목표 학교 · 내 원서를 오가며 둘러보기 + 가입 유도
-function DemoBar({ active }: { active: 'report' | 'targets' | 'app' }) {
+// 체험 모드 상단 바 — 예시 대시보드 · 시즌 리포트 · 목표 학교 · 내 원서를 오가며 둘러보기 + 가입 유도
+function DemoBar({ active }: { active: 'home' | 'report' | 'targets' | 'app' }) {
   const tabs: [typeof active, string, string][] = [
-    ['report', '/demo', t('예시 리포트', 'Report')],
-    ['targets', '/demo/targets', t('목표 학교 · 내 위치', 'Target schools')],
+    ['home', '/demo', t('대시보드', 'Dashboard')],
+    ['report', '/demo/reports/current', t('리포트', 'Report')],
+    ['targets', '/demo/targets', t('목표 학교', 'Targets')],
     ['app', '/demo/app', t('내 원서', 'My App')],
   ]
   return (
@@ -159,7 +162,7 @@ function DemoBar({ active }: { active: 'report' | 'targets' | 'app' }) {
         <span className="flex items-center gap-1 text-xs font-semibold text-amber-900"><Eye size={14} strokeWidth={2} />{t('체험 모드 · 가상의 11학년 CS 지망 학생 · 저장 안 됨', 'Demo · fictional grade-11 CS student · nothing is saved')}</span>
         <div className="flex gap-1">
           {tabs.map(([k, to, label]) => (
-            <button key={k} onClick={() => navigate(to)} className={`rounded-full px-3 py-1 text-xs font-semibold ${active === k ? 'bg-gray-900 text-white' : 'bg-white text-gray-700 ring-1 ring-amber-200'}`}>{label}</button>
+            <button key={k} onClick={() => navigate(to)} className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold ${active === k ? 'bg-gray-900 text-white' : 'bg-white text-gray-700 ring-1 ring-amber-200'}`}>{label}</button>
           ))}
         </div>
         <button onClick={() => navigate('/')} className="ml-auto rounded-full bg-blue-600 px-3 py-1 text-xs font-bold text-white">{t('내 것 만들기 (무료)', 'Make mine — free')}</button>
@@ -168,35 +171,34 @@ function DemoBar({ active }: { active: 'report' | 'targets' | 'app' }) {
   )
 }
 
-function DemoReport() {
+function DemoHome() {
   setRole('student') // 체험 학생은 항상 학생 기준 문구
   const [profile] = useState(demoProfile)
   const [guide, setGuide] = useState(false)
   if (guide) return <Screen><GuideView onBack={() => setGuide(false)} /></Screen>
   return (
     <>
-      <DemoBar active="report" />
-      <div className="no-print mx-auto mt-3 grid max-w-md grid-cols-1 gap-2 px-5 md:max-w-2xl md:grid-cols-2 lg:max-w-5xl">
-        <button onClick={() => navigate('/demo/targets')} className="flex w-full items-center gap-3 rounded-2xl border-2 border-blue-200 bg-blue-50 px-4 py-3 text-left active:bg-blue-100">
-          <Target size={22} strokeWidth={2} className="shrink-0 text-blue-600" />
-          <span className="min-w-0 flex-1">
-            <span className="block text-sm font-bold text-gray-900">{t('목표 학교에서 내 SAT는 어디쯤?', 'Where does my SAT land at each target?')}</span>
-            <span className="block text-xs text-gray-600">{t('합격자 중간 50% 범위 위 내 위치 · 합격률 · 재정지원', 'Your spot on the admitted middle 50% · admit rates · aid')}</span>
-          </span>
-          <span className="shrink-0 text-blue-600">→</span>
-        </button>
-        <button onClick={() => navigate('/demo/app')} className="flex w-full items-center gap-3 rounded-2xl border-2 border-blue-200 bg-blue-50 px-4 py-3 text-left active:bg-blue-100">
-          <ClipboardList size={22} strokeWidth={2} className="shrink-0 text-blue-600" />
-          <span className="min-w-0 flex-1">
-            <span className="block text-sm font-bold text-gray-900">{t('예시 학생의 "내 원서"도 둘러보기', 'Explore the sample student’s “My App”')}</span>
-            <span className="block text-xs text-gray-600">{t('과목·수업 난이도 분석 · 활동 · 시험 · 에세이 · 지원 학교 · 추천서 · 관심 표현 · 계획', 'Courses & rigor analysis · activities · tests · essays · colleges · recs · interest · plans')}</span>
-          </span>
-          <span className="shrink-0 text-blue-600">→</span>
-        </button>
-      </div>
+      <DemoBar active="home" />
       <WideScreen>
-        <ReportView userId={DEMO_USER_ID} profile={profile} demo onLogout={() => navigate('/')} onOpenGuide={() => setGuide(true)} />
+        <Dashboard userId={DEMO_USER_ID} profile={profile} demo onOpenGuide={() => setGuide(true)} />
       </WideScreen>
+    </>
+  )
+}
+
+function DemoReport({ list = false }: { list?: boolean }) {
+  setRole('student')
+  const [profile] = useState(demoProfile)
+  const [guide, setGuide] = useState(false)
+  if (guide) return <Screen><GuideView onBack={() => setGuide(false)} /></Screen>
+  return (
+    <>
+      <DemoBar active="report" />
+      {list ? <ReportsListPage userId={DEMO_USER_ID} profile={profile} demo /> : (
+        <WideScreen>
+          <ReportView userId={DEMO_USER_ID} profile={profile} demo onLogout={() => navigate('/')} onOpenGuide={() => setGuide(true)} />
+        </WideScreen>
+      )}
     </>
   )
 }
@@ -604,6 +606,8 @@ function AppRoutes() {
   if (path === '/demo/targets' || path === '/demo/targets/') {
     return <DemoTargets />
   }
+  if (path === '/demo/reports' || path === '/demo/reports/') return <DemoReport list />
+  if (path === '/demo/reports/current' || path === '/demo/reports/current/') return <DemoReport />
   // 체험 모드의 내 원서: 가상 학생 예시 기록으로 모든 탭을 둘러봄 (저장 안 됨)
   if (path === '/demo/app' || path.startsWith('/demo/app/')) {
     return <DemoApp path={path.slice(5)} />
@@ -640,9 +644,9 @@ function AppRoutes() {
   if (path.startsWith('/s/')) {
     return <SharedReportPage token={path.slice(3).replace(/\/+$/, '')} />
   }
-  // 체험 모드: 로그인 없이 가상 학생의 리포트 전체를 둘러봄 (저장·기록 없음)
+  // 체험 모드: 로그인 없이 가상 학생의 대시보드·리포트 전체를 둘러봄 (저장·기록 없음)
   if (path === '/demo' || path === '/demo/') {
-    return <DemoReport />
+    return <DemoHome />
   }
   // 수업 난이도 가이드 (비로그인도 열람 가능, 로그인 시 '지금 여기' 표시)
   if (path === '/guide/ap' || path === '/guide/ap/') {
@@ -693,7 +697,24 @@ function AppRoutes() {
     if (session && profile && !isOnboarded(profile)) {
       return <GateFlow userId={session.user.id} profile={profile} onDone={setProfile} />
     }
-    return <Redirect to="/" />
+    return <Redirect to={session && profile ? '/reports/current' : '/'} />
+  }
+  // 리포트 목록(/reports)과 이번 시즌 리포트(/reports/current) — 첫 화면은 대시보드라 리포트는 따로 엶.
+  // 새 시즌 체크인이 남아 있으면 먼저 '/'로 (체크인 전에 새 시즌 스냅샷이 저장되지 않게)
+  if (path === '/reports' || path === '/reports/' || path === '/reports/current' || path === '/reports/current/') {
+    if (profileErrorScreen) return profileErrorScreen
+    if (!session || !profile) return <Redirect to="/" />
+    if (!isOnboarded(profile)) return <Redirect to="/report" />
+    if (!profile.graduated && !checkinDone && typeof lastSeason === 'string' && lastSeason !== currentSeasonLabel()) return <Redirect to="/" />
+    if (path.startsWith('/reports/current')) {
+      if (showGuide) return <Screen><GuideView onBack={() => setShowGuide(false)} /></Screen>
+      return (
+        <WideScreen>
+          <ReportView userId={session.user.id} profile={profile} onLogout={() => logout()} onOpenGuide={() => setShowGuide(true)} />
+        </WideScreen>
+      )
+    }
+    return <ReportsListPage userId={session.user.id} profile={profile} />
   }
   // 설정 — 계정·알림·화면·공유·개인정보·로그아웃·계정 삭제 (로그인 전용)
   if (path === '/settings' || path === '/settings/') {
@@ -749,6 +770,8 @@ function AppRoutes() {
   if (import.meta.env.DEV && window.location.search.includes('obtest')) return <OnboardingFlow />
   // 개발 전용: /?hometest 로 설문 전(스텁 프로필) 메인 화면 확인 (예시 기록, 저장 안 함, 프로덕션 빌드에서 제거됨)
   if (import.meta.env.DEV && window.location.search.includes('hometest')) return <MainHome userId={DEMO_USER_ID} profile={{ ...demoProfile(), grad_year: null }} />
+  // 개발 전용: /?dashtest 로 로그인 없이 대시보드(가입자용 모양) 확인 (예시 기록, 저장 안 됨, 프로덕션 빌드에서 제거됨)
+  if (import.meta.env.DEV && window.location.search.includes('dashtest')) return <WideScreen><Dashboard userId={DEMO_USER_ID} profile={demoProfile()} onOpenGuide={() => {}} /></WideScreen>
   // 개발 전용: ?rectest 로 추천서 탭 화면 확인 (로그인 없이 — 저장은 실패함, 프로덕션 빌드에서 제거됨)
   if (import.meta.env.DEV && window.location.search.includes('rectest')) return <DevRecTest />
   if (import.meta.env.DEV && window.location.search.includes('interesttest')) return <DevInterestTest />
@@ -807,7 +830,7 @@ function AppRoutes() {
     return <MainHome userId={session.user.id} profile={profile} />
   }
 
-  // 로그인 완료 + 프로필 있음 → (새 시즌이면 체크인 먼저) 시즌 리포트 — 기존 유저 흐름 그대로
+  // 로그인 완료 + 프로필 있음 → (새 시즌이면 체크인 먼저) 대시보드. 시즌 리포트는 /reports/current
   if (session && profile) {
     const needsCheckin =
       !profile.graduated && !checkinDone && typeof lastSeason === 'string' && lastSeason !== currentSeasonLabel()
@@ -842,13 +865,7 @@ function AppRoutes() {
           </Screen>
         ) : (
           <WideScreen>
-            <ReportView
-              userId={session.user.id}
-              profile={profile}
-              onLogout={() => logout()}
-              onOpenGuide={() => setShowGuide(true)}
-              onProfileChange={setProfile}
-            />
+            <Dashboard userId={session.user.id} profile={profile} onOpenGuide={() => setShowGuide(true)} />
           </WideScreen>
         )}
       </RolloverGate>
