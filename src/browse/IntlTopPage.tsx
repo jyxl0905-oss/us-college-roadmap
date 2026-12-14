@@ -5,7 +5,7 @@ import { goBack, navigate, slugify } from '../lib/router'
 import SchoolLogo from './SchoolLogo'
 import data from '../data/intlStats.json'
 import schoolsIndex from '../data/schools.index.json'
-import { intlAdmitRate, type IntlStats } from '../lib/intlStats'
+import { intlAdmitRate, intlUgShare, type IntlStats } from '../lib/intlStats'
 import { schoolMatches } from '../data/schoolAliases'
 
 // 국제학생을 많이 뽑은 학교 — 각 대학 공식 Common Data Set 숫자를 큰 순서로 줄 세운 화면
@@ -16,7 +16,7 @@ type Metric = 'app' | 'adm' | 'fy' | 'ug'
 type Kind = 'all' | 'university' | 'lac'
 
 const STATS = data as Record<string, IntlStats>
-const ROWS = (schoolsIndex as unknown as Idx[]).filter((s) => STATS[String(s.id)]).map((s) => ({ s, st: STATS[String(s.id)] }))
+const ROWS = (schoolsIndex as unknown as Idx[]).filter((s) => STATS[String(s.id)]).map((s) => ({ s, st: STATS[String(s.id)], share: intlUgShare(s.id) }))
 const TOTAL = (schoolsIndex as unknown as Idx[]).length
 const PAGE = 30
 const n = (v: number) => v.toLocaleString('en-US')
@@ -113,11 +113,12 @@ export default function IntlTopPage() {
         </p>
 
         <ol className="mt-2 flex flex-col gap-1.5">
-          {visible.map(({ s, st, pos }) => {
+          {visible.map(({ s, st, pos, share }) => {
             const v = st[metric] as number
             const rate = metric === 'adm' || metric === 'app' ? intlAdmitRate(st) : null
             const rateKo = rate !== null ? ` · 합격률 ${rate < 10 ? rate.toFixed(1) : Math.round(rate)}%` : ''
             const rateEn = rate !== null ? ` · ${rate < 10 ? rate.toFixed(1) : Math.round(rate)}% admitted` : ''
+            const shareText = share !== null ? t(`국제학생 약 ${share < 10 ? share.toFixed(1) : Math.round(share)}%`, `~${share < 10 ? share.toFixed(1) : Math.round(share)}% intl.`) : null
             const rank = s.lac_rank ? `LAC #${s.lac_rank}` : s.usnews_rank ? `US News #${s.usnews_rank}` : null
             // 지원 순위에는 합격 인원을, 합격 순위에는 지원 인원을 한 줄로 같이 보여 줌
             const extra = metric === 'adm' && st.app != null ? t(`지원 ${n(st.app)}명${rateKo}`, `${n(st.app)} applied${rateEn}`)
@@ -130,7 +131,7 @@ export default function IntlTopPage() {
                   <SchoolLogo schoolId={s.id} name={s.name} size={28} />
                   <button onClick={() => navigate(`/schools/${slugify(s.name)}`)} className="min-w-0 flex-1 text-left">
                     <span className="block truncate text-sm font-semibold text-gray-900">{getLang() === 'ko' ? s.name_ko ?? s.name : s.name}</span>
-                    <span className="block truncate text-[11px] text-gray-500">{[rank, s.state].filter(Boolean).join(' · ')}</span>
+                    <span className="block truncate text-[11px] text-gray-500">{[rank, s.state, shareText].filter(Boolean).join(' · ')}</span>
                   </button>
                   <span className="shrink-0 text-right">
                     <span className="block text-sm font-bold tabular-nums text-gray-900">{n(v)}</span>
@@ -160,7 +161,7 @@ export default function IntlTopPage() {
         )}
 
         <p className="mt-4 text-[11px] leading-relaxed text-gray-400">
-          {t('출처: 각 대학 공식 Common Data Set(지원·합격 인원은 C1 표의 International 칸, 신입생·학부 재학은 B2 표의 Nonresidents 줄). 학교마다 자료 연도가 다를 수 있어 줄마다 연도를 적었어요. 공식 자료에서 숫자를 확인하지 못한 학교는 순위에 없어요.', 'Source: each college’s official Common Data Set (applied and admitted = International column of table C1; first-years and undergraduates = Nonresidents row of table B2). Years can differ by school, so each row shows its year. Schools whose number we could not confirm in official data are not ranked.')}
+          {t('출처: 각 대학 공식 Common Data Set(지원·합격 인원은 C1 표의 International 칸, 신입생·학부 재학은 B2 표의 Nonresidents 줄). “국제학생 약 N%”는 학부 국제학생 수를 풀타임 학부생 수(H2 표)로 나눈 값이에요. 풀타임 학생만으로 나눠서 실제보다 조금 높게 나올 수 있어요. 학교마다 자료 연도가 다를 수 있어 줄마다 연도를 적었어요. 공식 자료에서 숫자를 확인하지 못한 학교는 순위에 없어요.', 'Source: each college’s official Common Data Set (applied and admitted = International column of table C1; first-years and undergraduates = Nonresidents row of table B2). “~N% intl.” is international undergraduates divided by full-time undergraduates (table H2); because only full-time students are in the denominator it can run slightly high. Years can differ by school, so each row shows its year. Schools whose number we could not confirm in official data are not ranked.')}
         </p>
       </div>
     </div>
