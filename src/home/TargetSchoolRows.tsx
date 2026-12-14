@@ -8,6 +8,7 @@ import { tierLabels } from '../onboarding/labels'
 
 // 대시보드의 목표 학교 — 학교마다 한 줄(합격률·SAT 중간 50%·내 SAT 위치·정한 지원 방식). 숫자는 전부 DB의 공식 값, 합격 가능성 표현 없음
 const SHOW = 6
+const SHOW_CARD = 5 // 원서 준비도 옆 칸에서는 한 줄 덜 보여 높이를 맞춤
 
 interface Props {
   schools: School[]
@@ -22,7 +23,16 @@ interface Props {
 export default function TargetSchoolRows({ schools, profile, mySat, satExact, rounds, className = 'mt-6', card = false }: Props) {
   const domestic = profile.applicant_status === 'domestic'
   const tierMode = profile.target_mode === 'tier' && profile.target_tier !== null
-  const shown = schools.slice(0, SHOW)
+  const max = card ? SHOW_CARD : SHOW
+  const shown = schools.slice(0, max)
+
+  const bar = (pct: number) => (
+    <span className="relative block h-1.5 rounded-full bg-gray-100">
+      <span className="absolute inset-y-0 left-[25%] right-[25%] rounded-full bg-blue-200" />
+      <span className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-blue-600 shadow" style={{ left: `${Math.round(25 + pct * 50)}%` }} />
+    </span>
+  )
+  const satLabel = (pos: string | null) => <>{t('내 SAT', 'My SAT')} {satExact ? mySat : `≈${mySat}`} · {pos}</>
 
   return (
     <section data-dash-targets className={card ? `flex flex-col overflow-hidden rounded-2xl border-2 border-gray-200 bg-white ${className}` : className}>
@@ -55,7 +65,7 @@ export default function TargetSchoolRows({ schools, profile, mySat, satExact, ro
             const pos = mySat === null || !hasRange || testFree ? null
               : mySat < s.sat_mid50_low! ? t('범위 아래', 'below range') : mySat > s.sat_mid50_high! ? t('범위 위', 'above range') : t('범위 안', 'within range')
             return (
-              <button key={s.id} data-dash-school={s.id} onClick={() => navigate(`/schools/${slugify(s.name)}`)} className={`block w-full px-4 py-3 text-left active:bg-gray-50 ${i > 0 ? 'border-t border-gray-100' : ''}`}>
+              <button key={s.id} data-dash-school={s.id} onClick={() => navigate(`/schools/${slugify(s.name)}`)} className={`block w-full px-4 py-3 text-left active:bg-gray-50 ${card ? 'lg:py-2.5' : ''} ${i > 0 ? 'border-t border-gray-100' : ''}`}>
                 <div className="flex items-center gap-3">
                   <SchoolLogo schoolId={s.id} name={s.name} size={32} />
                   <span className="min-w-0 flex-1">
@@ -66,22 +76,26 @@ export default function TargetSchoolRows({ schools, profile, mySat, satExact, ro
                     </span>
                   </span>
                   {rounds[s.id] && <span className="shrink-0 rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-bold text-blue-700">{rounds[s.id]}</span>}
+                  {/* 넓은 칸에서는 내 SAT 자리를 같은 줄 오른쪽에 — 줄 높이를 낮춤 */}
+                  {card && pct !== null && (
+                    <span className="hidden w-40 shrink-0 lg:block">
+                      {bar(pct)}
+                      <span className="mt-2 block text-right text-[11px] font-medium text-gray-600">{satLabel(pos)}</span>
+                    </span>
+                  )}
                 </div>
                 {pct !== null && (
-                  <div className="mt-2 flex items-center gap-2 pl-11">
-                    <div className="relative h-1.5 flex-1 rounded-full bg-gray-100">
-                      <div className="absolute inset-y-0 left-[25%] right-[25%] rounded-full bg-blue-200" />
-                      <div className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-blue-600 shadow" style={{ left: `${Math.round(25 + pct * 50)}%` }} />
-                    </div>
-                    <span className="shrink-0 text-[11px] font-medium text-gray-600">{t('내 SAT', 'My SAT')} {satExact ? mySat : `≈${mySat}`} · {pos}</span>
+                  <div className={`mt-2 flex items-center gap-2 pl-11 ${card ? 'lg:hidden' : ''}`}>
+                    <div className="flex-1">{bar(pct)}</div>
+                    <span className="shrink-0 text-[11px] font-medium text-gray-600">{satLabel(pos)}</span>
                   </div>
                 )}
               </button>
             )
           })}
-          {schools.length > SHOW && (
+          {schools.length > max && (
             <button onClick={() => navigate('/targets')} className="block w-full border-t border-gray-100 px-4 py-2.5 text-center text-sm font-medium text-blue-600 active:bg-gray-50">
-              {t(`${schools.length - SHOW}곳 더 보기`, `${schools.length - SHOW} more`)}
+              {t(`${schools.length - max}곳 더 보기`, `${schools.length - max} more`)}
             </button>
           )}
         </div>

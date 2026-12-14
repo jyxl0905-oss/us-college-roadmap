@@ -70,8 +70,7 @@ export default function Dashboard({ userId, profile, onOpenGuide, demo = false }
   const seasonName = seasonLabelKo[currentSeason()]
 
   return (
-    <div className="pb-10 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-8">
-      <div className="min-w-0">
+    <div className="pb-10">
         {/* 헤더 */}
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
@@ -89,15 +88,19 @@ export default function Dashboard({ userId, profile, onOpenGuide, demo = false }
           )}
         </div>
 
-        {/* 원서 준비도 + 목표 학교 — 넓은 화면에서는 같은 높이의 칸 두 개가 나란히, 폰에서는 바로 아래 */}
-        {!graduated && readiness ? (
+        {/* 원서 준비도 + 목표 학교 — 넓은 화면에서는 화면 너비를 다 쓰는 같은 높이의 칸 두 개(옆으로 넓고 낮게), 폰에서는 위아래로 */}
+        {graduated ? (
+          <TargetSchoolRows schools={schools} profile={profile} mySat={mySat} satExact={best?.total != null} rounds={rounds} className="mt-4" card />
+        ) : (
           <div data-dash-top className="mt-4 grid gap-4 lg:grid-cols-2">
-            <ReadinessCard r={readiness} intro={!demo} />
+            {readiness ? <ReadinessCard r={readiness} intro={!demo} /> : <div className="min-h-48 animate-pulse rounded-2xl bg-gray-100" />}
             <TargetSchoolRows schools={schools} profile={profile} mySat={mySat} satExact={best?.total != null} rounds={rounds} className="min-w-0" card />
           </div>
-        ) : (
-          <TargetSchoolRows schools={schools} profile={profile} mySat={mySat} satExact={best?.total != null} rounds={rounds} className="mt-5" />
         )}
+
+      {/* 아래쪽: 왼쪽에 본문, 오른쪽에 바로 가기 칸. 본문 첫 칸의 위 여백은 없애서 오른쪽 칸과 윗선을 맞춤 */}
+      <div className="mt-5 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-8">
+      <div className="min-w-0 [&>*:first-child]:mt-0">
         {!demo && <AiKitNotice className="mt-4" />}
         {!demo && <InstallPrompt />}
 
@@ -206,6 +209,7 @@ export default function Dashboard({ userId, profile, onOpenGuide, demo = false }
           </div>
         </aside>
       )}
+      </div>
     </div>
   )
 }
