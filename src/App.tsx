@@ -59,6 +59,7 @@ const MajorTrendsPage = lazy(() => import('./major/MajorTrendsPage'))
 const AboutPage = lazy(() => import('./about/AboutPage'))
 const LegalPage = lazy(() => import('./about/LegalPage'))
 const MapPage = lazy(() => import('./browse/MapPage'))
+const IntlTopPage = lazy(() => import('./browse/IntlTopPage'))
 // 개발용: /admin?demo=1 → 샘플 데이터로 레이아웃 확인 (프로덕션 빌드에서 제거됨)
 const AdminDemo = import.meta.env.DEV
   ? lazy(async () => {
@@ -590,6 +591,10 @@ function AppRoutes() {
   }
   if (path === '/map' || path === '/map/') {
     return <MapPage profile={profile} />
+  }
+  // 국제학생을 많이 뽑은 학교 순위 (학교 상세 /schools/<이름> 보다 먼저 확인)
+  if (path === '/schools/international' || path === '/schools/international/') {
+    return <IntlTopPage />
   }
   // F1: 대학 둘러보기 — 로그인 여부와 무관하게 고유 URL로 접근 가능
   if (path === '/schools' || path === '/schools/') {

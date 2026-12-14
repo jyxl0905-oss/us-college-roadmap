@@ -231,6 +231,9 @@ export default function SchoolsListPage({ profile, userId, onProfileChange }: Sc
 
         {/* 필터 칩 */}
         <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+          <button data-intl-top-link onClick={() => navigate('/schools/international')} className="shrink-0 rounded-full border-2 border-blue-200 bg-blue-50 px-3 py-1.5 text-sm font-medium text-blue-700 active:bg-blue-100">
+            {t('국제학생 많이 뽑은 학교 →', 'Most international students →')}
+          </button>
           <button onClick={() => { setSortByIntl(!sortByIntl); setSortByInterest(false) }} className={chip(sortByIntl)}>
             {t('국제학생 합격률순', 'Sort by intl. accept rate')}
           </button>
