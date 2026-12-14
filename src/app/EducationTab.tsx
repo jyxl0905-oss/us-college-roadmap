@@ -81,6 +81,15 @@ export default function EducationTab({ userId, profile, onProfileChange }: Educa
     setGradeDrafts((d) => { const n = { ...d }; delete n[c.id]; return n })
   }
 
+  // 이미 적은 과목의 수준(일반·Honors·AP·IB)을 바로 바꿈
+  const saveLevel = async (c: Course, level: CourseLevel) => {
+    if (level === c.level) return
+    try {
+      await updateRow<Course>('courses', c.id, { level })
+      setCourses((list) => (list ?? []).map((x) => (x.id === c.id ? { ...x, level } : x)))
+    } catch { /* updateRow가 이미 alert */ }
+  }
+
   const removeCourse = async (id: number) => {
     try {
       await deleteRow('courses', id)
@@ -254,6 +263,8 @@ export default function EducationTab({ userId, profile, onProfileChange }: Educa
         </button>
       </div>
 
+      {courses && courses.length > 0 && <p className="mt-3 px-1 text-[11px] text-gray-500">{t('과목 이름 옆의 칸(일반·Honors·AP·IB)을 누르면 수준을 바로 바꿀 수 있어요.', 'Tap the box next to a course name (Regular · Honors · AP · IB) to change its level.')}</p>}
+
       {courses && GRADES.map((g) => {
         const list = courses.filter((c) => c.grade === g)
         const gOpen = openGrades.has(g)
@@ -274,7 +285,15 @@ export default function EducationTab({ userId, profile, onProfileChange }: Educa
                 <div key={c.id} className="flex items-center justify-between rounded-lg border-2 border-gray-200 bg-white px-3 py-2 text-sm">
                   <span className="min-w-0 break-words text-gray-900">
                     {c.name}
-                    {c.level !== 'regular' && <span className="ml-2 rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-700">{courseLevelKo[c.level]}</span>}
+                    <select
+                      data-level={c.id}
+                      value={c.level}
+                      onChange={(e) => void saveLevel(c, e.target.value as CourseLevel)}
+                      aria-label={t(`${c.name} 수준 바꾸기`, `Change level of ${c.name}`)}
+                      className={`ml-2 cursor-pointer rounded-full border px-1.5 py-0.5 align-middle text-[11px] font-medium focus:border-blue-600 focus:outline-none ${c.level === 'regular' ? 'border-gray-200 bg-white text-gray-500' : 'border-blue-200 bg-blue-50 text-blue-700'}`}
+                    >
+                      {(['regular', 'honors', 'ap', 'ib'] as const).map((lv) => <option key={lv} value={lv}>{courseLevelKo[lv]}</option>)}
+                    </select>
                     {(() => {
                       // 추천·위치 분석에 어떻게 인식됐는지 (과목명이 달라 못 알아보면 바로 고칠 수 있게)
                       const sub = subjectOf(c)

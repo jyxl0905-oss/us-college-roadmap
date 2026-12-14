@@ -1,6 +1,7 @@
 import { navigate, goBack, inDemo } from '../lib/router'
 import { t } from '../i18n'
-import { ClipboardList, LayoutDashboard, CalendarRange, Activity, PencilLine, BookOpen, Target, PenSquare, UserCheck, Heart, GraduationCap } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ClipboardList, LayoutDashboard, CalendarRange, Activity, PencilLine, BookOpen, Target, PenSquare, UserCheck, Heart, GraduationCap, ChevronLeft, ChevronRight } from 'lucide-react'
 
 export type AppTab = 'home' | 'plans' | 'activities' | 'testing' | 'education' | 'targets' | 'colleges' | 'writing' | 'recommenders' | 'interest'
 
@@ -33,6 +34,23 @@ interface AppShellProps {
 
 // F5 내 원서(가상 Common App) 공통 레이아웃 — 상단 뒤로가기·"실제 제출 아님" 배지·하단 탭
 export default function AppShell({ tab, title, children, onBack, headerExtra, wide }: AppShellProps) {
+  // 탭 줄: 좁은 화면에서는 옆으로 밀어 보고(양 끝 화살표로도 이동), 넓은 화면에서는 두 줄로 접어 전부 보여줌
+  const navRef = useRef<HTMLElement>(null)
+  const [edge, setEdge] = useState({ left: false, right: false })
+  useEffect(() => {
+    const el = navRef.current
+    if (!el) return
+    const update = () => setEdge({ left: el.scrollLeft > 4, right: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 })
+    // 지금 탭이 가려져 있지 않게 가운데로
+    const cur = el.querySelector<HTMLElement>('[aria-current="page"]')
+    if (cur) el.scrollLeft = Math.max(0, cur.offsetLeft - (el.clientWidth - cur.clientWidth) / 2)
+    update()
+    el.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => { el.removeEventListener('scroll', update); window.removeEventListener('resize', update) }
+  }, [tab])
+  const slide = (dir: 1 | -1) => { const el = navRef.current; if (el) el.scrollBy({ left: dir * el.clientWidth * 0.7, behavior: 'smooth' }) }
+  const arrow = 'absolute top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 shadow-md'
   return (
     <div className="min-h-dvh bg-gray-50">
       <div className={`mx-auto max-w-md px-5 py-6 pb-12 md:max-w-2xl ${wide ? "lg:max-w-5xl" : ""}`}>
@@ -49,7 +67,10 @@ export default function AppShell({ tab, title, children, onBack, headerExtra, wi
           </span>
         </div>
         {/* 내 원서 세부 탭 — 전체 하단 탭 바와 겹치지 않도록 제목 아래 가로 탭으로 (2026-09 리디자인) */}
-        <nav className="-mx-5 mt-4 flex gap-1.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none]" aria-label={t('내 원서 메뉴', 'My App sections')}>
+        <div className="relative -mx-5 mt-4">
+        {edge.left && <button data-tabs-arrow="left" onClick={() => slide(-1)} aria-label={t('앞쪽 메뉴 보기', 'Show earlier sections')} className={`${arrow} left-1`}><ChevronLeft size={18} strokeWidth={2.5} /></button>}
+        {edge.right && <button data-tabs-arrow="right" onClick={() => slide(1)} aria-label={t('뒤쪽 메뉴 더 보기', 'Show more sections')} className={`${arrow} right-1`}><ChevronRight size={18} strokeWidth={2.5} /></button>}
+        <nav ref={navRef} className="relative flex gap-1.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none] md:flex-wrap md:overflow-visible" aria-label={t('내 원서 메뉴', 'My App sections')}>
           {appTabs.map((it) => {
             const Icon = TAB_ICONS[it.key]
             const on = tab === it.key
@@ -66,6 +87,7 @@ export default function AppShell({ tab, title, children, onBack, headerExtra, wi
             )
           })}
         </nav>
+        </div>
         {children}
       </div>
     </div>
