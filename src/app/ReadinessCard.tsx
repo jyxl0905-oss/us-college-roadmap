@@ -60,7 +60,8 @@ function useReadinessIntro(enabled: boolean): [boolean, () => void] {
   return [show, dismiss]
 }
 
-export default function ReadinessCard({ r, intro = false }: { r: ReadyResult | null; intro?: boolean }) {
+// compact: 대시보드 맨 위 줄용 — 할 일 줄을 낮추고 안내문을 짧게
+export default function ReadinessCard({ r, intro = false, compact = false }: { r: ReadyResult | null; intro?: boolean; compact?: boolean }) {
   const [open, setOpen] = useState(false)
   const [showIntro, dismissIntro] = useReadinessIntro(intro)
   if (!r) return null
@@ -117,11 +118,11 @@ export default function ReadinessCard({ r, intro = false }: { r: ReadyResult | n
           <p className="text-xs font-semibold text-gray-500">{r.gradeKnown ? t(`${r.grade}학년인 지금, 먼저 할 일`, `What to do first in grade ${r.grade}`) : t('지금 먼저 할 일', 'What to do first')}</p>
           <div className="mt-1.5 flex flex-col gap-1.5">
             {r.next.map((i, n) => (
-              <button key={i.key} onClick={() => navigate(i.path)} className="flex w-full items-center gap-2.5 rounded-xl bg-gray-50 px-3 py-2.5 text-left active:bg-gray-100">
+              <button key={i.key} onClick={() => navigate(i.path)} className={`flex w-full items-center gap-2.5 rounded-xl bg-gray-50 px-3 text-left active:bg-gray-100 ${compact ? 'py-2' : 'py-2.5'}`}>
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">{n + 1}</span>
                 <span className="min-w-0 flex-1 text-sm text-gray-800">{i.hint || i.label}</span>
                 <span className="shrink-0 rounded-full bg-blue-50 px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-blue-700">+{i.gain}%</span>
-                <ChevronRight size={16} className="shrink-0 text-gray-300" />
+                {!compact && <ChevronRight size={16} className="shrink-0 text-gray-300" />}
               </button>
             ))}
           </div>
@@ -148,7 +149,7 @@ export default function ReadinessCard({ r, intro = false }: { r: ReadyResult | n
       )}
       {/* 옆 칸과 높이를 맞춰 늘어날 때 안내문은 맨 아래에 붙음 */}
       <p className="mt-auto pt-3 text-[11px] leading-relaxed text-gray-400">
-        {t('내 원서에 적어 둔 기록을 세어서 계산해요. 원서에 넣을 것이 얼마나 갖춰졌는지를 보여주는 숫자이고, 합격 가능성과는 관계없어요.', 'Counted from what you have recorded in your application. It shows how complete your materials are — it says nothing about admission chances.')}
+        {compact ? t('원서에 넣을 것이 얼마나 갖춰졌는지 보여 주는 숫자예요. 합격 가능성과는 관계없어요.', 'Shows how much of your application is in place. It says nothing about your chances of admission.') : t('내 원서에 적어 둔 기록을 세어서 계산해요. 원서에 넣을 것이 얼마나 갖춰졌는지를 보여주는 숫자이고, 합격 가능성과는 관계없어요.', 'Counted from what you have recorded in your application. It shows how complete your materials are — it says nothing about admission chances.')}
       </p>
     </div>
   )

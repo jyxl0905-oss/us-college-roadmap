@@ -7,7 +7,7 @@ import SchoolLogo from '../browse/SchoolLogo'
 import { tierLabels } from '../onboarding/labels'
 
 // 대시보드의 목표 학교 — 한 칸 안에 학교마다 두 줄(이름 / SAT 중간 50%와 내 점수 자리) + 오른쪽에 합격률. 숫자는 전부 DB의 공식 값, 합격 가능성 표현 없음
-const SHOW = 6
+const SHOW = 5 // 더 있으면 제목 옆 숫자와 '전체 보기'로
 
 interface Props {
   schools: School[]
@@ -53,7 +53,7 @@ export default function TargetSchoolRows({ schools, profile, mySat, satExact, ro
             const pos = mySat === null || !hasRange || testFree ? null
               : mySat < s.sat_mid50_low! ? t('범위 아래', 'below range') : mySat > s.sat_mid50_high! ? t('범위 위', 'above range') : t('범위 안', 'within range')
             return (
-              <button key={s.id} data-dash-school={s.id} onClick={() => navigate(`/schools/${slugify(s.name)}`)} className={`flex w-full items-center gap-3 px-4 py-2.5 text-left active:bg-gray-50 ${i > 0 ? 'border-t border-gray-100' : ''}`}>
+              <button key={s.id} data-dash-school={s.id} onClick={() => navigate(`/schools/${slugify(s.name)}`)} className={`flex w-full items-center gap-3 px-4 py-1.5 text-left active:bg-gray-50 ${i > 0 ? 'border-t border-gray-100' : ''}`}>
                 <SchoolLogo schoolId={s.id} name={s.name} size={28} />
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-1.5">
@@ -73,18 +73,13 @@ export default function TargetSchoolRows({ schools, profile, mySat, satExact, ro
               </button>
             )
           })}
-          {schools.length > SHOW && (
-            <button onClick={() => navigate('/targets')} className="block w-full border-t border-gray-100 px-4 py-2.5 text-center text-sm font-medium text-blue-600 active:bg-gray-50">
-              {t(`${schools.length - SHOW}곳 더 보기`, `${schools.length - SHOW} more`)}
-            </button>
-          )}
         </div>
       )}
       {schools.length > 0 && (
-        <p className="mt-auto border-t border-gray-100 px-4 py-3 text-[11px] leading-relaxed text-gray-400">
+        <p className="mt-auto border-t border-gray-100 px-4 py-2.5 text-[11px] leading-relaxed text-gray-400">
           {satText
-            ? t(`SAT 범위는 합격자 가운데 50%의 점수(공식 자료)예요. '범위 아래·안·위'는 내 SAT ${satText}이 놓인 자리이고, 합격 가능성을 뜻하지 않아요.`, `The SAT range is the middle 50% of admitted students (official data). “Below / within / above range” shows where your SAT ${satText} sits — it is not a prediction of admission.`)
-            : t('SAT 범위는 합격자 가운데 50%의 점수(공식 자료)예요. SAT 점수를 적으면 내 점수가 놓인 자리가 보여요.', 'The SAT range is the middle 50% of admitted students (official data). Add an SAT score to see where yours sits.')}
+            ? t(`'범위 아래·안·위'는 합격자 가운데 50%의 SAT 범위(공식 자료)에서 내 SAT ${satText}의 자리예요. 합격 가능성이 아니에요.`, `“Below / within / above” is where your SAT ${satText} sits on the middle-50% range of admitted students (official data), not a prediction.`)
+            : t('SAT 범위는 합격자 가운데 50%의 점수(공식 자료)예요. SAT 점수를 적으면 내 자리가 보여요.', 'SAT range = middle 50% of admitted students (official data). Add an SAT score to see where yours sits.')}
         </p>
       )}
     </section>

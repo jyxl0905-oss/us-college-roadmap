@@ -30,6 +30,9 @@ interface DashboardProps {
   demo?: boolean // 체험 모드: 가상 학생, 저장·기록 없음
 }
 
+// 넓은 화면의 세로 칸 나눔: 원서 준비도(조금 넓게) | 목표 학교 | 내 원서·바로 가기
+const COLS = 'lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_280px]'
+
 // 로그인 후 첫 화면 — 대시보드. 원서 준비도 · 지금 성적과 시험 · 목표 학교 · 이번 시즌 리포트 한 줄.
 // 시즌 리포트 본문(6축·체크리스트·내보내기)은 /reports/current, 지난 시즌은 /reports
 export default function Dashboard({ userId, profile, onOpenGuide, demo = false }: DashboardProps) {
@@ -88,22 +91,16 @@ export default function Dashboard({ userId, profile, onOpenGuide, demo = false }
           )}
         </div>
 
-        {/* 맨 위 줄: 원서 준비도 · 목표 학교 · (넓은 화면) 내 원서 — 같은 높이의 칸. 오른쪽 칸 너비는 아래 '바로 가기' 칸과 같게 해 세로선을 맞춤. 폰에서는 위아래로(내 원서는 아래 탭 줄) */}
-        <div className={`mt-4 ${demo ? '' : 'lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-8'}`}>
-          {graduated ? (
-            <TargetSchoolRows schools={schools} profile={profile} mySat={mySat} satExact={best?.total != null} rounds={rounds} />
-          ) : (
-            <div data-dash-top className="grid gap-4 lg:grid-cols-2">
-              {readiness ? <ReadinessCard r={readiness} intro={!demo} /> : <div className="min-h-48 animate-pulse rounded-2xl bg-gray-100" />}
-              <TargetSchoolRows schools={schools} profile={profile} mySat={mySat} satExact={best?.total != null} rounds={rounds} className="min-w-0" />
-            </div>
-          )}
-          {!demo && <div data-dash-app className="hidden lg:block"><QuickAppPanel userId={userId} todo={graduated ? null : readiness} className="h-full" /></div>}
+        {/* 맨 위 줄: 원서 준비도 · 목표 학교 · (넓은 화면) 내 원서 — 같은 높이의 낮은 칸 세 개. 아래 줄(본문 | 바로 가기)도 같은 세로 칸 나눔을 써서 세로선이 맞음. 폰에서는 위아래로(내 원서는 아래 탭 줄) */}
+        <div data-dash-top className={`mt-4 grid gap-4 ${demo ? 'lg:grid-cols-2' : COLS}`}>
+          {!graduated && (readiness ? <ReadinessCard r={readiness} intro={!demo} compact /> : <div className="min-h-48 animate-pulse rounded-2xl bg-gray-100" />)}
+          <TargetSchoolRows schools={schools} profile={profile} mySat={mySat} satExact={best?.total != null} rounds={rounds} className={`min-w-0 ${graduated ? 'lg:col-span-2' : ''}`} />
+          {!demo && <div data-dash-app className="hidden lg:block"><QuickAppPanel userId={userId} todo={graduated ? null : readiness} className="h-full" compact /></div>}
         </div>
 
       {/* 아래쪽: 왼쪽에 본문, 오른쪽에 바로 가기 칸. 본문 첫 칸의 위 여백은 없애서 오른쪽 칸과 윗선을 맞춤 */}
-      <div className="mt-5 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-8">
-      <div className="min-w-0 [&>*:first-child]:mt-0">
+      <div className={`mt-5 lg:grid lg:items-start ${demo ? 'lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-8' : `${COLS} lg:gap-4`}`}>
+      <div className={`min-w-0 [&>*:first-child]:mt-0 ${demo ? '' : 'lg:col-span-2'}`}>
         {!demo && <AiKitNotice className="mt-4" />}
         {!demo && <InstallPrompt />}
 
