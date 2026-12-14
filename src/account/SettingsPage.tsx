@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ChevronRight, LogOut, MessageCircle, Settings } from 'lucide-react'
 import { saveProfile, type ProfileRow } from '../lib/profile'
 import { researchAllowed } from '../lib/role'
+import { clearViewAs } from '../lib/viewAs'
 import { logout } from '../lib/logout'
 import { navigate } from '../lib/router'
 import { t } from '../i18n'
@@ -67,6 +68,12 @@ export default function SettingsPage({ userId, email, profile, onProfileChange }
       return false
     }
   }
+  // 지원 신분 바꾸기 — 체크리스트·학교 숫자·재정지원 안내가 이 값에 따라 달라짐
+  const status: 'intl' | 'domestic' | null = profile.applicant_status === 'domestic' ? 'domestic' : profile.applicant_status === 'intl' ? 'intl' : null
+  const saveStatus = async (v: 'intl' | 'domestic') => {
+    if (status === v) return
+    if (await save({ ...profile, applicant_status: v })) clearViewAs()
+  }
   const saveNickname = async () => {
     const v = nickname.trim()
     if (!v || v === profile.nickname) return
@@ -95,6 +102,15 @@ export default function SettingsPage({ userId, email, profile, onProfileChange }
               </button>
             </div>
           </div>
+          <Row title={t('지원 신분', 'Applicant status')} sub={status === null ? t('아직 정하지 않았어요. 지금은 국제학생 기준으로 보여 줘요. 미국 시민권이나 영주권이 있으면 바꿔 주세요.', 'Not set yet, so we show the international view. Switch if you’re a U.S. citizen or permanent resident.') : t('미국 시민권·영주권이 있으면 바꿔 주세요. 체크리스트와 학교 숫자가 여기에 맞춰 바뀌고, 기록은 그대로예요.', 'Switch if you’re a U.S. citizen or permanent resident. Your checklist and school numbers follow this; records stay the same.')}>
+            <span data-status-toggle className="inline-flex shrink-0 rounded-full border border-gray-200 p-0.5">
+              {(['intl', 'domestic'] as const).map((v) => (
+                <button key={v} onClick={() => void saveStatus(v)} aria-pressed={status === v} className={`whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${status === v ? 'bg-gray-900 text-white' : 'text-gray-500'}`}>
+                  {v === 'intl' ? t('국제학생', 'International') : t('시민권·영주권', 'Citizen / PR')}
+                </button>
+              ))}
+            </span>
+          </Row>
           <Row title={t('사용하는 사람', 'Who’s using this')} sub={t('부모님으로 바꾸면 문구만 "자녀" 기준으로 바뀌고 기록은 그대로예요', 'Switching to parent only changes wording to “your child”; records stay the same')}>
             <span className="inline-flex shrink-0 rounded-full border border-gray-200 p-0.5">
               {(['student', 'parent'] as const).map((r) => (

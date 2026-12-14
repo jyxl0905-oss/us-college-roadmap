@@ -29,7 +29,7 @@ const DevInterestTest = lazy(() => import('./app/InterestTab').then(async (m) =>
 const DevPlansTest = lazy(() => import('./app/PlansTab').then(async (m) => { const d = await import('./demo/demoProfile'); return { default: () => <m.default userId={d.DEMO_USER_ID} majorKey="cs" /> } }))
 const SharedReportPage = lazy(() => import('./share/SharedReportPage'))
 const SettingsPage = lazy(() => import('./account/SettingsPage'))
-const DevSettings = lazy(() => import('./account/SettingsPage').then(async (m) => { const d = await import('./demo/demoProfile'); return { default: () => <m.default userId={d.DEMO_USER_ID} email="dev@example.com" profile={d.demoProfile()} onProfileChange={() => {}} /> } }))
+const DevSettings = lazy(() => import('./account/SettingsPage').then(async (m) => { const d = await import('./demo/demoProfile'); return { default: () => { const [p, setP] = useState(d.demoProfile()); return <m.default userId={d.DEMO_USER_ID} email="dev@example.com" profile={p} onProfileChange={setP} /> } } }))
 const DevGuideTest = lazy(() => import('./guide/CourseGuidePage').then(async (m) => { const d = await import('./demo/demoProfile'); return { default: () => <m.default userId={d.DEMO_USER_ID} profile={d.demoProfile()} /> } }))
 const DevRecTest = lazy(() => import('./app/RecommendersTab').then(async (m) => { const d = await import('./demo/demoProfile'); return { default: () => <m.default userId={d.DEMO_USER_ID} profile={d.demoProfile()} /> } }))
 const ReportView = lazy(() => import('./report/ReportView'))

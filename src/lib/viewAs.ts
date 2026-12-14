@@ -34,3 +34,9 @@ export function useViewAs(profile: ProfileRow | null): [ViewAs, (v: ViewAs) => v
   }
   return [choice ?? defaultViewAs(profile), set]
 }
+
+// 설정에서 지원 신분을 바꾸면, 전에 화면에서 따로 골라 둔 보기를 지워 새 신분을 따라가게 함
+export function clearViewAs() {
+  try { localStorage.removeItem(KEY) } catch { /* 지우지 못해도 화면의 전환 버튼으로 바꿀 수 있음 */ }
+  window.dispatchEvent(new Event(EVT))
+}
