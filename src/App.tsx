@@ -25,6 +25,7 @@ import { Eye, Compass, AlertTriangle, ClipboardList, CalendarDays, RefreshCw, Pe
 
 // 무거운 화면(차트·리포트·보드·온보딩)은 필요할 때만 내려받음 — 둘러보기 첫 로딩을 가볍게
 const OnboardingFlow = lazy(() => import('./onboarding/OnboardingFlow'))
+const DevPicksTest = lazy(() => import('./report/AiSchoolPicks').then(async (m) => { const d = await import('./demo/demoProfile'); return { default: () => <m.default userId="pickstest" profile={d.demoProfile()} /> } }))
 const DevInterestTest = lazy(() => import('./app/InterestTab').then(async (m) => { const d = await import('./demo/demoProfile'); return { default: () => <m.default userId={d.DEMO_USER_ID} profile={d.demoProfile()} /> } }))
 const DevPlansTest = lazy(() => import('./app/PlansTab').then(async (m) => { const d = await import('./demo/demoProfile'); return { default: () => <m.default userId={d.DEMO_USER_ID} majorKey="cs" /> } }))
 const SharedReportPage = lazy(() => import('./share/SharedReportPage'))
@@ -771,6 +772,7 @@ function AppRoutes() {
   // 개발 전용: /?hometest 로 설문 전(스텁 프로필) 메인 화면 확인 (예시 기록, 저장 안 함, 프로덕션 빌드에서 제거됨)
   if (import.meta.env.DEV && window.location.search.includes('hometest')) return <MainHome userId={DEMO_USER_ID} profile={{ ...demoProfile(), grad_year: null }} />
   // 개발 전용: /?dashtest 로 로그인 없이 대시보드(가입자용 모양) 확인 (예시 기록, 저장 안 됨, 프로덕션 빌드에서 제거됨)
+  if (import.meta.env.DEV && window.location.search.includes('pickstest')) return <Screen><DevPicksTest /></Screen>
   if (import.meta.env.DEV && window.location.search.includes('dashtest')) return <WideScreen><Dashboard userId={DEMO_USER_ID} profile={demoProfile()} onOpenGuide={() => {}} /></WideScreen>
   // 개발 전용: ?rectest 로 추천서 탭 화면 확인 (로그인 없이 — 저장은 실패함, 프로덕션 빌드에서 제거됨)
   if (import.meta.env.DEV && window.location.search.includes('rectest')) return <DevRecTest />

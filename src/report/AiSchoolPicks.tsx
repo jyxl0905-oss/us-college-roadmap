@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Sparkles, Plus, Check, RotateCcw } from 'lucide-react'
+import { Sparkles, Plus, Check, RotateCcw, ChevronDown } from 'lucide-react'
 import { t, getLang } from '../i18n'
 import { navigate, slugify } from '../lib/router'
 import { supabase } from '../lib/supabase'
@@ -18,10 +18,17 @@ interface Row { id: number; name: string; name_ko: string | null; usnews_rank: n
 interface Status { open: boolean; limit: number; used: number }
 
 const storeKey = (userId: string) => `ai_picks_${userId}`
+const foldKey = (userId: string) => `ai_picks_fold_${userId}` // 받은 추천을 접어 둔 상태 — 이 브라우저에서 기억
+// 개발용 화면 확인(/?pickstest): 로그인 없이 예시 추천 3곳으로 접기·펼치기 확인. 실제 배포본에서는 꺼짐
+const devTest = import.meta.env.DEV && typeof window !== 'undefined' && window.location.search.includes('pickstest')
 
 export default function AiSchoolPicks({ userId, profile, className = '' }: { userId: string; profile: ProfileRow; className?: string }) {
-  const [status, setStatus] = useState<Status | null>(null)
-  const [saved, setSaved] = useState<Saved | null>(() => { try { return JSON.parse(localStorage.getItem(storeKey(userId)) ?? 'null') as Saved | null } catch { return null } })
+  const [status, setStatus] = useState<Status | null>(devTest ? { open: true, limit: 10, used: 0 } : null)
+  const [saved, setSaved] = useState<Saved | null>(() => {
+    if (devTest) return { at: '2026-12-14T00:00:00Z', note: '(개발용 예시)', picks: profile.target_school_ids.slice(0, 3).map((id) => ({ id, reason: '(개발용 예시 이유)' })) }
+    try { return JSON.parse(localStorage.getItem(storeKey(userId)) ?? 'null') as Saved | null } catch { return null }
+  })
+  const [folded, setFolded] = useState(() => { try { return localStorage.getItem(foldKey(userId)) === '1' } catch { return false } })
   const [rows, setRows] = useState<Map<number, Row>>(new Map())
   const [mySat, setMySat] = useState<number | null>(null)
   const [wish, setWish] = useState('')
@@ -29,10 +36,11 @@ export default function AiSchoolPicks({ userId, profile, className = '' }: { use
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [adding, setAdding] = useState<number | null>(null)
-  const demo = isDemoUser(userId)
+  const demo = isDemoUser(userId) && !devTest
+  const fold = (v: boolean) => { setFolded(v); try { if (v) localStorage.setItem(foldKey(userId), '1'); else localStorage.removeItem(foldKey(userId)) } catch { /* 저장 못 해도 화면에서는 접힘 */ } }
 
   useEffect(() => {
-    if (demo || !supabase) return
+    if (demo || devTest || !supabase) return
     void supabase.rpc('ai_status').then(({ data }) => setStatus((data as Status) ?? null), () => setStatus(null))
     loadAppRecords(userId).then((r) => { const b = bestSat(r.tests); setMySat(b?.total != null ? Number(b.total) : null) }).catch(() => { /* SAT 위치만 생략 */ })
   }, [userId, demo])
@@ -50,6 +58,7 @@ export default function AiSchoolPicks({ userId, profile, className = '' }: { use
   const intl = profile.applicant_status !== 'domestic'
   const targets = profile.target_mode === 'schools' ? profile.target_school_ids : []
   const left = Math.max(0, status.limit - status.used)
+  const isFolded = folded && !!saved && !busy // 받은 추천이 있을 때만 접힘
 
   const run = async (giveConsent: boolean) => {
     if (busy || !supabase) return
@@ -83,6 +92,7 @@ export default function AiSchoolPicks({ userId, profile, className = '' }: { use
       if (!body.picks?.length) { setError(t('추천할 학교를 고르지 못했어요. 기록을 조금 더 채운 뒤 다시 해 주세요.', 'Couldn’t pick schools. Add a bit more to your record and try again.')); return }
       const next: Saved = { at: new Date().toISOString(), picks: body.picks, note: body.note ?? '' }
       setSaved(next)
+      fold(false) // 새로 받으면 펼쳐서 보여 줌
       try { localStorage.setItem(storeKey(userId), JSON.stringify(next)) } catch { /* 저장 불가 — 화면에만 */ }
       if (body.used != null) setStatus((s) => (s ? { ...s, used: body.used!, limit: body.limit ?? s.limit } : s))
     } catch {
@@ -110,7 +120,18 @@ export default function AiSchoolPicks({ userId, profile, className = '' }: { use
 
   return (
     <div data-ai-picks className={`rounded-2xl border-2 border-violet-200 bg-white px-4 py-4 ${className}`}>
-      <p className="flex items-center gap-1.5 font-semibold text-gray-900"><Sparkles size={17} strokeWidth={2} className="text-violet-600" />{t('AI 학교 추천', 'AI school suggestions')}</p>
+      <div className="flex items-center justify-between gap-2">
+        <p className="flex items-center gap-1.5 font-semibold text-gray-900"><Sparkles size={17} strokeWidth={2} className="text-violet-600" />{t('AI 학교 추천', 'AI school suggestions')}</p>
+        {saved && (
+          <button data-ai-picks-fold onClick={() => fold(!isFolded)} aria-expanded={!isFolded} className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-sm font-medium text-violet-700 active:bg-violet-50">
+            {isFolded ? t('펼치기', 'Show') : t('접기', 'Hide')}<ChevronDown size={16} className={`transition-transform ${isFolded ? '' : 'rotate-180'}`} />
+          </button>
+        )}
+      </div>
+      {isFolded && saved && (
+        <p data-ai-picks-summary className="mt-1 text-sm text-gray-500">{t(`추천받은 학교 ${saved.picks.length}곳 · 받은 날 ${saved.at.slice(0, 10)}`, `${saved.picks.length} suggested schools · received ${saved.at.slice(0, 10)}`)}</p>
+      )}
+      {!isFolded && (<>
       <p className="mt-1 text-sm leading-relaxed text-gray-600">
         {t('내가 적어 둔 전공·성적·시험·활동 기록을 보고, 이 사이트에 있는 학교 중에서 살펴볼 만한 곳을 AI가 골라 줘요. 원할 때만 눌러서 받아요.', 'AI looks at the majors, grades, tests and activities you recorded and picks schools from this site worth a look. Only when you ask.')}
       </p>
@@ -167,6 +188,7 @@ export default function AiSchoolPicks({ userId, profile, className = '' }: { use
         {t(`AI가 고른 참고용 목록이에요. 합격 가능성을 뜻하지 않고, AI는 틀릴 수 있어요. 학교 옆 숫자는 AI가 쓴 것이 아니라 이 사이트의 공식 자료예요. 오늘 남은 AI 사용 ${left}/${status.limit}회 (AI 도우미와 함께 셈).`, `A reference list picked by AI. It says nothing about admission chances, and AI can be wrong. The numbers next to each school come from this site’s official data, not from the AI. AI requests left today: ${left}/${status.limit} (shared with the assistant).`)}
         {saved && ` ${t('받은 날', 'Received')}: ${saved.at.slice(0, 10)}`}
       </p>
+      </>)}
     </div>
   )
 }
