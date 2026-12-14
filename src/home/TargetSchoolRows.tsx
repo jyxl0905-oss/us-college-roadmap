@@ -16,25 +16,26 @@ interface Props {
   satExact: boolean // 실제 점수인지(구간 대표값이면 false)
   rounds: Record<number, string> // school_id → 'ED' 같은 지원 방식 이름
   className?: string
+  card?: boolean // 원서 준비도 옆에 놓일 때: 제목·목록·안내문을 한 칸(카드) 안에 담아 옆 칸과 위아래 선을 맞춤
 }
 
-export default function TargetSchoolRows({ schools, profile, mySat, satExact, rounds, className = 'mt-6' }: Props) {
+export default function TargetSchoolRows({ schools, profile, mySat, satExact, rounds, className = 'mt-6', card = false }: Props) {
   const domestic = profile.applicant_status === 'domestic'
   const tierMode = profile.target_mode === 'tier' && profile.target_tier !== null
   const shown = schools.slice(0, SHOW)
 
   return (
-    <section data-dash-targets className={className}>
-      <div className="flex items-baseline justify-between gap-2">
+    <section data-dash-targets className={card ? `flex flex-col overflow-hidden rounded-2xl border-2 border-gray-200 bg-white ${className}` : className}>
+      <div className={`flex items-baseline justify-between gap-2 ${card ? 'px-4 pt-4' : ''}`}>
         <h2 className="flex items-center gap-1.5 font-semibold text-gray-900"><Target size={17} strokeWidth={2} />{t('목표 학교', 'Target schools')}{schools.length > 0 && !tierMode && <span className="text-sm font-medium text-gray-400">{schools.length}</span>}</h2>
         {schools.length > 0 && <button onClick={() => navigate('/targets')} className="text-sm font-medium text-blue-600">{t('전체 보기 →', 'See all →')}</button>}
       </div>
       {tierMode && schools.length > 0 && (
-        <p className="mt-1 text-xs text-gray-500">{t(`${tierLabels[profile.target_tier!]} 목표 — 이 순위대 학교 예시예요. 학교를 직접 고르면 내 목록으로 바뀌어요.`, `${tierLabels[profile.target_tier!]} goal — sample schools in this range. Pick schools to make your own list.`)}</p>
+        <p className={`mt-1 text-xs text-gray-500 ${card ? 'px-4' : ''}`}>{t(`${tierLabels[profile.target_tier!]} 목표 — 이 순위대 학교 예시예요. 학교를 직접 고르면 내 목록으로 바뀌어요.`, `${tierLabels[profile.target_tier!]} goal — sample schools in this range. Pick schools to make your own list.`)}</p>
       )}
 
       {schools.length === 0 ? (
-        <div className="mt-3 rounded-2xl border-2 border-dashed border-gray-300 bg-white px-5 py-6 text-center">
+        <div className={card ? 'my-auto px-5 py-6 text-center' : 'mt-3 rounded-2xl border-2 border-dashed border-gray-300 bg-white px-5 py-6 text-center'}>
           <p className="text-sm text-gray-500">{t('아직 목표 학교가 없어요. 학교를 담으면 합격률과 SAT 범위가 여기에 보여요.', 'No target schools yet. Add some to see admit rates and SAT ranges here.')}</p>
           <div className="mt-3 flex flex-wrap justify-center gap-2">
             <button onClick={() => navigate('/schools')} className="inline-flex items-center gap-1 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white active:bg-blue-700"><Search size={14} strokeWidth={2} />{t('학교 둘러보고 담기', 'Browse and add')}</button>
@@ -42,7 +43,7 @@ export default function TargetSchoolRows({ schools, profile, mySat, satExact, ro
           </div>
         </div>
       ) : (
-        <div className="mt-3 overflow-hidden rounded-2xl border-2 border-gray-200 bg-white">
+        <div className={card ? 'mt-3 border-t border-gray-100' : 'mt-3 overflow-hidden rounded-2xl border-2 border-gray-200 bg-white'}>
           {shown.map((s, i) => {
             const hasRange = s.sat_mid50_low !== null && s.sat_mid50_high !== null && s.sat_mid50_high > s.sat_mid50_low
             const testFree = s.test_policy === 'test-free'
@@ -86,7 +87,7 @@ export default function TargetSchoolRows({ schools, profile, mySat, satExact, ro
         </div>
       )}
       {schools.length > 0 && (
-        <p className="mt-1.5 text-[11px] leading-relaxed text-gray-400">
+        <p className={`text-[11px] leading-relaxed text-gray-400 ${card ? 'mt-auto border-t border-gray-100 px-4 py-3' : 'mt-1.5'}`}>
           {t('SAT 범위는 합격자 가운데 50%의 점수(공식 자료)예요. 막대의 점은 그 범위에서 내 점수가 있는 자리이고, 합격 가능성을 뜻하지 않아요.', 'The SAT range is the middle 50% of admitted students (official data). The dot shows where your score sits on it — it is not a prediction of admission.')}
           {mySat === null && <> {t('SAT 점수를 적으면 내 위치가 보여요.', 'Add an SAT score to see your position.')}</>}
         </p>

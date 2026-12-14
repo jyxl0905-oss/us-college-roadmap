@@ -67,7 +67,7 @@ export default function ReadinessCard({ r, intro = false }: { r: ReadyResult | n
   const C = 2 * Math.PI * 34
 
   return (
-    <div className="no-print rounded-2xl border-2 border-blue-200 bg-white px-4 py-4">
+    <div className="no-print flex flex-col rounded-2xl border-2 border-blue-200 bg-white px-4 py-4">
       {showIntro && (
         <div data-readiness-intro className="mb-3 rounded-xl bg-blue-50 px-3 py-2.5">
           <p className="flex items-center gap-1.5 text-sm font-semibold text-blue-900"><Sparkles size={15} strokeWidth={2} />{t('새로 생긴 기능이에요', 'This is new')}</p>
@@ -128,7 +128,7 @@ export default function ReadinessCard({ r, intro = false }: { r: ReadyResult | n
         </div>
       )}
 
-      <button onClick={() => setOpen(!open)} aria-expanded={open} className="mt-3 text-xs font-medium text-blue-600 underline">
+      <button onClick={() => setOpen(!open)} aria-expanded={open} className="mt-3 self-start text-xs font-medium text-blue-600 underline">
         {open ? t('항목별 진행 접기', 'Hide the breakdown') : t('항목별 진행 보기', 'See the breakdown')}
       </button>
       {open && (
@@ -146,7 +146,8 @@ export default function ReadinessCard({ r, intro = false }: { r: ReadyResult | n
           ))}
         </div>
       )}
-      <p className="mt-3 text-[11px] leading-relaxed text-gray-400">
+      {/* 옆 칸과 높이를 맞춰 늘어날 때 안내문은 맨 아래에 붙음 */}
+      <p className="mt-auto pt-3 text-[11px] leading-relaxed text-gray-400">
         {t('내 원서에 적어 둔 기록을 세어서 계산해요. 원서에 넣을 것이 얼마나 갖춰졌는지를 보여주는 숫자이고, 합격 가능성과는 관계없어요.', 'Counted from what you have recorded in your application. It shows how complete your materials are — it says nothing about admission chances.')}
       </p>
     </div>
