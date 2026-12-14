@@ -6,7 +6,7 @@ import promptText from '../../ai-consultant/PROMPT.md?raw'
 import { QUICK_PROMPTS } from './aiConsultantContent'
 
 // AI 입시 컨설턴트 — ChatGPT·Gemini·Claude에 넣어 쓰는 지침(프롬프트·스킬)과 참고 자료 내려받기 (사용자 승인 2026-12-14)
-// 사이트가 AI를 부르지 않음: 학생이 자기 AI에 직접 넣어 쓰는 파일. 플랫폼 설명·나이 제한은 각 회사 공식 도움말·약관 기준(2026-12-14 확인)
+// 사이트가 AI를 부르지 않음: 학생이 자기 AI에 직접 넣어 쓰는 파일. 플랫폼 설명은 각 회사 공식 도움말 기준(2026-12-14 확인). 나이 제한 표시는 사용자 요청으로 화면에서 뺌
 const ZIP = '/ai/us-college-consultant.zip'
 const KNOWLEDGE = '/ai/consultant-knowledge.md'
 const GITHUB = 'https://github.com/jyxl0905-oss/us-college-roadmap/tree/main/ai-consultant'
@@ -186,18 +186,8 @@ export default function AiConsultantPage() {
           <li>{t('어떤 조언도 합격을 보장하지 않아요.', 'No advice guarantees admission.')}</li>
         </ul>
 
-        <div className="mt-5 overflow-x-auto rounded-xl border-2 border-gray-200 bg-white">
-          <table className="w-full min-w-[300px] text-sm">
-            <thead><tr className="text-left text-xs text-gray-500"><th className="px-4 py-2.5">{t('서비스', 'Service')}</th><th className="px-4 py-2.5">{t('쓸 수 있는 나이', 'Minimum age')}</th></tr></thead>
-            <tbody className="[&_td]:border-t [&_td]:border-gray-100 [&_td]:px-4 [&_td]:py-2.5 [&_td]:align-top">
-              <tr><td className="font-semibold text-gray-900">ChatGPT</td><td className="text-gray-700">{t('만 13세 이상(또는 그 나라에서 정한 나이). 18세 미만은 부모·보호자 허락 필요', '13+ (or your country’s minimum). Under 18 needs a parent or guardian’s permission')}</td></tr>
-              <tr><td className="font-semibold text-gray-900">Gemini</td><td className="text-gray-700">{t('개인 Google 계정 기준 만 13세 이상(한국은 Google 계정이 만 14세 이상). 스킬 기능은 만 18세 이상', '13+ with a personal Google Account (Google Accounts in South Korea: 14+). Skills: 18+')}</td></tr>
-              <tr><td className="font-semibold text-gray-900">Claude</td><td className="text-gray-700">{t('만 18세 이상', '18+')}</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-2 text-[11px] leading-relaxed text-gray-400">
-          {t(`나이 제한과 설치 방법은 각 회사 공식 약관·도움말 기준이에요(${VERIFIED} 확인). 화면이 바뀌었으면 붙여 넣기 방법은 어디서나 돼요. 실제 앱에 올려 보는 확인은 아직 하지 못했어요.`, `Age limits and setup steps follow each company’s official terms and help pages (checked ${VERIFIED}). If a screen has changed, copy and paste works everywhere. We have not yet test-uploaded to the actual apps.`)}
+        <p className="mt-4 text-[11px] leading-relaxed text-gray-400">
+          {t(`설치 방법은 각 회사 공식 도움말 기준이에요(${VERIFIED} 확인). 화면이 바뀌었으면 붙여 넣기 방법은 어디서나 돼요. 실제 앱에 올려 보는 확인은 아직 하지 못했어요.`, `Setup steps follow each company’s official help pages (checked ${VERIFIED}). If a screen has changed, copy and paste works everywhere. We have not yet test-uploaded to the actual apps.`)}
         </p>
 
         <a href={GITHUB} target="_blank" rel="noreferrer" className="mt-5 flex items-center justify-between gap-3 rounded-xl border-2 border-gray-200 bg-white px-4 py-3.5 text-sm font-semibold text-gray-800 active:bg-gray-50">
