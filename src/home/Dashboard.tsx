@@ -190,12 +190,12 @@ export default function Dashboard({ userId, profile, onOpenGuide, demo = false }
           <div className="mt-3 rounded-2xl border border-gray-100 bg-white p-4 text-sm">
             <p className="font-semibold text-gray-900">{t('바로 가기', 'Shortcuts')}</p>
             <div className="mt-2 flex flex-col gap-1.5">
+              <button data-shortcut-ai onClick={() => navigate('/guide/ai')} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-gray-700 hover:bg-gray-50"><Bot size={16} strokeWidth={2} />{t('AI 입시 컨설턴트', 'AI admissions counselor')}</button>
               <button onClick={() => navigate('/reports/current')} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-gray-700 hover:bg-gray-50"><CircleCheck size={16} strokeWidth={2} />{t('이번 시즌 체크리스트', 'This season’s checklist')}{!graduated && <span className="text-xs text-gray-400">{r.doneCount}/{r.totalCount}</span>}</button>
               <button onClick={() => navigate('/targets')} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-gray-700 hover:bg-gray-50"><Target size={16} strokeWidth={2} />{t('목표 학교 · 재정지원 순위', 'Targets · aid ranking')}</button>
               <button onClick={() => navigate('/deadlines')} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-gray-700 hover:bg-gray-50"><CalendarDays size={16} strokeWidth={2} />{t('마감 캘린더', 'Deadline calendar')}</button>
               <button onClick={() => navigate(`/major/${profile.major_primary ?? 'undecided'}`)} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-gray-700 hover:bg-gray-50"><Compass size={16} strokeWidth={2} />{t('전공 가이드 맵', 'Major guide map')}</button>
               <button onClick={onOpenGuide} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-gray-700 hover:bg-gray-50"><BookOpen size={16} strokeWidth={2} />{t('입시 기본기 · 용어집', 'Basics · glossary')}</button>
-              <button data-shortcut-ai onClick={() => navigate('/guide/ai')} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-gray-700 hover:bg-gray-50"><Bot size={16} strokeWidth={2} />{t('AI 입시 컨설턴트', 'AI admissions counselor')}</button>
             </div>
             <ShareInvite userId={userId} className="mt-2 w-full rounded-lg bg-green-50 px-2 py-1.5 text-left text-sm font-medium text-green-800 hover:bg-green-100" />
             <p className="mt-3 border-t border-gray-100 pt-2 text-xs text-gray-400">{t('다음 체크인', 'Next check-in')}: {nextCheckinKo()}</p>
