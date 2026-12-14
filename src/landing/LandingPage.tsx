@@ -11,6 +11,7 @@ import RadarChart from '../report/RadarChart'
 import type { AxisScores } from '../lib/score'
 import { Check, Eye, ShieldCheck, ClipboardCheck, FileText, Landmark, Compass, Share2 } from 'lucide-react'
 import { GradePeek, Facts, PainAndFaq, StickyCta, WhyFree } from './LandingSections'
+import AiKitNotice from '../guide/AiKitNotice'
 
 // 훅 랜딩 — 비로그인 첫 화면. 원칙: 유학원 광고처럼 보이면 실패 (과장·그라디언트·카운트다운 금지).
 // 수치는 전부 실데이터(공식 출처 시드)에서만. CTA는 구글 로그인 + 로그인 없는 체험.
@@ -194,6 +195,8 @@ export default function LandingPage({ onEmailLogin }: { onEmailLogin: () => void
         </div>
 
         {/* 새 섹션 03·04 — 이런 고민이라면 + 자주 묻는 질문 */}
+        <AiKitNotice className="mt-10 md:mx-auto md:max-w-2xl" />
+
         <div className="mt-16 md:mt-24"><PainAndFaq /></div>
 
         {/* 4. 전공·가이드 바로가기 + 공유 */}
@@ -211,6 +214,7 @@ export default function LandingPage({ onEmailLogin }: { onEmailLogin: () => void
               <button onClick={() => navigate('/guide/programs')} className="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 active:bg-gray-50">{t('대회·서머', 'Programs')}</button>
               <button onClick={() => navigate('/guide/cost')} className="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 active:bg-gray-50">{t('비용·재정지원', 'Cost & aid')}</button>
               <button onClick={() => navigate('/map')} className="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 active:bg-gray-50">{t('대학 지도', 'College map')}</button>
+              <button onClick={() => navigate('/guide/ai')} className="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 active:bg-gray-50">{t('AI 컨설턴트', 'AI counselor')}</button>
             </div>
           </div>
           <div className="rounded-2xl border-2 border-gray-200 bg-white p-5">

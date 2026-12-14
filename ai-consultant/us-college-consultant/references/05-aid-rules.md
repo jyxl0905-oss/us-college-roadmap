@@ -1,0 +1,26 @@
+# 비용·재정지원 규칙
+
+공식 자료: studentaid.gov, 연방 학자금 핸드북, College Board, 각 대학 (확인일 2026-09-24). 금액은 추정하지 말고 각 학교 Net Price Calculator와 재정지원 페이지를 쓰게 해요.
+
+- 연방 학자금 지원(Pell Grant, FSEOG, Federal Work-Study, Direct Loan)을 받으려면 미국 시민권자 또는 '자격 있는 비시민권자(eligible noncitizen)'여야 하고, 유효한 사회보장번호(SSN)도 있어야 한다(마셜제도·미크로네시아·팔라우 출신 학생은 예외). ([출처](https://studentaid.gov/understand-aid/eligibility/requirements))
+- 자격 있는 비시민권자에는 다음이 포함된다: 미국 국민(U.S. national), I-551/I-151(영주권 카드, '그린카드')을 가진 영주권자, I-94에 난민(Refugee)·망명 허가(Asylum Granted)·조건부 영주권자·쿠바-아이티 입국자·조건부 입국자(1980년 4월 1일 이전 발급)·가석방 입국자(Parolee, 최소 1년 이상, 일부 우크라이나·아프가니스탄 가석방자는 별도 요건) 중 하나가 기재된 사람, T 비자(인신매매 피해자) 소지자 또는 부모가 T-1 신분인 사람, 여성폭력방지법(VAWA)상 학대 피해 이민자, 캐나다 출생 제이 조약(Jay Treaty) 원주민 일부. 미크로네시아·마셜제도·팔라우 시민은 Pell Grant·FSEOG·Federal Work-Study만 받을 수 있다. ([출처](https://studentaid.gov/understand-aid/eligibility/requirements/non-us-citizens))
+- 2026-27 연방 학자금 핸드북(FSA Handbook)은 영주권자, 조건부 영주권자, 조건부 입국자, 난민, 망명자, 1년 이상 가석방 입국자(일부 우크라이나·아프가니스탄 가석방자 포함), 쿠바-아이티 입국자, 중대한 인신매매 피해자, 학대받은 배우자·자녀, 캐나다 출생 제이 조약 원주민 일부를 자격 있는 비시민권자로 인정한다고 명시한다. 또한 이들은 '일시적 목적이 아니라 시민권자나 영주권자가 될 의도로' 미국에 있다는 점을 증빙해야 한다. ([출처](https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol1/ch2-us-citizenship-eligible-noncitizens))
+- F-1·F-2·M-1 학생 비자나 J-1·J-2 교환방문 비자로 미국에 있는 학생은 자격 있는 비시민권자가 아니므로 연방 학자금을 받을 수 없다. B-1/B-2, H·L 계열, G 계열, A-1/A-2/A-3, NATO, U 비자 소지자와 임시보호신분(TPS) 보유자, 취업허가서(I-766)만 가진 사람도 자격이 없다. ([출처](https://studentaid.gov/understand-aid/eligibility/requirements/non-us-citizens))
+- DACA(불법체류 청소년 추방 유예) 수혜자를 포함한 서류 미비 학생은 연방 학자금을 받을 수 없지만, 주 정부 지원·학교 지원·민간 장학금 같은 다른 지원은 받을 수도 있다. ([출처](https://studentaid.gov/understand-aid/eligibility/requirements/non-us-citizens))
+- 연방 학자금 핸드북은 DACA를 포함해 추방 유예(deferred action)를 받은 학생은 Title IV(연방) 학자금 대상이 아니지만, 주 정부나 학교 자체 지원은 받을 수도 있다고 명시한다. ([출처](https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol1/ch2-us-citizenship-eligible-noncitizens))
+- 연방 학자금의 기본 자격 요건은 시민권·자격 있는 비시민권 신분(그리고 유효한 SSN, 인정된 과정 등록 등)을 기준으로 하며, 나열된 기본 요건에 미국 거주는 포함되어 있지 않다. FAFSA도 해외 거주 신청자를 명시적으로 수용해, 거주 주(state of residence) 항목에서 '외국에 거주한다면 Foreign Country(FC)를 선택하라'고 안내한다. ([출처](https://studentaid.gov/help/state-legal-residence))
+- FAFSA는 학생(및 부모 등 정보 제공자)이 외국에서 소득을 올렸는지 묻는다. 2026-27 학년도부터는 FAFSA에 신고한 해외 근로소득 공제(foreign earned income exclusion) 금액이 Pell Grant 자격 판정 시 AGI(조정총소득)에 다시 더해진다(One Big Beautiful Bill Act에 따른 변경). ([출처](https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/application-and-verification-guide))
+- 연방 학자금(보조금·근로장학·대출)은 FAFSA로 신청하며, 지원받으려는 학년도에 해당하는 FAFSA 양식을 제출해야 한다. ([출처](https://studentaid.gov/understand-aid/types))
+- CSS Profile은 대학과 장학 프로그램이 연방 외 학교 자체(institutional) 지원을 결정할 때 쓰는 온라인 신청서이며, 연방 학자금을 받으려면 FAFSA를 따로 작성해야 한다. ([출처](https://cssprofile.collegeboard.org/about))
+- 국제학생도 CSS Profile을 제출할 수 있다. 칼리지보드는 많은 대학이 국제학생에게 학교 자체 재정 지원을 제공하며, 이를 위해 현지 경제 맥락에서 가정의 재정 상황을 파악해야 한다고 설명한다. CSS Profile은 가족의 소득·자산·지출을 묻고, 금액은 자국 통화로 입력할 수 있다. ([출처](https://cssprofile.collegeboard.org/international-applicants))
+- ISFAA(International Student Financial Aid Application)는 일부 대학이 국제학생 재정 지원 신청자에게 받는 양식이다. 예를 들어 다트머스는 CSS Profile 수수료가 큰 부담이 되는 국제학생은 ISFAA를 재정지원처에 직접 제출하라고 안내하며, ISFAA 제출은 CSS Profile 제출과 동등하게 취급된다고 밝힌다. ([출처](https://admissions.dartmouth.edu/glossary-term/international-student-financial-aid-application-isfaa))
+- 주(state) 거주자 판정 기준은 주마다 다르며, 대부분의 주는 수업 시작 전 최소 12개월 이상 그 주에 거주해야 주 거주자로 인정한다. 거주 요건 관련 질문은 대학 재정지원처에 문의해야 한다. ([출처](https://studentaid.gov/help/state-legal-residence))
+- 연방 지원 외에 주 정부의 재정 지원을 받을 수도 있으며, 해당 주의 장학(grant) 기관에 문의해야 한다. ([출처](https://studentaid.gov/understand-aid/types))
+- 많은 대학이 자체 보조금·장학금 재원으로 재정 지원을 제공한다. 학생은 학교 재정지원 페이지를 확인하고, 전공 학과에도 문의하며, 학교 자체 지원에 필요한 신청서를 학교 마감일까지 제출해야 한다. ([출처](https://studentaid.gov/understand-aid/types))
+- 시민권자도 자격 있는 비시민권자도 아닌 학생은 진학하려는 대학에 자신과 같은 학생을 위한 지원이 있는지 문의해야 한다. ([출처](https://studentaid.gov/understand-aid/eligibility/requirements/non-us-citizens))
+- 펜실베이니아대(Penn)는 미국·캐나다·멕시코 시민권자와 영주권자에게는 need-blind, 그 밖의 국제학생에게는 need-aware로 심사하며, 국제학생도 재정 지원을 받을 수 있다. ([출처](https://admissions.upenn.edu/affording-penn/financial-aid))
+- 존스홉킨스는 미국 시민권·영주권이 없는 국제학생이 재정 지원을 신청하면 need-aware로 심사하지만, 미국 시민권자·영주권자는 해외에 거주하더라도 need-blind로 심사한다. ([출처](https://apply.jhu.edu/international-applicants/))
+- 스탠퍼드는 해외에 거주하며 해외 학교에 다니는 미국 시민권자·영주권자를 재정 지원상 국내 지원자로 보며, 미국 시민권자·영주권자·서류 미비 학생·자격 있는 비시민권자에게는 고등학교 소재지와 관계없이 need-blind로 심사한다. 반면 국제학생의 재정 지원 신청은 입학 심사에 반영된다. ([출처](https://admission.stanford.edu/apply/international/index.html))
+- F-1 학생은 학기 중에는 교내에서 주 20시간까지 일할 수 있고, 방학이나 학기가 없는 기간에는 풀타임으로 일할 수 있다. ([출처](https://www.ice.gov/sevis/employment))
+- F-1 학생의 교외 근무는 별도 허가가 필요하다. 이민국(USCIS)은 학생이 최소 1학년(1 academic year) 이상 신분을 유지하며 학업 성적이 양호한 경우에만 교외 근무(예: 심각한 경제적 어려움)를 허가하며, 실습 훈련(CPT·OPT)은 별도의 허가 범주다. ([출처](https://www.ice.gov/sevis/employment))
+- F-1 학생이 허가 없이 일하는 사실을 학교 담당자(DSO)가 알게 되면 SEVIS에 보고해야 하고, 학생의 SEVIS 기록은 종료된다. 이 경우 즉시 미국을 떠나야 하며 재입국이 허용되지 않을 수도 있다. ([출처](https://studyinthestates.dhs.gov/students/work/working-in-the-united-states))

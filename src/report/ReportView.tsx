@@ -36,6 +36,7 @@ import { majorLabel } from '../data/majors'
 import { tierLabels } from '../onboarding/labels'
 import RadarChart from './RadarChart'
 import ReadinessCard, { useReadiness } from '../app/ReadinessCard'
+import AiKitNotice from '../guide/AiKitNotice'
 import InstallPrompt from './InstallPrompt'
 import { loadPlans, plannedScores, type Plan } from '../app/plans'
 import type { AxisScores } from '../lib/score'
@@ -364,6 +365,7 @@ export default function ReportView({ userId, profile, onLogout, onOpenGuide, dem
     <div className="min-w-0">
       {/* 📋 원서 준비도 — 화면 맨 위. 기록할수록 %가 올라가고 지금 할 일을 알려줌 (기존 사용자에게는 새 기능 안내 한 번) */}
       {!graduated && readiness && <div className="mb-5"><ReadinessCard r={readiness} intro /></div>}
+      <AiKitNotice className="mb-5" />
 
       {/* 1. 프로필 헤더 */}
       <div className="flex items-start justify-between">

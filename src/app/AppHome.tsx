@@ -13,6 +13,7 @@ import { gpaBandLabels } from '../onboarding/labels'
 import { loadAppRecords, ACTIVITY_MAX, HONOR_MAX, essayStatusKo, type AppRecords } from './appData'
 import { loadPlans, cycleSeasons, type Plan } from './plans'
 import ReadinessCard, { useReadiness } from './ReadinessCard'
+import AiKitNotice from '../guide/AiKitNotice'
 import DashboardStats from './DashboardStats'
 
 const GUIDE_KEY = 'commonapp_guide_collapsed'
@@ -103,6 +104,7 @@ export default function AppHome({ userId, profile, onProfileChange }: AppHomePro
     <AppShell tab="home" title={t('내 원서', 'My application')}>
       {/* 📋 원서 준비도 — 기록할수록 올라가는 %, 지금 할 일 */}
       {readiness && <div className="mt-4"><ReadinessCard r={readiness} intro={profile.grad_year !== null} /></div>}
+      <AiKitNotice className="mt-4" />
 
       {/* 대시보드 — 지금 GPA·시험 점수·준비 중·응시 예정일 */}
       {rec && <DashboardStats rec={rec} profile={profile} />}

@@ -36,12 +36,13 @@ export default function SchoolsListPage({ profile, userId, onProfileChange }: Sc
   const [kind, setKind] = useState<'university' | 'lac' | 'art'>('university') // 종합대 / 리버럴 아츠 칼리지 / 미술·디자인 전문학교
   const [lacInfoOpen, setLacInfoOpen] = useState(false)
   const [sortByIntl, setSortByIntl] = useState(false)
+  const [sortByInterest, setSortByInterest] = useState(false) // CDS C7 '관심 표현' 비중이 큰 학교부터
   const [needBlindOnly, setNeedBlindOnly] = useState(false)
   const [testPolicy, setTestPolicy] = useState<'all' | 'test-required' | 'test-optional' | 'test-free'>('all')
   const [region, setRegion] = useState<'all' | Region>('all')
   const [testWeight, setTestWeight] = useState<'all' | Level>('all') // CDS C7 시험 점수 비중
   const [c7, setC7] = useState<Map<number, C7Row> | null>(null)
-  useEffect(() => { if (testWeight !== 'all' && !c7) void loadC7().then(setC7) }, [testWeight, c7])
+  useEffect(() => { if ((testWeight !== 'all' || sortByInterest) && !c7) void loadC7().then(setC7) }, [testWeight, sortByInterest, c7])
   const [directAdmitMine, setDirectAdmitMine] = useState(false)
   const [compareIds, setCompareIdsState] = useState<number[]>(readCompareIds) // F2: 최대 3개, 세션 유지
   const setCompareIds = (ids: number[]) => {
@@ -130,9 +131,14 @@ export default function SchoolsListPage({ profile, userId, onProfileChange }: Sc
   }, [query, filtered.length, kind, schools])
 
   // 종합대는 순위 5그룹(usnews_rank), LAC은 기존 3그룹(tier), 미술·디자인 전문학교는 순위 없이 한 그룹
-  const groups: number[] = kind === 'lac' ? [1, 2, 3] : kind === 'art' ? [1] : uniGroups
-  const groupOf = (s: School) => (kind === 'lac' ? s.tier : kind === 'art' ? 1 : uniGroupOf(s.usnews_rank))
-  const groupTitle = (g: number) => (kind === 'lac' ? lacTierTitles[g as Tier] : kind === 'art' ? t('미술·디자인 전문학교', 'Art & design schools') : uniGroupTitles[g as UniGroup])
+  // '관심 표현 많이 보는 순'을 켜면 순위 그룹 대신 CDS C7 관심 표현 비중으로 묶음 (매우 중요 → 중요 → 고려 → 반영 안 함 → 자료 없음)
+  const byInterest = sortByInterest && c7 !== null
+  const interestGroup = (s: School) => { const lv = c7?.get(s.id)?.levels.interest; return lv ? LEVELS.indexOf(lv) + 1 : LEVELS.length + 1 }
+  const groups: number[] = byInterest ? [1, 2, 3, 4, 5] : kind === 'lac' ? [1, 2, 3] : kind === 'art' ? [1] : uniGroups
+  const groupOf = (s: School) => (byInterest ? interestGroup(s) : kind === 'lac' ? s.tier : kind === 'art' ? 1 : uniGroupOf(s.usnews_rank))
+  const groupTitle = (g: number) => (byInterest
+    ? (g <= LEVELS.length ? t(`관심 표현 — ${levelLabel(LEVELS[g - 1])}`, `Demonstrated interest — ${levelLabel(LEVELS[g - 1])}`) : t('관심 표현 — 공개 자료 없음', 'Demonstrated interest — no published data'))
+    : kind === 'lac' ? lacTierTitles[g as Tier] : kind === 'art' ? t('미술·디자인 전문학교', 'Art & design schools') : uniGroupTitles[g as UniGroup])
   const sortGroup = (list: School[]) =>
     [...list].sort((a, b) =>
       sortByIntl
@@ -225,8 +231,11 @@ export default function SchoolsListPage({ profile, userId, onProfileChange }: Sc
 
         {/* 필터 칩 */}
         <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
-          <button onClick={() => setSortByIntl(!sortByIntl)} className={chip(sortByIntl)}>
+          <button onClick={() => { setSortByIntl(!sortByIntl); setSortByInterest(false) }} className={chip(sortByIntl)}>
             {t('국제학생 합격률순', 'Sort by intl. accept rate')}
+          </button>
+          <button data-sort-interest onClick={() => { setSortByInterest(!sortByInterest); setSortByIntl(false) }} className={chip(sortByInterest)}>
+            {t('관심 표현 많이 보는 순', 'Sort by demonstrated interest')}
           </button>
           <button onClick={() => setNeedBlindOnly(!needBlindOnly)} className={chip(needBlindOnly)}>
             {t('Need-blind만', 'Need-blind only')}
@@ -277,6 +286,12 @@ export default function SchoolsListPage({ profile, userId, onProfileChange }: Sc
         {kind !== 'art' && (
           <p className="mt-2 text-[11px] text-gray-400">
             {t(`순위: US News ${USNEWS_EDITION} ${kind === 'lac' ? '리버럴 아츠 칼리지' : '종합대학'} 기준${kind === 'lac' ? '' : ' (전국 순위가 없는 학교는 청록색 지역 순위)'} · ▲▼는 ${USNEWS_EDITION - 1}년판 대비`, `Ranks: US News ${USNEWS_EDITION} ${kind === 'lac' ? 'National Liberal Arts Colleges' : 'National Universities'}${kind === 'lac' ? '' : ' (teal = regional rank for schools without a national rank)'} · ▲▼ vs. ${USNEWS_EDITION - 1} edition`)}
+          </p>
+        )}
+
+        {byInterest && (
+          <p data-interest-note className="mt-2 rounded-xl bg-blue-50 px-3.5 py-2.5 text-xs leading-relaxed text-blue-800">
+            {t('각 대학이 Common Data Set(C7)에 직접 적은 "지원자의 관심 표현(Level of applicant’s interest)" 비중대로 묶었어요. 캠퍼스 방문·설명회 참석·이메일 문의 같은 관심 표현을 심사에 얼마나 반영하는지예요. 같은 묶음 안에서는 순위순이고, 학교가 공개하지 않은 곳은 맨 아래에 있어요.', 'Grouped by how each college rates “Level of applicant’s interest” in its own Common Data Set (C7) — how much visits, info sessions and contact count in review. Within a group schools are in rank order; schools that don’t publish it are at the bottom.')}
           </p>
         )}
 

@@ -4,6 +4,12 @@
 
 **🌐 서비스 주소: https://uscollegeroadmap.com**
 
+## AI 컨설턴트 스킬 · 프롬프트 (내려받기)
+
+ChatGPT·Gemini·Claude가 미국 대학 입시 컨설턴트처럼 상담하게 만드는 지침과 참고 자료를 [`ai-consultant/`](ai-consultant/) 폴더에서 내려받을 수 있어요.
+
+- [쓰는 법](ai-consultant/README.md) · [붙여 넣는 프롬프트](ai-consultant/PROMPT.md) · [스킬 zip](ai-consultant/us-college-consultant.zip) · [빠른 시작 질문 12개](ai-consultant/QUICK-START.md)
+
 ## 프로젝트 목적
 
 미국 대학 진학을 준비하는 한국 국제학교 학생(9~12학년)에게 학년·전공·목표 학교에 맞는

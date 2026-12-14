@@ -10,6 +10,7 @@ import schoolsIndex from '../data/schools.index.json'
 import type { School } from '../lib/types'
 import { dDay, roundLabels, type Round } from '../board/boardLogic'
 import ReadinessCard, { useReadiness } from '../app/ReadinessCard'
+import AiKitNotice from '../guide/AiKitNotice'
 
 const schools = schoolsIndex as School[]
 
@@ -59,6 +60,7 @@ export default function MainHome({ userId, profile }: { userId: string; profile:
 
         {/* 📋 원서 준비도 — 메인. 설문 없이도 내 원서를 채우면 올라감 */}
         {readiness && <div className="mt-4"><ReadinessCard r={readiness} /></div>}
+        <AiKitNotice className="mt-4" />
 
         {/* 내 원서 요약 — 기록이 중심 */}
         <div className="mt-4 rounded-2xl border-2 border-gray-200 bg-white p-4">
