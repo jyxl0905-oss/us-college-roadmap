@@ -16,7 +16,8 @@ const matches = (k: string, have: Set<string>) => have.has(k) || [...have].some(
 export interface PendingAp { name: string; grade: number; current: boolean }
 
 export function pendingApCourses(courses: Course[], tests: TestScore[], grade: number): PendingAp[] {
-  const have = new Set(tests.filter((x) => x.kind === 'ap' && x.subject && (x.total !== null || x.taken_on !== null)).map((x) => key(x.subject!)))
+  // 시험 줄(점수·응시 예정·독학으로 따로 추가한 것)이 이미 있는 과목은 뺌
+  const have = new Set(tests.filter((x) => x.kind === 'ap' && x.subject).map((x) => key(x.subject!)))
   const seen = new Set<string>()
   return courses
     .filter((c) => c.level === 'ap' && c.grade <= grade && c.name.trim() !== '')

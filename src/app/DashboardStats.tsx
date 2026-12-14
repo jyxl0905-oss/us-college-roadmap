@@ -21,10 +21,14 @@ export default function DashboardStats({ rec, profile }: { rec: AppRecords; prof
   const ielts = best(rec.tests, 'ielts')
   const aps = rec.tests.filter((x) => x.kind === 'ap' && x.total !== null)
   const planned = rec.tests.filter((x) => x.total === null && x.taken_on !== null).sort((a, b) => (a.taken_on ?? '').localeCompare(b.taken_on ?? ''))
-  const prep = [...new Set(rec.tests.filter((x) => x.total === null && x.taken_on === null).map((x) => x.kind))]
+  const prep = [...new Set(rec.tests.filter((x) => x.total === null && x.taken_on === null && !x.subject).map((x) => x.kind))]
   const intl = profile.applicant_status !== 'domestic'
   // 지금 듣는 AP 과목 중 아직 시험 기록이 없는 것
   const apNow = pendingApCourses(rec.courses, rec.tests, currentGrade(profile, rec.courses)).filter((c) => c.current)
+  // 독학으로 따로 추가한 AP 과목 (과목 이름만 있고 날짜·점수 없음)
+  const apSelf = rec.tests.filter((x) => x.kind === 'ap' && x.total === null && x.taken_on === null && !!x.subject)
+  const apDoing = [apNow.length > 0 ? t(`듣는 중 ${apNow.length}`, `Taking ${apNow.length}`) : '', apSelf.length > 0 ? t(`독학 ${apSelf.length}`, `Self-study ${apSelf.length}`) : ''].filter(Boolean).join(' · ')
+  const apNames = [...apNow.map((c) => c.name), ...apSelf.map((x) => x.subject!)].map((n) => n.replace(/^AP\s+/i, ''))
 
   const tile = 'rounded-xl border-2 border-gray-200 bg-white px-3 py-3 text-left active:bg-gray-50'
   const label = 'text-[11px] font-medium text-gray-500'
@@ -96,12 +100,12 @@ export default function DashboardStats({ rec, profile }: { rec: AppRecords; prof
           {aps.length > 0 ? (
             <>
               <p className={big}>{t(`${aps.length}과목`, `${aps.length} exam${aps.length === 1 ? '' : 's'}`)}</p>
-              <p className={sub}>{t(`점수 ${aps.map((x) => x.total).sort((a, b) => Number(b) - Number(a)).join(' · ')}`, `Scores ${aps.map((x) => x.total).sort((a, b) => Number(b) - Number(a)).join(' · ')}`)}{apNow.length > 0 ? t(` · 듣는 중 ${apNow.length}과목`, ` · taking ${apNow.length}`) : ''}</p>
+              <p className={sub}>{t(`점수 ${aps.map((x) => x.total).sort((a, b) => Number(b) - Number(a)).join(' · ')}`, `Scores ${aps.map((x) => x.total).sort((a, b) => Number(b) - Number(a)).join(' · ')}`)}{apDoing ? ` · ${apDoing}` : ''}</p>
             </>
           ) : (
             <>
-              <p className={none}>{apNow.length > 0 ? t(`듣는 중 ${apNow.length}과목`, `Taking ${apNow.length}`) : prep.includes('ap') ? t('준비 중', 'Preparing') : t('아직 없음', 'Not yet')}</p>
-              <p data-ap-now className={sub}>{apNow.length > 0 ? apNow.map((c) => c.name.replace(/^AP\s+/i, '')).slice(0, 3).join(' · ') + (apNow.length > 3 ? t(` 외 ${apNow.length - 3}`, ` +${apNow.length - 3}`) : '') : t('AP 시험 점수', 'AP exam scores')}</p>
+              <p className={none}>{apDoing || (prep.includes('ap') ? t('준비 중', 'Preparing') : t('아직 없음', 'Not yet'))}</p>
+              <p data-ap-now className={sub}>{apNames.length > 0 ? apNames.slice(0, 3).join(' · ') + (apNames.length > 3 ? t(` 외 ${apNames.length - 3}`, ` +${apNames.length - 3}`) : '') : t('AP 시험 점수', 'AP exam scores')}</p>
             </>
           )}
         </button>

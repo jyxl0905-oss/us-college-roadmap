@@ -264,6 +264,10 @@ export default function EducationTab({ userId, profile, onProfileChange }: Educa
       </div>
 
       {courses && courses.length > 0 && <p className="mt-3 px-1 text-[11px] text-gray-500">{t('과목 이름 옆의 칸(일반·Honors·AP·IB)을 누르면 수준을 바로 바꿀 수 있어요.', 'Tap the box next to a course name (Regular · Honors · AP · IB) to change its level.')}</p>}
+      <p className="mt-1.5 px-1 text-[11px] text-gray-500">
+        {t('학교 수업 없이 혼자 공부하는 AP(셀프 스터디)는 성적이 없으니 시험 탭에서 따로 추가해요.', 'Self-studying an AP without a class? It has no course grade, so add it in the Testing tab.')}{' '}
+        <button onClick={() => navigate('/app/testing')} className="font-semibold text-blue-600 underline">{t('시험 탭에서 추가', 'Add in Testing')}</button>
+      </p>
 
       {courses && GRADES.map((g) => {
         const list = courses.filter((c) => c.grade === g)

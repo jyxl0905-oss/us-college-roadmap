@@ -2,6 +2,7 @@ import { X, CalendarPlus, Check, Hourglass, BookOpen } from 'lucide-react'
 import { PageSkeleton } from '../ui/Skeleton'
 import { useEffect, useRef, useState } from 'react'
 import AppShell from './AppShell'
+import CourseNameInput from './CourseNameInput'
 import { t } from '../i18n'
 import { navigate } from '../lib/router'
 import { saveProfile, type ProfileRow } from '../lib/profile'
@@ -21,7 +22,9 @@ const kindKo: Record<TestKind, string> = { sat: 'SAT', act: 'ACT', toefl: 'TOEFL
 
 // 한 줄의 뜻: 점수 있음(total) = 본 시험 / 점수 없이 날짜만 = 응시 예정 / 둘 다 없음 = "준비 중" 표시
 const isPlanned = (x: TestScore) => x.total === null && x.taken_on !== null
-const isPrep = (x: TestScore) => x.total === null && x.taken_on === null
+const isPrep = (x: TestScore) => x.total === null && x.taken_on === null && !x.subject
+// 독학(셀프 스터디)으로 준비하는 AP 과목 — 과목 이름만 있고 날짜·점수는 아직 없는 줄
+const isSelfAp = (x: TestScore) => x.kind === 'ap' && x.total === null && x.taken_on === null && !!x.subject
 const today = () => new Date().toLocaleDateString('sv-SE') // YYYY-MM-DD (내 시간대)
 const daysUntil = (d: string) => Math.round((new Date(`${d}T00:00:00`).getTime() - new Date(`${today()}T00:00:00`).getTime()) / 86400000)
 // 공식 시험 일정 (날짜는 매년 바뀌어서 직접 적지 않고 공식 페이지로 연결)
@@ -46,6 +49,7 @@ export default function TestingTab({ userId, profile, onProfileChange }: Testing
   const [scoring, setScoring] = useState<number | null>(null) // 점수를 입력 중인 응시 예정 줄
   const [courses, setCourses] = useState<Course[]>([]) // 학업 탭에 적은 과목 (듣는 AP 표시용)
   const [apOpen, setApOpen] = useState<{ name: string; mode: 'score' | 'plan' } | null>(null) // 듣는 AP 과목에서 연 입력 칸
+  const [selfName, setSelfName] = useState<string | null>(null) // 독학 AP 과목 추가 칸 (null = 닫힘)
   const busyRef = useRef(false) // 저장·삭제 중복 요청 방지 (더블탭)
 
   useEffect(() => {
@@ -115,6 +119,7 @@ export default function TestingTab({ userId, profile, onProfileChange }: Testing
       const list = sortTests(tests.map((x) => (x.id === id ? { ...x, ...row } : x)))
       setTests(list)
       setScoring(null)
+      setApOpen(null)
       await syncProfile(list)
     } catch { /* updateRow가 이미 alert — 폼 유지 */ } finally { busyRef.current = false }
   }
@@ -149,7 +154,21 @@ export default function TestingTab({ userId, profile, onProfileChange }: Testing
   const groups: TestKind[] = ['sat', 'act', 'toefl', 'ielts', 'ap']
   // 학업 탭의 AP 과목 중 시험 기록이 아직 없는 것 (지금 듣는 과목 먼저)
   const apPending = pendingApCourses(courses, tests, currentGrade(profile, courses))
-  const hasApCourse = courses.some((c) => c.level === 'ap')
+  const selfAps = tests.filter(isSelfAp)
+  // AP 칸에 보여줄 목록: 학업 탭의 AP 과목(시험 기록 없는 것) + 독학으로 추가한 과목
+  const apItems: { name: string; note: string; selfId: number | null }[] = [
+    ...apPending.map((c) => ({ name: c.name, note: c.current ? t('지금 듣는 중', 'Taking now') : t(`${c.grade}학년에 들음 · 점수 없음`, `Taken in grade ${c.grade} · no score yet`), selfId: null })),
+    ...selfAps.map((x) => ({ name: x.subject!, note: t('독학 (셀프 스터디)', 'Self-study'), selfId: x.id })),
+  ]
+  const addSelfAp = async () => {
+    const name = (selfName ?? '').trim()
+    if (!name || busyRef.current) return
+    busyRef.current = true
+    try {
+      const saved = await insertRow<TestScore>('test_scores', userId, { kind: 'ap', taken_on: null, total: null, section_scores: null, subject: name })
+      if (saved) { setTests(sortTests([...tests, saved])); setSelfName(null) }
+    } catch { /* insertRow가 이미 alert — 입력값 유지 */ } finally { busyRef.current = false }
+  }
 
   return (
     <AppShell tab="testing" title={t('시험', 'Testing')}>
@@ -166,7 +185,7 @@ export default function TestingTab({ userId, profile, onProfileChange }: Testing
       )}
 
       {groups.map((k) => {
-        const rows = tests.filter((t) => t.kind === k && !isPrep(t))
+        const rows = tests.filter((t) => t.kind === k && !isPrep(t) && !isSelfAp(t))
         const prep = tests.some((t) => t.kind === k && isPrep(t))
         const chip = 'inline-flex items-center gap-1 rounded-full border-2 px-3 py-1.5 text-[13px] font-semibold'
         return (
@@ -188,34 +207,50 @@ export default function TestingTab({ userId, profile, onProfileChange }: Testing
             {adding === k && <ScoreForm kind={k} onSave={add} onCancel={() => setAdding(null)} />}
             {k === 'ap' && (
               <div data-ap-courses className="mt-3 rounded-xl border border-gray-200 bg-white px-3 py-3">
-                <p className="flex items-center gap-1.5 text-xs font-semibold text-gray-600"><BookOpen size={13} strokeWidth={2} />{t('학업 탭에 적은 AP 과목', 'AP courses from your Education tab')}</p>
-                {apPending.length === 0 ? (
-                  <p className="mt-1.5 text-xs leading-relaxed text-gray-500">
-                    {hasApCourse ? t('적어 둔 AP 과목은 모두 시험 기록이 있어요.', 'Every AP course you listed already has an exam record.') : t('학업 탭에 AP 과목을 적어 두면 여기에 나와요. 시험을 본 뒤 점수만 넣으면 돼요.', 'List your AP courses in Education and they’ll show up here, so after the exam you only add the score.')}{' '}
-                    <button onClick={() => navigate('/app/education')} className="font-semibold text-blue-600 underline">{t('학업 탭 열기', 'Open Education')}</button>
-                  </p>
-                ) : (
-                  <>
-                    <p className="mt-1 text-[11px] text-gray-400">{t('시험을 본 뒤 점수만 넣으면 돼요.', 'After the exam, just add the score.')}</p>
-                    <div className="mt-2 flex flex-col gap-1.5">
-                      {apPending.map((c) => (
-                        <div key={c.name} data-ap-course={c.name}>
+                <p className="flex items-center gap-1.5 text-xs font-semibold text-gray-600"><BookOpen size={13} strokeWidth={2} />{t('준비하는 AP 과목', 'AP subjects you’re preparing')}</p>
+                <p className="mt-1 text-[11px] leading-relaxed text-gray-400">
+                  {t('학업 탭에 적은 AP 과목이 여기에 나와요. 학교 수업 없이 혼자 공부하는 과목은 아래에서 따로 추가해요. 시험을 본 뒤 점수만 넣으면 돼요.', 'AP courses from your Education tab show up here. Add subjects you’re self-studying below. After the exam, just add the score.')}{' '}
+                  <button onClick={() => navigate('/app/education')} className="font-semibold text-blue-600 underline">{t('학업 탭 열기', 'Open Education')}</button>
+                </p>
+                {apItems.length > 0 && (
+                  <div className="mt-2 flex flex-col gap-1.5">
+                    {apItems.map((c) => {
+                      const save = (r: Omit<TestScore, 'id'>) => (c.selfId !== null ? fillScore(c.selfId, r) : add(r))
+                      return (
+                        <div key={`${c.selfId ?? 'c'}-${c.name}`} data-ap-course={c.name} data-self={c.selfId !== null ? '1' : undefined}>
                           <div className="flex items-center justify-between gap-2 rounded-lg bg-gray-50 px-3 py-2">
                             <div className="min-w-0">
                               <p className="truncate text-sm font-semibold text-gray-900">{c.name}</p>
-                              <p className="text-[11px] text-gray-500">{c.current ? t('지금 듣는 중', 'Taking now') : t(`${c.grade}학년에 들음 · 점수 없음`, `Taken in grade ${c.grade} · no score yet`)}</p>
+                              <p className="text-[11px] text-gray-500">{c.note}</p>
                             </div>
                             <div className="flex shrink-0 items-center gap-1.5">
                               <button onClick={() => setApOpen(apOpen?.name === c.name && apOpen.mode === 'plan' ? null : { name: c.name, mode: 'plan' })} className="whitespace-nowrap rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-xs font-semibold text-gray-700">{t('예정일', 'Date')}</button>
                               <button onClick={() => setApOpen(apOpen?.name === c.name && apOpen.mode === 'score' ? null : { name: c.name, mode: 'score' })} className="whitespace-nowrap rounded-lg bg-blue-600 px-2.5 py-1.5 text-xs font-semibold text-white">{t('점수 입력', 'Add score')}</button>
+                              {c.selfId !== null && <button onClick={() => remove(c.selfId!)} aria-label={t(`${c.name} 삭제`, `Remove ${c.name}`)} className="text-gray-300 active:text-red-500"><X size={16} strokeWidth={2} /></button>}
                             </div>
                           </div>
-                          {apOpen?.name === c.name && apOpen.mode === 'score' && <ScoreForm kind="ap" initialSubject={c.name} onSave={add} onCancel={() => setApOpen(null)} />}
-                          {apOpen?.name === c.name && apOpen.mode === 'plan' && <PlanForm kind="ap" initialSubject={c.name} onSave={add} onCancel={() => setApOpen(null)} />}
+                          {apOpen?.name === c.name && apOpen.mode === 'score' && <ScoreForm kind="ap" initialSubject={c.name} onSave={save} onCancel={() => setApOpen(null)} />}
+                          {apOpen?.name === c.name && apOpen.mode === 'plan' && <PlanForm kind="ap" initialSubject={c.name} onSave={save} onCancel={() => setApOpen(null)} />}
                         </div>
-                      ))}
-                    </div>
-                  </>
+                      )
+                    })}
+                  </div>
+                )}
+                {selfName === null ? (
+                  <button data-self-add onClick={() => setSelfName('')} className="mt-2 w-full rounded-lg border border-dashed border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-gray-700 active:bg-gray-50">{t('＋ 독학(셀프 스터디) AP 과목 추가', '＋ Add a self-study AP subject')}</button>
+                ) : (
+                  <div data-self-form className="mt-2 flex gap-1.5">
+                    <CourseNameInput
+                      value={selfName}
+                      onChange={setSelfName}
+                      onPick={(name) => setSelfName(name)}
+                      onEnter={() => void addSelfAp()}
+                      placeholder={t('예: AP Psychology', 'e.g. AP Psychology')}
+                      className="w-full rounded-lg border-2 border-gray-200 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none"
+                    />
+                    <button onClick={() => void addSelfAp()} disabled={!selfName.trim()} className="shrink-0 rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white disabled:bg-gray-300">{t('추가', 'Add')}</button>
+                    <button onClick={() => setSelfName(null)} className="shrink-0 rounded-lg border border-gray-200 px-2.5 py-2 text-xs font-semibold text-gray-600">{t('취소', 'Cancel')}</button>
+                  </div>
                 )}
               </div>
             )}
