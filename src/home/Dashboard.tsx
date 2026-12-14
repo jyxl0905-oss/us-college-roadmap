@@ -88,15 +88,18 @@ export default function Dashboard({ userId, profile, onOpenGuide, demo = false }
           )}
         </div>
 
-        {/* 원서 준비도 + 목표 학교 — 넓은 화면에서는 화면 너비를 다 쓰는 같은 높이의 칸 두 개(옆으로 넓고 낮게), 폰에서는 위아래로 */}
-        {graduated ? (
-          <TargetSchoolRows schools={schools} profile={profile} mySat={mySat} satExact={best?.total != null} rounds={rounds} className="mt-4" card />
-        ) : (
-          <div data-dash-top className="mt-4 grid gap-4 lg:grid-cols-2">
-            {readiness ? <ReadinessCard r={readiness} intro={!demo} /> : <div className="min-h-48 animate-pulse rounded-2xl bg-gray-100" />}
-            <TargetSchoolRows schools={schools} profile={profile} mySat={mySat} satExact={best?.total != null} rounds={rounds} className="min-w-0" card />
-          </div>
-        )}
+        {/* 맨 위 줄: 원서 준비도 · 목표 학교 · (넓은 화면) 내 원서 — 같은 높이의 칸. 오른쪽 칸 너비는 아래 '바로 가기' 칸과 같게 해 세로선을 맞춤. 폰에서는 위아래로(내 원서는 아래 탭 줄) */}
+        <div className={`mt-4 ${demo ? '' : 'lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-8'}`}>
+          {graduated ? (
+            <TargetSchoolRows schools={schools} profile={profile} mySat={mySat} satExact={best?.total != null} rounds={rounds} />
+          ) : (
+            <div data-dash-top className="grid gap-4 lg:grid-cols-2">
+              {readiness ? <ReadinessCard r={readiness} intro={!demo} /> : <div className="min-h-48 animate-pulse rounded-2xl bg-gray-100" />}
+              <TargetSchoolRows schools={schools} profile={profile} mySat={mySat} satExact={best?.total != null} rounds={rounds} className="min-w-0" />
+            </div>
+          )}
+          {!demo && <div data-dash-app className="hidden lg:block"><QuickAppPanel userId={userId} todo={graduated ? null : readiness} className="h-full" /></div>}
+        </div>
 
       {/* 아래쪽: 왼쪽에 본문, 오른쪽에 바로 가기 칸. 본문 첫 칸의 위 여백은 없애서 오른쪽 칸과 윗선을 맞춤 */}
       <div className="mt-5 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-8">
@@ -188,16 +191,15 @@ export default function Dashboard({ userId, profile, onOpenGuide, demo = false }
         </div>
       </div>
 
-      {/* 데스크톱 사이드 패널 — 내 원서 바로가기 (모바일은 아래 탭 줄의 '내 원서') */}
+      {/* 넓은 화면 오른쪽 칸 — 바로 가기 (내 원서 칸은 맨 위 줄로 올라감) */}
       {demo ? (
         <aside className="hidden lg:sticky lg:top-28 lg:block"><DemoCta /></aside>
       ) : (
         <aside className="hidden lg:sticky lg:top-16 lg:block">
-          <QuickAppPanel userId={userId} todo={graduated ? null : readiness} />
-          <div className="mt-3 rounded-2xl border border-gray-100 bg-white p-4 text-sm">
+          <div data-dash-shortcuts className="rounded-2xl border border-gray-100 bg-white p-4 text-sm">
             <p className="font-semibold text-gray-900">{t('바로 가기', 'Shortcuts')}</p>
             <div className="mt-2 flex flex-col gap-1.5">
-              <button data-shortcut-ai onClick={() => navigate('/guide/ai')} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-gray-700 hover:bg-gray-50"><Bot size={16} strokeWidth={2} />{t('AI 입시 컨설턴트', 'AI admissions counselor')}</button>
+              <button data-shortcut-ai onClick={() => navigate('/guide/ai')} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-gray-700 hover:bg-gray-50"><Bot size={16} strokeWidth={2} />{t('AI 입시 컨설턴트', 'AI admissions counselor')}<span className="ml-auto rounded-full bg-blue-50 px-1.5 py-0.5 text-[10px] font-bold text-blue-700">{t('추천', 'Recommended')}</span></button>
               <button onClick={() => navigate('/reports/current')} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-gray-700 hover:bg-gray-50"><CircleCheck size={16} strokeWidth={2} />{t('이번 시즌 체크리스트', 'This season’s checklist')}{!graduated && <span className="text-xs text-gray-400">{r.doneCount}/{r.totalCount}</span>}</button>
               <button onClick={() => navigate('/targets')} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-gray-700 hover:bg-gray-50"><Target size={16} strokeWidth={2} />{t('목표 학교 · 재정지원 순위', 'Targets · aid ranking')}</button>
               <button onClick={() => navigate('/deadlines')} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-gray-700 hover:bg-gray-50"><CalendarDays size={16} strokeWidth={2} />{t('마감 캘린더', 'Deadline calendar')}</button>

@@ -9,7 +9,7 @@ import type { ReadyResult } from '../app/readiness'
 // 데스크톱 리포트 사이드 패널 — 내 원서(가상 Common App) 각 탭의 기록 수와 바로가기.
 // "굳이 눌러 들어가지 않는다"는 피드백에 대한 답: 리포트 옆에 항상 보이게.
 // todo(원서 준비도)가 있으면 '먼저 할 일'이 있는 탭에 작은 "할 일" 표시를 붙임
-export default function QuickAppPanel({ userId, todo }: { userId: string; todo?: ReadyResult | null }) {
+export default function QuickAppPanel({ userId, todo, className = '' }: { userId: string; todo?: ReadyResult | null; className?: string }) {
   const [counts, setCounts] = useState<Record<string, number> | null>(null)
   const [scoreDue, setScoreDue] = useState(false) // 응시 예정일이 지났는데 점수를 안 적은 시험
 
@@ -48,7 +48,7 @@ export default function QuickAppPanel({ userId, todo }: { userId: string; todo?:
   }
 
   return (
-    <div className="rounded-2xl border-2 border-blue-200 bg-white p-4">
+    <div className={`flex flex-col rounded-2xl border-2 border-blue-200 bg-white p-4 ${className}`}>
       <div className="flex items-baseline justify-between gap-2">
         <p className="flex items-center gap-1.5 font-semibold text-gray-900"><FileText size={18} strokeWidth={2} />{t('내 원서', 'My application')}</p>
         <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-medium text-amber-800">{t('가상 Common App', 'virtual Common App')}</span>
@@ -58,7 +58,7 @@ export default function QuickAppPanel({ userId, todo }: { userId: string; todo?:
           <span className="h-2 w-2 shrink-0 rounded-full bg-red-500" />{t(`지금 할 일이 ${todos.size}곳에 있어요`, `To-dos in ${todos.size} section${todos.size === 1 ? '' : 's'}`)}
         </p>
       )}
-      <div className="mt-2 flex flex-col">
+      <div className="mt-2 flex flex-1 flex-col justify-between">
         {rows.map((tab) => {
           const Icon = TAB_ICONS[tab.key]
           const hint = todos.get(tab.path)
