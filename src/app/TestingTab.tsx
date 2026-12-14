@@ -1,13 +1,15 @@
-import { X, CalendarPlus, Check, Hourglass } from 'lucide-react'
+import { X, CalendarPlus, Check, Hourglass, BookOpen } from 'lucide-react'
 import { PageSkeleton } from '../ui/Skeleton'
 import { useEffect, useRef, useState } from 'react'
 import AppShell from './AppShell'
 import { t } from '../i18n'
+import { navigate } from '../lib/router'
 import { saveProfile, type ProfileRow } from '../lib/profile'
 import {
   insertRow, updateRow, deleteRow, loadAppRecords, bestSat, satBandFromScore,
-  type TestScore, type TestKind,
+  type TestScore, type TestKind, type Course,
 } from './appData'
+import { currentGrade, pendingApCourses } from './apPending'
 
 interface TestingTabProps {
   userId: string
@@ -42,10 +44,12 @@ export default function TestingTab({ userId, profile, onProfileChange }: Testing
   const [adding, setAdding] = useState<TestKind | null>(null)
   const [planning, setPlanning] = useState<TestKind | null>(null) // 응시 예정일 입력 중인 시험
   const [scoring, setScoring] = useState<number | null>(null) // 점수를 입력 중인 응시 예정 줄
+  const [courses, setCourses] = useState<Course[]>([]) // 학업 탭에 적은 과목 (듣는 AP 표시용)
+  const [apOpen, setApOpen] = useState<{ name: string; mode: 'score' | 'plan' } | null>(null) // 듣는 AP 과목에서 연 입력 칸
   const busyRef = useRef(false) // 저장·삭제 중복 요청 방지 (더블탭)
 
   useEffect(() => {
-    loadAppRecords(userId).then((r) => setTests(r.tests)).catch(() => { /* 전역 안내 띠가 표시함 */ })
+    loadAppRecords(userId).then((r) => { setTests(r.tests); setCourses(r.courses) }).catch(() => { /* 전역 안내 띠가 표시함 */ })
   }, [userId])
 
   // 기록 → 프로필 파생 (sat_status/sat_band, toefl_status, ap_completed)
@@ -94,6 +98,7 @@ export default function TestingTab({ userId, profile, onProfileChange }: Testing
         setTests(list)
         setAdding(null)
         setPlanning(null)
+        setApOpen(null)
         await syncProfile(list)
       } else {
         setAdding(null)
@@ -142,6 +147,9 @@ export default function TestingTab({ userId, profile, onProfileChange }: Testing
 
   const best = bestSat(tests)
   const groups: TestKind[] = ['sat', 'act', 'toefl', 'ielts', 'ap']
+  // 학업 탭의 AP 과목 중 시험 기록이 아직 없는 것 (지금 듣는 과목 먼저)
+  const apPending = pendingApCourses(courses, tests, currentGrade(profile, courses))
+  const hasApCourse = courses.some((c) => c.level === 'ap')
 
   return (
     <AppShell tab="testing" title={t('시험', 'Testing')}>
@@ -178,6 +186,39 @@ export default function TestingTab({ userId, profile, onProfileChange }: Testing
             </div>
             {planning === k && <PlanForm kind={k} onSave={add} onCancel={() => setPlanning(null)} />}
             {adding === k && <ScoreForm kind={k} onSave={add} onCancel={() => setAdding(null)} />}
+            {k === 'ap' && (
+              <div data-ap-courses className="mt-3 rounded-xl border border-gray-200 bg-white px-3 py-3">
+                <p className="flex items-center gap-1.5 text-xs font-semibold text-gray-600"><BookOpen size={13} strokeWidth={2} />{t('학업 탭에 적은 AP 과목', 'AP courses from your Education tab')}</p>
+                {apPending.length === 0 ? (
+                  <p className="mt-1.5 text-xs leading-relaxed text-gray-500">
+                    {hasApCourse ? t('적어 둔 AP 과목은 모두 시험 기록이 있어요.', 'Every AP course you listed already has an exam record.') : t('학업 탭에 AP 과목을 적어 두면 여기에 나와요. 시험을 본 뒤 점수만 넣으면 돼요.', 'List your AP courses in Education and they’ll show up here, so after the exam you only add the score.')}{' '}
+                    <button onClick={() => navigate('/app/education')} className="font-semibold text-blue-600 underline">{t('학업 탭 열기', 'Open Education')}</button>
+                  </p>
+                ) : (
+                  <>
+                    <p className="mt-1 text-[11px] text-gray-400">{t('시험을 본 뒤 점수만 넣으면 돼요.', 'After the exam, just add the score.')}</p>
+                    <div className="mt-2 flex flex-col gap-1.5">
+                      {apPending.map((c) => (
+                        <div key={c.name} data-ap-course={c.name}>
+                          <div className="flex items-center justify-between gap-2 rounded-lg bg-gray-50 px-3 py-2">
+                            <div className="min-w-0">
+                              <p className="truncate text-sm font-semibold text-gray-900">{c.name}</p>
+                              <p className="text-[11px] text-gray-500">{c.current ? t('지금 듣는 중', 'Taking now') : t(`${c.grade}학년에 들음 · 점수 없음`, `Taken in grade ${c.grade} · no score yet`)}</p>
+                            </div>
+                            <div className="flex shrink-0 items-center gap-1.5">
+                              <button onClick={() => setApOpen(apOpen?.name === c.name && apOpen.mode === 'plan' ? null : { name: c.name, mode: 'plan' })} className="whitespace-nowrap rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-xs font-semibold text-gray-700">{t('예정일', 'Date')}</button>
+                              <button onClick={() => setApOpen(apOpen?.name === c.name && apOpen.mode === 'score' ? null : { name: c.name, mode: 'score' })} className="whitespace-nowrap rounded-lg bg-blue-600 px-2.5 py-1.5 text-xs font-semibold text-white">{t('점수 입력', 'Add score')}</button>
+                            </div>
+                          </div>
+                          {apOpen?.name === c.name && apOpen.mode === 'score' && <ScoreForm kind="ap" initialSubject={c.name} onSave={add} onCancel={() => setApOpen(null)} />}
+                          {apOpen?.name === c.name && apOpen.mode === 'plan' && <PlanForm kind="ap" initialSubject={c.name} onSave={add} onCancel={() => setApOpen(null)} />}
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </div>
+            )}
             <div className="mt-2 flex flex-col gap-2">
               {rows.length === 0 && adding !== k && planning !== k && <p className="text-xs text-gray-400">{prep ? t('준비 중으로 표시했어요. 날짜가 정해지면 응시 예정일을 적어 두세요.', 'Marked as preparing. Add a planned date once you pick one.') : t('아직 없음', 'None yet')}</p>}
               {rows.map((ts) => {
@@ -233,9 +274,9 @@ export default function TestingTab({ userId, profile, onProfileChange }: Testing
 }
 
 // 응시 예정일 — 날짜만 고르면 끝 (AP는 과목도). 빠른 선택: 오늘부터 1~6개월 뒤
-function PlanForm({ kind, onSave, onCancel }: { kind: TestKind; onSave: (r: Omit<TestScore, 'id'>) => Promise<void>; onCancel: () => void }) {
+function PlanForm({ kind, onSave, onCancel, initialSubject = '' }: { kind: TestKind; onSave: (r: Omit<TestScore, 'id'>) => Promise<void>; onCancel: () => void; initialSubject?: string }) {
   const [date, setDate] = useState('')
-  const [subject, setSubject] = useState('')
+  const [subject, setSubject] = useState(initialSubject)
   const [saving, setSaving] = useState(false)
   const field = 'mt-1 w-full rounded-lg border-2 border-gray-200 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none'
   const label = 'text-xs font-medium text-gray-500'

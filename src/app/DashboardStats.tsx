@@ -5,6 +5,7 @@ import type { ProfileRow } from '../lib/profile'
 import { gpaBandLabels } from '../onboarding/labels'
 import { bestSat, type AppRecords, type TestKind, type TestScore } from './appData'
 import { computeGpa } from './gpa'
+import { currentGrade, pendingApCourses } from './apPending'
 
 // 내 원서 대시보드의 숫자 칸 — 지금 GPA·시험 점수, 준비 중인 시험, 응시 예정일(D-day). 전부 내가 적은 기록에서 계산
 const NAME: Record<TestKind, string> = { sat: 'SAT', act: 'ACT', toefl: 'TOEFL', ielts: 'IELTS', ap: 'AP' }
@@ -22,6 +23,8 @@ export default function DashboardStats({ rec, profile }: { rec: AppRecords; prof
   const planned = rec.tests.filter((x) => x.total === null && x.taken_on !== null).sort((a, b) => (a.taken_on ?? '').localeCompare(b.taken_on ?? ''))
   const prep = [...new Set(rec.tests.filter((x) => x.total === null && x.taken_on === null).map((x) => x.kind))]
   const intl = profile.applicant_status !== 'domestic'
+  // 지금 듣는 AP 과목 중 아직 시험 기록이 없는 것
+  const apNow = pendingApCourses(rec.courses, rec.tests, currentGrade(profile, rec.courses)).filter((c) => c.current)
 
   const tile = 'rounded-xl border-2 border-gray-200 bg-white px-3 py-3 text-left active:bg-gray-50'
   const label = 'text-[11px] font-medium text-gray-500'
@@ -93,12 +96,12 @@ export default function DashboardStats({ rec, profile }: { rec: AppRecords; prof
           {aps.length > 0 ? (
             <>
               <p className={big}>{t(`${aps.length}과목`, `${aps.length} exam${aps.length === 1 ? '' : 's'}`)}</p>
-              <p className={sub}>{t(`점수 ${aps.map((x) => x.total).sort((a, b) => Number(b) - Number(a)).join(' · ')}`, `Scores ${aps.map((x) => x.total).sort((a, b) => Number(b) - Number(a)).join(' · ')}`)}</p>
+              <p className={sub}>{t(`점수 ${aps.map((x) => x.total).sort((a, b) => Number(b) - Number(a)).join(' · ')}`, `Scores ${aps.map((x) => x.total).sort((a, b) => Number(b) - Number(a)).join(' · ')}`)}{apNow.length > 0 ? t(` · 듣는 중 ${apNow.length}과목`, ` · taking ${apNow.length}`) : ''}</p>
             </>
           ) : (
             <>
-              <p className={none}>{prep.includes('ap') ? t('준비 중', 'Preparing') : t('아직 없음', 'Not yet')}</p>
-              <p className={sub}>{t('AP 시험 점수', 'AP exam scores')}</p>
+              <p className={none}>{apNow.length > 0 ? t(`듣는 중 ${apNow.length}과목`, `Taking ${apNow.length}`) : prep.includes('ap') ? t('준비 중', 'Preparing') : t('아직 없음', 'Not yet')}</p>
+              <p data-ap-now className={sub}>{apNow.length > 0 ? apNow.map((c) => c.name.replace(/^AP\s+/i, '')).slice(0, 3).join(' · ') + (apNow.length > 3 ? t(` 외 ${apNow.length - 3}`, ` +${apNow.length - 3}`) : '') : t('AP 시험 점수', 'AP exam scores')}</p>
             </>
           )}
         </button>
