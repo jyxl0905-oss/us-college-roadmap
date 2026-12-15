@@ -52,6 +52,7 @@ const selfPts: Record<number, number> = { 1: 20, 2: 45, 3: 70 }
 // overrides: F5 내 원서 기록 기반 점수 (null이면 자가진단 사용). 기록 기반일 때도 해당 축 체크 가산은 유지
 // 학업 탭의 과목·성적 기록 (rigor를 실기록으로 계산하기 위한 최소 형태)
 export interface CourseLike {
+  grade?: number
   name: string
   level: string
   letter_grade: string | null

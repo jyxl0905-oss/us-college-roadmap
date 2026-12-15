@@ -150,7 +150,9 @@ export function useSeasonReport(userId: string, profile: ProfileRow, demo = fals
   const storyItemIds = new Set(allItems.filter((i) => i.axis === 'story').map((i) => i.id))
   const storyDone = [...allDoneIds].filter((id) => storyItemIds.has(id)).length
   const storyStats = { done: storyDone, exposed: countStoryExposure(allItems, profile) }
-  const scores = computeScores(profile, checkedItems, storyStats, overrides, courseRecords)
+  // 아직 안 들은(다음 학년 이후로 적어 둔) 과목은 지금 점수에 넣지 않음
+  const takenCourses = profile.grad_year == null ? courseRecords : courseRecords.filter((c) => c.grade == null || c.grade <= grade)
+  const scores = computeScores(profile, checkedItems, storyStats, overrides, takenCourses)
   const recordBased = overrides.spike !== null || overrides.leadership !== null || overrides.validation !== null
   // F6: 계획 반영 시 점수(점선) + 숫자 진단 한 줄
   const activePlans = plans.filter((p) => p.status !== 'done')

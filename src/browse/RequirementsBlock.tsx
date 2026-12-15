@@ -3,6 +3,7 @@ import { BookOpenCheck, Check, Clock, AlertTriangle } from 'lucide-react'
 import { t } from '../i18n'
 import { navigate } from '../lib/router'
 import { loadAppRecords } from '../app/appData'
+import { currentGrade } from '../app/apPending'
 import { profileGrade, type ProfileRow } from '../lib/profile'
 import type { CourseInput } from '../lib/courseRecs'
 import { loadSchoolReqs, checkReqs, REQ_SUBJECTS, type SchoolReq, type CheckStatus, type SpecificRule } from '../lib/schoolReqs'
@@ -35,7 +36,7 @@ export default function RequirementsBlock({ schoolId, userId, profile }: { schoo
   if (!c || (!c.basis && !REQ_SUBJECTS.some((s) => c[s.key]) && !c.specific?.length)) return null
 
   const grade = profile ? profileGrade(profile) : 0
-  const mine = courses && courses.length > 0 && grade >= 9 ? checkReqs(c, courses, grade) : null
+  const mine = courses && courses.length > 0 && grade >= 9 ? checkReqs(c, courses, profile ? currentGrade(profile, courses) : grade) : null
   const rows = REQ_SUBJECTS.filter((s) => c[s.key] && (c[s.key]!.req || c[s.key]!.rec))
 
   return (

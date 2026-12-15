@@ -10,6 +10,8 @@ import { computeGpa, courseLetter, gpaToBand, LETTERS } from './gpa'
 import { recommendCourses, subjectOf, rungOf, coursePosition } from '../lib/courseRecs'
 import RigorTrendBox from './RigorTrendBox'
 import CourseNameInput from './CourseNameInput'
+import { currentGrade } from './apPending'
+import { levelFromName } from '../lib/courseSuggest'
 import MajorCourseRecs from './MajorCourseRecs'
 import TargetReqsCheck from './TargetReqsCheck'
 import { isDemoUser } from '../demo/demoData'
@@ -55,10 +57,14 @@ export default function EducationTab({ userId, profile, onProfileChange }: Educa
   const addCourse = async () => {
     const name = newCourse.name.trim()
     if (!name || !courses || busyRef.current) return
+    const level = newCourse.level === 'regular' ? (levelFromName(name) ?? 'regular') : newCourse.level // 'AP Biology'처럼 직접 쳐도 AP로 저장
     busyRef.current = true
     try {
-      const row = await insertRow<Course>('courses', userId, { ...newCourse, name, letter_grade: null, percent: null, credits: 1 })
-      if (row) setCourses([...courses, row])
+      const row = await insertRow<Course>('courses', userId, { ...newCourse, name, level, letter_grade: null, percent: null, credits: 1 })
+      if (row) {
+        setCourses([...courses, row])
+        setOpenGrades((prev) => new Set(prev).add(row.grade)) // 접혀 있던 학년에 추가해도 바로 보이게
+      }
       setNewCourse({ ...newCourse, name: '' })
     } catch { /* insertRow가 이미 alert — 입력값 유지 */ } finally { busyRef.current = false }
   }
@@ -98,7 +104,10 @@ export default function EducationTab({ userId, profile, onProfileChange }: Educa
   }
 
   const field = 'mt-1 w-full rounded-lg border-2 border-gray-200 bg-white px-3 py-2.5 text-sm focus:border-blue-600 focus:outline-none'
+  // 지금보다 높은 학년에 적은 과목 = 들을 예정 (졸업연도를 모르면 구분하지 않음)
+  const isFuture = (g: number) => profile.grad_year != null && g > myGrade
   const apCount = (courses ?? []).filter((c) => c.level === 'ap').length
+  const apNext = (courses ?? []).filter((c) => c.level === 'ap' && isFuture(c.grade)).length
 
   return (
     <AppShell tab="education" title={t('학업', 'Education')} wide>
@@ -188,9 +197,9 @@ export default function EducationTab({ userId, profile, onProfileChange }: Educa
       {/* 수강 과목 */}
       <div className="mt-6 flex items-baseline justify-between lg:mt-4">
         <h2 className="font-semibold text-gray-900">{t('수강 과목', 'Courses')}</h2>
-        <span className="text-xs text-gray-400">{courses ? t(`${courses.length}개 · AP ${apCount}`, `${courses.length} · AP ${apCount}`) : ''}</span>
+        <span className="text-xs text-gray-400">{courses ? t(`${courses.length}개 · AP ${apCount}${apNext ? ` (들을 예정 ${apNext})` : ''}`, `${courses.length} · AP ${apCount}${apNext ? ` (${apNext} planned)` : ''}`) : ''}</span>
       </div>
-      <p className="mt-0.5 text-xs text-gray-400">{t('학년별로 적어두면 12학년에 성적표 확인·리거 점검이 쉬워요.', 'Listing courses by grade makes transcript and rigor checks easy in 12th grade.')}</p>
+      <p className="mt-0.5 text-xs text-gray-400">{t('학년별로 적어두면 12학년에 성적표 확인·리거 점검이 쉬워요.', 'Listing courses by grade makes transcript and rigor checks easy in 12th grade.')}{profile.grad_year != null && myGrade < 12 && <> {t('앞으로 들을 과목(AP 포함)도 그 학년을 골라 미리 적을 수 있어요.', 'You can also add courses you plan to take (APs included) by choosing that grade.')}</>}</p>
 
       {/* 다음 학년 수강 추천 — 과목 단계표·전공 핵심 과목 기준, 최대 2개 */}
       {courses && (() => {
@@ -238,7 +247,7 @@ export default function EducationTab({ userId, profile, onProfileChange }: Educa
         )
       })()}
       {courses && courses.length > 0 && <div className="mt-3"><RigorTrendBox courses={courses} grade={myGrade} /></div>}
-      {courses && courses.length > 0 && <div className="mt-3"><TargetReqsCheck courses={courses} grade={myGrade} profile={profile} /></div>}
+      {courses && courses.length > 0 && <div className="mt-3"><TargetReqsCheck courses={courses} grade={currentGrade(profile, courses)} profile={profile} /></div>}
 
 
       <div className="mt-3 rounded-xl border-2 border-gray-200 bg-white px-4 py-3">
@@ -278,6 +287,7 @@ export default function EducationTab({ userId, profile, onProfileChange }: Educa
             <button onClick={() => toggleGrade(g)} className="flex w-full items-center justify-between text-left">
               <span className="text-sm font-semibold text-gray-700">
                 {t(`${g}학년`, `Grade ${g}`)}
+                {isFuture(g) && <span data-future={g} className="ml-1.5 rounded-full bg-blue-50 px-1.5 py-0.5 text-[10.5px] font-semibold text-blue-700">{t('들을 예정', 'Planned')}</span>}
                 <span className="ml-2 text-[11px] font-normal text-gray-400">{t(`과목 ${list.length}`, `${list.length} courses`)}{gGpa ? ` · UW ${gGpa.unweighted.toFixed(2)}` : ''}</span>
               </span>
               <span className="text-gray-300">{gOpen ? '▴' : '▾'}</span>

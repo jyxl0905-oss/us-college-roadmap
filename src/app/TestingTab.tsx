@@ -5,12 +5,12 @@ import AppShell from './AppShell'
 import CourseNameInput from './CourseNameInput'
 import { t } from '../i18n'
 import { navigate } from '../lib/router'
-import { saveProfile, type ProfileRow } from '../lib/profile'
+import { profileGrade, saveProfile, type ProfileRow } from '../lib/profile'
 import {
   insertRow, updateRow, deleteRow, loadAppRecords, bestSat, satBandFromScore,
   type TestScore, type TestKind, type Course,
 } from './appData'
-import { currentGrade, pendingApCourses } from './apPending'
+import { currentGrade, hasApCourse, pendingApCourses, plannedApCourses } from './apPending'
 
 interface TestingTabProps {
   userId: string
@@ -50,6 +50,7 @@ export default function TestingTab({ userId, profile, onProfileChange }: Testing
   const [courses, setCourses] = useState<Course[]>([]) // 학업 탭에 적은 과목 (듣는 AP 표시용)
   const [apOpen, setApOpen] = useState<{ name: string; mode: 'score' | 'plan' } | null>(null) // 듣는 AP 과목에서 연 입력 칸
   const [selfName, setSelfName] = useState<string | null>(null) // 독학 AP 과목 추가 칸 (null = 닫힘)
+  const [nextAp, setNextAp] = useState<{ name: string; grade: number } | null>(null) // 들을 예정인 AP 과목 추가 칸 (null = 닫힘)
   const busyRef = useRef(false) // 저장·삭제 중복 요청 방지 (더블탭)
 
   useEffect(() => {
@@ -155,11 +156,33 @@ export default function TestingTab({ userId, profile, onProfileChange }: Testing
   // 학업 탭의 AP 과목 중 시험 기록이 아직 없는 것 (지금 듣는 과목 먼저)
   const apPending = pendingApCourses(courses, tests, currentGrade(profile, courses))
   const selfAps = tests.filter(isSelfAp)
-  // AP 칸에 보여줄 목록: 학업 탭의 AP 과목(시험 기록 없는 것) + 독학으로 추가한 과목
-  const apItems: { name: string; note: string; selfId: number | null }[] = [
+  // 들을 예정인 과목은 학업 탭의 '다음 학년 이후' 과목과 같은 기록 — 어느 쪽에서 적어도 양쪽에 나옴
+  const futureGrades = profile.grad_year == null ? [] : [10, 11, 12].filter((g) => g > profileGrade(profile))
+  // AP 칸에 보여줄 목록: 학업 탭의 AP 과목(시험 기록 없는 것) + 독학으로 추가한 과목 + 들을 예정인 과목
+  const apItems: { name: string; note: string; selfId: number | null; nextId?: number }[] = [
     ...apPending.map((c) => ({ name: c.name, note: c.current ? t('지금 듣는 중', 'Taking now') : t(`${c.grade}학년에 들음 · 점수 없음`, `Taken in grade ${c.grade} · no score yet`), selfId: null })),
     ...selfAps.map((x) => ({ name: x.subject!, note: t('독학 (셀프 스터디)', 'Self-study'), selfId: x.id })),
+    ...plannedApCourses(profile, courses, tests).map((c) => ({ name: c.name.trim(), note: t(`${c.grade}학년에 들을 예정`, `Planned for grade ${c.grade}`), selfId: null, nextId: c.id })),
   ]
+  const addNextAp = async () => {
+    const typed = (nextAp?.name ?? '').trim()
+    if (!nextAp || !typed || busyRef.current) return
+    const name = /^ap\b/i.test(typed) ? typed : `AP ${typed}`
+    if (hasApCourse(courses, name)) { alert(t('이미 적어 둔 AP 과목이에요.', 'This AP course is already on your list.')); return }
+    busyRef.current = true
+    try {
+      const saved = await insertRow<Course>('courses', userId, { grade: nextAp.grade, name, level: 'ap', letter_grade: null, percent: null, credits: 1 })
+      if (saved) { setCourses([...courses, saved]); setNextAp(null) }
+    } catch { /* insertRow가 이미 alert — 입력값 유지 */ } finally { busyRef.current = false }
+  }
+  const removeNextAp = async (id: number) => {
+    if (busyRef.current || !confirm(t('들을 예정에서 뺄까요? 학업 탭에서도 같이 지워져요.', 'Remove this planned course? It will also be removed from Education.'))) return
+    busyRef.current = true
+    try {
+      await deleteRow('courses', id)
+      setCourses(courses.filter((c) => c.id !== id))
+    } catch { /* deleteRow가 이미 alert */ } finally { busyRef.current = false }
+  }
   const addSelfAp = async () => {
     const name = (selfName ?? '').trim()
     if (!name || busyRef.current) return
@@ -217,7 +240,7 @@ export default function TestingTab({ userId, profile, onProfileChange }: Testing
                     {apItems.map((c) => {
                       const save = (r: Omit<TestScore, 'id'>) => (c.selfId !== null ? fillScore(c.selfId, r) : add(r))
                       return (
-                        <div key={`${c.selfId ?? 'c'}-${c.name}`} data-ap-course={c.name} data-self={c.selfId !== null ? '1' : undefined}>
+                        <div key={`${c.selfId ?? c.nextId ?? 'c'}-${c.name}`} data-ap-course={c.name} data-self={c.selfId !== null ? '1' : undefined} data-next={c.nextId !== undefined ? '1' : undefined}>
                           <div className="flex items-center justify-between gap-2 rounded-lg bg-gray-50 px-3 py-2">
                             <div className="min-w-0">
                               <p className="truncate text-sm font-semibold text-gray-900">{c.name}</p>
@@ -225,7 +248,8 @@ export default function TestingTab({ userId, profile, onProfileChange }: Testing
                             </div>
                             <div className="flex shrink-0 items-center gap-1.5">
                               <button onClick={() => setApOpen(apOpen?.name === c.name && apOpen.mode === 'plan' ? null : { name: c.name, mode: 'plan' })} className="whitespace-nowrap rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-xs font-semibold text-gray-700">{t('예정일', 'Date')}</button>
-                              <button onClick={() => setApOpen(apOpen?.name === c.name && apOpen.mode === 'score' ? null : { name: c.name, mode: 'score' })} className="whitespace-nowrap rounded-lg bg-blue-600 px-2.5 py-1.5 text-xs font-semibold text-white">{t('점수 입력', 'Add score')}</button>
+                              {c.nextId === undefined && <button onClick={() => setApOpen(apOpen?.name === c.name && apOpen.mode === 'score' ? null : { name: c.name, mode: 'score' })} className="whitespace-nowrap rounded-lg bg-blue-600 px-2.5 py-1.5 text-xs font-semibold text-white">{t('점수 입력', 'Add score')}</button>}
+                              {c.nextId !== undefined && <button onClick={() => void removeNextAp(c.nextId!)} aria-label={t(`${c.name} 예정에서 빼기`, `Remove planned ${c.name}`)} className="text-gray-300 active:text-red-500"><X size={16} strokeWidth={2} /></button>}
                               {c.selfId !== null && <button onClick={() => remove(c.selfId!)} aria-label={t(`${c.name} 삭제`, `Remove ${c.name}`)} className="text-gray-300 active:text-red-500"><X size={16} strokeWidth={2} /></button>}
                             </div>
                           </div>
@@ -236,6 +260,29 @@ export default function TestingTab({ userId, profile, onProfileChange }: Testing
                     })}
                   </div>
                 )}
+                {profile.grad_year == null && <p className="mt-2 text-[11px] text-gray-400">{t('졸업 연도를 알려 주면(맞춤 설문) 들을 예정인 AP 과목도 여기에 따로 적을 수 있어요.', 'Tell us your graduation year (in the survey) to list AP courses you plan to take here, too.')}</p>}
+                {futureGrades.length > 0 && (nextAp === null ? (
+                  <button data-next-add onClick={() => setNextAp({ name: '', grade: futureGrades[0] })} className="mt-2 w-full rounded-lg border border-dashed border-blue-300 bg-white px-3 py-2 text-xs font-semibold text-blue-700 active:bg-blue-50">{t('＋ 들을 예정인 AP 과목 추가', '＋ Add an AP course you plan to take')}</button>
+                ) : (
+                  <div data-next-form className="mt-2 rounded-lg border-2 border-blue-600 px-3 py-2.5">
+                    <CourseNameInput
+                      value={nextAp.name}
+                      onChange={(name) => setNextAp({ ...nextAp, name })}
+                      onPick={(name) => setNextAp({ ...nextAp, name })}
+                      onEnter={() => void addNextAp()}
+                      placeholder={t('예: AP Statistics', 'e.g. AP Statistics')}
+                      className="w-full rounded-lg border-2 border-gray-200 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none"
+                    />
+                    <p className="mt-1.5 text-[11px] leading-relaxed text-gray-500">{t('학업 탭의 그 학년 과목에도 같이 적혀요. 들을 예정인 과목은 지금 점수에는 넣지 않아요.', 'It’s also added to that grade in Education. Planned courses don’t count toward your current score.')}</p>
+                    <div className="mt-2 flex gap-1.5">
+                      <select value={nextAp.grade} onChange={(e) => setNextAp({ ...nextAp, grade: Number(e.target.value) })} aria-label={t('들을 학년', 'Grade')} className="shrink-0 rounded-lg border-2 border-gray-200 bg-white px-2 py-1.5 text-sm focus:border-blue-600 focus:outline-none">
+                        {futureGrades.map((g) => <option key={g} value={g}>{t(`${g}학년`, `Grade ${g}`)}</option>)}
+                      </select>
+                      <button onClick={() => void addNextAp()} disabled={!nextAp.name.trim()} className="flex-1 rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white disabled:bg-gray-300">{t('추가', 'Add')}</button>
+                      <button onClick={() => setNextAp(null)} className="shrink-0 rounded-lg border border-gray-200 px-3 py-2 text-xs font-semibold text-gray-600">{t('취소', 'Cancel')}</button>
+                    </div>
+                  </div>
+                ))}
                 {selfName === null ? (
                   <button data-self-add onClick={() => setSelfName('')} className="mt-2 w-full rounded-lg border border-dashed border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-gray-700 active:bg-gray-50">{t('＋ 독학(셀프 스터디) AP 과목 추가', '＋ Add a self-study AP subject')}</button>
                 ) : (

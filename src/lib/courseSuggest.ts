@@ -72,7 +72,7 @@ export function suggestCourses(input: string, limit = 6): string[] {
 
 // 표준 이름이 가리키는 레벨 (AP·IB 과목은 레벨 자동 설정)
 export function levelFromName(name: string): 'ap' | 'ib' | null {
-  if (/^AP\s/.test(name)) return 'ap'
-  if (/^IB\s/.test(name)) return 'ib'
+  if (/^AP\s/i.test(name)) return 'ap'
+  if (/^IB\s/i.test(name)) return 'ib'
   return null
 }

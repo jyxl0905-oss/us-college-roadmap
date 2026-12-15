@@ -69,13 +69,15 @@ export interface SpecificCheck { rule: SpecificRule; done: boolean }
 export function checkReqs(r: CourseReqs, courses: CourseInput[], grade: number): { subjects: SubjectCheck[]; specific: SpecificCheck[] } {
   const g = Math.min(12, Math.max(9, grade))
   const remaining = 12 - g
+  // 다음 학년 이후로 적어 둔 예정 과목은 '남은 해'에서 이미 세므로, 들은 햇수에는 넣지 않음
+  const taken = courses.filter((c) => c.grade <= g)
   const subjects: SubjectCheck[] = []
   for (const s of REQ_SUBJECTS) {
     const rule = r[s.key]
     if (!rule) continue
     const target = rule.req ?? rule.rec
     if (!target) continue
-    const have = yearsOf(courses, s.key)
+    const have = yearsOf(taken, s.key)
     const thisYear = courses.some((c) => c.grade === g && (s.key === 'arts' ? ARTS.test(c.name) : (s.key === 'lab_science' ? subjectOf(c) === 'science' : subjectOf(c) === s.key)))
     // 올해 과목을 아직 안 적었으면 올해도 남은 해로 셈
     const left = remaining + (thisYear ? 0 : 1)

@@ -5,7 +5,7 @@ import type { ProfileRow } from '../lib/profile'
 import { gpaBandLabels } from '../onboarding/labels'
 import { bestSat, type AppRecords, type TestKind, type TestScore } from './appData'
 import { computeGpa } from './gpa'
-import { currentGrade, pendingApCourses } from './apPending'
+import { currentGrade, pendingApCourses, plannedApCourses } from './apPending'
 
 // 내 원서 대시보드의 숫자 칸 — 지금 GPA·시험 점수, 준비 중인 시험, 응시 예정일(D-day). 전부 내가 적은 기록에서 계산
 const NAME: Record<TestKind, string> = { sat: 'SAT', act: 'ACT', toefl: 'TOEFL', ielts: 'IELTS', ap: 'AP' }
@@ -27,8 +27,10 @@ export default function DashboardStats({ rec, profile }: { rec: AppRecords; prof
   const apNow = pendingApCourses(rec.courses, rec.tests, currentGrade(profile, rec.courses)).filter((c) => c.current)
   // 독학으로 따로 추가한 AP 과목 (과목 이름만 있고 날짜·점수 없음)
   const apSelf = rec.tests.filter((x) => x.kind === 'ap' && x.total === null && x.taken_on === null && !!x.subject)
-  const apDoing = [apNow.length > 0 ? t(`듣는 중 ${apNow.length}`, `Taking ${apNow.length}`) : '', apSelf.length > 0 ? t(`독학 ${apSelf.length}`, `Self-study ${apSelf.length}`) : ''].filter(Boolean).join(' · ')
-  const apNames = [...apNow.map((c) => c.name), ...apSelf.map((x) => x.subject!)].map((n) => n.replace(/^AP\s+/i, ''))
+  // 앞으로 들을 예정인 AP 과목 (학업·시험 탭에서 다음 학년 이후로 적은 것)
+  const apNext = plannedApCourses(profile, rec.courses, rec.tests)
+  const apDoing = [apNow.length > 0 ? t(`듣는 중 ${apNow.length}`, `Taking ${apNow.length}`) : '', apSelf.length > 0 ? t(`독학 ${apSelf.length}`, `Self-study ${apSelf.length}`) : '', apNext.length > 0 ? t(`들을 예정 ${apNext.length}`, `Planned ${apNext.length}`) : ''].filter(Boolean).join(' · ')
+  const apNames = [...apNow.map((c) => c.name), ...apSelf.map((x) => x.subject!), ...apNext.map((c) => c.name.trim())].map((n) => n.replace(/^AP\s+/i, ''))
 
   const tile = 'rounded-xl border-2 border-gray-200 bg-white px-3 py-3 text-left active:bg-gray-50'
   const label = 'text-[11px] font-medium text-gray-500'
