@@ -1,0 +1,68 @@
+{
+  "cycle": "2026-27",
+  "entry_ko": "2027년 가을 입학",
+  "entry_en": "Fall 2027 entry (Class of 2031)",
+  "checked": "2026-12-14",
+  "schools": {
+    "24": {
+      "round": "Early Decision I",
+      "applied": 3445,
+      "admitted": 1032,
+      "note_ko": "이와 별도로 QuestBridge 매치로 74명이 합격했어요.",
+      "note_en": "Separately, 74 students were admitted through the QuestBridge match.",
+      "date": "2026-12-10",
+      "url": "https://news.emory.edu/stories/2026/12/emory-admits-first-students-class-2031"
+    },
+    "5": {
+      "round": "Early Action",
+      "applied": 6813,
+      "admitted": 764,
+      "note_ko": "지원자의 17%는 보류(defer), 68%는 불합격, 4%는 철회·서류 미비였어요. 이와 별도로 QuestBridge 매치로 144명이 합격했어요.",
+      "note_en": "17% of applicants were deferred, 68% denied and 4% withdrawn or incomplete. Separately, 144 students were admitted through the QuestBridge match.",
+      "date": "2026-12-14",
+      "url": "https://news.yale.edu/2026/12/14/yale-college-admits-764-early-applicants"
+    },
+    "32": {
+      "round": "Early Action 1",
+      "applied": 9810,
+      "admitted": 2900,
+      "scope_ko": "조지아주 학생만",
+      "scope_en": "Georgia residents only",
+      "note_ko": "Early Action 1은 조지아주 학생만 지원하는 전형이에요. 다른 주·국제학생의 결과는 아직 나오지 않았어요.",
+      "note_en": "Early Action 1 is reserved for in-state students. Results for out-of-state and international applicants are not out yet.",
+      "date": "2026-12-04",
+      "url": "https://news.em.gatech.edu/2026/12/04/record-early-admission-decisions/"
+    },
+    "49": {
+      "round": "Early Action",
+      "applied": 38100,
+      "applied_q": "min",
+      "admitted": 12620,
+      "admitted_q": "min",
+      "note_ko": "이 가운데 다른 주·국제학생은 23,500명 이상 지원해 6,000명 이상이 합격 통보를 받았어요. 조지아주 학생은 14,600명 이상 지원해 6,600명 이상이 합격 통보를 받았어요.",
+      "note_en": "Of these, out-of-state and international applicants: 23,500+ applied, 6,000+ offers. In-state: 14,600+ applied, 6,600+ offers.",
+      "date": "2026-12-11",
+      "url": "https://admissions.uga.edu/blog/2027-ea-totals-and-out-of-state-decisions/"
+    },
+    "27": {
+      "round": "Early Decision",
+      "applied": 5000,
+      "applied_q": "min",
+      "admitted": 1300,
+      "admitted_q": "approx",
+      "note_ko": "학교가 어림수로만 발표했어요. 합격자 가운데 800명 가까이가 버지니아주 학생이에요.",
+      "note_en": "The university published rounded figures only. Nearly 800 of the admitted students are Virginians.",
+      "date": "2026-12-11",
+      "url": "https://news.virginia.edu/content/uva-admits-1300-students-class-2031-early-decision-round"
+    },
+    "8": {
+      "round": "Early Decision I",
+      "applied": null,
+      "admitted": 593,
+      "note_ko": "QuestBridge 매치 합격자를 포함한 숫자예요. 지원 인원은 발표하지 않았어요. 합격자는 15개국, 미국 44개 주 출신이에요.",
+      "note_en": "Includes QuestBridge match admits. The number of applicants was not published. Admitted students come from 15 countries and 44 U.S. states.",
+      "date": "2026-12-11",
+      "url": "https://hub.jhu.edu/2026/12/11/johns-hopkins-class-of-2031-early-decision/"
+    }
+  }
+}

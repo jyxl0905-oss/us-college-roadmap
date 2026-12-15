@@ -12,6 +12,7 @@ import { majorLabel, directAdmitParent } from '../data/majors'
 import { costFor } from '../browse/CostBlock'
 import { loadC7, factorLabel, type C7Row, type FactorKey } from '../lib/c7'
 import SchoolLogo from '../browse/SchoolLogo'
+import { EarlyResultsList } from '../browse/EarlyResultBlock'
 import { PLANS, TIMELINE, OUTCOMES, REA_RULES, SOURCES, type PlanKey } from './applyPlansContent'
 import WhatIfTab from './WhatIfTab'
 import PlanBuilderTab from './PlanBuilderTab'
@@ -244,6 +245,8 @@ export default function ApplyPlansPage({ profile }: { profile: ProfileRow | null
         </div>
 
         <button onClick={() => setTab('whatif')} className="mt-3 text-[12px] font-semibold text-blue-600 underline">{t('떨어지면 RD로 다시 지원할 수 있나? 보류되면? → 상황별로 보기', 'Can I reapply if denied? What if deferred? → See by situation')}</button>
+
+        <EarlyResultsList />
         </>)}
 
         {tab === 'mine' && (<>

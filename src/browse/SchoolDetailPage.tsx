@@ -7,6 +7,7 @@ import { majorLabel } from '../data/majors'
 import { saveProfile, type ProfileRow } from '../lib/profile'
 import AidBlock from './AidBlock'
 import IntlStatsBlock from './IntlStatsBlock'
+import EarlyResultBlock from './EarlyResultBlock'
 import DomStatsBlock from './DomStatsBlock'
 import ViewAsToggle from './ViewAsToggle'
 import { useViewAs } from '../lib/viewAs'
@@ -286,6 +287,11 @@ export default function SchoolDetailPage({ slug, userId, profile, onProfileChang
         {/* 평가 요소 비중 (CDS C7) — 인재상 바로 아래 */}
         <div className="mt-4 empty:hidden">
           <FactorsBlock school={s} gradYear={profile?.grad_year} />
+        </div>
+
+        {/* 이번 입시 조기 전형 결과 — 학교가 공식 발표한 경우만 */}
+        <div className="mt-4 empty:hidden">
+          <EarlyResultBlock schoolId={s.id} />
         </div>
 
         {/* 💰 재정지원 — 지원 신분에 맞는 부분만 (인재상 카드와 별개로 항상 표시) */}
