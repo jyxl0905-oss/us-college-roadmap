@@ -115,7 +115,7 @@ export default function LandingPage({ onEmailLogin }: { onEmailLogin: () => void
               {t('학년·전공·목표 학교에 맞춘 시즌별 체크리스트와 리포트. 활동·수상은 지금부터 기록해 두고, 12학년엔 옮겨 적기만 하면 돼요.', 'Season-by-season checklists and reports tailored to your grade, major and target schools. Log activities and honors from today — in senior year, just copy them over.')}
             </p>
             <div id="hero-cta" className="mt-6 md:mt-8">{cta}</div>
-            <CaseNotice className="mt-4" />
+            <CaseNotice always className="mt-4" />
             <p className="mt-4 flex items-start gap-1.5 text-[13px] leading-relaxed text-gray-500">
               <ShieldCheck size={16} strokeWidth={1.9} className="mt-px shrink-0" />
               {t('대학 데이터는 Common Data Set·College Board·각 대학 입학처 공식 자료만 사용해요. 컨설팅은 비싸고 합격을 보장하지 않아요 — 필요한 건 정보와 기록이에요.', 'College data comes only from Common Data Sets, the College Board and official admissions pages. Consulting is expensive and guarantees nothing — what you need is information and a record.')}

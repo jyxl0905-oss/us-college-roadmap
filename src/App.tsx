@@ -941,7 +941,7 @@ function AppRoutes() {
           </p>
         )}
         <EmailStep />
-        <CaseNotice className="mt-6" />
+        <CaseNotice always className="mt-6" />
       </Screen>
     )
   }
