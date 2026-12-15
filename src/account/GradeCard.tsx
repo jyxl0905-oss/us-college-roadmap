@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { GraduationCap } from 'lucide-react'
 import { saveProfile, type ProfileRow } from '../lib/profile'
 import { currentSchoolYearEnd, gradeFromGradYear } from '../lib/academics'
-import { markSeenGrade } from '../RolloverGate'
+import { markSeenGrade } from '../lib/seenGrade'
 import { tp } from '../lib/role'
 import { t } from '../i18n'
 

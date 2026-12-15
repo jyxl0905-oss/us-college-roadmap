@@ -70,9 +70,12 @@ export default function ReportsListPage({ userId, profile, demo = false }: { use
 
         {/* 지난 시즌 */}
         <h2 className="mt-6 font-semibold text-gray-900">{t('지난 시즌', 'Past seasons')}</h2>
+        {past.length > 0 && !demo && !r.graduated && (
+          <button data-checkin-link onClick={() => navigate('/checkin')} className="mt-1 text-sm text-blue-600 underline">{t('지난 시즌 못 한 항목 정리하기 (선택)', 'Review last season’s unfinished items (optional)')}</button>
+        )}
         {past.length === 0 ? (
           <p className="mt-3 rounded-2xl border-2 border-dashed border-gray-300 bg-white px-4 py-5 text-center text-sm text-gray-500">
-            {t('아직 지난 시즌 리포트가 없어요. 새 시즌이 시작되면 여기에 쌓여요.', 'No past reports yet. They appear here once a new season starts.')}<span className="mt-1 block text-xs text-gray-400">{t('다음 체크인', 'Next check-in')}: {nextCheckinKo()}</span>
+            {t('아직 지난 시즌 리포트가 없어요. 새 시즌이 시작되면 여기에 쌓여요.', 'No past reports yet. They appear here once a new season starts.')}<span className="mt-1 block text-xs text-gray-400">{t('다음 시즌', 'Next season')}: {nextCheckinKo()}</span>
           </p>
         ) : (
           <div className="mt-3 flex flex-col gap-2">

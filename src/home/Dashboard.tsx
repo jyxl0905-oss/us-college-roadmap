@@ -24,6 +24,7 @@ import ShareInvite from '../report/ShareInvite'
 import SchoolLogo from '../browse/SchoolLogo'
 import { useSeasonReport } from '../report/useSeasonReport'
 import TargetSchoolRows from './TargetSchoolRows'
+import CheckinHint from '../checkin/CheckinHint'
 
 interface DashboardProps {
   userId: string
@@ -178,6 +179,7 @@ export default function Dashboard({ userId, profile, onOpenGuide, demo = false }
             )}
             <span className="mt-2.5 block text-xs text-gray-500">{t(`6축 밸런스 · 가장 약한 축: ${axisKo[r.weakest]} · AO가 지금 보는 것 · PDF/Word 저장`, `6-axis balance · weakest: ${axisKo[r.weakest]} · what AOs look at now · PDF/Word export`)}</span>
           </button>
+          {!demo && !graduated && <CheckinHint userId={userId} />}
         </section>
 
         {demo && <DemoCta className="mt-6" />}
@@ -188,7 +190,7 @@ export default function Dashboard({ userId, profile, onOpenGuide, demo = false }
             {t('미국 대입 로드맵', 'US College Roadmap')} · {t('전 기능 무료 · 광고 없음', 'Everything free · no ads')} ·{' '}
             <button onClick={onOpenGuide} className="underline"><BookOpen size={12} strokeWidth={2} className="mr-1 inline -mt-0.5" />{t('기본기·용어집', 'Basics · glossary')}</button>
           </p>
-          <p className="mt-1">{t('다음 체크인', 'Next check-in')}: <strong className="text-gray-500">{nextCheckinKo()}</strong></p>
+          <p className="mt-1">{t('다음 시즌', 'Next season')}: <strong className="text-gray-500">{nextCheckinKo()}</strong></p>
           {isAdmin && (
             <button onClick={() => navigate('/admin')} className="mt-3 inline-flex items-center gap-1 rounded-full border border-gray-300 px-3 py-1 text-xs font-semibold text-gray-600 active:bg-gray-100">
               <BarChart3 size={13} strokeWidth={2} />{t('운영 통계 보기', 'Admin stats')}
@@ -213,7 +215,7 @@ export default function Dashboard({ userId, profile, onOpenGuide, demo = false }
               <button onClick={onOpenGuide} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-gray-700 hover:bg-gray-50"><BookOpen size={16} strokeWidth={2} />{t('입시 기본기 · 용어집', 'Basics · glossary')}</button>
             </div>
             <ShareInvite userId={userId} className="mt-2 w-full rounded-lg bg-green-50 px-2 py-1.5 text-left text-sm font-medium text-green-800 hover:bg-green-100" />
-            <p className="mt-3 border-t border-gray-100 pt-2 text-xs text-gray-400">{t('다음 체크인', 'Next check-in')}: {nextCheckinKo()}</p>
+            <p className="mt-3 border-t border-gray-100 pt-2 text-xs text-gray-400">{t('다음 시즌', 'Next season')}: {nextCheckinKo()}</p>
           </div>
         </aside>
       )}

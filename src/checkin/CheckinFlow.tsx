@@ -28,6 +28,7 @@ interface CheckinFlowProps {
   profile: ProfileRow
   prevSeasonLabel: string
   onDone: (updated: ProfileRow) => void
+  onExit: () => void // 나중에 하기 — 안 해도 다른 기능은 그대로
 }
 
 type Screen = 'carryover' | 'plans' | 'changes' | 'targets' | 'clarity'
@@ -36,7 +37,7 @@ type ChangeForm = 'scores' | 'activities' | 'gpa' | null
 const CLARITY_ICONS = [Frown, Annoyed, Meh, Smile, Laugh] // 1~5점
 
 // 시즌 체크인 — ① 지난 시즌 미완료 이월/건너뛰기 ② 변경사항 ③ 전공·목표 확인
-export default function CheckinFlow({ userId, profile, prevSeasonLabel, onDone }: CheckinFlowProps) {
+export default function CheckinFlow({ userId, profile, prevSeasonLabel, onDone, onExit }: CheckinFlowProps) {
   const [screen, setScreen] = useState<Screen>('carryover')
   const [incomplete, setIncomplete] = useState<ChecklistItem[]>([])
   const [openPlans, setOpenPlans] = useState<Plan[]>([]) // 지난 시즌 미완료 계획 (F6)
@@ -160,7 +161,15 @@ export default function CheckinFlow({ userId, profile, prevSeasonLabel, onDone }
 
   const wrap = (content: React.ReactNode) => (
     <div className="min-h-dvh bg-gray-50">
-      <div className="mx-auto max-w-md px-5 py-8">{content}</div>
+      <div className="mx-auto max-w-md px-5 py-8">
+        {!saving && (
+          <div className="mb-4 flex items-center justify-between gap-2">
+            <span className="text-xs text-gray-400">{t('선택 사항이에요. 안 해도 모든 기능을 쓸 수 있어요.', 'Optional. Everything works without it.')}</span>
+            <button data-checkin-later onClick={onExit} className="shrink-0 rounded-lg border-2 border-gray-200 bg-white px-3 py-1.5 text-sm font-semibold text-gray-700 active:bg-gray-50">{t('나중에 하기', 'Later')}</button>
+          </div>
+        )}
+        {content}
+      </div>
     </div>
   )
 

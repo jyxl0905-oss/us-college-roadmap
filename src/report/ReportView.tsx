@@ -314,7 +314,7 @@ export default function ReportView({ userId, profile, onLogout, onOpenGuide, dem
         <button
           onClick={() => {
             const events = [
-              { title: t('미국 대입 로드맵 — 시즌 체크인', 'US College Roadmap — season check-in'), date: nextCheckinDate(), description: t('새 시즌 체크리스트 확인', 'Check your new season checklist') + ': https://uscollegeroadmap.com' },
+              { title: t('미국 대입 로드맵 — 새 시즌', 'US College Roadmap — new season'), date: nextCheckinDate(), description: t('새 시즌 체크리스트 확인', 'Check your new season checklist') + ': https://uscollegeroadmap.com' },
               ...assignedRounds
                 .filter((a) => a.student_deadline)
                 .map((a) => {
@@ -331,7 +331,7 @@ export default function ReportView({ userId, profile, onLogout, onOpenGuide, dem
           }}
           className="w-full rounded-xl border-2 border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 active:bg-gray-50"
         >
-          <CalendarPlus size={15} strokeWidth={2} className="mr-1.5 inline -mt-0.5" />{t('폰 캘린더에 추가 (.ics) — 다음 체크인', 'Add to calendar (.ics) — next check-in')}{assignedRounds.some((a) => a.student_deadline) ? t(' + 내가 입력한 마감일', ' + my entered deadlines') : ''}
+          <CalendarPlus size={15} strokeWidth={2} className="mr-1.5 inline -mt-0.5" />{t('폰 캘린더에 추가 (.ics) — 다음 시즌', 'Add to calendar (.ics) — next season')}{assignedRounds.some((a) => a.student_deadline) ? t(' + 내가 입력한 마감일', ' + my entered deadlines') : ''}
         </button>
         <button onClick={() => navigate('/settings')} className="mt-2 w-full text-center text-xs text-gray-400 underline">
           {t('알림 이메일·공유 링크·계정은 설정에서 관리해요', 'Manage reminder emails, share links and your account in Settings')}
@@ -347,7 +347,7 @@ export default function ReportView({ userId, profile, onLogout, onOpenGuide, dem
           <button onClick={onOpenGuide} className="no-print underline"><BookOpen size={12} strokeWidth={2} className="mr-1 inline -mt-0.5" />{t('기본기·용어집', 'Basics · glossary')}</button>
         </p>
         <p className="mt-1">
-          {t('다음 체크인', 'Next check-in')}: <strong className="text-gray-500">{nextCheckinKo()}</strong>
+          {t('다음 시즌', 'Next season')}: <strong className="text-gray-500">{nextCheckinKo()}</strong>
         </p>
       </div>
     </div>
@@ -373,7 +373,7 @@ export default function ReportView({ userId, profile, onLogout, onOpenGuide, dem
           <button onClick={onOpenGuide} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-gray-700 hover:bg-gray-50"><BookOpen size={16} strokeWidth={2} />{t('입시 기본기 · 용어집', 'Basics · glossary')}</button>
         </div>
         <ShareInvite userId={userId} className="mt-2 w-full rounded-lg bg-green-50 px-2 py-1.5 text-left text-sm font-medium text-green-800 hover:bg-green-100" />
-        <p className="mt-3 border-t border-gray-100 pt-2 text-xs text-gray-400">{t('다음 체크인', 'Next check-in')}: {nextCheckinKo()}</p>
+        <p className="mt-3 border-t border-gray-100 pt-2 text-xs text-gray-400">{t('다음 시즌', 'Next season')}: {nextCheckinKo()}</p>
       </div>
     </aside>
     )}

@@ -29,9 +29,9 @@ export function currentSeasonLabel(now: Date = new Date()): string {
 export function nextCheckinKo(now: Date = new Date()): string {
   const season = currentSeason(now)
   const y = now.getFullYear()
-  if (season === 'fall') return t(`${y + 1}년 1월 (Spring 체크인)`, `January ${y + 1} (Spring check-in)`)
-  if (season === 'spring') return t(`${y}년 6월 (Summer 체크인)`, `June ${y} (Summer check-in)`)
-  return t(`${y}년 8월 (Fall 체크인)`, `August ${y} (Fall check-in)`)
+  if (season === 'fall') return t(`${y + 1}년 1월 (Spring 시즌)`, `January ${y + 1} (Spring season)`)
+  if (season === 'spring') return t(`${y}년 6월 (Summer 시즌)`, `June ${y} (Summer season)`)
+  return t(`${y}년 8월 (Fall 시즌)`, `August ${y} (Fall season)`)
 }
 
 export const seasonLabelKo: Record<Season, string> = bilingual<Season>(

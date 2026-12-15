@@ -58,7 +58,7 @@ export async function downloadDocx(
   }
 
   children.push(
-    new Paragraph({ spacing: { before: 360 }, children: [new TextRun({ text: `${t('미국 대입 로드맵', 'US College Roadmap')} · ${t('다음 체크인', 'Next check-in')}: ${nextCheckinKo()}`, italics: true })] }),
+    new Paragraph({ spacing: { before: 360 }, children: [new TextRun({ text: `${t('미국 대입 로드맵', 'US College Roadmap')} · ${t('다음 시즌', 'Next season')}: ${nextCheckinKo()}`, italics: true })] }),
   )
 
   const doc = new Document({ sections: [{ children }] })

@@ -195,26 +195,26 @@ export default async function handler(req, res) {
         ? [
             `${name}, a new season has started — your ${seasonEn} checklist is ready.`,
             '',
-            'Wrap up last season’s items → note what changed → get your new report. Three screens and you’re done.',
-            `Check in now: ${SITE}`,
+            'Nothing you have to fill in. Take a look at this season’s list whenever you have a minute.',
+            `Open your checklist: ${SITE}/reports/current`,
             '',
             '— US College Roadmap',
-            'To stop these emails, turn off the "Season-start reminder" switch at the bottom of your report.',
+            'To stop these emails, turn off "Reminder emails" in Settings.',
           ]
         : [
             `${name}, 새 시즌이 시작됐어요 — ${seasonKo[season]} 시즌 체크리스트가 준비됐습니다.`,
             '',
-            '지난 시즌 미완료 항목 정리 → 변경사항 반영 → 새 리포트 발급, 3화면이면 끝나요.',
-            `지금 체크인하기: ${SITE}`,
+            '따로 입력할 건 없어요. 시간 날 때 이번 시즌 할 일만 확인해 보세요.',
+            `체크리스트 보기: ${SITE}/reports/current`,
             '',
             '— 미국 대입 로드맵',
-            '알림을 끄려면 리포트 하단의 "시즌 시작 알림" 스위치를 꺼 주세요.',
+            '알림을 끄려면 설정에서 "알림 이메일"을 꺼 주세요.',
           ]).join('\n')
       try {
         await transporter.sendMail({
           from: `"${en ? 'US College Roadmap' : '미국 대입 로드맵'}" <${gmailUser}>`,
           to,
-          subject: en ? `[US College Roadmap] Time for your ${seasonEn} check-in` : `[미국 대입 로드맵] ${seasonKo[season]} 시즌 체크인 시간이에요`,
+          subject: en ? `[US College Roadmap] Your ${seasonEn} checklist is ready` : `[미국 대입 로드맵] ${seasonKo[season]} 시즌 체크리스트가 준비됐어요`,
           text,
         })
         count++

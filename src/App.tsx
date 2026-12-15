@@ -8,7 +8,9 @@ import { setRole } from './lib/role'
 import { currentSeasonLabel } from './lib/academics'
 import EmailStep, { RESEARCH_CONSENT_KEY } from './auth/EmailStep'
 import NicknameStep from './auth/NicknameStep'
-import RolloverGate, { markSeenGrade } from './RolloverGate'
+import RolloverGate from './RolloverGate'
+import { markSeenGrade } from './lib/seenGrade'
+import { setCheckinPending, clearCheckinPending } from './lib/checkinPending'
 import SchoolsListPage from './browse/SchoolsListPage'
 import SchoolDetailPage from './browse/SchoolDetailPage'
 import ComparePage from './browse/ComparePage'
@@ -377,6 +379,16 @@ function DevHomeTest() {
     : <Dashboard userId={DEMO_USER_ID} profile={p} onOpenGuide={() => {}} />}</WideScreen>
 }
 
+// 개발 전용(/?dashtest): 대시보드. seen_grade_… / checkin_pending_… 값을 바꾸면 새 학년 안내·시즌 체크인 줄도 확인 가능
+function DevDashTest() {
+  const [p, setP] = useState<ProfileRow>(demoProfile)
+  return (
+    <RolloverGate userId={DEMO_USER_ID} profile={p} onProfileChange={setP} onGraduate={async () => setP({ ...p, graduated: true })}>
+      <WideScreen><Dashboard userId={DEMO_USER_ID} profile={p} onOpenGuide={() => {}} /></WideScreen>
+    </RolloverGate>
+  )
+}
+
 export default function App() {
   // 페이지 전환 애니메이션 — 경로가 바뀔 때만 클래스를 다시 붙임 (컴포넌트는 다시 만들지 않음)
   const pathForAnim = usePath()
@@ -440,18 +452,14 @@ function AppRoutes() {
   const [phase, setPhase] = useState<GuestPhase>(cameFromAuthError ? 'email' : 'home')
   const path = usePath() // F1: /schools 라우팅
   setRole(profile?.user_role) // 부모 계정이면 하위 화면 문구를 '자녀' 기준으로
-  // 마지막 리포트 시즌 — 현재 시즌과 다르면 체크인 플로우부터
-  // undefined = 아직 조회 전 (조회가 끝나기 전에 리포트를 먼저 그리면 안 됨)
-  const [lastSeason, setLastSeason] = useState<string | null | undefined>(undefined)
-  const [seasonError, setSeasonError] = useState(false) // 조회 실패를 '리포트 없음'(null)으로 오인하면 시즌 체크인을 건너뜀 → 재시도 화면
-  const [seasonRetry, setSeasonRetry] = useState(0)
+  // 지난 시즌(가장 최근 리포트 중 이번 시즌이 아닌 것) — 선택 사항인 시즌 체크인에 사용. undefined = 아직 조회 전, null = 없음
+  const [prevSeason, setPrevSeason] = useState<string | null | undefined>(undefined)
   // TopNav 링크 구성용 — 온보딩 미완료 유저는 '홈'/'리포트' 분리
   useEffect(() => {
     // 프로필 로딩 중(null)에는 보내지 않음 — 기존 유저 상단바가 잠깐 '홈/리포트'로 갈라지는 깜빡임 방지
     if (!session) broadcastOnboarded(true)
     else if (profile) broadcastOnboarded(isOnboarded(profile))
   }, [session, profile])
-  const [checkinDone, setCheckinDone] = useState(false)
   const [showGuide, setShowGuide] = useState(false)
   // AI 도우미(라우트 밖)와 프로필 공유 — 도우미에서 바꾼 동의 값도 여기 상태에 반영해 다른 화면 저장 때 덮이지 않게
   useEffect(() => { profileBus.set(session ? profile : null) }, [session, profile])
@@ -527,41 +535,28 @@ function AppRoutes() {
   // 세션은 있는데 그 사용자의 프로필 조회가 아직 안 끝남 (effect 실행 전 첫 렌더 포함 — 온보딩 화면이 잠깐 비치는 일 방지)
   const profileLoading = userId !== null && profileLoadedFor !== userId && !profileError
 
-  // 마지막 리포트 시즌 확인 (시즌 체크인 판단용)
+  // 지난 시즌 확인 — 이번 시즌에 처음 들어온 거면 홈에 체크인 안내 한 줄을 띄움. 선택 기능이라 조회에 실패해도 화면을 막지 않음
   useEffect(() => {
-    if (!userId || !profile || !supabase) {
-      setLastSeason(undefined)
+    if (!userId || !supabase) {
+      setPrevSeason(undefined)
       return
     }
-    setSeasonError(false)
+    setPrevSeason(undefined)
     supabase
       .from('reports')
       .select('season_label')
       .eq('user_id', userId)
       .order('created_at', { ascending: false })
-      .limit(1)
-      .then(({ data, error }) => {
-        if (error) { setSeasonError(true); return }
-        setLastSeason(data && data.length > 0 ? data[0].season_label : null)
-      }, () => setSeasonError(true))
-  }, [userId, profile, seasonRetry])
+      .limit(2)
+      .then(({ data }) => {
+        const labels = (data ?? []).map((r) => r.season_label as string)
+        const now = currentSeasonLabel()
+        if (labels.length > 0 && labels[0] !== now) setCheckinPending(userId, now)
+        setPrevSeason(labels.find((l) => l !== now) ?? null)
+      }, () => setPrevSeason(null))
+  }, [userId])
 
-  if (session && profile && lastSeason === undefined && seasonError) {
-    return (
-      <Screen>
-        <div className="py-16 text-center">
-          <p className="flex justify-center text-amber-500"><AlertTriangle size={40} strokeWidth={1.9} /></p>
-          <h1 className="mt-4 text-xl font-bold text-gray-900">{t('불러오지 못했어요', "Couldn't load")}</h1>
-          <p className="mt-3 text-sm text-gray-500">{t('네트워크 상태를 확인하고 다시 시도해 주세요.', 'Check your connection and try again.')}</p>
-          <button onClick={() => setSeasonRetry((n) => n + 1)} className="mt-6 w-full rounded-xl bg-blue-600 px-4 py-3.5 font-semibold text-white active:bg-blue-700">
-            {t('다시 시도', 'Retry')}
-          </button>
-        </div>
-      </Screen>
-    )
-  }
-
-  if (sessionLoading || profileLoading || (session && profile && lastSeason === undefined)) {
+  if (sessionLoading || profileLoading || (session && profile && prevSeason === undefined)) {
     return (
       <Screen>
         <PageSkeleton />
@@ -728,12 +723,10 @@ function AppRoutes() {
     return <Redirect to={session && profile ? '/reports/current' : '/'} />
   }
   // 리포트 목록(/reports)과 이번 시즌 리포트(/reports/current) — 첫 화면은 대시보드라 리포트는 따로 엶.
-  // 새 시즌 체크인이 남아 있으면 먼저 '/'로 (체크인 전에 새 시즌 스냅샷이 저장되지 않게)
   if (path === '/reports' || path === '/reports/' || path === '/reports/current' || path === '/reports/current/') {
     if (profileErrorScreen) return profileErrorScreen
     if (!session || !profile) return <Redirect to="/" />
     if (!isOnboarded(profile)) return <Redirect to="/report" />
-    if (!profile.graduated && !checkinDone && typeof lastSeason === 'string' && lastSeason !== currentSeasonLabel()) return <Redirect to="/" />
     if (path.startsWith('/reports/current')) {
       if (showGuide) return <Screen><GuideView onBack={() => setShowGuide(false)} /></Screen>
       return (
@@ -743,6 +736,25 @@ function AppRoutes() {
       )
     }
     return <ReportsListPage userId={session.user.id} profile={profile} />
+  }
+  // 시즌 체크인 (선택) — 홈의 안내 한 줄이나 리포트 목록에서 들어옴
+  if (path === '/checkin' || path === '/checkin/') {
+    if (import.meta.env.DEV && window.location.search.includes('checkintest')) return <CheckinFlow userId={DEMO_USER_ID} profile={demoProfile()} prevSeasonLabel="2026-summer" onExit={() => navigate('/')} onDone={() => navigate('/')} />
+    if (profileErrorScreen) return profileErrorScreen
+    if (!session || !profile || !isOnboarded(profile) || profile.graduated || !prevSeason) return <Redirect to="/" />
+    return (
+      <CheckinFlow
+        userId={session.user.id}
+        profile={profile}
+        prevSeasonLabel={prevSeason}
+        onExit={() => navigate('/')}
+        onDone={(updated) => {
+          setProfile(updated)
+          clearCheckinPending(session.user.id)
+          navigate('/')
+        }}
+      />
+    )
   }
   // 설정 — 계정·알림·화면·공유·개인정보·로그아웃·계정 삭제 (로그인 전용)
   if (path === '/settings' || path === '/settings/') {
@@ -800,7 +812,7 @@ function AppRoutes() {
   if (import.meta.env.DEV && window.location.search.includes('hometest')) return <DevHomeTest />
   // 개발 전용: /?dashtest 로 로그인 없이 대시보드(가입자용 모양) 확인 (예시 기록, 저장 안 됨, 프로덕션 빌드에서 제거됨)
   if (import.meta.env.DEV && window.location.search.includes('pickstest')) return <Screen><DevPicksTest /></Screen>
-  if (import.meta.env.DEV && window.location.search.includes('dashtest')) return <WideScreen><Dashboard userId={DEMO_USER_ID} profile={demoProfile()} onOpenGuide={() => {}} /></WideScreen>
+  if (import.meta.env.DEV && window.location.search.includes('dashtest')) return <DevDashTest />
   // 개발 전용: ?rectest 로 추천서 탭 화면 확인 (로그인 없이 — 저장은 실패함, 프로덕션 빌드에서 제거됨)
   if (import.meta.env.DEV && window.location.search.includes('rectest')) return <DevRecTest />
   // 개발 전용: /?deadlinetest 로 로그인 없이 마감 달력 확인 (=12 를 붙이면 12학년·Top 20 기준, 프로덕션 빌드에서 제거됨)
@@ -861,36 +873,20 @@ function AppRoutes() {
     return <MainHome userId={session.user.id} profile={profile} onProfileChange={setProfile} />
   }
 
-  // 로그인 완료 + 프로필 있음 → (새 시즌이면 체크인 먼저) 대시보드. 시즌 리포트는 /reports/current
+  // 로그인 완료 + 프로필 있음 → 대시보드. 시즌 리포트는 /reports/current
   if (session && profile) {
-    const needsCheckin =
-      !profile.graduated && !checkinDone && typeof lastSeason === 'string' && lastSeason !== currentSeasonLabel()
     return (
       <RolloverGate
         userId={session.user.id}
         profile={profile}
-        onUpdateGradYear={async (gradYear) => {
-          const updated = { ...profile, grad_year: gradYear, graduated: false }
-          await saveProfile(session.user.id, updated)
-          setProfile(updated)
-        }}
+        onProfileChange={setProfile}
         onGraduate={async () => {
           const updated = { ...profile, graduated: true }
           await saveProfile(session.user.id, updated)
           setProfile(updated)
         }}
       >
-        {needsCheckin ? (
-          <CheckinFlow
-            userId={session.user.id}
-            profile={profile}
-            prevSeasonLabel={lastSeason as string}
-            onDone={(updated) => {
-              setProfile(updated)
-              setCheckinDone(true)
-            }}
-          />
-        ) : showGuide ? (
+        {showGuide ? (
           <Screen>
             <GuideView onBack={() => setShowGuide(false)} />
           </Screen>
