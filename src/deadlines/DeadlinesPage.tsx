@@ -8,7 +8,7 @@ import { navigate, goBack } from '../lib/router'
 import type { ProfileRow } from '../lib/profile'
 import SchoolLogo from '../browse/SchoolLogo'
 import { t, localizeRows, getLang } from '../i18n'
-import { CalendarDays, AlertTriangle, ChevronDown } from 'lucide-react'
+import { CalendarDays, AlertTriangle, ChevronDown, ExternalLink } from 'lucide-react'
 import { demoStore, isDemoUser } from '../demo/demoData'
 import MonthCalendar from './MonthCalendar'
 import { bandsOf, cycleEndYear, timingRange, todayIso, type CalItem, type PlanType } from './deadlineItems'
@@ -70,6 +70,30 @@ interface DeadlinesPageProps {
 // F4 연동: 보드에서 배정한 라운드 → 캘린더에 그 라운드 마감만 표시
 const roundToPlan: Record<string, PlanType> = { ed: 'ED', ed2: 'ED II', ea: 'EA', rea: 'REA', rd: 'RD' }
 interface AppRow { school_id: number; round: string | null; student_deadline?: string | null }
+
+// 정확한 날짜는 사이트에 적지 않음(해마다 바뀜) — 학교 공식 마감 페이지로 바로 가는 칸
+const OFFICIAL_SHOW = 6
+function OfficialDates({ schools }: { schools: School[] }) {
+  const [all, setAll] = useState(false)
+  const shown = all || schools.length <= OFFICIAL_SHOW + 1 ? schools : schools.slice(0, OFFICIAL_SHOW)
+  return (
+    <section data-official-dates className="mt-3 rounded-2xl border-2 border-amber-300 bg-amber-50 px-4 py-3.5">
+      <h2 className="flex items-start gap-2 text-[15px] font-bold leading-snug text-amber-900"><AlertTriangle size={18} strokeWidth={2.2} className="mt-px shrink-0" /><span className="text-balance break-keep">{t('정확한 마감일은 학교 공식 사이트에서 확인하세요', 'Check the exact date on each school’s official site')}</span></h2>
+      <p className="mt-1 text-[13px] leading-relaxed text-amber-900">{t('마감일은 해마다 바뀔 수 있어서 여기엔 대략의 시기만 보여 드려요.', 'Dates can change every year, so this calendar shows approximate windows only.')}</p>
+      {shown.length > 0 && (
+        <div className="mt-2.5 flex flex-wrap gap-1.5">
+          {shown.map((s) => (
+            <a key={s.id} data-official-link={s.id} href={s.deadlines_source_url!} target="_blank" rel="noreferrer" className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-amber-300 bg-white py-1.5 pl-2 pr-3 text-[13px] font-semibold text-gray-900 active:bg-gray-50">
+              <SchoolLogo schoolId={s.id} name={s.name} size={20} /><span className="truncate">{getLang() === 'ko' && s.name_ko ? s.name_ko : s.name}</span><ExternalLink size={13} strokeWidth={2.2} className="shrink-0 text-gray-500" />
+            </a>
+          ))}
+          {shown.length < schools.length && <button onClick={() => setAll(true)} className="rounded-full px-2.5 py-1.5 text-[13px] font-semibold text-amber-900 underline">{t(`${schools.length - shown.length}곳 더 보기`, `${schools.length - shown.length} more`)}</button>}
+        </div>
+      )}
+      <button onClick={() => navigate('/app/colleges')} className="mt-2.5 text-left text-[13px] font-semibold text-amber-900 underline">{t('확인한 날짜를 내 원서에 적어 두면 달력에 그날로 표시돼요 →', 'Enter the date you found in My App and it shows on that day →')}</button>
+    </section>
+  )
+}
 
 // F3: 마감 캘린더 — 내 목표 학교의 지원 마감을 한 달 달력 위에 표시 (로그인 전용)
 export default function DeadlinesPage({ userId, profile }: DeadlinesPageProps) {
@@ -170,6 +194,8 @@ export default function DeadlinesPage({ userId, profile }: DeadlinesPageProps) {
   const inMonth = items.filter((i) => idx(i.start) === cur)
   const picked = band ? bandsOf(inMonth).find((b) => b.key === band) : undefined
   const list = picked ? picked.items : inMonth
+  // 공식 페이지 링크: 보고 있는 달(또는 누른 띠)의 학교, 이 달에 마감이 없으면 목표 학교 전체
+  const officialSchools = [...new Map((list.length > 0 ? list.map((i) => i.school) : schools).filter((s) => s.deadlines_source_url).map((s) => [s.id, s])).values()]
   const short = !picked && !showAll && list.length > 5 ? list.slice(0, 4) : list // 스크롤을 줄이려고 4줄만 먼저
   const when = (i: CalItem) => (i.exact ? t(`${Number(i.start.slice(5, 7))}월 ${Number(i.start.slice(8))}일`, new Date(`${i.start}T00:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })) : i.priority ? t(i.timing!.match(/\d{1,2}월\s*(초|중순|말)?/)![0], timingLabel(i.timing!.match(/\d{1,2}월\s*(초|중순|말)?/)![0]) ?? '') : timingLabel(i.timing))
 
@@ -237,10 +263,8 @@ export default function DeadlinesPage({ userId, profile }: DeadlinesPageProps) {
               onMove={(d) => go(cur + d)} canPrev={cur > min} canNext={cur < max}
               title={t(`${year}년 ${month}월`, `${monthName(cur, true)} ${year}`)}
             />
-            <p className="mt-2 flex items-start gap-1.5 text-[11px] leading-relaxed text-gray-500">
-              <AlertTriangle size={13} strokeWidth={2} className="mt-0.5 shrink-0 text-amber-600" />
-              <span>{t('색 띠는 대략 이 기간에 마감한다는 뜻이에요(초·중순·말). 정확한 날짜는 해마다 바뀌니 지원 전에 꼭 학교 공식 페이지에서 확인하세요. 내 원서에 마감일을 적어 두면 그 날짜에 진하게 표시돼요.', 'A colored band means the deadline falls roughly in that window (early, mid or late month). Exact dates change every year, so always confirm on the school’s official page. Enter a deadline in My App and it shows in solid color on that day.')}</span>
-            </p>
+            <OfficialDates schools={officialSchools} />
+            <p className="mt-2 text-xs leading-relaxed text-gray-500">{t('색 띠는 마감이 있는 대략의 기간이에요(초·중순·말).', 'Colored bands show roughly when a deadline falls (early, mid or late month).')}</p>
           </div>
 
           <div className="mt-4 lg:mt-0">
