@@ -15,6 +15,7 @@ import ReadinessCard, { useReadiness } from '../app/ReadinessCard'
 import DashboardStats from '../app/DashboardStats'
 import AiKitNotice from '../guide/AiKitNotice'
 import CaseNotice from '../cases/CaseNotice'
+import CaseListCard from '../cases/CaseListCard'
 import InstallPrompt from '../report/InstallPrompt'
 import MustDoCard from '../report/MustDoCard'
 import OutcomeSurvey from '../report/OutcomeSurvey'
@@ -101,8 +102,10 @@ export default function Dashboard({ userId, profile, onOpenGuide, demo = false }
         <div ref={topRow} data-dash-top style={rowH != null ? ({ '--row-h': `${rowH}px` } as CSSProperties) : undefined} className={`mt-4 grid gap-4 ${demo ? 'lg:grid-cols-2' : COLS} ${rowH != null ? 'lg:items-start lg:[&>*]:min-h-[var(--row-h)]' : ''}`}>
           {!graduated && (readiness ? <ReadinessCard r={readiness} intro={!demo} compact onToggle={onBreakdown} /> : <div className="min-h-48 animate-pulse rounded-2xl bg-gray-100" />)}
           <TargetSchoolRows schools={schools} profile={profile} mySat={mySat} satExact={best?.total != null} rounds={rounds} className={`min-w-0 ${graduated ? 'lg:col-span-2' : ''}`} />
-          {!demo && <div data-dash-app className="hidden lg:grid lg:grid-cols-1"><QuickAppPanel userId={userId} todo={graduated ? null : readiness} className="h-full" compact /></div>}
+          {!demo && <div data-dash-app className="hidden lg:flex lg:flex-col lg:gap-3"><CaseListCard /><QuickAppPanel userId={userId} todo={graduated ? null : readiness} className="flex-1" compact /></div>}
         </div>
+        {/* 폰·태블릿: 내 원서 칸이 없으므로 맨 위 줄 바로 아래에 */}
+        {!demo && <CaseListCard className="mt-4 lg:hidden" />}
 
       {/* 아래쪽: 왼쪽에 본문, 오른쪽에 바로 가기 칸. 본문 첫 칸의 위 여백은 없애서 오른쪽 칸과 윗선을 맞춤 */}
       <div className={`mt-5 lg:grid lg:items-start ${demo ? 'lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-8' : `${COLS} lg:gap-4`}`}>

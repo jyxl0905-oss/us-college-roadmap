@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ExternalLink, LockKeyhole, UserCheck } from 'lucide-react'
+import { ChevronRight, ExternalLink, LockKeyhole, UserCheck } from 'lucide-react'
 import { t } from '../i18n'
 import { goBack, navigate, slugify } from '../lib/router'
 import { majorLabel } from '../data/majors'
@@ -65,6 +65,7 @@ function CaseCard({ c, loggedIn, onLogin }: { c: AdmitCase; loggedIn: boolean; o
   ].filter(Boolean).join(' · ')
   const only = results.length === 1 ? results[0] : null // 학교가 한 곳이면 로고를 크게
   const toSchool = (id: number) => navigate(`/schools/${slugify(idx.get(id)?.name ?? '')}`)
+  const aboutSchool = (id: number) => t(`${schoolName(id)} 학교 정보 보기`, `About ${schoolName(id)}`)
   const hasDetail = !!(d.started || d.gpa || d.tests || d.english || d.courses || d.activities?.length || d.honors?.length || d.essay || d.tip)
   const list = (items: KE[]) => <ul className="flex flex-col gap-1">{items.map((a, i) => <li key={i}>{L(a)}</li>)}</ul>
   return (
@@ -72,10 +73,10 @@ function CaseCard({ c, loggedIn, onLogin }: { c: AdmitCase; loggedIn: boolean; o
       {d.no && <p className="mb-3 border-b border-gray-100 pb-2.5 text-sm font-bold text-blue-700">{t(`${nthLabel(d.no)} 합격 사례자`, `Admitted student ${nthLabel(d.no)}`)}</p>}
       {only ? (
         <div className="flex items-center gap-3.5">
-          <SchoolLogo schoolId={only.school_id} name={schoolName(only.school_id)} size={52} />
+          <button data-case-school onClick={() => toSchool(only.school_id)} aria-label={aboutSchool(only.school_id)} title={aboutSchool(only.school_id)} className="shrink-0 rounded-full hover:opacity-80 active:opacity-70"><SchoolLogo schoolId={only.school_id} name={schoolName(only.school_id)} size={52} /></button>
           <div className="min-w-0 flex-1">
             <div className="flex items-start justify-between gap-2">
-              <button onClick={() => toSchool(only.school_id)} className="min-w-0 text-left text-base font-bold leading-snug text-gray-900">{schoolName(only.school_id)}</button>
+              <button onClick={() => toSchool(only.school_id)} className="min-w-0 text-left text-base font-bold leading-snug text-gray-900">{schoolName(only.school_id)}<ChevronRight size={16} strokeWidth={2.2} className="-mt-0.5 ml-0.5 inline text-gray-400" /></button>
               <span className={`mt-0.5 shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${resultTone[only.result]}`}>{only.round ? `${only.round} ` : ''}{resultLabel(only.result)}</span>
             </div>
             {d.major && <h2 className="mt-0.5 text-sm font-semibold text-gray-700">{majorLabel(d.major)}</h2>}
@@ -88,7 +89,7 @@ function CaseCard({ c, loggedIn, onLogin }: { c: AdmitCase; loggedIn: boolean; o
       <ul className="mt-2.5 flex flex-col gap-1.5">
         {results.map((r) => (
           <li key={`${r.school_id}-${r.round ?? ''}`} className="flex items-center gap-2">
-            <SchoolLogo schoolId={r.school_id} name={schoolName(r.school_id)} size={22} />
+            <button data-case-school onClick={() => toSchool(r.school_id)} aria-label={aboutSchool(r.school_id)} title={aboutSchool(r.school_id)} className="shrink-0 rounded-full hover:opacity-80 active:opacity-70"><SchoolLogo schoolId={r.school_id} name={schoolName(r.school_id)} size={22} /></button>
             <button onClick={() => toSchool(r.school_id)} className={`min-w-0 truncate text-left text-sm ${r.result === 'accepted' ? 'font-semibold text-gray-900' : 'text-gray-600'}`}>{schoolName(r.school_id)}</button>
             {r.enrolled && <span className="shrink-0 text-[11px] font-semibold text-blue-700">{t('진학', 'Enrolled')}</span>}
             <span className="ml-auto shrink-0 text-xs text-gray-500">{r.round}</span>

@@ -38,9 +38,12 @@ export default function AppNav() {
     { to: '/app', label: t('내 원서', 'My App'), icon: FileText, active: (p) => p.startsWith('/app') },
     { to: '/schools', label: t('학교 둘러보기', 'Schools'), icon: Search, active: (p) => p.startsWith('/schools') || p.startsWith('/compare') || p === '/map' },
   ]
+  // 합격 사례 — 컴퓨터 왼쪽 메뉴에서는 '내 원서' 바로 위, 폰은 아래 탭 자리가 다섯 칸뿐이라 '더보기' 안에
+  const casesItem: Item = { to: '/guide/cases', label: t('실제 합격 사례', 'Admitted students'), icon: UserCheck, active: (p) => p === '/guide/cases' }
+  const sideMain = hasCases ? main.flatMap((it) => (it.to === '/app' ? [casesItem, it] : [it])) : main
   // 기능이 많아져서 '더보기'를 성격별로 묶음 (기능은 그대로, 순서·묶음만)
   const allGroups: { title: string | null; items: Item[] }[] = [
-    { title: null, items: [onboarded
+    { title: null, items: [...(hasCases ? [casesItem] : []), onboarded
       ? { to: '/reports', label: t('시즌 리포트', 'Season reports'), icon: BarChart3, active: (p: string) => p.startsWith('/reports') }
       : { to: '/report', label: t('리포트', 'Report'), icon: BarChart3, active: (p: string) => p.startsWith('/report') }] },
     { title: t('학교·일정', 'Schools & dates'), items: [
@@ -58,8 +61,7 @@ export default function AppNav() {
       { to: '/guide/programs', label: t('대회·서머', 'Programs'), icon: Trophy, active: (p) => p === '/guide/programs' },
       { to: '/guide/music', label: t('음악 학교', 'Music schools'), icon: Music, active: (p) => p === '/guide/music' },
     ] },
-    { title: hasCases ? t('합격·에세이·비용', 'Admits, essays & cost') : t('에세이·비용', 'Essays & cost'), items: [
-      ...(hasCases ? [{ to: '/guide/cases', label: t('합격 사례', 'Admitted students'), icon: UserCheck, active: (p: string) => p === '/guide/cases' }] : []),
+    { title: t('에세이·비용', 'Essays & cost'), items: [
       { to: '/guide/essays', label: t('합격 에세이', 'Essays that worked'), icon: PenLine, active: (p) => p === '/guide/essays' },
       { to: '/guide/cost', label: t('비용·재정지원', 'Cost & aid'), icon: Wallet, active: (p) => p === '/guide/cost' },
       { to: '/guide/scholarships', label: t('장학금 찾기', 'Scholarships'), icon: Award, active: (p) => p === '/guide/scholarships' },
@@ -99,11 +101,11 @@ export default function AppNav() {
         </button>
         {/* 창이 낮아도 아래 메뉴까지 닿도록 목록만 스크롤 (로고·하단 버튼은 고정) */}
         <div className="side-scroll -mx-3 min-h-0 flex-1 overflow-y-auto px-3 pb-2">
-          <nav className="flex flex-col gap-0.5">{main.map(sideLink)}</nav>
+          <nav className="flex flex-col gap-0.5">{sideMain.map(sideLink)}</nav>
           {groups.map((g, i) => (
             <nav key={g.title ?? i} className="mt-3 flex flex-col gap-0.5" aria-label={g.title ?? undefined}>
               {g.title && <p className="px-3 pb-1 text-[11px] font-bold uppercase tracking-wide text-gray-400">{g.title}</p>}
-              {g.items.map(sideLink)}
+              {g.items.filter((it) => it !== casesItem).map(sideLink)}
             </nav>
           ))}
         </div>
