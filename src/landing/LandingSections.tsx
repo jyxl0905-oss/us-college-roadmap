@@ -158,7 +158,7 @@ export function PainAndFaq() {
     [t('정말 전부 무료예요?', 'Is it really all free?'), t('네. 모든 기능이 무료이고, 광고도 유료 전환도 없어요.', 'Yes. Every feature is free, with no ads and no paid tier.')],
     [t('합격 가능성도 알려주나요?', 'Does it predict my chances?'), t('아니요. 합격 확률은 계산하지 않아요. 대신 목표 학교 합격자의 중간 50% 범위 안에서 내 점수가 어디쯤인지와, 학교가 공식적으로 중요하게 보는 것을 보여줘요.', 'No. We never calculate admission odds. Instead we show where your scores sit within each school’s admitted middle-50% range and what the school officially says it values.')],
     [t('데이터는 어디서 오나요?', 'Where does the data come from?'), t('Common Data Set, College Board, 미 교육부, 각 대학 입학처·재정지원처의 공식 자료만 써요. 항목마다 출처 링크가 있고, 확인되지 않은 값은 "미공개"로 둬요.', 'Only official sources — Common Data Sets, the College Board, the U.S. Department of Education and each college’s admissions and aid pages. Every figure links to its source; anything unverified is marked “not published”.')],
-    [t('시작하려면 뭘 하면 되나요?', 'How do I start?'), t('Google로 시작한 뒤 학년·전공·목표 학교 같은 질문에 답하면 바로 내 리포트와 이번 시즌 체크리스트가 나와요. 로그인 없이 예시 리포트부터 볼 수도 있어요.', 'Start with Google, answer a few questions about your grade, major and target schools, and you get your report and this season’s checklist right away. You can also browse a sample report without logging in.')],
+    [t('시작하려면 뭘 하면 되나요?', 'How do I start?'), t('Google로 시작한 뒤 학년만 고르면 바로 대시보드가 열려요. 긴 설문은 없고, 성적이나 활동은 생각날 때 조금씩 적으면 돼요. 로그인 없이 예시 화면부터 볼 수도 있어요.', 'Start with Google and pick your grade; your dashboard opens right away. No long survey. Add grades and activities whenever you like, or try the sample first without logging in.')],
   ]
   return (
     <section className="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-14">
