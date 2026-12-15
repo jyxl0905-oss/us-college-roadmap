@@ -24,30 +24,33 @@ export interface CaseData {
   essay?: KE
   tip?: KE // 학생이 말한 도움 된 점
 }
-export interface AdmitCase { id: number; data: CaseData }
+// data = 누구나 보는 기본 정보(학교·전공·신분·시작 시기), detail = 로그인한 사람만 보는 칸(성적·활동 등)
+// detail은 화면에서만 숨기는 게 아니라 DB 권한으로 막혀 있음: 비로그인으로 조회하면 오류가 나므로 로그인했을 때만 요청
+export interface AdmitCase { id: number; data: CaseData; has_detail: boolean; detail?: Partial<CaseData> | null }
 
-let cache: Promise<AdmitCase[]> | null = null
-export function loadCases(): Promise<AdmitCase[]> {
+const cache: Partial<Record<'basic' | 'full', Promise<AdmitCase[]>>> = {}
+export function loadCases(full = false): Promise<AdmitCase[]> {
   // 개발 전용: 주소에 casetest가 있으면 화면 확인용 자리 표시 글로 채움 (프로덕션 빌드에서 제거됨)
-  if (import.meta.env.DEV && window.location.search.includes('casetest')) return import('./devCases').then((m) => m.devCases)
-  if (!cache) cache = (async () => {
+  if (import.meta.env.DEV && window.location.search.includes('casetest')) return import('./devCases').then((m) => m.devCases.map((c) => (full ? c : { ...c, detail: undefined })))
+  const key = full ? 'full' : 'basic'
+  const fetchCases = async (): Promise<AdmitCase[]> => {
     if (!supabase) return []
-    const { data, error } = await supabase.from('admit_cases').select('id, data').order('sort_order').order('id', { ascending: false })
-    if (error) { cache = null; return [] }
-    return (data ?? []) as AdmitCase[]
-  })().catch(() => { cache = null; return [] })
-  return cache
+    const { data, error } = await supabase.from('admit_cases').select(full ? 'id, data, has_detail, detail' : 'id, data, has_detail').order('sort_order').order('id', { ascending: false })
+    if (error) { delete cache[key]; return [] }
+    return (data ?? []) as unknown as AdmitCase[]
+  }
+  return (cache[key] ??= fetchCases().catch(() => { delete cache[key]; return [] }))
 }
 
 // null = 불러오는 중
-export function useCases(enabled = true): AdmitCase[] | null {
+export function useCases(enabled = true, full = false): AdmitCase[] | null {
   const [cases, setCases] = useState<AdmitCase[] | null>(null)
   useEffect(() => {
     if (!enabled) return
     let alive = true
-    loadCases().then((c) => { if (alive) setCases(c) })
+    loadCases(full).then((c) => { if (alive) setCases(c) })
     return () => { alive = false }
-  }, [enabled])
+  }, [enabled, full])
   return cases
 }
 

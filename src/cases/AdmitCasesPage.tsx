@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
-import { UserCheck } from 'lucide-react'
+import { LockKeyhole, UserCheck } from 'lucide-react'
 import { t } from '../i18n'
 import { goBack, navigate, slugify } from '../lib/router'
 import { majorLabel } from '../data/majors'
 import schoolsIndex from '../data/schools.index.json'
 import SchoolLogo from '../browse/SchoolLogo'
+import EmailStep from '../auth/EmailStep'
 import { PageSkeleton } from '../ui/Skeleton'
 import { nthLabel } from './nth'
 import { acceptedAt, useCases, type AdmitCase, type CaseResult, type KE } from './admitCases'
@@ -25,8 +26,8 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   )
 }
 
-function CaseCard({ c }: { c: AdmitCase }) {
-  const d = c.data
+function CaseCard({ c, loggedIn, onLogin }: { c: AdmitCase; loggedIn: boolean; onLogin: () => void }) {
+  const d = { ...c.data, ...(loggedIn ? c.detail : null) }
   const results = [...d.results].sort((a, b) => ORDER.indexOf(a.result) - ORDER.indexOf(b.result))
   const about = [
     t(`${d.entry_year}년 입학`, `Entering ${d.entry_year}`),
@@ -78,13 +79,25 @@ function CaseCard({ c }: { c: AdmitCase }) {
         {d.essay && <Row label={t('에세이', 'Essay')}>{L(d.essay)}</Row>}
         {d.tip && <Row label={t('학생의 말', 'In their words')}>{L(d.tip)}</Row>}
       </dl>}
+      {!loggedIn ? (
+        <div className="mt-3 border-t border-gray-100 pt-3">
+          <p className="flex items-start gap-1.5 text-xs leading-relaxed text-gray-500">
+            <LockKeyhole size={13} strokeWidth={2} className="mt-0.5 shrink-0" />
+            {c.has_detail ? t('성적·활동 같은 더 자세한 정보는 로그인하면 볼 수 있어요.', 'Log in to see more, such as scores and activities.') : t('성적·활동 같은 더 자세한 정보는 추가되는 대로 로그인한 분께 보여 드려요.', 'Details such as scores and activities will show to logged-in users once added.')}
+          </p>
+          <button data-case-login onClick={onLogin} className="mt-2.5 w-full rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white active:bg-blue-700">{t('로그인하고 더 보기', 'Log in to see more')}</button>
+        </div>
+      ) : !c.has_detail && (
+        <p className="mt-3 border-t border-gray-100 pt-3 text-xs leading-relaxed text-gray-500">{t('성적·활동 같은 더 자세한 정보는 아직 없어요. 학생이 알려 주는 대로 추가할게요.', 'No further details yet. We’ll add them as the student shares them.')}</p>
+      )}
     </article>
   )
 }
 
 // /guide/cases — 합격 사례. 공식 자료가 아니라 학생이 직접 알려 준 내용이라는 점을 항상 밝힘
-export default function AdmitCasesPage() {
-  const cases = useCases()
+export default function AdmitCasesPage({ loggedIn }: { loggedIn: boolean }) {
+  const cases = useCases(true, loggedIn)
+  const [login, setLogin] = useState(false) // '로그인하고 더 보기'를 누른 상태
   const [school, setSchool] = useState(() => Number(new URLSearchParams(window.location.search).get('school')) || 0)
   const [major, setMajor] = useState('')
 
@@ -93,6 +106,15 @@ export default function AdmitCasesPage() {
     return () => { document.title = t('미국 대입 로드맵 — 미국 대학 입시 무료 관리 툴', 'US College Roadmap — free US college admissions planner') }
   }, [])
 
+  if (login && !loggedIn)
+    return (
+      <div className="min-h-dvh bg-gray-50">
+        <div className="mx-auto max-w-md px-5 py-6 pb-16">
+          <button onClick={() => setLogin(false)} aria-label={t('뒤로', 'Back')} className="mb-2 rounded-lg p-2 text-gray-500 active:bg-gray-100">←</button>
+          <EmailStep redirectPath="/guide/cases" title={t('로그인하고 합격 사례를 더 보세요', 'Log in to see more of this profile')} />
+        </div>
+      </div>
+    )
   if (cases === null) return <PageSkeleton />
 
   const schoolIds = [...new Set(cases.flatMap((c) => c.data.results.filter((r) => r.result === 'accepted').map((r) => r.school_id)))].sort((a, b) => schoolName(a).localeCompare(schoolName(b)))
@@ -134,7 +156,7 @@ export default function AdmitCasesPage() {
               </div>
             )}
             <div className="mt-4 grid gap-3 lg:grid-cols-2 lg:items-start">
-              {list.map((c) => <CaseCard key={c.id} c={c} />)}
+              {list.map((c) => <CaseCard key={c.id} c={c} loggedIn={loggedIn} onLogin={() => { setLogin(true); window.scrollTo(0, 0) }} />)}
             </div>
             {list.length === 0 && <p className="py-8 text-center text-sm text-gray-400">{t('조건에 맞는 사례가 없어요.', 'No cases match.')}</p>}
           </>

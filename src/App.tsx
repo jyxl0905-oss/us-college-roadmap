@@ -69,6 +69,7 @@ const AdminDemo = import.meta.env.DEV
     })
   : () => null
 import LandingPage from './landing/LandingPage'
+import CaseNotice from './cases/CaseNotice'
 import MainHome from './home/MainHome'
 import ReportGate from './report/ReportGate'
 import { readPrefillSchoolIds, clearPrefill } from './browse/prefill'
@@ -678,7 +679,8 @@ function AppRoutes() {
     return <EssaysThatWorkedPage />
   }
   if (path === '/guide/cases' || path === '/guide/cases/') {
-    return <AdmitCasesPage />
+    // 개발 전용: ?casetest=in 으로 로그인한 모습 확인
+    return <AdmitCasesPage loggedIn={!!session || (import.meta.env.DEV && window.location.search.includes('casetest=in'))} />
   }
   if (path === '/guide/scholarships' || path === '/guide/scholarships/') {
     return <ScholarshipsPage profile={profile} />
@@ -939,6 +941,7 @@ function AppRoutes() {
           </p>
         )}
         <EmailStep />
+        <CaseNotice className="mt-6" />
       </Screen>
     )
   }

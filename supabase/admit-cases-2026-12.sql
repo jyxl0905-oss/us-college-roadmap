@@ -12,3 +12,9 @@ alter table public.admit_cases enable row level security;
 revoke all on public.admit_cases from anon, authenticated;
 grant select on public.admit_cases to anon, authenticated;
 create policy "published admit cases are readable by everyone" on public.admit_cases for select using (published);
+
+-- 자세한 칸(성적·활동 등)은 로그인한 사람만: 비로그인(anon)은 detail 열을 아예 조회할 수 없음
+alter table public.admit_cases add column if not exists detail jsonb;
+alter table public.admit_cases add column if not exists has_detail boolean generated always as (detail is not null) stored;
+revoke all on public.admit_cases from anon;
+grant select (id, published, sort_order, data, has_detail) on public.admit_cases to anon;
