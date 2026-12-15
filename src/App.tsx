@@ -781,6 +781,8 @@ function AppRoutes() {
   if (import.meta.env.DEV && window.location.search.includes('dashtest')) return <WideScreen><Dashboard userId={DEMO_USER_ID} profile={demoProfile()} onOpenGuide={() => {}} /></WideScreen>
   // 개발 전용: ?rectest 로 추천서 탭 화면 확인 (로그인 없이 — 저장은 실패함, 프로덕션 빌드에서 제거됨)
   if (import.meta.env.DEV && window.location.search.includes('rectest')) return <DevRecTest />
+  // 개발 전용: /?deadlinetest 로 로그인 없이 마감 달력 확인 (=12 를 붙이면 12학년·Top 20 기준, 프로덕션 빌드에서 제거됨)
+  if (import.meta.env.DEV && window.location.search.includes('deadlinetest')) return <DeadlinesPage userId={DEMO_USER_ID} profile={window.location.search.includes('=12') ? { ...demoProfile(), grad_year: demoProfile().grad_year! - 1, target_mode: 'tier', target_tier: 1 } : demoProfile()} />
   if (import.meta.env.DEV && window.location.search.includes('interesttest')) return <DevInterestTest />
   if (import.meta.env.DEV && window.location.search.includes('planstest')) return <DevPlansTest />
   if (import.meta.env.DEV && window.location.search.includes('guidetest')) return <DevGuideTest />

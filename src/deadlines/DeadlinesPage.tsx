@@ -8,7 +8,10 @@ import { navigate, goBack } from '../lib/router'
 import type { ProfileRow } from '../lib/profile'
 import SchoolLogo from '../browse/SchoolLogo'
 import { t, localizeRows, getLang } from '../i18n'
-import { CalendarDays, AlertTriangle } from 'lucide-react'
+import { CalendarDays, AlertTriangle, ChevronDown } from 'lucide-react'
+import { demoStore, isDemoUser } from '../demo/demoData'
+import MonthCalendar from './MonthCalendar'
+import { bandsOf, cycleEndYear, timingRange, todayIso, type CalItem, type PlanType } from './deadlineItems'
 
 // 시기 라벨("11월 초") → 정렬 키. 입시 사이클 기준 8월이 가장 이름
 export function timingSortKey(label: string | null): number {
@@ -20,9 +23,6 @@ export function timingSortKey(label: string | null): number {
   const part = m[2] === '초' ? 0 : m[2] === '중순' ? 1 : m[2] === '말' ? 2 : 1
   return cycleMonth * 10 + part
 }
-
-// 시기 라벨 현지화 — DB 원문은 "11월 초" 형식(한국어). 영어 모드에서는 "early Nov"로 변환, 형식이 다르면 원문 유지
-type PlanType = 'ED' | 'EA' | 'REA' | 'ED II' | 'RD'
 
 export interface DeadlineEntry {
   school: School
@@ -69,12 +69,17 @@ interface DeadlinesPageProps {
 
 // F4 연동: 보드에서 배정한 라운드 → 캘린더에 그 라운드 마감만 표시
 const roundToPlan: Record<string, PlanType> = { ed: 'ED', ed2: 'ED II', ea: 'EA', rea: 'REA', rd: 'RD' }
+interface AppRow { school_id: number; round: string | null; student_deadline?: string | null }
 
-// F3: 마감 캘린더 — 내 목표 학교의 지원 마감을 시간순 타임라인으로 (로그인 전용)
+// F3: 마감 캘린더 — 내 목표 학교의 지원 마감을 한 달 달력 위에 표시 (로그인 전용)
 export default function DeadlinesPage({ userId, profile }: DeadlinesPageProps) {
   const [schools, setSchools] = useState<School[] | null>(null)
   const [glossary, setGlossary] = useState<{ term: string; definition_ko: string }[]>([])
-  const [rounds, setRounds] = useState<{ school_id: number; round: string | null }[]>([])
+  const [rounds, setRounds] = useState<AppRow[]>([])
+  const [view, setView] = useState<{ y: number; m: number } | null>(null) // 보고 있는 달 (null = 다음 마감이 있는 달)
+  const [band, setBand] = useState<string | null>(null) // 달력에서 누른 띠
+  const [openRow, setOpenRow] = useState<string | null>(null) // 자세히 펼친 줄
+  const [showAll, setShowAll] = useState(false) // 이 달 목록을 끝까지 펼침
 
   const hasTarget =
     (profile.target_mode === 'schools' && profile.target_school_ids.length > 0) ||
@@ -92,11 +97,11 @@ export default function DeadlinesPage({ userId, profile }: DeadlinesPageProps) {
     Promise.all([
       query,
       supabase.from('glossary').select('term, definition_ko, term_en, definition_en'),
-      supabase.from('applications').select('school_id, round').eq('user_id', userId),
+      isDemoUser(userId) ? Promise.resolve({ data: demoStore().applications as AppRow[] }) : supabase.from('applications').select('school_id, round, student_deadline').eq('user_id', userId),
     ]).then(([sc, gl, ap]) => {
       setSchools(localizeRows((sc.data ?? []) as School[]))
       setGlossary(localizeRows(gl.data ?? []))
-      setRounds(ap.data ?? [])
+      setRounds((ap.data ?? []) as AppRow[])
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId, profile.target_mode, profile.target_tier, profile.target_school_ids.join(',')])
@@ -126,103 +131,83 @@ export default function DeadlinesPage({ userId, profile }: DeadlinesPageProps) {
 
   if (schools === null) return <PageSkeleton />
 
-  // 보드에서 라운드를 배정한 학교는 그 라운드 마감만
-  const byAssignedRound = (e: DeadlineEntry) => {
-    const app = rounds.find((r) => r.school_id === e.school.id)
-    if (!app?.round) return true
-    return e.plan === roundToPlan[app.round]
+  // 달력 항목: 직접 적은 마감일이 있으면 그 날짜로, 없으면 공식 시기(초·중순·말) 기간으로
+  const endYear = cycleEndYear(profile.grad_year)
+  const items: CalItem[] = []
+  const undated: DeadlineEntry[] = [] // 롤링·시기 미공개 — 달력에 그릴 날짜가 없음
+  const noData: School[] = []
+  for (const s of schools) {
+    const app = rounds.find((r) => r.school_id === s.id)
+    const assigned = app?.round ? roundToPlan[app.round] ?? null : null
+    const entries = entriesForSchool(s)
+    if (app?.student_deadline) {
+      const day = app.student_deadline.slice(0, 10)
+      const timing = entries.find((e) => e.plan === assigned)?.timing ?? null
+      items.push({ id: `${s.id}-mine`, school: s, plan: assigned, timing, start: day, end: day, exact: true, priority: false })
+      if (assigned) continue
+    }
+    if (entries.length === 0) { if (!app?.student_deadline) noData.push(s); continue }
+    for (const e of entries) {
+      if (assigned && e.plan !== assigned) continue // 라운드를 정한 학교는 그 라운드 마감만
+      const range = e.timing ? timingRange(e.timing, e.plan, endYear) : null
+      if (range) items.push({ id: `${s.id}-${e.plan}`, school: s, plan: e.plan, timing: e.timing, ...range, exact: false, priority: e.timing!.startsWith('롤링') })
+      else undated.push(e)
+    }
   }
-  const all = schools.flatMap(entriesForSchool).filter(byAssignedRound)
-  // 월별 그룹 — 입시 사이클 순서(8월→7월). 시기 미공개 항목은 맨 뒤 그룹으로
-  const sorted = sortEntries(all.filter((e) => e.timing))
-  const monthOf = (timing: string) => timing.match(/(\d+)월/)?.[1] ?? null
-  const monthGroups: { month: string; list: DeadlineEntry[] }[] = []
-  for (const e of sorted) {
-    const m = monthOf(e.timing!) ?? '?'
-    const last = monthGroups[monthGroups.length - 1]
-    if (last && last.month === m) last.list.push(e)
-    else monthGroups.push({ month: m, list: [e] })
-  }
-  const noTiming = all.filter((e) => !e.timing)
-  const monthNamesEn: Record<string, string> = { '1': 'January', '2': 'February', '3': 'March', '4': 'April', '5': 'May', '6': 'June', '7': 'July', '8': 'August', '9': 'September', '10': 'October', '11': 'November', '12': 'December' }
-  // 마감 정보가 아직 없는 목표 학교 (미조사 or 미공개)
-  const noData = schools.filter((s) => entriesForSchool(s).length === 0)
+  items.sort((a, b) => a.start.localeCompare(b.start) || Number(b.exact) - Number(a.exact) || a.school.name.localeCompare(b.school.name))
 
-  const renderGroup = (title: string, subtitle: string, entries: DeadlineEntry[]) =>
-    entries.length > 0 && (
-      <div className="mt-6">
-        <h2 className="font-semibold text-gray-900">{title}</h2>
-        <p className="text-xs text-gray-400">{subtitle}</p>
-        <div className="mt-3 flex flex-col gap-2 lg:grid lg:grid-cols-2 lg:gap-3">
-          {entries.map((e, i) => {
-            const def = definitionFor(e.plan)
-            return (
-              <div key={`${e.school.id}-${e.plan}-${i}`} className="rounded-xl border-2 border-gray-200 bg-white px-4 py-3">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    <SchoolLogo schoolId={e.school.id} name={e.school.name} size={30} />
-                    <div className="min-w-0">
-                      <p className="truncate font-semibold text-gray-900">{e.school.name}</p>
-                      {getLang() === 'ko' && <p className="truncate text-xs text-gray-500">{e.school.name_ko}</p>}
-                    </div>
-                  </div>
-                  <div className="shrink-0 text-right">
-                    <span className={`rounded-full px-2 py-1 text-xs font-medium ${planBadge[e.plan]}`}>
-                      {e.plan}
-                    </span>
-                    <p className="mt-1 text-sm font-semibold text-gray-900">{timingLabel(e.timing) ?? t('미공개', 'Not disclosed')}</p>
-                  </div>
-                </div>
-                {(e.school.overall_accept_rate != null || e.school.intl_accept_rate !== null) && (
-                  <div className="mt-2 flex flex-wrap items-center gap-1 text-[11px]">
-                    {e.school.overall_accept_rate != null && (
-                      <span className="rounded-full bg-gray-100 px-2 py-0.5 text-gray-600">
-                        {t(`합격률 ${e.school.overall_accept_rate}%`, `Accept ${e.school.overall_accept_rate}%`)}
-                      </span>
-                    )}
-                    {e.school.intl_accept_rate !== null && (
-                      <span className="rounded-full bg-gray-100 px-2 py-0.5 text-gray-600">
-                        {t(`국제 ${e.school.intl_accept_rate}%`, `Intl. ${e.school.intl_accept_rate}%`)}
-                      </span>
-                    )}
-                    {(e.plan === 'ED' || e.plan === 'ED II') && e.school.ed_applied != null && e.school.ed_admitted != null && e.school.ed_applied > 0 ? (
-                      <span className="rounded-full bg-red-50 px-2 py-0.5 text-red-700">
-                        {t(`ED 합격률 ${Math.round((e.school.ed_admitted / e.school.ed_applied) * 1000) / 10}% (CDS ${e.school.ed_cds_year ?? ''})`,
-                           `ED accept ${Math.round((e.school.ed_admitted / e.school.ed_applied) * 1000) / 10}% (CDS ${e.school.ed_cds_year ?? ''})`)}
-                      </span>
-                    ) : (e.plan === 'ED' || e.plan === 'ED II' || e.plan === 'EA' || e.plan === 'REA') ? (
-                      <span className="text-gray-400">
-                        {t('· 전체 지원자 기준 — 이 라운드별 합격률은 미공개예요', '· all applicants — this round’s rate isn’t published')}
-                      </span>
-                    ) : null}
-                  </div>
-                )}
-                <div className="mt-2 flex items-center justify-between gap-3">
-                  {def ? (
-                    <details className="min-w-0 text-xs text-gray-400">
-                      <summary className="cursor-pointer select-none">{t(`ⓘ ${e.plan}란?`, `ⓘ What is ${e.plan}?`)}</summary>
-                      <p className="mt-1 leading-relaxed text-gray-500">{def}</p>
-                    </details>
-                  ) : (
-                    <span />
-                  )}
-                  {e.school.deadlines_source_url && (
-                    <a
-                      href={e.school.deadlines_source_url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="shrink-0 text-xs text-blue-600 underline"
-                    >
-                      {t('공식 페이지 확인 ↗', 'Check official page ↗')}
-                    </a>
-                  )}
-                </div>
-              </div>
-            )
-          })}
-        </div>
+  // 달 이동 범위: 내가 지원하는 입시(8월~다음 해 8월)와 오늘, 적어 둔 날짜를 모두 포함
+  const idx = (d: string) => Number(d.slice(0, 4)) * 12 + Number(d.slice(5, 7)) - 1
+  const today = todayIso()
+  const next = items.find((i) => i.end >= today) ?? items[items.length - 1]
+  const all = [idx(today), (endYear - 1) * 12 + 7, endYear * 12 + 7, ...items.map((i) => idx(i.start))]
+  const min = Math.min(...all), max = Math.max(...all)
+  const cur = view ? view.y * 12 + view.m - 1 : idx(next ? next.start : today)
+  const go = (n: number) => { setView({ y: Math.floor(n / 12), m: (n % 12) + 1 }); setBand(null); setOpenRow(null); setShowAll(false) }
+  const year = Math.floor(cur / 12), month = (cur % 12) + 1
+  const monthName = (n: number, long = false) => { const m = (n % 12) + 1; return t(`${m}월`, new Date(2000, m - 1, 1).toLocaleDateString('en-US', { month: long ? 'long' : 'short' })) }
+  const months = [...new Set(items.map((i) => idx(i.start)))].sort((a, b) => a - b)
+  const inMonth = items.filter((i) => idx(i.start) === cur)
+  const picked = band ? bandsOf(inMonth).find((b) => b.key === band) : undefined
+  const list = picked ? picked.items : inMonth
+  const short = !picked && !showAll && list.length > 5 ? list.slice(0, 4) : list // 스크롤을 줄이려고 4줄만 먼저
+  const when = (i: CalItem) => (i.exact ? t(`${Number(i.start.slice(5, 7))}월 ${Number(i.start.slice(8))}일`, new Date(`${i.start}T00:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })) : i.priority ? t(i.timing!.match(/\d{1,2}월\s*(초|중순|말)?/)![0], timingLabel(i.timing!.match(/\d{1,2}월\s*(초|중순|말)?/)![0]) ?? '') : timingLabel(i.timing))
+
+  const row = (i: CalItem) => {
+    const s = i.school
+    const isOpen = openRow === i.id
+    const def = i.plan ? definitionFor(i.plan) : null
+    const early = i.plan === 'ED' || i.plan === 'ED II' || i.plan === 'EA' || i.plan === 'REA'
+    const edRate = (i.plan === 'ED' || i.plan === 'ED II') && s.ed_applied != null && s.ed_admitted != null && s.ed_applied > 0 ? Math.round((s.ed_admitted / s.ed_applied) * 1000) / 10 : null
+    return (
+      <div key={i.id} data-deadline-row={i.id}>
+        <button onClick={() => setOpenRow(isOpen ? null : i.id)} aria-expanded={isOpen} className="flex w-full items-center gap-2.5 px-3 py-2.5 text-left active:bg-gray-50">
+          <SchoolLogo schoolId={s.id} name={s.name} size={26} />
+          <span className="min-w-0 flex-1 truncate text-sm font-semibold text-gray-900">{getLang() === 'ko' && s.name_ko ? s.name_ko : s.name}</span>
+          {i.plan && <span className={`shrink-0 rounded-full px-1.5 py-0.5 text-[11px] font-semibold ${planBadge[i.plan]}`}>{i.plan}</span>}
+          <span className={`shrink-0 text-xs font-semibold tabular-nums ${i.end < today ? 'text-gray-400' : 'text-gray-900'}`}>{when(i)}</span>
+          <ChevronDown size={15} strokeWidth={2} className={`shrink-0 text-gray-300 ${isOpen ? 'rotate-180' : ''}`} />
+        </button>
+        {isOpen && (
+          <div className="px-3 pb-3 text-xs leading-relaxed text-gray-600">
+            {i.exact && <p>{t('내가 적어 둔 마감일이에요.', 'The deadline you entered.')}{i.timing ? t(` 학교 공식 시기: ${timingLabel(i.timing)}`, ` School’s published window: ${timingLabel(i.timing)}`) : ''}</p>}
+            {i.priority && <p>{timingLabel(i.timing)}</p>}
+            <div className="mt-1 flex flex-wrap items-center gap-1 text-[11px]">
+              {s.overall_accept_rate != null && <span className="rounded-full bg-gray-100 px-2 py-0.5">{t(`합격률 ${s.overall_accept_rate}%`, `Accept ${s.overall_accept_rate}%`)}</span>}
+              {s.intl_accept_rate !== null && <span className="rounded-full bg-gray-100 px-2 py-0.5">{t(`국제 ${s.intl_accept_rate}%`, `Intl. ${s.intl_accept_rate}%`)}</span>}
+              {edRate !== null ? <span className="rounded-full bg-red-50 px-2 py-0.5 text-red-700">{t(`ED 합격률 ${edRate}% (CDS ${s.ed_cds_year ?? ''})`, `ED accept ${edRate}% (CDS ${s.ed_cds_year ?? ''})`)}</span>
+                : early && (s.overall_accept_rate != null || s.intl_accept_rate !== null) ? <span className="text-gray-400">{t('전체 지원자 기준이에요. 이 방식만의 합격률은 공개되지 않았어요.', 'All applicants; this round’s rate isn’t published.')}</span> : null}
+            </div>
+            {def && <p className="mt-1.5"><strong className="text-gray-700">{i.plan}</strong> · {def}</p>}
+            <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1">
+              {s.deadlines_source_url && <a href={s.deadlines_source_url} target="_blank" rel="noreferrer" className="text-blue-600 underline">{t('공식 페이지 확인 ↗', 'Check official page ↗')}</a>}
+              <button onClick={() => navigate('/app/colleges')} className="text-blue-600 underline">{i.exact ? t('날짜 고치기', 'Edit date') : t('정확한 날짜 적어 두기', 'Enter the exact date')}</button>
+            </div>
+          </div>
+        )}
       </div>
     )
+  }
 
   return (
     <div className="min-h-dvh bg-gray-50">
@@ -234,50 +219,74 @@ export default function DeadlinesPage({ userId, profile }: DeadlinesPageProps) {
           <h1 className="text-xl font-bold text-gray-900">{t('마감 캘린더', 'Deadline Calendar')}</h1>
         </div>
 
-        {/* 고정 고지 */}
-        <p className="mt-4 rounded-xl border-2 border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          <AlertTriangle size={16} strokeWidth={2} className="mr-1.5 inline -mt-0.5" />
-          {t(
-            '마감일은 매년 변동될 수 있어요 — 지원 전 반드시 각 학교 공식 페이지에서 최종 확인하세요.',
-            'Deadlines can change every year — always confirm on each school\'s official page before applying.',
-          )}
-        </p>
-        <button onClick={() => navigate('/guide/apply')} className="mt-2 text-[13px] font-semibold text-blue-600 underline">
-          {t('ED·EA·REA가 뭐가 다른지 헷갈린다면 → 지원 방식 가이드', 'Not sure how ED, EA and REA differ? → Application plans guide')}
-        </button>
-
-        {all.length === 0 && (
-          <p className="mt-10 text-center text-sm text-gray-400">
-            {t(
-              '목표 학교의 마감 정보가 아직 준비되지 않았어요. 학교 공식 페이지를 직접 확인해 주세요.',
-              'Deadline info for your target schools is not ready yet. Please check each school\'s official page.',
-            )}
-          </p>
-        )}
-
-        {monthGroups.map((g) => {
-          const plans = [...new Set(g.list.map((e) => e.plan))].join(' · ')
-          return (
-            <div key={g.month}>
-              {renderGroup(
-                g.month === '?' ? t('기타', 'Other') : t(`${g.month}월`, monthNamesEn[g.month] ?? `Month ${g.month}`),
-                t(`${g.list.length}건 · ${plans}`, `${g.list.length} deadline${g.list.length === 1 ? '' : 's'} · ${plans}`),
-                g.list,
-              )}
-            </div>
-          )
-        })}
-        {noTiming.length > 0 &&
-          renderGroup(t('시기 미공개', 'Timing not disclosed'), t('학교가 마감 시기를 공표하지 않았어요 — 공식 페이지 확인', 'The school has not published a timing — check its official page'), noTiming)}
-
-        {noData.length > 0 && all.length > 0 && (
-          <div className="mt-6">
-            <h2 className="text-sm font-medium text-gray-500">{t('마감 정보 미확인 학교', 'Schools without deadline info')}</h2>
-            <p className="mt-1 text-xs text-gray-400">
-              {noData.map((s) => s.name).join(', ')}{t(' — 공식 페이지에서 직접 확인해 주세요.', ' — please check their official pages.')}
-            </p>
+        {/* 마감이 있는 달로 바로 가기 */}
+        {months.length > 0 && (
+          <div data-month-chips className="mt-3 flex flex-wrap gap-1.5">
+            {months.map((n) => (
+              <button key={n} onClick={() => go(n)} aria-pressed={n === cur} className={`rounded-full px-3 py-1.5 text-[13px] font-semibold ${n === cur ? 'bg-blue-600 text-white' : 'border border-gray-200 bg-white text-gray-700'}`}>
+                {monthName(n)} <span className="font-medium opacity-70">{items.filter((i) => idx(i.start) === n).length}</span>
+              </button>
+            ))}
           </div>
         )}
+
+        <div className="mt-3 lg:grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-start lg:gap-4">
+          <div>
+            <MonthCalendar
+              year={year} month={month} items={inMonth} selected={picked ? band : null} onSelect={(k) => { setBand(k); setOpenRow(null) }}
+              onMove={(d) => go(cur + d)} canPrev={cur > min} canNext={cur < max}
+              title={t(`${year}년 ${month}월`, `${monthName(cur, true)} ${year}`)}
+            />
+            <p className="mt-2 flex items-start gap-1.5 text-[11px] leading-relaxed text-gray-500">
+              <AlertTriangle size={13} strokeWidth={2} className="mt-0.5 shrink-0 text-amber-600" />
+              <span>{t('색 띠는 대략 이 기간에 마감한다는 뜻이에요(초·중순·말). 정확한 날짜는 해마다 바뀌니 지원 전에 꼭 학교 공식 페이지에서 확인하세요. 내 원서에 마감일을 적어 두면 그 날짜에 진하게 표시돼요.', 'A colored band means the deadline falls roughly in that window (early, mid or late month). Exact dates change every year, so always confirm on the school’s official page. Enter a deadline in My App and it shows in solid color on that day.')}</span>
+            </p>
+          </div>
+
+          <div className="mt-4 lg:mt-0">
+            <div className="flex items-baseline justify-between gap-2">
+              <h2 className="text-sm font-semibold text-gray-900">
+                {picked ? `${when(picked.items[0])} · ${picked.priority ? t('우선 마감', 'Priority') : picked.plan ?? t('내 마감일', 'My deadline')}` : t(`${month}월 마감`, `${monthName(cur, true)} deadlines`)}
+                <span className="ml-1.5 text-xs font-normal text-gray-400">{t(`${list.length}건`, `${list.length}`)}</span>
+              </h2>
+              {picked && <button onClick={() => setBand(null)} className="text-xs font-medium text-blue-600 underline">{t('이 달 전체 보기', 'Show whole month')}</button>}
+            </div>
+            {list.length > 0 ? (
+              <div className="mt-2 divide-y divide-gray-100 overflow-hidden rounded-2xl border-2 border-gray-200 bg-white">
+                {short.map(row)}
+                {short.length < list.length && <button data-show-all onClick={() => setShowAll(true)} className="w-full px-3 py-2.5 text-center text-[13px] font-semibold text-blue-600 active:bg-gray-50">{t(`나머지 ${list.length - short.length}건 보기`, `Show ${list.length - short.length} more`)}</button>}
+              </div>
+            ) : (
+              <p className="mt-2 rounded-2xl border-2 border-dashed border-gray-200 px-4 py-5 text-center text-xs text-gray-400">
+                {items.length === 0 ? t('목표 학교의 마감 시기가 아직 없어요. 학교 공식 페이지를 확인해 주세요.', 'No deadline windows for your target schools yet. Please check each school’s official page.') : t('이 달에는 마감이 없어요.', 'No deadlines this month.')}
+              </p>
+            )}
+
+            {undated.length > 0 && (
+              <details data-undated className="mt-3 rounded-2xl border-2 border-gray-200 bg-white px-3 py-2.5">
+                <summary className="cursor-pointer text-xs font-semibold text-gray-700">{t(`달력에 없는 마감 ${undated.length}건 (마감일 없음·시기 미공개)`, `${undated.length} not on the calendar (rolling or not published)`)}</summary>
+                <div className="mt-2 flex flex-col gap-1.5">
+                  {undated.map((e) => (
+                    <p key={`${e.school.id}-${e.plan}`} className="flex items-center gap-2 text-xs text-gray-600">
+                      <SchoolLogo schoolId={e.school.id} name={e.school.name} size={20} />
+                      <span className="min-w-0 flex-1 truncate">{getLang() === 'ko' && e.school.name_ko ? e.school.name_ko : e.school.name} · {e.plan}</span>
+                      <span className="shrink-0">{timingLabel(e.timing) ?? t('시기 미공개', 'Not published')}</span>
+                      {e.school.deadlines_source_url && <a href={e.school.deadlines_source_url} target="_blank" rel="noreferrer" className="shrink-0 text-blue-600 underline">{t('공식 ↗', 'Official ↗')}</a>}
+                    </p>
+                  ))}
+                </div>
+              </details>
+            )}
+            {noData.length > 0 && (
+              <p className="mt-3 text-xs leading-relaxed text-gray-400">
+                {t('마감 정보를 확인하지 못한 학교: ', 'No deadline info: ')}{noData.map((s) => (getLang() === 'ko' && s.name_ko ? s.name_ko : s.name)).join(', ')}
+              </p>
+            )}
+            <button onClick={() => navigate('/guide/apply')} className="mt-3 text-left text-[13px] font-semibold text-blue-600 underline">
+              {t('ED·EA·REA 차이 보기 →', 'How ED, EA and REA differ →')}
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   )
