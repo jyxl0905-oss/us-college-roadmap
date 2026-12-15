@@ -32,7 +32,7 @@ export default function GradYearStep({ selected, onSelect, onNext }: GradYearSte
           >
             {(() => {
               const g = gradeFromGradYear(year)
-              const gradeText = g >= 9 && g <= 12 ? t(`${g}학년`, `Grade ${g}`) : g < 9 ? t('예비 9학년 (중3)', 'Rising 9th (8th grade)') : t('졸업', 'Graduated')
+              const gradeText = g >= 9 && g <= 12 ? t(`${g}학년`, `Grade ${g}`) : g < 9 ? t('아직 9학년 전 (8학년 이하)', 'Before 9th grade (8th or below)') : t('졸업', 'Graduated')
               return (
                 <span className="flex items-baseline justify-between gap-3">
                   <span className="text-gray-900">{gradeText}</span>

@@ -17,6 +17,7 @@ import TargetReqsCheck from './TargetReqsCheck'
 import { isDemoUser } from '../demo/demoData'
 import { ladders, ibMathLadder, subjectLabel, gradeGuide } from '../data/courseGuide'
 import { navigate } from '../lib/router'
+import GradeCard from '../account/GradeCard'
 
 interface EducationTabProps {
   userId: string
@@ -112,6 +113,13 @@ export default function EducationTab({ userId, profile, onProfileChange }: Educa
   return (
     <AppShell tab="education" title={t('학업', 'Education')} wide>
       <p className="mt-3 text-sm text-gray-500">{t('리포트의 교과 난이도(rigor) 축은 아래 과목·성적 기록으로 계산돼요 — 과목과 성적을 채울수록 정확해져요.', 'The rigor axis in your report is calculated from the courses and grades below — the more you fill in, the more accurate it gets.')}</p>
+
+      {/* 지금 학년 — 설문에서 잘못 골랐거나 학년이 바뀌었으면 여기서 바로 고침 */}
+      <GradeCard
+        userId={userId} profile={profile} onProfileChange={onProfileChange} className="mt-3"
+        why={t('고르면 이번 학년 과목과 다음 학년 추천이 맞춰져요.', 'Sets which courses count as this year and what we suggest next.')}
+        onSaved={(g) => { const n = Math.max(9, g); setNewCourse((c) => ({ ...c, grade: n })); setOpenGrades((prev) => new Set(prev).add(n)) }}
+      />
 
       <div className="lg:grid lg:grid-cols-5 lg:items-start lg:gap-6">
       <div className="lg:col-span-2 lg:sticky lg:top-16">

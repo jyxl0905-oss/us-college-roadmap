@@ -10,6 +10,7 @@ import {
   insertRow, updateRow, deleteRow, loadAppRecords, bestSat, satBandFromScore,
   type TestScore, type TestKind, type Course,
 } from './appData'
+import GradeCard from '../account/GradeCard'
 import { currentGrade, hasApCourse, pendingApCourses, plannedApCourses } from './apPending'
 
 interface TestingTabProps {
@@ -260,7 +261,7 @@ export default function TestingTab({ userId, profile, onProfileChange }: Testing
                     })}
                   </div>
                 )}
-                {profile.grad_year == null && <p className="mt-2 text-[11px] text-gray-400">{t('졸업 연도를 알려 주면(맞춤 설문) 들을 예정인 AP 과목도 여기에 따로 적을 수 있어요.', 'Tell us your graduation year (in the survey) to list AP courses you plan to take here, too.')}</p>}
+                {profile.grad_year == null && <GradeCard userId={userId} profile={profile} onProfileChange={onProfileChange} className="mt-2" why={t('고르면 앞으로 들을 AP 과목도 여기에 적을 수 있어요.', 'Pick one to list APs you plan to take later, too.')} />}
                 {futureGrades.length > 0 && (nextAp === null ? (
                   <button data-next-add onClick={() => setNextAp({ name: '', grade: futureGrades[0] })} className="mt-2 w-full rounded-lg border border-dashed border-blue-300 bg-white px-3 py-2 text-xs font-semibold text-blue-700 active:bg-blue-50">{t('＋ 들을 예정인 AP 과목 추가', '＋ Add an AP course you plan to take')}</button>
                 ) : (

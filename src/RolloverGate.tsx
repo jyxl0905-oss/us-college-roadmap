@@ -61,7 +61,7 @@ export default function RolloverGate({ userId, profile, onUpdateGradYear, onGrad
       <div className="mx-auto max-w-md px-5 py-8">
         {editing ? (
           <div>
-            <h1 className="text-xl font-bold text-gray-900">{t('졸업연도를 다시 골라주세요', 'Pick your graduation year again')}</h1>
+            <h1 className="text-xl font-bold text-gray-900">{t('지금 학년을 골라주세요', 'Pick your current grade')}</h1>
             <div className="mt-5 flex flex-col gap-3">
               {gradYearOptions.map((year) => (
                 <button
@@ -73,7 +73,7 @@ export default function RolloverGate({ userId, profile, onUpdateGradYear, onGrad
                   })}
                   className="w-full rounded-xl border-2 border-gray-200 bg-white px-4 py-3.5 text-left font-medium text-gray-900 active:bg-gray-50 disabled:opacity-50"
                 >
-                  Class of {year}
+                  {gradeFromGradYear(year) < 9 ? t('9학년 전', 'Before 9th') : t(`${gradeFromGradYear(year)}학년`, `Grade ${gradeFromGradYear(year)}`)} <span className="text-sm font-normal text-gray-500">Class of {year}</span>
                 </button>
               ))}
             </div>
@@ -112,7 +112,7 @@ export default function RolloverGate({ userId, profile, onUpdateGradYear, onGrad
                 onClick={() => setEditing(true)}
                 className="w-full rounded-xl border-2 border-gray-200 bg-white px-4 py-3.5 font-semibold text-gray-700 active:bg-gray-50"
               >
-                {t('아니요, 졸업연도 수정할게요', 'No, let me fix the graduation year')}
+                {t('아니요, 학년을 고칠게요', 'No, let me fix my grade')}
               </button>
             </div>
           </div>

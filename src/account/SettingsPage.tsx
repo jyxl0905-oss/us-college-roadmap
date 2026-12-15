@@ -11,6 +11,7 @@ import { setTheme, useDark } from '../nav/ThemeToggle'
 import FeedbackModal from '../nav/FeedbackModal'
 import ShareLinkCard from '../share/ShareLinkCard'
 import DeleteAccount from './DeleteAccount'
+import MyInfoSection from './MyInfoSection'
 
 interface SettingsPageProps {
   userId: string
@@ -121,6 +122,8 @@ export default function SettingsPage({ userId, email, profile, onProfileChange }
             </span>
           </Row>
         </Section>
+
+        <MyInfoSection userId={userId} profile={profile} onProfileChange={onProfileChange} save={save} />
 
         <Section title={t('알림', 'Notifications')}>
           <Row title={t('알림 이메일', 'Reminder emails')} sub={t('8월·1월·6월 시즌이 열릴 때 한 통, 그리고 지원 학교 탭에 입력한 마감일 이틀 전에 한 통', 'One email when the Aug/Jan/Jun season opens, and one two days before each deadline you enter in your college list')}>

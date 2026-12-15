@@ -30,7 +30,7 @@ export async function downloadDocx(
       heading: HeadingLevel.HEADING_1,
       children: [new TextRun(profile.nickname ? t(`${profile.nickname}님의 시즌 리포트`, `${profile.nickname}’s Season Report`) : t('시즌 리포트', 'Season Report'))],
     }),
-    p(`${profile.graduated ? t('졸업 · 기록 보관', 'Graduated · archive') : t(`${grade}학년`, `Grade ${grade}`)} · ${majorLabel(profile.major_primary)} · ${seasonLabelKo[currentSeason()]}`),
+    p(`${profile.graduated ? t('졸업 · 기록 보관', 'Graduated · archive') : t(`${grade}학년`, `Grade ${grade}`)} · ${majorLabel(profile.major_primary ?? 'undecided')} · ${seasonLabelKo[currentSeason()]}`),
 
     h(t('6축 밸런스', '6-Axis Balance')),
     ...axisOrder.map((a) => p(`${axisKo[a]}: ${scores[a]} / 100`)),

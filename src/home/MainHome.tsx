@@ -1,5 +1,5 @@
 import { PageSkeleton } from '../ui/Skeleton'
-import { FileText, Target, CalendarDays, BarChart3 } from 'lucide-react'
+import { FileText, Target, CalendarDays } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { navigate } from '../lib/router'
@@ -13,12 +13,13 @@ import ReadinessCard, { useReadiness } from '../app/ReadinessCard'
 import AiKitNotice from '../guide/AiKitNotice'
 import CaseNotice from '../cases/CaseNotice'
 import CaseListCard from '../cases/CaseListCard'
+import GradeCard from '../account/GradeCard'
 
 const schools = schoolsIndex as School[]
 
-// 온보딩 전 로그인 유저의 메인 화면 — 중심은 원서 준비도와 기록(내 원서). 6축 설문(12문항)은 선택 사항.
-// 온보딩 완료 유저는 이 화면을 거치지 않고 기존처럼 바로 리포트('/')를 봄.
-export default function MainHome({ userId, profile }: { userId: string; profile: ProfileRow }) {
+// 학년을 아직 안 고른 유저의 메인 화면 — 중심은 원서 준비도와 기록(내 원서). 12문항 설문은 선택 사항.
+// 학년을 고르면 이 화면 대신 대시보드('/')를 봄.
+export default function MainHome({ userId, profile, onProfileChange }: { userId: string; profile: ProfileRow; onProfileChange: (p: ProfileRow) => void }) {
   const [counts, setCounts] = useState<{ act: number; hon: number; test: number; essay: number } | null>(null)
   const [deadlines, setDeadlines] = useState<{ school_id: number; round: Round | null; d: number }[]>([])
 
@@ -60,6 +61,9 @@ export default function MainHome({ userId, profile }: { userId: string; profile:
         <h1 className="text-xl font-bold text-gray-900">
           {nickname ? t(`${nickname}님의 기록`, `${nickname}'s record`) : t('내 기록', 'My record')}
         </h1>
+
+        {/* 학년만 고르면 대시보드·리포트·체크리스트가 모두 열림 (설문 필요 없음) */}
+        <GradeCard userId={userId} profile={profile} onProfileChange={onProfileChange} className="mt-4" why={t('고르면 내 학년에 맞는 대시보드와 시즌 리포트가 바로 열려요. 나중에 설정에서 바꿀 수 있어요.', 'Pick one to open the dashboard and season report for your grade. You can change it later in Settings.')} />
 
         {/* 📋 원서 준비도 — 메인. 설문 없이도 내 원서를 채우면 올라감 */}
         {readiness && <div className="mt-4"><ReadinessCard r={readiness} /></div>}
@@ -155,12 +159,6 @@ export default function MainHome({ userId, profile }: { userId: string; profile:
             {t('마감 목록 보기', 'Open the deadline list')}
           </button>
         </div>
-
-        {/* 리포트 유도 — 작게, 하단에만 */}
-        <button onClick={() => navigate('/report')} className="mt-6 w-full rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-left active:bg-blue-100">
-          <p className="flex items-center gap-1.5 text-sm font-semibold text-blue-900"><BarChart3 size={16} strokeWidth={2} />{t('더 자세히 보고 싶다면 (선택)', 'Want more detail? (optional)')}</p>
-          <p className="mt-0.5 text-xs text-blue-800/70">{t('학년·전공 등 12가지를 알려주면 6축 밸런스와 시즌 체크리스트를 볼 수 있어요 (5분). 안 해도 원서 준비도와 내 원서는 그대로 쓸 수 있어요.', 'Answer 12 quick questions (grade, major…) to see your 6-axis balance and season checklist (5 min). Readiness and My App work without it.')}</p>
-        </button>
       </div>
     </div>
   )

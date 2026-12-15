@@ -459,7 +459,7 @@ export default function AdminPage({ email, demo }: { email: string | null; demo?
   const onboardedN = funnelData?.onboarded ?? null
   const funnel = [
     { label: '가입 (구글/이메일 로그인)', n: T.profiles },
-    { label: '리포트 완료 (온보딩 12문항)', n: onboardedN ?? T.reports_users },
+    { label: '학년 입력 (리포트 열림)', n: onboardedN ?? T.reports_users },
     { label: '리포트 열람 사용자', n: T.reports_users },
     { label: '체크 1개 이상', n: T.checks_users },
     { label: '내 원서 기록 사용자', n: appUsersMax },
@@ -524,7 +524,7 @@ export default function AdminPage({ email, demo }: { email: string | null; demo?
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
               <Tile icon={UserCheck} label="누적 로그인 회원" value={visits?.members_ever ?? '…'} sub="가입 후 한 번이라도 접속" />
               <Tile icon={Repeat} label="다시 온 방문자" value={visits?.returning ?? '…'} sub="2일 이상 방문" />
-              <Tile icon={FileText} label="리포트 완료" value={onboardedN ?? '–'} sub={onboardedN !== null ? pct(onboardedN, T.profiles) + ' 전환' : '온보딩 완료 기준'} />
+              <Tile icon={FileText} label="학년 입력" value={onboardedN ?? '–'} sub={onboardedN !== null ? pct(onboardedN, T.profiles) + ' 전환' : '학년 입력 기준'} />
               <Tile icon={Users} label="재방문 회원 (2개월+)" value={T.multi_month_users} sub={pct(T.multi_month_users, T.profiles) + ' 리텐션'} />
             </div>
             <div className="grid gap-4 lg:grid-cols-2">

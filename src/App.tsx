@@ -261,7 +261,7 @@ function Redirect({ to }: { to: string }) {
   return <LoadingScreen />
 }
 
-// 온보딩 완료 여부 — 기존 유저는 전부 grad_year가 있음. 스텁 프로필(구글 로그인 직후)만 null
+// 학년을 아는지 — 설문을 했거나 학년만 고른 유저는 grad_year가 있음. 스텁 프로필(구글 로그인 직후)만 null
 const isOnboarded = (p: ProfileRow | null): boolean => !!p && p.grad_year !== null
 
 // TopNav에 온보딩 상태 알림 (미완료 유저는 '홈'과 '리포트' 링크가 분리됨)
@@ -269,10 +269,10 @@ function broadcastOnboarded(v: boolean) {
   try { window.dispatchEvent(new CustomEvent('app:onboarded', { detail: v })) } catch { /* ignore */ }
 }
 
-// /report 게이트 — 온보딩 미완료 유저: 블러 샘플 → [지금 알려주기] → 12문항 → 프로필 완성
+// /report — 학년을 아직 안 고른 유저: 학년만 고르면 바로 리포트가 열림. 12문항 설문은 선택
 function GateFlow({ userId, profile, onDone }: { userId: string; profile: ProfileRow; onDone: (p: ProfileRow) => void }) {
   const [started, setStarted] = useState(false)
-  if (!started) return <Screen><ReportGate onStart={() => setStarted(true)} /></Screen>
+  if (!started) return <Screen><ReportGate userId={userId} profile={profile} onProfileChange={onDone} onStart={() => setStarted(true)} /></Screen>
   return (
     <OnboardingFlow
       onExit={() => setStarted(false)}
@@ -359,6 +359,22 @@ function LoadingScreen() {
       <PageSkeleton />
     </Screen>
   )
+}
+
+// 개발 전용(/?hometest): 설문을 안 한 새 계정의 홈 → 학년을 고르면 대시보드. =report 는 리포트 첫 화면 → 리포트
+function DevHomeTest() {
+  const [p, setP] = useState<ProfileRow>({
+    ...demoProfile(), grad_year: null, applicant_status: null, has_counselor: null, school_accredited: null, major_primary: null, major_secondary: null,
+    target_mode: null, target_school_ids: [], target_tier: null, gpa_band: null, math_course: null, sat_status: null, sat_band: null, ap_completed: null, ap_current: null,
+    toefl_status: null, activity_spike: null, activity_leadership: null, activity_validation: null,
+  })
+  const report = window.location.search.includes('hometest=report')
+  if (p.grad_year === null) return report
+    ? <Screen><ReportGate userId={DEMO_USER_ID} profile={p} onProfileChange={setP} onStart={() => {}} /></Screen>
+    : <MainHome userId={DEMO_USER_ID} profile={p} onProfileChange={setP} />
+  return <WideScreen>{report
+    ? <ReportView userId={DEMO_USER_ID} profile={p} demo onLogout={() => {}} onOpenGuide={() => {}} />
+    : <Dashboard userId={DEMO_USER_ID} profile={p} onOpenGuide={() => {}} />}</WideScreen>
 }
 
 export default function App() {
@@ -781,7 +797,7 @@ function AppRoutes() {
   // 개발 전용: ?obtest 로 로그인 없이 온보딩 화면 확인 (저장 안 함, 프로덕션 빌드에서 제거됨)
   if (import.meta.env.DEV && window.location.search.includes('obtest')) return <OnboardingFlow />
   // 개발 전용: /?hometest 로 설문 전(스텁 프로필) 메인 화면 확인 (예시 기록, 저장 안 함, 프로덕션 빌드에서 제거됨)
-  if (import.meta.env.DEV && window.location.search.includes('hometest')) return <MainHome userId={DEMO_USER_ID} profile={{ ...demoProfile(), grad_year: null }} />
+  if (import.meta.env.DEV && window.location.search.includes('hometest')) return <DevHomeTest />
   // 개발 전용: /?dashtest 로 로그인 없이 대시보드(가입자용 모양) 확인 (예시 기록, 저장 안 됨, 프로덕션 빌드에서 제거됨)
   if (import.meta.env.DEV && window.location.search.includes('pickstest')) return <Screen><DevPicksTest /></Screen>
   if (import.meta.env.DEV && window.location.search.includes('dashtest')) return <WideScreen><Dashboard userId={DEMO_USER_ID} profile={demoProfile()} onOpenGuide={() => {}} /></WideScreen>
@@ -842,7 +858,7 @@ function AppRoutes() {
 
   // 로그인 완료 + 온보딩 미완료(스텁 프로필) → 기록 중심 메인 홈
   if (session && profile && !isOnboarded(profile)) {
-    return <MainHome userId={session.user.id} profile={profile} />
+    return <MainHome userId={session.user.id} profile={profile} onProfileChange={setProfile} />
   }
 
   // 로그인 완료 + 프로필 있음 → (새 시즌이면 체크인 먼저) 대시보드. 시즌 리포트는 /reports/current

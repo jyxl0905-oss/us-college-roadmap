@@ -27,7 +27,6 @@ import { dataFitOf } from '../lib/dataFit'
 export default function TargetsPage({ userId, profile }: { userId: string; profile: ProfileRow }) {
   const [schools, setSchools] = useState<School[] | null>(null)
   const [fits, setFits] = useState<Record<number, Fit | null>>({})
-  const onboarded = profile.grad_year !== null
 
   const demo = isDemoUser(userId)
   useEffect(() => {
@@ -164,14 +163,12 @@ export default function TargetsPage({ userId, profile }: { userId: string; profi
             <div className="mt-3 rounded-2xl border-2 border-gray-200 bg-white p-4">
               <p className="font-semibold text-gray-900">{t('네 생각엔 이 학교, 너한테 뭐야?', 'Your call — what is each school to you?')}</p>
               <p className="mt-0.5 text-xs text-gray-400">
-                {onboarded
-                  ? (profile.applicant_status === 'domestic' ? t('직접 고른 분류예요. 데이터 기준(SAT 중간50%·전체 합격률 기반 참고치)과 다르면 알려줄게요 — 바꿀지는 네가 정해.', 'Your own call. If the data-based reference (SAT mid-50% · overall accept rate) differs, we\u2019ll say so — changing it is up to you.') : t('직접 고른 분류예요. 데이터 기준(SAT 중간50%·국제학생 합격률 기반 참고치)과 다르면 알려줄게요 — 바꿀지는 네가 정해.', 'Your own call. If the data-based reference (SAT mid-50% · intl accept rate) differs, we\u2019ll say so — changing it is up to you.'))
-                  : t('직접 고르는 분류예요 — 툴은 합격 가능성을 계산하지 않아요.', 'You pick these yourself — the tool does not estimate admission chances.')}
+                {profile.applicant_status === 'domestic' ? t('직접 고른 분류예요. 데이터 기준(SAT 중간50%·전체 합격률 기반 참고치)과 다르면 알려줄게요 — 바꿀지는 네가 정해.', 'Your own call. If the data-based reference (SAT mid-50% · overall accept rate) differs, we\u2019ll say so — changing it is up to you.') : t('직접 고른 분류예요. 데이터 기준(SAT 중간50%·국제학생 합격률 기반 참고치)과 다르면 알려줄게요 — 바꿀지는 네가 정해.', 'Your own call. If the data-based reference (SAT mid-50% · intl accept rate) differs, we\u2019ll say so — changing it is up to you.')}
               </p>
               <div className="mt-3 divide-y divide-gray-100">
                 {schools.map((s) => {
                   const myFit = fits[s.id] ?? null
-                  const dFit = onboarded ? dataFitOf(profile, s) : null
+                  const dFit = dataFitOf(profile, s)
                   const gap = myFit !== null && dFit !== null && myFit !== dFit && !decided[s.id]
                   const open = openFitId === s.id
                   return (
@@ -193,16 +190,10 @@ export default function TargetsPage({ userId, profile }: { userId: string; profi
                         <div className="px-1 pb-3">
                           <FitPicker userId={userId} schoolId={s.id} value={myFit} dataFit={dFit}
                             onSaved={(f) => { setFits((m) => ({ ...m, [s.id]: f })); setDecided((d) => ({ ...d, [s.id]: false })) }} />
-                          {!onboarded && myFit && (
-                            <p className="mt-2 text-xs text-gray-400">
-                              {t(`네 예측: ${fitLabels[myFit]} · 데이터 기준은?`, `Your call: ${fitLabels[myFit]} · and the data?`)}{' '}
-                              <button onClick={() => navigate('/report')} className="text-blue-600 underline">{t('프로필 완성하면 공개', 'Complete your profile to see')}</button>
-                            </p>
-                          )}
-                          {onboarded && dFit !== null && myFit !== null && myFit === dFit && (
+                          {dFit !== null && myFit !== null && myFit === dFit && (
                             <p className="mt-2 text-xs text-gray-400">{t(`데이터 기준도 ${fitLabels[dFit]} — 일치해요`, `The data-based reference agrees: ${fitLabels[dFit]}`)}</p>
                           )}
-                          {onboarded && gap && dFit !== null && (
+                          {gap && dFit !== null && (
                             <div className="mt-2 rounded-lg bg-gray-50 px-3 py-2 text-xs text-gray-600">
                               {t(`데이터 기준으론 ${fitLabels[dFit]}야. 재분류할래?`, `The data-based reference says ${fitLabels[dFit]}. Reclassify?`)}
                               <span className="mt-1.5 flex gap-1.5">
@@ -217,7 +208,7 @@ export default function TargetsPage({ userId, profile }: { userId: string; profi
                               </span>
                             </div>
                           )}
-                          {onboarded && myFit !== null && dFit === null && (
+                          {myFit !== null && dFit === null && (
                             <p className="mt-2 text-xs text-gray-400">{t('데이터 기준: SAT 점수(응시 후 밴드 입력)와 학교 공개 데이터가 있어야 계산돼요', 'Data reference needs your SAT band and the school\u2019s published data')}</p>
                           )}
                         </div>

@@ -86,7 +86,7 @@ export default function Dashboard({ userId, profile, onOpenGuide, demo = false }
           <div className="min-w-0">
             <h1 className="text-xl font-bold text-gray-900">{parent ? t(`${profile.nickname}의 대시보드`, `${profile.nickname}'s dashboard`) : t(`${profile.nickname}님의 대시보드`, `${profile.nickname}'s dashboard`)}</h1>
             <p className="mt-1 text-sm text-gray-500">
-              {graduated ? <span className="inline-flex items-center gap-1 rounded-full bg-gray-900 px-2 py-0.5 text-[11px] font-semibold text-white"><GraduationCap size={12} strokeWidth={2} />{t('졸업 · 기록 보관', 'Graduated · archive')}</span> : <>{t(`${grade}학년`, `Grade ${grade}`)} · {majorLabel(profile.major_primary)} · {seasonName}</>}
+              {graduated ? <span className="inline-flex items-center gap-1 rounded-full bg-gray-900 px-2 py-0.5 text-[11px] font-semibold text-white"><GraduationCap size={12} strokeWidth={2} />{t('졸업 · 기록 보관', 'Graduated · archive')}</span> : <>{t(`${grade}학년`, `Grade ${grade}`)} · {majorLabel(profile.major_primary ?? 'undecided')} · {seasonName}</>}
               {parent && <span className="ml-1 inline-flex items-center gap-1 rounded-full bg-violet-50 px-1.5 py-0.5 text-[11px] font-semibold text-violet-700">{t('부모님 계정 · 자녀 기준', 'Parent account')}</span>}
               {profile.school_in_us && <span className="ml-1 inline-flex items-center gap-1 rounded-full bg-gray-100 px-1.5 py-0.5 text-[11px] text-gray-500"><Flag size={11} strokeWidth={2} />{t('미국 학교', 'US school')}</span>}
             </p>

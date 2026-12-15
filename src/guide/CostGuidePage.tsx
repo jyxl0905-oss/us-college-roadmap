@@ -253,7 +253,7 @@ function AidTab({ profile }: { profile: ProfileRow | null }) {
           <li>{t('해외에 살아도 FAFSA를 낼 수 있어요 — 거주 주 항목에서 "Foreign Country"를 고르면 돼요.', 'You can file the FAFSA from abroad — choose “Foreign Country” for state of residence.')}</li>
           <li>{t('스탠퍼드·존스홉킨스처럼 해외 거주 시민권자·영주권자를 국내 지원자로 보고 need-blind로 심사하는 학교가 있어요.', 'Some schools, such as Stanford and Johns Hopkins, treat citizens and permanent residents abroad as domestic applicants and review them need-blind.')}</li>
           <li>{t('2026-27학년도부터는 해외 근로소득 공제(Foreign Earned Income Exclusion)로 뺀 금액도 Pell Grant 판정 소득에 다시 더해져요 — 해외 소득이 있는 가정은 Pell Grant를 받기 어려워질 수 있어요.', 'From 2026-27, income excluded under the Foreign Earned Income Exclusion is added back for Pell Grant eligibility — families with income abroad may find Pell harder to get.')}</li>
-          <li>{t('온보딩에서 지원 신분을 "시민권·영주권"으로 골라야 학교별 재정지원 안내가 맞게 나와요.', 'Pick “Citizen / permanent resident” in onboarding so school aid info matches your status.')}</li>
+          <li>{t('설정에서 지원 신분을 "시민권·영주권"으로 골라야 학교별 재정지원 안내가 맞게 나와요.', 'Pick “Citizen / permanent resident” in Settings so school aid info matches your status.')}</li>
         </ul>
       </div>
 
