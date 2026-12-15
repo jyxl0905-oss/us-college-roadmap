@@ -61,7 +61,8 @@ function useReadinessIntro(enabled: boolean): [boolean, () => void] {
 }
 
 // compact: 대시보드 맨 위 줄용 — 할 일 줄을 낮추고 안내문을 짧게
-export default function ReadinessCard({ r, intro = false, compact = false }: { r: ReadyResult | null; intro?: boolean; compact?: boolean }) {
+// onToggle: 항목별 진행을 펼치거나 접기 직전에 알림 (대시보드가 옆 칸 높이를 그대로 두는 데 씀)
+export default function ReadinessCard({ r, intro = false, compact = false, onToggle }: { r: ReadyResult | null; intro?: boolean; compact?: boolean; onToggle?: (open: boolean) => void }) {
   const [open, setOpen] = useState(false)
   const [showIntro, dismissIntro] = useReadinessIntro(intro)
   if (!r) return null
@@ -129,7 +130,7 @@ export default function ReadinessCard({ r, intro = false, compact = false }: { r
         </div>
       )}
 
-      <button onClick={() => setOpen(!open)} aria-expanded={open} className="mt-3 self-start text-xs font-medium text-blue-600 underline">
+      <button onClick={() => { onToggle?.(!open); setOpen(!open) }} aria-expanded={open} className="mt-3 self-start text-xs font-medium text-blue-600 underline">
         {open ? t('항목별 진행 접기', 'Hide the breakdown') : t('항목별 진행 보기', 'See the breakdown')}
       </button>
       {open && (

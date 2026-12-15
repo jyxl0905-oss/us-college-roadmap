@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef, type CSSProperties } from 'react'
 import { BarChart3, BookOpen, CalendarDays, ChevronRight, CircleCheck, ClipboardList, Compass, Eye, Flag, GraduationCap, Settings, Target, Bot } from 'lucide-react'
 import { PageSkeleton } from '../ui/Skeleton'
 import type { ProfileRow } from '../lib/profile'
@@ -40,6 +40,10 @@ export default function Dashboard({ userId, profile, onOpenGuide, demo = false }
   const [rec, setRec] = useState<AppRecords | null>(null)
   const [isAdmin, setIsAdmin] = useState(false)
   const readiness = useReadiness(userId, profile, rec)
+  // 원서 준비도의 '항목별 진행'을 펼치면 그 칸만 길어지게 — 펼치기 직전 높이를 기억해 옆 칸은 그 높이에 머묾 (null = 접힘, 세 칸 같은 높이)
+  const topRow = useRef<HTMLDivElement>(null)
+  const [rowH, setRowH] = useState<number | null>(null)
+  const onBreakdown = (open: boolean) => setRowH(open ? ((topRow.current?.firstElementChild as HTMLElement | null)?.offsetHeight ?? null) : null)
 
   useEffect(() => { loadAppRecords(userId).then(setRec).catch(() => { /* 전역 안내 띠가 표시함 */ }) }, [userId])
   // 첫 화면 방문 기록 — 예전 리포트 첫 화면과 같은 이벤트 이름을 이어 씀(운영 통계가 끊기지 않게)
@@ -92,10 +96,10 @@ export default function Dashboard({ userId, profile, onOpenGuide, demo = false }
         </div>
 
         {/* 맨 위 줄: 원서 준비도 · 목표 학교 · (넓은 화면) 내 원서 — 같은 높이의 낮은 칸 세 개. 아래 줄(본문 | 바로 가기)도 같은 세로 칸 나눔을 써서 세로선이 맞음. 폰에서는 위아래로(내 원서는 아래 탭 줄) */}
-        <div data-dash-top className={`mt-4 grid gap-4 ${demo ? 'lg:grid-cols-2' : COLS}`}>
-          {!graduated && (readiness ? <ReadinessCard r={readiness} intro={!demo} compact /> : <div className="min-h-48 animate-pulse rounded-2xl bg-gray-100" />)}
+        <div ref={topRow} data-dash-top style={rowH != null ? ({ '--row-h': `${rowH}px` } as CSSProperties) : undefined} className={`mt-4 grid gap-4 ${demo ? 'lg:grid-cols-2' : COLS} ${rowH != null ? 'lg:items-start lg:[&>*]:min-h-[var(--row-h)]' : ''}`}>
+          {!graduated && (readiness ? <ReadinessCard r={readiness} intro={!demo} compact onToggle={onBreakdown} /> : <div className="min-h-48 animate-pulse rounded-2xl bg-gray-100" />)}
           <TargetSchoolRows schools={schools} profile={profile} mySat={mySat} satExact={best?.total != null} rounds={rounds} className={`min-w-0 ${graduated ? 'lg:col-span-2' : ''}`} />
-          {!demo && <div data-dash-app className="hidden lg:block"><QuickAppPanel userId={userId} todo={graduated ? null : readiness} className="h-full" compact /></div>}
+          {!demo && <div data-dash-app className="hidden lg:grid lg:grid-cols-1"><QuickAppPanel userId={userId} todo={graduated ? null : readiness} className="h-full" compact /></div>}
         </div>
 
       {/* 아래쪽: 왼쪽에 본문, 오른쪽에 바로 가기 칸. 본문 첫 칸의 위 여백은 없애서 오른쪽 칸과 윗선을 맞춤 */}
