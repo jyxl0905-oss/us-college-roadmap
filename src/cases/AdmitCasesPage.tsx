@@ -9,7 +9,7 @@ import { USNEWS_EDITION } from '../browse/rankGroups'
 import EmailStep from '../auth/EmailStep'
 import { PageSkeleton } from '../ui/Skeleton'
 import { nthLabel } from './nth'
-import { acceptedAt, useCases, type AdmitCase, type CaseResult, type KE } from './admitCases'
+import { acceptedAt, useCases, type AdmitCase, type CaseResult, type KE, type SourcedRank } from './admitCases'
 
 const idx = new Map((schoolsIndex as unknown as { id: number; name: string; name_ko: string | null; usnews_rank: number | null; lac_rank?: number | null }[]).map((s) => [s.id, s]))
 const schoolName = (id: number) => { const s = idx.get(id); return s ? t(s.name_ko ?? s.name, s.name) : '' }
@@ -27,30 +27,36 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   )
 }
 
-// 학교 순위(US News) + 전공 순위(출처가 있을 때만)
+// 발표 기관·연도판·출처 링크가 붙은 순위 한 칸
+function SourcedRankItem({ label, m }: { label: string; m: SourcedRank }) {
+  return (
+    <div className="rounded-lg bg-gray-50 px-3 py-2">
+      <dt className="text-[11px] text-gray-500">{label}</dt>
+      <dd className="text-sm font-bold text-gray-900">{t(`${m.rank}위`, `#${m.rank}`)} <span className="text-[11px] font-normal text-gray-400">{m.publisher} {m.edition}</span></dd>
+      {(m.of || m.note) && <dd className="text-[11px] leading-relaxed text-gray-500">{[m.of ? t(`${m.of}곳 중`, `of ${m.of} schools`) : '', m.note ? t(...m.note) : ''].filter(Boolean).join(' · ')}</dd>}
+      <dd className="mt-1"><a data-rank-source href={m.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 py-1 text-xs font-semibold text-blue-600 underline">{t('출처 바로가기', 'View source')}<ExternalLink size={12} strokeWidth={2.2} /></a></dd>
+    </div>
+  )
+}
+
+// 학교 순위(US News, 없으면 출처가 있는 다른 순위) + 전공 순위(출처가 있을 때만)
 function Ranks({ r }: { r: AdmitCase['data']['results'][number] }) {
   const s = idx.get(r.school_id)
   const lac = s?.lac_rank != null
   const rank = s?.lac_rank ?? s?.usnews_rank
   const m = r.major_rank
-  if (rank == null && !m) return null
-  const item = 'rounded-lg bg-gray-50 px-3 py-2'
+  const alt = rank == null ? r.school_rank : undefined
+  if (rank == null && !alt && !m) return null
   return (
-    <dl data-case-ranks className={`mt-3 grid gap-2 ${rank != null && m ? 'grid-cols-2' : ''}`}>
+    <dl data-case-ranks className={`mt-3 grid gap-2 ${(rank != null || alt) && m ? 'grid-cols-2' : ''}`}>
       {rank != null && (
-        <div className={item}>
+        <div className="rounded-lg bg-gray-50 px-3 py-2">
           <dt className="text-[11px] text-gray-500">{lac ? t('학교 순위 (리버럴 아츠)', 'School rank (liberal arts)') : t('학교 순위 (미국 종합대)', 'School rank (national)')}</dt>
           <dd className="text-sm font-bold text-gray-900">{t(`${rank}위`, `#${rank}`)} <span className="text-[11px] font-normal text-gray-400">US News {USNEWS_EDITION}</span></dd>
         </div>
       )}
-      {m && (
-        <div className={item}>
-          <dt className="text-[11px] text-gray-500">{t('전공 순위 (전미)', 'Major rank (U.S.)')}</dt>
-          <dd className="text-sm font-bold text-gray-900">{t(`${m.rank}위`, `#${m.rank}`)} <span className="text-[11px] font-normal text-gray-400">{m.publisher} {m.edition}</span></dd>
-          {(m.of || m.note) && <dd className="text-[11px] leading-relaxed text-gray-500">{[m.of ? t(`${m.of}곳 중`, `of ${m.of} schools`) : '', m.note ? t(...m.note) : ''].filter(Boolean).join(' · ')}</dd>}
-          <dd className="mt-1"><a data-rank-source href={m.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 py-1 text-xs font-semibold text-blue-600 underline">{t('출처 바로가기', 'View source')}<ExternalLink size={12} strokeWidth={2.2} /></a></dd>
-        </div>
-      )}
+      {alt && <SourcedRankItem label={L(alt.label)} m={alt} />}
+      {m && <SourcedRankItem label={t('전공 순위 (전미)', 'Major rank (U.S.)')} m={m} />}
     </dl>
   )
 }
