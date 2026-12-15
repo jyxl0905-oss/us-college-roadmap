@@ -1142,6 +1142,43 @@
   "grad_note_ko": "독립 연구자는 대학원(PhD)이 일반적이에요.",
   "grad_note_en": "Independent researchers usually have a graduate degree (PhD)."
  },
+ "cell_molecular_bio": {
+  "desc_ko": "세포가 어떻게 자라고 신호를 주고받는지를 세포와 분자(DNA·단백질) 두 수준에서 함께 배워요 — 실험 중심. 의생명 연구, 신약·바이오 산업, 의대 준비로 이어져요.",
+  "desc_en": "You study how cells grow and signal, at both the cell level and the molecular (DNA and protein) level — heavily lab-based. Leads to biomedical research, pharma/biotech and pre-med paths.",
+  "occupations": [
+   {
+    "title": "Biochemists and Biophysicists",
+    "pay": "$103,650 per year",
+    "pay_year": 2024,
+    "outlook": "+6%",
+    "window": "2024–34",
+    "url": "https://www.bls.gov/ooh/life-physical-and-social-science/biochemists-and-biophysicists.htm",
+    "note": "Ph.D. needed for independent research and development; bachelor's/master's qualify for some entry-level positions"
+   },
+   {
+    "title": "Medical Scientists",
+    "pay": "$100,590 per year",
+    "pay_year": 2024,
+    "outlook": "+9%",
+    "window": "2024–34",
+    "url": "https://www.bls.gov/ooh/life-physical-and-social-science/medical-scientists.htm",
+    "note": "Typical entry-level education: Doctoral or professional degree (typically a Ph.D.; some also or instead hold a medical degree)"
+   },
+   {
+    "title": "Biological Technicians",
+    "pay": "$52,000",
+    "pay_year": 2024,
+    "outlook": "+3%",
+    "window": "2024-34",
+    "url": "https://www.bls.gov/ooh/life-physical-and-social-science/biological-technicians.htm",
+    "note": null
+   }
+  ],
+  "outlook_note_ko": "BLS 기준 생화학자(+6%)·의과학자(+9%)는 평균 이상 성장 전망입니다.",
+  "outlook_note_en": "Per BLS, biochemists (+6%) and medical scientists (+9%) are projected to grow above average.",
+  "grad_note_ko": "독립 연구자는 대학원(PhD)이 일반적이에요.",
+  "grad_note_en": "Independent researchers usually have a graduate degree (PhD)."
+ },
  "microbiology": {
   "desc_ko": "세균·바이러스 같은 미생물의 세계를 배워요 — 배양·실험 중심. 제약, 식품, 방역, 연구소로 이어져요.",
   "desc_en": "You study the world of microbes — bacteria, viruses — with lots of culture and lab work. Leads to pharma, food science, public health labs and research.",

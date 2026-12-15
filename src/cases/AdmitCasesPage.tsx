@@ -5,12 +5,13 @@ import { goBack, navigate, slugify } from '../lib/router'
 import { majorLabel } from '../data/majors'
 import schoolsIndex from '../data/schools.index.json'
 import SchoolLogo from '../browse/SchoolLogo'
+import { USNEWS_EDITION } from '../browse/rankGroups'
 import EmailStep from '../auth/EmailStep'
 import { PageSkeleton } from '../ui/Skeleton'
 import { nthLabel } from './nth'
 import { acceptedAt, useCases, type AdmitCase, type CaseResult, type KE } from './admitCases'
 
-const idx = new Map((schoolsIndex as unknown as { id: number; name: string; name_ko: string | null }[]).map((s) => [s.id, s]))
+const idx = new Map((schoolsIndex as unknown as { id: number; name: string; name_ko: string | null; usnews_rank: number | null; lac_rank?: number | null }[]).map((s) => [s.id, s]))
 const schoolName = (id: number) => { const s = idx.get(id); return s ? t(s.name_ko ?? s.name, s.name) : '' }
 const L = (p: KE | undefined) => (p ? t(p[0], p[1]) : '')
 const ORDER: CaseResult[] = ['accepted', 'waitlisted', 'deferred', 'rejected']
@@ -23,6 +24,32 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
       <dt className="w-20 shrink-0 text-xs font-semibold leading-5 text-gray-500">{label}</dt>
       <dd className="min-w-0 flex-1 text-[13px] leading-5 text-gray-800">{children}</dd>
     </div>
+  )
+}
+
+// 학교 순위(US News) + 전공 순위(출처가 있을 때만)
+function Ranks({ r }: { r: AdmitCase['data']['results'][number] }) {
+  const s = idx.get(r.school_id)
+  const lac = s?.lac_rank != null
+  const rank = s?.lac_rank ?? s?.usnews_rank
+  const m = r.major_rank
+  if (rank == null && !m) return null
+  const item = 'rounded-lg bg-gray-50 px-3 py-2'
+  return (
+    <dl data-case-ranks className={`mt-3 grid gap-2 ${rank != null && m ? 'grid-cols-2' : ''}`}>
+      {rank != null && (
+        <div className={item}>
+          <dt className="text-[11px] text-gray-500">{lac ? t('학교 순위 (리버럴 아츠)', 'School rank (liberal arts)') : t('학교 순위 (미국 종합대)', 'School rank (national)')}</dt>
+          <dd className="text-sm font-bold text-gray-900">{t(`${rank}위`, `#${rank}`)} <span className="text-[11px] font-normal text-gray-400">US News {USNEWS_EDITION}</span></dd>
+        </div>
+      )}
+      {m && (
+        <div className={item}>
+          <dt className="text-[11px] text-gray-500">{t('전공 순위 (전미)', 'Major rank (U.S.)')}</dt>
+          <dd className="text-sm font-bold text-gray-900">{t(`${m.rank}위`, `#${m.rank}`)} <a href={m.url} target="_blank" rel="noreferrer" className="text-[11px] font-normal text-blue-600 underline">{m.publisher} {m.edition}{m.of ? t(` · ${m.of}곳 중`, ` · of ${m.of}`) : ''}</a></dd>
+        </div>
+      )}
+    </dl>
   )
 }
 
@@ -68,6 +95,7 @@ function CaseCard({ c, loggedIn, onLogin }: { c: AdmitCase; loggedIn: boolean; o
         ))}
       </ul>
       </>)}
+      {only && <Ranks r={only} />}
       {hasDetail && <dl className="mt-3 divide-y divide-gray-100 border-t border-gray-100">
         {d.started && <Row label={t('원서 쓰기 시작', 'Started writing')}>{L(d.started)}</Row>}
         {d.gpa && <Row label="GPA">{L(d.gpa)}</Row>}

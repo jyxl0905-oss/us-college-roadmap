@@ -11,5 +11,5 @@ export const devCases: AdmitCase[] = [
     activities: [x('활동 하나', 'activity one'), x('활동 둘, 조금 더 긴 설명이 붙은 경우', 'activity two with a somewhat longer description')], honors: [x('수상 하나', 'honor one')],
     essay: x('에세이 주제 한 줄', 'essay topic in one line'), tip: x('학생이 말한 도움 된 점이 들어가는 칸이에요', 'what the student said helped'),
   } },
-  { id: 2, data: { no: 2, entry_year: 2000, major: 'business', results: [{ school_id: 20, result: 'accepted' }] }, has_detail: false },
+  { id: 2, data: { no: 2, entry_year: 2000, major: 'cell_molecular_bio', results: [{ school_id: 20, round: 'ED', result: 'accepted', major_rank: { rank: 999, of: 999, publisher: '(placeholder)', edition: 2000, url: 'https://example.com' } }] }, has_detail: false },
 ]
