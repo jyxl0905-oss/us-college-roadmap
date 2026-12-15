@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
-import { BarChart3, Target, FileText, Search, Menu, Compass, CalendarDays, BookOpen, GraduationCap, Map, MessageCircle, X, Home, Shield, Wallet, Trophy, Languages, Settings, Award, PenLine, Music, ListChecks, Bot } from 'lucide-react'
+import { BarChart3, Target, FileText, Search, Menu, Compass, CalendarDays, BookOpen, GraduationCap, Map, MessageCircle, X, Home, Shield, Wallet, Trophy, Languages, Settings, Award, PenLine, Music, ListChecks, Bot, UserCheck } from 'lucide-react'
 import { navigate, usePath } from '../lib/router'
 import { t } from '../i18n'
 import LangToggle from '../i18n/LangToggle'
 import ThemeToggle from './ThemeToggle'
 import FeedbackModal from './FeedbackModal'
 import { useNavState } from './navState'
+import { useCases } from '../cases/admitCases'
 
 // 로그인 후 내비게이션 (2026-09 리디자인) — 폰: 하단 탭 바 / 컴퓨터: 왼쪽 메뉴
 // html에 has-bottom-nav / has-side-nav 클래스를 켜서 본문 여백·고정 버튼 위치를 CSS로 조정 (index.css)
@@ -16,6 +17,7 @@ export default function AppNav() {
   const { loggedIn, onboarded, admin } = useNavState()
   const [moreOpen, setMoreOpen] = useState(false)
   const [feedbackOpen, setFeedbackOpen] = useState(false)
+  const hasCases = (useCases(loggedIn) ?? []).length > 0 // 합격 사례가 하나라도 있을 때만 메뉴에 보임
 
   useEffect(() => {
     const root = document.documentElement
@@ -56,7 +58,8 @@ export default function AppNav() {
       { to: '/guide/programs', label: t('대회·서머', 'Programs'), icon: Trophy, active: (p) => p === '/guide/programs' },
       { to: '/guide/music', label: t('음악 학교', 'Music schools'), icon: Music, active: (p) => p === '/guide/music' },
     ] },
-    { title: t('에세이·비용', 'Essays & cost'), items: [
+    { title: hasCases ? t('합격·에세이·비용', 'Admits, essays & cost') : t('에세이·비용', 'Essays & cost'), items: [
+      ...(hasCases ? [{ to: '/guide/cases', label: t('합격 사례', 'Admitted students'), icon: UserCheck, active: (p: string) => p === '/guide/cases' }] : []),
       { to: '/guide/essays', label: t('합격 에세이', 'Essays that worked'), icon: PenLine, active: (p) => p === '/guide/essays' },
       { to: '/guide/cost', label: t('비용·재정지원', 'Cost & aid'), icon: Wallet, active: (p) => p === '/guide/cost' },
       { to: '/guide/scholarships', label: t('장학금 찾기', 'Scholarships'), icon: Award, active: (p) => p === '/guide/scholarships' },

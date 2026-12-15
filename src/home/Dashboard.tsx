@@ -14,6 +14,7 @@ import { loadAppRecords, bestSat, type AppRecords } from '../app/appData'
 import ReadinessCard, { useReadiness } from '../app/ReadinessCard'
 import DashboardStats from '../app/DashboardStats'
 import AiKitNotice from '../guide/AiKitNotice'
+import CaseNotice from '../cases/CaseNotice'
 import InstallPrompt from '../report/InstallPrompt'
 import MustDoCard from '../report/MustDoCard'
 import OutcomeSurvey from '../report/OutcomeSurvey'
@@ -78,6 +79,7 @@ export default function Dashboard({ userId, profile, onOpenGuide, demo = false }
 
   return (
     <div className="pb-10">
+        {!demo && <CaseNotice className="mb-4" />}
         {/* 헤더 */}
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">

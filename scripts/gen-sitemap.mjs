@@ -10,7 +10,7 @@ const majorsTs = readFileSync('src/data/majors.ts', 'utf8')
 const majorValues = [...majorsTs.matchAll(/\{ value: '([^']+)', label:/g)].map((m) => m[1])
 
 const paths = [
-  '/', '/schools', '/schools/international', '/majors', '/map', '/guide/courses', '/guide/ap', '/guide/cost', '/guide/scholarships', '/guide/essays', '/guide/music', '/guide/programs', '/guide/english', '/guide/apply', '/guide/ai', '/majors/trends', '/demo', '/about', '/privacy', '/terms',
+  '/', '/schools', '/schools/international', '/majors', '/map', '/guide/courses', '/guide/ap', '/guide/cost', '/guide/scholarships', '/guide/essays', '/guide/cases', '/guide/music', '/guide/programs', '/guide/english', '/guide/apply', '/guide/ai', '/majors/trends', '/demo', '/about', '/privacy', '/terms',
   ...schools.map((s) => `/schools/${slugify(s.name)}`),
   ...majorValues.map((v) => `/major/${v}`),
 ]

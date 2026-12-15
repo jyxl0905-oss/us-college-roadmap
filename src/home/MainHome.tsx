@@ -11,6 +11,7 @@ import type { School } from '../lib/types'
 import { dDay, roundLabels, type Round } from '../board/boardLogic'
 import ReadinessCard, { useReadiness } from '../app/ReadinessCard'
 import AiKitNotice from '../guide/AiKitNotice'
+import CaseNotice from '../cases/CaseNotice'
 
 const schools = schoolsIndex as School[]
 
@@ -54,6 +55,7 @@ export default function MainHome({ userId, profile }: { userId: string; profile:
   return (
     <div className="min-h-dvh bg-gray-50">
       <div className="mx-auto max-w-md px-5 py-6 lg:max-w-2xl">
+        <CaseNotice className="mb-4" />
         <h1 className="text-xl font-bold text-gray-900">
           {nickname ? t(`${nickname}님의 기록`, `${nickname}'s record`) : t('내 기록', 'My record')}
         </h1>

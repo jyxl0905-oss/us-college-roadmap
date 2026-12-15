@@ -50,6 +50,7 @@ const ApGuidePage = lazy(() => import('./guide/ApGuidePage'))
 const CostGuidePage = lazy(() => import('./guide/CostGuidePage'))
 const ScholarshipsPage = lazy(() => import('./guide/ScholarshipsPage'))
 const EssaysThatWorkedPage = lazy(() => import('./guide/EssaysThatWorkedPage'))
+const AdmitCasesPage = lazy(() => import('./cases/AdmitCasesPage'))
 const MusicSchoolsPage = lazy(() => import('./guide/MusicSchoolsPage'))
 const ProgramsGuidePage = lazy(() => import('./guide/ProgramsGuidePage'))
 const EnglishGuidePage = lazy(() => import('./guide/EnglishGuidePage'))
@@ -675,6 +676,9 @@ function AppRoutes() {
   }
   if (path === '/guide/essays' || path === '/guide/essays/') {
     return <EssaysThatWorkedPage />
+  }
+  if (path === '/guide/cases' || path === '/guide/cases/') {
+    return <AdmitCasesPage />
   }
   if (path === '/guide/scholarships' || path === '/guide/scholarships/') {
     return <ScholarshipsPage profile={profile} />

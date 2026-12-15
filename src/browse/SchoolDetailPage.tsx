@@ -8,6 +8,7 @@ import { saveProfile, type ProfileRow } from '../lib/profile'
 import AidBlock from './AidBlock'
 import IntlStatsBlock from './IntlStatsBlock'
 import EarlyResultBlock from './EarlyResultBlock'
+import SchoolCasesLink from '../cases/SchoolCasesLink'
 import DomStatsBlock from './DomStatsBlock'
 import ViewAsToggle from './ViewAsToggle'
 import { useViewAs } from '../lib/viewAs'
@@ -292,6 +293,11 @@ export default function SchoolDetailPage({ slug, userId, profile, onProfileChang
         {/* 이번 입시 조기 전형 결과 — 학교가 공식 발표한 경우만 */}
         <div className="mt-4 empty:hidden">
           <EarlyResultBlock schoolId={s.id} />
+        </div>
+
+        {/* 학생이 직접 알려 준 합격 사례 — 있을 때만 */}
+        <div className="mt-4 empty:hidden">
+          <SchoolCasesLink schoolId={s.id} />
         </div>
 
         {/* 💰 재정지원 — 지원 신분에 맞는 부분만 (인재상 카드와 별개로 항상 표시) */}
