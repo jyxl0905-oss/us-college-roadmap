@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { LockKeyhole, UserCheck } from 'lucide-react'
+import { ExternalLink, LockKeyhole, UserCheck } from 'lucide-react'
 import { t } from '../i18n'
 import { goBack, navigate, slugify } from '../lib/router'
 import { majorLabel } from '../data/majors'
@@ -46,7 +46,9 @@ function Ranks({ r }: { r: AdmitCase['data']['results'][number] }) {
       {m && (
         <div className={item}>
           <dt className="text-[11px] text-gray-500">{t('전공 순위 (전미)', 'Major rank (U.S.)')}</dt>
-          <dd className="text-sm font-bold text-gray-900">{t(`${m.rank}위`, `#${m.rank}`)} <a href={m.url} target="_blank" rel="noreferrer" className="text-[11px] font-normal text-blue-600 underline">{m.publisher} {m.edition}{m.of ? t(` · ${m.of}곳 중`, ` · of ${m.of}`) : ''}</a></dd>
+          <dd className="text-sm font-bold text-gray-900">{t(`${m.rank}위`, `#${m.rank}`)} <span className="text-[11px] font-normal text-gray-400">{m.publisher} {m.edition}</span></dd>
+          {(m.of || m.note) && <dd className="text-[11px] leading-relaxed text-gray-500">{[m.of ? t(`${m.of}곳 중`, `of ${m.of} schools`) : '', m.note ? t(...m.note) : ''].filter(Boolean).join(' · ')}</dd>}
+          <dd className="mt-1"><a data-rank-source href={m.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 py-1 text-xs font-semibold text-blue-600 underline">{t('출처 바로가기', 'View source')}<ExternalLink size={12} strokeWidth={2.2} /></a></dd>
         </div>
       )}
     </dl>

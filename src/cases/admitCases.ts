@@ -7,7 +7,7 @@ import type { PlanType } from '../deadlines/deadlineItems'
 export type KE = [string, string] // [한국어, 영어]
 export type CaseResult = 'accepted' | 'waitlisted' | 'deferred' | 'rejected'
 // 전공 전미 순위 — 발표한 곳·연도판·출처 링크가 모두 있을 때만 (학교 순위는 학교 표의 US News 값을 그대로 씀)
-export interface MajorRank { rank: number; of?: number; publisher: string; edition: number; url: string }
+export interface MajorRank { rank: number; of?: number; publisher: string; edition: number; url: string; note?: KE }
 export interface CaseData {
   no?: number // 몇 번째 사례자인지 (카드 맨 위 '첫 번째 합격 사례자')
   entry_year: number // 입학 연도
