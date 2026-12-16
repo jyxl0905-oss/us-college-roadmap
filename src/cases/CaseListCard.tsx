@@ -1,10 +1,10 @@
 import { ChevronRight, UserCheck } from 'lucide-react'
 import { t } from '../i18n'
 import { navigate } from '../lib/router'
-import { majorLabel } from '../data/majors'
 import schoolsIndex from '../data/schools.index.json'
 import SchoolLogo from '../browse/SchoolLogo'
 import { useCases } from './admitCases'
+import { caseMajor } from './caseParts'
 
 const idx = new Map((schoolsIndex as unknown as { id: number; name: string; name_ko: string | null }[]).map((s) => [s.id, s]))
 const MAX = 3 // 작은 칸이라 최근 3건만, 나머지는 '전체 보기'에서
@@ -31,7 +31,7 @@ export default function CaseListCard({ className = '' }: { className?: string })
               <SchoolLogo schoolId={s.id} name={s.name} size={26} />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[13px] font-semibold text-gray-900">{t(s.name_ko ?? s.name, s.name)}</span>
-                {c.data.major && <span className="block truncate text-[11px] text-gray-500">{majorLabel(c.data.major)}</span>}
+                {caseMajor(c.data) && <span className="block truncate text-[11px] text-gray-500">{caseMajor(c.data)}</span>}
               </span>
               <span className="shrink-0 rounded-full bg-green-50 px-2 py-0.5 text-[11px] font-semibold text-green-800">{r.round ? `${r.round} ` : ''}{t('합격', 'Accepted')}</span>
               <ChevronRight size={15} strokeWidth={2} className="shrink-0 text-gray-400" />

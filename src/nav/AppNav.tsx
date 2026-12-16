@@ -39,7 +39,7 @@ export default function AppNav() {
     { to: '/schools', label: t('학교 둘러보기', 'Schools'), icon: Search, active: (p) => p.startsWith('/schools') || p.startsWith('/compare') || p === '/map' },
   ]
   // 합격 사례 — 컴퓨터 왼쪽 메뉴에서는 '내 원서' 바로 위, 폰은 아래 탭 자리가 다섯 칸뿐이라 '더보기' 안에
-  const casesItem: Item = { to: '/guide/cases', label: t('실제 합격 사례', 'Admitted students'), icon: UserCheck, active: (p) => p === '/guide/cases' }
+  const casesItem: Item = { to: '/guide/cases', label: t('실제 합격 사례', 'Admitted students'), icon: UserCheck, active: (p) => p.startsWith('/guide/cases') }
   const sideMain = hasCases ? main.flatMap((it) => (it.to === '/app' ? [casesItem, it] : [it])) : main
   // 기능이 많아져서 '더보기'를 성격별로 묶음 (기능은 그대로, 순서·묶음만)
   const allGroups: { title: string | null; items: Item[] }[] = [

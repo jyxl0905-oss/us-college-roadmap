@@ -53,6 +53,7 @@ const CostGuidePage = lazy(() => import('./guide/CostGuidePage'))
 const ScholarshipsPage = lazy(() => import('./guide/ScholarshipsPage'))
 const EssaysThatWorkedPage = lazy(() => import('./guide/EssaysThatWorkedPage'))
 const AdmitCasesPage = lazy(() => import('./cases/AdmitCasesPage'))
+const CaseProfilePage = lazy(() => import('./cases/CaseProfilePage'))
 const MusicSchoolsPage = lazy(() => import('./guide/MusicSchoolsPage'))
 const ProgramsGuidePage = lazy(() => import('./guide/ProgramsGuidePage'))
 const EnglishGuidePage = lazy(() => import('./guide/EnglishGuidePage'))
@@ -690,8 +691,12 @@ function AppRoutes() {
     return <EssaysThatWorkedPage />
   }
   if (path === '/guide/cases' || path === '/guide/cases/') {
+    return <AdmitCasesPage />
+  }
+  const caseId = path.match(/^\/guide\/cases\/(\d+)\/?$/)
+  if (caseId) {
     // 개발 전용: ?casetest=in 으로 로그인한 모습 확인
-    return <AdmitCasesPage loggedIn={!!session || (import.meta.env.DEV && window.location.search.includes('casetest=in'))} />
+    return <CaseProfilePage id={Number(caseId[1])} loggedIn={!!session || (import.meta.env.DEV && window.location.search.includes('casetest=in'))} />
   }
   if (path === '/guide/scholarships' || path === '/guide/scholarships/') {
     return <ScholarshipsPage profile={profile} />
