@@ -82,7 +82,7 @@ export default function CaseProfilePage({ id, loggedIn }: { id: number; loggedIn
 
           {!loggedIn && c.has_detail && (
             <section data-case-locked className="rounded-2xl border-2 border-gray-200 bg-white px-4 py-4">
-              <p className="flex items-start gap-1.5 text-[13px] leading-relaxed text-gray-600"><LockKeyhole size={14} strokeWidth={2} className="mt-0.5 shrink-0" />{t('GPA·시험·AP는 로그인하면 볼 수 있어요.', 'Log in to see GPA, tests and APs.')}</p>
+              <p className="flex items-start gap-1.5 text-[13px] leading-relaxed text-gray-600"><LockKeyhole size={14} strokeWidth={2} className="mt-0.5 shrink-0" />{t('성적·시험·활동은 로그인하면 볼 수 있어요.', 'Log in to see grades, tests and activities.')}</p>
               <div className="mt-3"><EmailStep redirectPath={`/guide/cases/${c.id}`} title={t('로그인하고 프로필을 자세히 보세요', 'Log in to see the full profile')} /></div>
             </section>
           )}
@@ -119,13 +119,13 @@ export default function CaseProfilePage({ id, loggedIn }: { id: number; loggedIn
             </Section>
           )}
           {d.courses && <Section title={t('과목', 'Courses')}><Text p={d.courses} /></Section>}
-          {!!d.activities?.length && <Section title={t('활동', 'Activities')}><List items={d.activities} /></Section>}
+          {!!d.activities?.length && <Section title={t('대표 활동', 'Main activities')}><List items={d.activities} /></Section>}
           {!!d.honors?.length && <Section title={t('수상', 'Honors')}><List items={d.honors} /></Section>}
           {d.started && <Section title={t('원서 쓰기 시작한 시기', 'When they started writing')}><Text p={d.started} /></Section>}
           {d.essay && <Section title={t('에세이', 'Essay')}><Text p={d.essay} /></Section>}
-          {d.tip && <Section title={t('학생의 말', 'In their words')}><Text p={d.tip} /></Section>}
+          {d.tip && <Section title={t('학생의 한마디', 'In their words')}><Text p={d.tip} /></Section>}
 
-          <p className="rounded-lg bg-amber-50 px-3 py-2 text-[12px] leading-relaxed text-amber-900">{t('합격한 학생이 직접 알려 준 내용이고 대학의 공식 자료가 아니에요. 점수가 비슷해도 결과는 다를 수 있어요.', 'Shared directly by the admitted student, not official college data. Similar scores can lead to different results.')}</p>
+          <p data-case-consent className="rounded-lg bg-amber-50 px-3 py-2 text-[12px] leading-relaxed text-amber-900"><strong className="block font-semibold">{t('학생 본인의 허락을 받고 올린 정보예요.', 'Posted with the student’s permission.')}</strong>{t('합격한 학생이 직접 알려 준 내용이고 대학의 공식 자료가 아니에요. 점수가 비슷해도 결과는 다를 수 있어요.', 'Shared directly by the admitted student, not official college data. Similar scores can lead to different results.')}</p>
         </div>
       </div>
     </div>
