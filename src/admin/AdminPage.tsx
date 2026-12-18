@@ -5,6 +5,7 @@ import { navigate } from '../lib/router'
 import { majorLabel } from '../data/majors'
 import { gpaBandLabels, mathCourseLabels, satStatusLabels, toeflStatusLabels, tierLabels } from '../onboarding/labels'
 import { gradeFromGradYear } from '../lib/academics'
+import CommitsCard from './CommitsCard'
 
 // 운영자 통계 대시보드 — DB 함수 admin_stats()(SECURITY DEFINER, 이메일 화이트리스트)가 집계만 반환.
 // 개인 식별 정보(이메일·닉네임·개별 기록)는 조회하지 않음.
@@ -523,6 +524,7 @@ export default function AdminPage({ email, demo, demoUsage }: { email: string | 
               <Tile icon={Users} label="재방문 회원 (2개월+)" value={T.multi_month_users} sub={pct(T.multi_month_users, T.profiles) + ' 리텐션'} />
             </div>
             <MonthlyCard u={usage} since={visits?.since} />
+            <CommitsCard />
             <div className="grid gap-4 lg:grid-cols-2">
               <Card title="일별 방문자" hint="최근 30일 · 로그인 안 한 방문자 포함 · 운영자 제외">{visits ? <VisitBars v={visits} /> : <p className="text-sm text-gray-400">불러오는 중…</p>}</Card>
               <Card title="일별 활동 (최근 30일)" hint="이벤트 = 로그인·홈 화면 열람·체크 등 모든 기록">
