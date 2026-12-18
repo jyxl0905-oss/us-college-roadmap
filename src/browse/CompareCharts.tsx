@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
-import { BarChart3, ScatterChart, Wallet, GraduationCap, Trophy, PencilLine } from 'lucide-react'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
+import { BarChart3, ScatterChart, Wallet, GraduationCap, Trophy, PencilLine, MapPin, Banknote } from 'lucide-react'
 import { t } from '../i18n'
 import { navigate } from '../lib/router'
 import type { School } from '../lib/types'
@@ -11,14 +11,19 @@ import { computeGpa } from '../app/gpa'
 import { costFor } from './CostBlock'
 import { useUsSchools } from './UsStudentBlock'
 import SchoolLogo from './SchoolLogo'
-import { majorLabel, majorParent } from '../data/majors'
+import { majorLabel, majorParent, directAdmitParent } from '../data/majors'
+import { regionLabels, schoolRegion } from './region'
+import { US_STATES } from '../data/usStates'
 import rankingsData from '../data/major-rankings.json'
 
 // 학교 비교를 그래프로 — 모두 공식 숫자(CDS·학교 공식 비용·미 교육부 College Scorecard·US News 전공 순위)만 그리고,
 // 내 SAT·UW GPA(내 원서에 적어 둔 값)는 선으로 겹쳐 보여 줌. 합격 가능성은 계산하지도 말하지도 않음.
 interface RankList { url: string; edition: string | null; items: { rank: number; school_id: number | null }[] }
 const RANKINGS = rankingsData as unknown as Record<string, RankList>
+const CompareMap = lazy(() => import('./CompareMap'))
 export const COMPARE_COLORS = ['#2563eb', '#f59e0b', '#059669', '#7c3aed', '#e11d48', '#0891b2']
+// 순위 목록에만 있는 세부 전공 이름
+const mLabel = (k: string) => (k === 'engineering_mechanical' ? t('기계공학 (Mechanical Engineering)', 'Mechanical Engineering') : k === 'engineering_electrical' ? t('전기·전자공학 (Electrical Engineering)', 'Electrical Engineering') : majorLabel(k))
 const usd = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`
 const kUsd = (n: number) => `$${Math.round(n / 1000)}K`
 const short = (s: School) => t(s.name_ko ?? s.name, s.name).replace(/\s*\(.*?\)\s*/g, '').replace(/^University of California, /, 'UC ')
@@ -113,10 +118,12 @@ export default function CompareCharts({ schools, profile, userId, viewAs }: { sc
   const maxCost = Math.max(1, ...costs.map((c) => c?.total ?? 0))
   const usOf = (s: School) => us?.get(s.id) ?? null
   const maxUs = Math.max(1, ...schools.map((s) => usOf(s)?.coa ?? 0))
+  const maxTuition = Math.max(1, ...schools.map((s, i) => (intl ? (costs[i]?.tuition != null ? costs[i]!.tuition! + (costs[i]!.fees ?? 0) : usOf(s)?.tuition_out ?? 0) : Math.max(usOf(s)?.tuition_in ?? 0, usOf(s)?.public ? usOf(s)!.tuition_out ?? 0 : 0))))
   const maxEarn = Math.max(1, ...schools.map((s) => usOf(s)?.earnings_10yr ?? 0))
   const maxDebt = Math.max(1, ...schools.map((s) => usOf(s)?.median_debt ?? 0))
 
   const rk = RANKINGS[majorKey]
+  const matrixRows = majorKeys.filter((k) => RANKINGS[k].items.some((x) => schools.some((s) => s.id === x.school_id)))
   const noStats = mine.loaded && mine.sat == null && mine.gpa == null
   const posChip = (s: School) => {
     if (mine.sat == null || !hasSat(s)) return null
@@ -246,6 +253,36 @@ export default function CompareCharts({ schools, profile, userId, viewAs }: { sc
         </Box>
       )}
 
+      {/* 4-0) 학비만 */}
+      <Box id="tuition" icon={Banknote} title={intl ? t('1년 학비 (수업료)', 'Yearly tuition') : t('1년 학비 (수업료) — 주 거주자·타주', 'Yearly tuition — in-state vs. out-of-state')} hint={intl ? t('기숙사·식비를 뺀 수업료예요. 주립대는 다른 주·국제학생이 내는 학비예요.', 'Tuition only, without housing or food. Public universities show the nonresident rate.') : t('기숙사·식비를 뺀 수업료예요. 주립대는 그 주에 사는 학생(진한 막대)과 다른 주 학생(옅은 막대)의 학비가 달라요.', 'Tuition only, without housing or food. At public universities residents (dark) and nonresidents (light) pay different rates.')}>
+        <div className="flex flex-col gap-2.5">
+          {schools.map((s, i) => {
+            const c = costs[i], u = usOf(s)
+            const col = COMPARE_COLORS[i % COMPARE_COLORS.length]
+            const one = intl ? (c?.tuition != null ? c.tuition + (c.fees ?? 0) : u?.tuition_out ?? null) : u ? (u.public ? null : u.tuition_in) : null
+            const fromScorecard = intl && c?.tuition == null && u?.tuition_out != null
+            return (
+              <div key={s.id} className="grid grid-cols-[minmax(0,7.5rem)_1fr] items-center gap-2">
+                <Name s={s} i={i} />
+                {!intl && u?.public ? (
+                  <div>
+                    <div className="flex items-center gap-2"><div className="h-2.5 flex-1 overflow-hidden rounded-full bg-gray-100"><div className="h-full rounded-full" style={{ width: `${Math.max(2, ((u.tuition_in ?? 0) / maxTuition) * 100)}%`, background: col }} /></div><span className={`w-[4.5rem] text-right text-[12px] tabular-nums ${myState === u.state ? 'font-bold text-gray-900' : 'font-semibold text-gray-900'}`}>{usd(u.tuition_in ?? 0)}</span></div>
+                    <div className="mt-1 flex items-center gap-2"><div className="h-2.5 flex-1 overflow-hidden rounded-full bg-gray-100"><div className="h-full rounded-full" style={{ width: `${Math.max(2, ((u.tuition_out ?? 0) / maxTuition) * 100)}%`, background: col, opacity: 0.4 }} /></div><span className="w-[4.5rem] text-right text-[11.5px] tabular-nums text-gray-500">{usd(u.tuition_out ?? 0)}</span></div>
+                    <p className="mt-0.5 text-[11px] text-gray-500">{t(`주립 · 위: ${u.state}주 거주자 / 아래: 타주`, `Public · top: ${u.state} residents / bottom: out-of-state`)}{myState != null && (myState === u.state ? <span className="font-semibold text-emerald-700">{t(' · 나는 주 거주자 학비', ' · you pay the resident rate')}</span> : <span className="font-medium text-amber-700">{t(' · 나는 타주 학비', ' · you pay the out-of-state rate')}</span>)}</p>
+                  </div>
+                ) : one != null ? (
+                  <div>
+                    <div className="flex items-center gap-2"><div className="h-3 flex-1 overflow-hidden rounded-full bg-gray-100"><div className="h-full rounded-full" style={{ width: `${Math.max(2, (one / maxTuition) * 100)}%`, background: col }} /></div><span className="w-[4.5rem] text-right text-[12px] font-semibold tabular-nums text-gray-900">{usd(one)}</span></div>
+                    {(fromScorecard || (!intl && u && !u.public)) && <p className="mt-0.5 text-[11px] text-gray-500">{fromScorecard ? t('미 교육부 자료의 타주 학비', 'Out-of-state tuition (U.S. Dept. of Education)') : t('사립 · 사는 주와 상관없이 같아요', 'Private · same for every state')}</p>}
+                  </div>
+                ) : <p className="text-[12px] text-gray-400">{t('미공개', 'Not disclosed')}</p>}
+              </div>
+            )
+          })}
+        </div>
+        <Source>{intl ? t('출처: 각 대학 공식 Cost of Attendance(수업료 + 필수 수수료). 학교 공식 숫자가 없는 곳은 미 교육부 College Scorecard.', 'Source: each college’s official Cost of Attendance (tuition + required fees); where missing, U.S. Dept. of Education College Scorecard.') : t('출처: 미국 교육부 College Scorecard(수업료 + 필수 수수료).', 'Source: U.S. Dept. of Education College Scorecard (tuition + required fees).')}</Source>
+      </Box>
+
       {/* 4) 1년 비용 */}
       <Box id="cost" icon={Wallet} title={intl ? t('1년 비용 (국제학생 기준 정가)', 'Yearly cost (international sticker price)') : t('1년 비용 (시민권·영주권자 기준)', 'Yearly cost (U.S. students)')} hint={intl ? t('학비·기숙사·식비·교재·기타를 더한 금액이에요. 장학금을 받기 전이에요.', 'Tuition, housing, food, books and other costs, before any aid.') : t('옅은 막대는 정가, 진한 막대는 보조금·장학금을 뺀 평균 실제 부담액이에요. 주립대는 그 주에 사는 학생 기준이에요.', 'Light bar = sticker price; dark bar = average net price after grants. Public universities show in-state students.')}>
         {intl ? (
@@ -307,7 +344,7 @@ export default function CompareCharts({ schools, profile, userId, viewAs }: { sc
       {rk && (
         <Box id="major" icon={Trophy} title={t('전공 순위 비교', 'Program rankings')} hint={t('U.S. News가 공개한 전공별 상위권 목록에 이 학교들이 있는지 보여 줘요.', 'Whether these schools appear on U.S. News’ published top lists by major.')}>
           <select value={majorKey} onChange={(e) => setMajorKey(e.target.value)} aria-label={t('전공 고르기', 'Choose a major')} className="w-full rounded-lg border-2 border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:border-blue-600 focus:outline-none">
-            {majorKeys.map((k) => <option key={k} value={k}>{majorLabel(k)}{k === myMajorKey ? t(' · 내 전공', ' · my major') : ''}</option>)}
+            {majorKeys.map((k) => <option key={k} value={k}>{mLabel(k)}{k === myMajorKey ? t(' · 내 전공', ' · my major') : ''}</option>)}
           </select>
           <div className="mt-2.5 flex flex-col gap-2">
             {schools.map((s, i) => {
@@ -322,9 +359,75 @@ export default function CompareCharts({ schools, profile, userId, viewAs }: { sc
               )
             })}
           </div>
+          {matrixRows.length > 0 && (
+            <div data-major-matrix className="mt-4">
+              <p className="text-xs font-semibold text-gray-500">{t('전공별 순위 한눈에', 'Rankings across majors')}</p>
+              <div className="mt-1.5 overflow-x-auto">
+                <table className="w-full border-collapse text-[12px]">
+                  <thead><tr><th className="py-1 pr-2 text-left font-medium text-gray-400">{t('전공', 'Major')}</th>{schools.map((s, i) => <th key={s.id} className="px-1 py-1 text-center"><span className="inline-flex"><Mark s={s} i={i} size={22} /></span></th>)}</tr></thead>
+                  <tbody>
+                    {matrixRows.map((k) => (
+                      <tr key={k} className={`border-t border-gray-100 ${k === myMajorKey ? 'bg-blue-50/60' : ''}`}>
+                        <td className="max-w-[7.5rem] py-1.5 pr-2 text-left leading-tight text-gray-700"><button onClick={() => setMajorKey(k)} className={`text-left ${k === majorKey ? 'font-bold text-gray-900' : ''}`}>{mLabel(k)}{k === myMajorKey && <span className="ml-1 text-[10px] font-semibold text-blue-700">{t('내 전공', 'mine')}</span>}</button></td>
+                        {schools.map((s, i) => {
+                          const hit = RANKINGS[k].items.find((x) => x.school_id === s.id)
+                          return <td key={s.id} className="px-1 py-1.5 text-center">{hit ? <span className="inline-flex min-w-7 justify-center rounded-md px-1 py-0.5 text-[11.5px] font-bold tabular-nums text-white" style={{ background: COMPARE_COLORS[i % COMPARE_COLORS.length], opacity: hit.rank <= 3 ? 1 : hit.rank <= 6 ? 0.8 : 0.6 }}>{hit.rank}</span> : <span className="text-gray-300">·</span>}</td>
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-1 text-[11px] text-gray-400">{t('숫자는 U.S. News가 공개한 전공 순위예요(상위권만 공개). 점(·)은 목록에 없다는 뜻이에요. 전공 이름을 누르면 위 막대가 바뀌어요.', 'Numbers are U.S. News program ranks (only top schools are published). A dot means not listed. Tap a major to switch the bars above.')}</p>
+            </div>
+          )}
+          {schools.some((s) => (s.direct_admit_majors ?? []).length > 0) && (
+            <div data-direct-admit className="mt-4">
+              <p className="text-xs font-semibold text-gray-500">{t('지원할 때 전공을 정해야 하는 곳 (Direct admit)', 'Majors you apply into directly (direct admit)')}</p>
+              <div className="mt-1.5 flex flex-col gap-1.5">
+                {schools.map((s, i) => {
+                  const list = s.direct_admit_majors ?? []
+                  const mine = directAdmitParent(profile?.major_primary ?? null)
+                  return (
+                    <div key={s.id} className="grid grid-cols-[minmax(0,7.5rem)_1fr] items-center gap-2">
+                      <Name s={s} i={i} />
+                      {list.length > 0 ? <div className="flex flex-wrap gap-1">{list.map((m) => <span key={m} className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${m === mine ? 'bg-amber-100 text-amber-800 ring-1 ring-amber-300' : 'bg-gray-100 text-gray-700'}`}>{majorLabel(m)}{m === mine ? t(' · 내 전공', ' · mine') : ''}</span>)}</div> : <span className="text-[12px] text-gray-400">{t('전공별 직접 선발 없음', 'No direct-admit majors')}</span>}
+                    </div>
+                  )
+                })}
+              </div>
+              <p className="mt-1 text-[11px] text-gray-400">{t('표시된 전공은 그 전공(단과대)으로 바로 뽑아서, 입학 뒤에 옮기기 어려울 수 있어요. 출처: 각 대학 입학처.', 'Listed majors admit directly into the program or college, so switching later can be hard. Source: each admissions office.')}</p>
+            </div>
+          )}
           <Source>{t(`막대가 길수록 순위가 높아요. 공개된 상위 ${rk.items.length}곳만 있어서, 목록에 없다고 그 전공이 약하다는 뜻은 아니에요. 출처: U.S. News 학부 프로그램 랭킹${rk.edition ? ` (${rk.edition})` : ''}.`, `Longer bar = higher rank. Only the top ${rk.items.length} are published, so “not listed” does not mean a weak program. Source: U.S. News undergraduate program rankings${rk.edition ? ` (${rk.edition})` : ''}.`)} <a href={rk.url} target="_blank" rel="noreferrer" className="text-blue-600 underline">{t('원본 ↗', 'Original ↗')}</a></Source>
         </Box>
       )}
+
+      {/* 7) 위치 */}
+      <Box id="location" icon={MapPin} title={t('위치', 'Location')} hint={t('학교가 어디에 있는지 지도에서 한눈에 보세요.', 'See where each school is on the map.')}>
+        <Suspense fallback={<div className="h-40 animate-pulse rounded-xl bg-gray-100" />}><CompareMap schools={schools} colors={COMPARE_COLORS} /></Suspense>
+        <div className="mt-2 flex flex-col gap-2">
+          {schools.map((s, i) => {
+            const st = s.state ?? usOf(s)?.state ?? null
+            const stName = st ? US_STATES.find(([c]) => c === st)?.[1] ?? st : null
+            const reg = schoolRegion(s)
+            const u = usOf(s)
+            return (
+              <div key={s.id} className="grid grid-cols-[minmax(0,7.5rem)_1fr] items-center gap-2">
+                <Name s={s} i={i} />
+                <p className="text-[12.5px] leading-snug text-gray-700">
+                  <span className="font-semibold text-gray-900">{[s.city, stName].filter(Boolean).join(', ') || t('위치 정보 없음', 'No location data')}</span>
+                  {reg && <span className="text-gray-500"> · {regionLabels[reg]}</span>}
+                  {u && <span className="text-gray-500"> · {u.public ? t('주립', 'Public') : t('사립', 'Private')}</span>}
+                  {s.ugds != null && <span className="text-gray-500"> · {t(`학부생 ${s.ugds.toLocaleString('en-US')}명`, `${s.ugds.toLocaleString('en-US')} undergrads`)}</span>}
+                  {myState != null && st === myState && <span className="ml-1 rounded-full bg-emerald-100 px-1.5 py-0.5 text-[10.5px] font-semibold text-emerald-800">{t('내 주', 'My state')}</span>}
+                </p>
+              </div>
+            )
+          })}
+        </div>
+        <Source>{t('출처: 미국 교육부 College Scorecard.', 'Source: U.S. Dept. of Education College Scorecard.')} <button onClick={() => navigate('/map')} className="text-blue-600 underline">{t('전체 대학 지도 →', 'Full college map →')}</button></Source>
+      </Box>
 
       {noStats && userId && <p className="text-center text-xs text-gray-400">{t('성적·시험 점수는 내 원서에서만 적어요.', 'Grades and scores are entered in My App.')}</p>}
     </div>

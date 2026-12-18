@@ -12,6 +12,7 @@ import costJson from '../data/cost.json'
 import { useViewAs } from '../lib/viewAs'
 import ViewAsToggle from '../browse/ViewAsToggle'
 import UsCostTab from './UsCostTab'
+import DomAidSection from './DomAidSection'
 
 interface IndexRow { id: number; name: string; name_ko: string | null; usnews_rank: number | null }
 interface AidRule { topic: string; statement_en: string; statement_ko: string; source_url: string; source_type: string }
@@ -56,7 +57,7 @@ export default function CostGuidePage({ profile }: { profile: ProfileRow | null 
           {tabBtn('cost', t('1년 비용 비교', 'Cost per year'))}
           {tabBtn('aid', t('재정지원 자격', 'Aid eligibility'))}
         </div>
-        {tab === 'cost' ? (viewAs === 'domestic' ? <UsCostTab profile={profile} /> : <CostTab profile={profile} />) : <AidTab key={viewAs} who0={viewAs === 'domestic' ? 'citizen' : 'intl'} />}
+        {tab === 'cost' ? (viewAs === 'domestic' ? <UsCostTab profile={profile} /> : <CostTab profile={profile} />) : <AidTab key={viewAs} who0={viewAs === 'domestic' ? 'citizen' : 'intl'} myState={profile?.us_state ?? null} />}
       </div>
     </div>
   )
@@ -206,7 +207,7 @@ function MarkIcon({ m }: { m: Mark }) {
   return <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-700"><AlertTriangle size={13} strokeWidth={2.4} /></span>
 }
 
-function AidTab({ who0 }: { who0: 'intl' | 'citizen' }) {
+function AidTab({ who0, myState }: { who0: 'intl' | 'citizen'; myState: string | null }) {
   const [who, setWho] = useState<'intl' | 'citizen'>(who0)
   const [showSrc, setShowSrc] = useState(false)
 
@@ -252,6 +253,8 @@ function AidTab({ who0 }: { who0: 'intl' | 'citizen' }) {
         <span className="inline-flex items-center gap-1"><MarkIcon m="maybe" />{t('조건부·학교마다 다름', 'Depends')}</span>
         <span className="inline-flex items-center gap-1"><MarkIcon m="no" />{t('불가', 'No')}</span>
       </p>
+
+      {who === 'citizen' && <DomAidSection myState={myState} />}
 
       {/* 한국 거주 미국 시민권자 — 국제학교에 많은 경우 */}
       <div className="mt-5 rounded-xl border-2 border-gray-200 bg-white px-4 py-3.5">

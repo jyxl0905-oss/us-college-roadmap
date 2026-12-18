@@ -1,0 +1,824 @@
+{
+ "verified_at": "2026-12-18",
+ "note": "각 주 정부·담당 기관 공식 페이지를 직접 열어 확인한 주만 실음. 금액·마감은 해마다 바뀌어 싣지 않음.",
+ "national": [
+  {
+   "topic": "fafsa",
+   "title_ko": "FAFSA — 연방 지원 신청서",
+   "title_en": "FAFSA — the federal aid application",
+   "ko": "연방 보조금·근로장학·대출 같은 연방 학자금을 받으려면 학생과 가족이 내야 하는 신청서예요. 작성과 제출은 무료예요. 많은 주 정부 지원도 FAFSA로 심사해요.",
+   "en": "The form students and families complete to apply for federal student aid such as grants, work-study and loans. It is free to complete and submit. Many state programs also use it.",
+   "source_url": "https://www.ed.gov/higher-education/paying-college/fafsar-what-you-need-know"
+  },
+  {
+   "topic": "css",
+   "title_ko": "CSS Profile — 학교 자체 지원 신청서",
+   "title_en": "CSS Profile — for colleges’ own aid",
+   "ko": "College Board가 운영하는 신청서로, 연방 지원이 아닌 대학 자체 지원을 받을 때 써요. 참여 대학만 요구하니, 지원할 학교가 요구하는지 학교 상세 화면에서 확인하세요.",
+   "en": "A College Board application used for nonfederal (institutional) aid. Only participating colleges ask for it — check each school’s page to see whether yours does.",
+   "source_url": "https://cssprofile.collegeboard.org/"
+  },
+  {
+   "topic": "npc",
+   "title_ko": "Net Price Calculator — 우리 집이 실제로 낼 금액",
+   "title_en": "Net Price Calculator — what your family would pay",
+   "ko": "연방 학자금을 다루는 대학은 자기 웹사이트에 Net Price Calculator(실제 부담액 계산기)를 올려 두어야 해요. 가정 소득을 넣으면 보조금을 뺀 예상 금액이 나와요. 학교 상세 화면에 계산기 링크가 있어요.",
+   "en": "Colleges that take part in federal aid are required to post a net price calculator on their website. Enter your family’s details to see an estimate after grants. Each school page links to its calculator.",
+   "source_url": "https://nces.ed.gov/ipeds/report-your-data/resource-center-net-price"
+  },
+  {
+   "topic": "nmsp",
+   "title_ko": "National Merit Scholarship — PSAT/NMSQT로 참가",
+   "title_en": "National Merit Scholarship — enter through the PSAT/NMSQT",
+   "ko": "PSAT/NMSQT가 참가 자격 시험이에요(PSAT 10·PSAT 8/9는 인정되지 않아요). 고교 과정의 정해진 학년(9~12학년 중 3년째 이전)에 봐야 해요. 미국 밖 고교에 다니면 미국 시민권자이거나, 가능한 한 빨리 시민권을 받으려는 영주권자여야 해요.",
+   "en": "The PSAT/NMSQT is the qualifying test (the PSAT 10 and PSAT 8/9 do not count). You take it in the specified year of high school, no later than the third year of grades 9–12. Students attending high school outside the U.S. must be U.S. citizens, or lawful permanent residents who intend to become citizens at the earliest opportunity.",
+   "source_url": "https://www.nationalmerit.org/s/1758/interior.aspx?sid=1758&gid=2&pgid=1876"
+  }
+ ],
+ "states": [
+  {
+   "state": "AL",
+   "agency": "Alabama Commission on Higher Education (ACHE)",
+   "agency_url": "https://sp.ache.edu/student-financial-aid/",
+   "apply_ko": "FAFSA(ASAP), ASGP는 대학 재정지원처에서 받는 신청서",
+   "apply_en": "FAFSA (ASAP); ASGP application from the institution's financial aid office",
+   "programs": [
+    {
+     "name": "Alabama Student Assistance Program (ASAP)",
+     "kind": "need",
+     "url": "https://sp.ache.edu/asap/",
+     "ko": "가정 형편 기준 보조금이에요. 대학이 FAFSA로 자격을 판단해 줘요.",
+     "en": "A need-based grant administered by ACHE; institutions use the FAFSA to determine eligibility and award it to eligible students."
+    },
+    {
+     "name": "Alabama Student Grant Program (ASGP)",
+     "kind": "other",
+     "url": "https://sp.ache.edu/asgp/",
+     "ko": "앨라배마의 자격 있는 사립대에 다니는 학생만 받을 수 있어요. 가정 형편 기준은 아니에요.",
+     "en": "Available only to students at an eligible independent Alabama college or university; it is not a need-based program."
+    }
+   ]
+  },
+  {
+   "state": "AK",
+   "agency": "Alaska Commission on Postsecondary Education (ACPE)",
+   "agency_url": "https://acpe.alaska.gov/FINANCIAL-AID",
+   "apply_ko": "FAFSA (Alaska Education Grant를 받으려면 꼭 내야 해요)",
+   "apply_en": "FAFSA (required to receive the Alaska Education Grant)",
+   "programs": [
+    {
+     "name": "Alaska Performance Scholarship (APS)",
+     "kind": "merit",
+     "url": "https://acpe.alaska.gov/Funding-Solutions/Alaska-Performance-Scholarship",
+     "ko": "알래스카의 성적 기준 장학금이에요. 정해진 심화 고교 과정을 마치고 최소 GPA나 시험 점수 기준을 채워야 해요.",
+     "en": "Alaska's merit-based scholarship; Alaska high school students must complete a specific rigorous high school curriculum and meet either a minimum GPA or a minimum standardized test score."
+    },
+    {
+     "name": "Alaska Education Grant (AEG)",
+     "kind": "need",
+     "url": "https://acpe.alaska.gov/Funding-Solutions/Alaska-Education-Grant",
+     "ko": "알래스카 안의 인정된 대학에 다니는 알래스카 학생에게 주는 가정 형편 기준 지원이에요.",
+     "en": "Provides need-based financial aid to eligible Alaska students attending qualifying postsecondary educational institutions in Alaska."
+    }
+   ]
+  },
+  {
+   "state": "AZ",
+   "agency": "Arizona Board of Regents (ABOR)",
+   "agency_url": "https://azregents.edu/arizona-promise-program/",
+   "apply_ko": "FAFSA",
+   "apply_en": "FAFSA",
+   "programs": [
+    {
+     "name": "Arizona Promise Program",
+     "kind": "need",
+     "url": "https://azregents.edu/arizona-promise-program/",
+     "ko": "저소득 애리조나 거주자(Pell Grant 대상, GPA 2.5 이상)가 애리조나 주립대에 가면 학비와 수수료가 채워지도록 보장하는 장학금이에요.",
+     "en": "A guaranteed scholarship program for eligible low-income Arizona residents (Pell Grant recipients with a 2.5 GPA or higher) that ensures tuition and fees are covered at Arizona's public universities."
+    },
+    {
+     "name": "Arizona Leveraging Educational Assistance Partnership (AzLEAP)",
+     "kind": "need",
+     "url": "https://azregents.edu/azleap/",
+     "ko": "재정 형편이 많이 어려운 애리조나 거주 학부생에게 주는 가정 형편 기준 보조금이에요.",
+     "en": "Need-based grants for undergraduate, low-income Arizona resident students with substantial financial need."
+    }
+   ]
+  },
+  {
+   "state": "AR",
+   "agency": "Arkansas Division of Higher Education (ADHE)",
+   "agency_url": "https://sams.adhe.edu/Scholarship",
+   "apply_ko": "주 정부 장학금 신청 시스템(SAMS)으로 신청, 일부 프로그램은 FAFSA도 필요",
+   "apply_en": "State application through the ADHE Scholarship Application Management System (SAMS); FAFSA required for some programs",
+   "programs": [
+    {
+     "name": "Arkansas Academic Challenge Scholarship",
+     "kind": "other",
+     "url": "https://sams.adhe.edu/Scholarship/Details/ACST",
+     "ko": "대학에 진학하는 아칸소 거주자에게 주는 장학금으로, 주 복권 수익이 주된 재원이에요.",
+     "en": "Provides scholarships to Arkansas residents pursuing higher education, funded in large part by the Arkansas Scholarship Lottery."
+    },
+    {
+     "name": "Governor's Scholars Program – Distinguished Scholars",
+     "kind": "merit",
+     "url": "https://sams.adhe.edu/Scholarship/Details/GDS",
+     "ko": "주에서 가장 기준이 높은 장학금이에요. ACT·SAT 점수와 GPA 기준을 채운 고교 졸업 예정자가 대상이에요.",
+     "en": "The state's most academically rigorous scholarship, for graduating high school seniors who meet ACT/SAT score and GPA requirements."
+    },
+    {
+     "name": "Arkansas Future Grant (ArFuture)",
+     "kind": "other",
+     "url": "https://sams.adhe.edu/Scholarship/Details/ARFUTURE",
+     "ko": "아칸소 고교·홈스쿨·GED 졸업자가 대상이고, FAFSA를 내야 해요.",
+     "en": "Open to people who graduated from an Arkansas high school, home school or GED program; students must complete the FAFSA."
+    }
+   ]
+  },
+  {
+   "state": "CO",
+   "agency": "Colorado Department of Higher Education (CDHE)",
+   "agency_url": "https://cdhe.colorado.gov/financial-aid-for-students",
+   "apply_ko": "FAFSA(주 정부 보조금도 함께 심사), FAFSA 대상이 아니면 CASFA",
+   "apply_en": "FAFSA (also considers you for state grants); Colorado Application for State Financial Aid (CASFA) if not eligible for the FAFSA",
+   "programs": [
+    {
+     "name": "Colorado Need-based Awards (Colorado Student Grant)",
+     "kind": "need",
+     "url": "https://cdhe.colorado.gov/state-aid-available",
+     "ko": "콜로라도의 참여 대학에 다니고 재정 형편이 확인된 학생이 받을 수 있어요.",
+     "en": "Available to qualified students with documented financial need at participating Colorado institutions."
+    },
+    {
+     "name": "College Opportunity Fund (COF)",
+     "kind": "other",
+     "url": "https://cdhe.colorado.gov/the-college-opportunity-fund",
+     "ko": "자격 있는 학부생에게 주 거주자 학비의 일부를 대신 내 주는 지원이에요. 참여 대학에 지원·합격·등록해야 해요.",
+     "en": "Provides a stipend to eligible undergraduate students that pays a portion of total in-state tuition at a participating college; students must apply, be admitted and enroll."
+    }
+   ]
+  },
+  {
+   "state": "DC",
+   "agency": "Office of the State Superintendent of Education (OSSE)",
+   "agency_url": "https://osse.dc.gov/page/scholarships-and-grants-students",
+   "apply_ko": "DC OneApp (DCTAG 신청서)",
+   "apply_en": "DC OneApp (the DCTAG application)",
+   "programs": [
+    {
+     "name": "DC Tuition Assistance Grant (DCTAG)",
+     "kind": "other",
+     "url": "https://osse.dc.gov/dctag",
+     "ko": "워싱턴 DC 거주 학생의 대학 선택 폭을 넓히려고 연방 의회가 만든 지원이에요.",
+     "en": "Created by Congress to expand higher education choices for college-bound residents of the District of Columbia."
+    },
+    {
+     "name": "Mayor's Scholars Undergraduate Program",
+     "kind": "need",
+     "url": "https://osse.dc.gov/mayorsscholars",
+     "ko": "정해진 지역 대학에서 첫 준학사·학사 학위를 따는 DC 거주자에게 주는 가정 형편 기준 지원이에요.",
+     "en": "Provides need-based funding for eligible DC residents earning their first associate or first bachelor's degree at select area colleges and universities."
+    }
+   ]
+  },
+  {
+   "state": "FL",
+   "agency": "Florida Department of Education, Office of Student Financial Assistance (OSFA)",
+   "agency_url": "https://www.floridastudentfinancialaidsg.org/SAPHome/SAPHome?url=home",
+   "apply_ko": "Bright Futures 등은 Florida Financial Aid Application(FFAA), 가정 형편 기준 FSAG는 FAFSA",
+   "apply_en": "Florida Financial Aid Application (FFAA) for programs marked on the OSFA site (e.g., Bright Futures); FAFSA for the need-based FSAG",
+   "programs": [
+    {
+     "name": "Florida Bright Futures Scholarship Program",
+     "kind": "merit",
+     "url": "https://www.floridastudentfinancialaidsg.org/SAPBFMAIN/SAPBFMAIN",
+     "ko": "성적이 우수한 플로리다 고교 졸업자에게 주는 장학금이에요(주 복권 재원).",
+     "en": "Lottery-funded scholarships that reward Florida high school graduates for high academic achievement."
+    },
+    {
+     "name": "Florida Student Assistance Grant (FSAG)",
+     "kind": "need",
+     "url": "https://www.floridastudentfinancialaidsg.org/PDF/factsheets/FSAG.pdf",
+     "ko": "재정 형편이 많이 어려운 플로리다 거주 학부생이 참여 대학에 다닐 때 받는 가정 형편 기준 보조금이에요.",
+     "en": "A need-based grant program for degree-seeking, resident, undergraduate students who demonstrate substantial financial need and are enrolled in participating postsecondary institutions."
+    }
+   ]
+  },
+  {
+   "state": "GA",
+   "agency": "Georgia Student Finance Commission (GSFC)",
+   "agency_url": "https://www.gafutures.org/hope-state-aid-programs/",
+   "apply_ko": "FAFSA 또는 Georgia Student Finance Application(GSFAPP)",
+   "apply_en": "FAFSA or the Georgia Student Finance Application (GSFAPP)",
+   "programs": [
+    {
+     "name": "HOPE Scholarship",
+     "kind": "merit",
+     "url": "https://www.gafutures.org/hope-state-aid-programs/hope-zell-miller-scholarships/hope-scholarship/",
+     "ko": "학업 성취를 보인 조지아 거주자가 대상이에요. HOPE 대상 대학의 학비 일부를 지원해요.",
+     "en": "Available to Georgia residents who have demonstrated academic achievement; assists with a portion of tuition at a HOPE Scholarship eligible college or university."
+    },
+    {
+     "name": "Zell Miller Scholarship",
+     "kind": "merit",
+     "url": "https://www.gafutures.org/hope-state-aid-programs/hope-zell-miller-scholarships/zell-miller-scholarship/",
+     "ko": "학업 성취를 보인 조지아 거주자가 대상이에요. Zell Miller 대상 대학의 학비를 지원해요.",
+     "en": "Available to Georgia residents who have demonstrated academic achievement; assists with tuition at a Zell Miller Scholarship eligible college or university."
+    },
+    {
+     "name": "HOPE Grant",
+     "kind": "other",
+     "url": "https://www.gafutures.org/hope-state-aid-programs/hope-zell-miller-grants/hope-grant/",
+     "ko": "조지아의 대상 대학에서 자격증·디플로마 과정을 밟는 거주자가 대상이에요(HOPE Scholarship과는 별개예요).",
+     "en": "Available to Georgia residents working towards a certificate or diploma at an eligible college or university in Georgia (separate from the HOPE Scholarship)."
+    }
+   ]
+  },
+  {
+   "state": "IN",
+   "agency": "Indiana Commission for Higher Education (CHE)",
+   "agency_url": "https://www.in.gov/che/state-financial-aid/state-financial-aid-by-program/",
+   "apply_ko": "FAFSA",
+   "apply_en": "FAFSA",
+   "programs": [
+    {
+     "name": "Frank O'Bannon Grant",
+     "kind": "need",
+     "url": "https://www.in.gov/che/state-financial-aid/state-financial-aid-by-program/frank-obannon-grant/",
+     "ko": "인디애나의 대표적인 가정 형편 기준 지원이에요. 인디애나 학생이 대상 공립·사립 대학에 다닐 수 있게 도와요.",
+     "en": "Indiana's primary need-based financial aid program, designed to provide access for Hoosier students to attend eligible public, private and proprietary postsecondary institutions."
+    },
+    {
+     "name": "21st Century Scholars",
+     "kind": "need",
+     "url": "https://learnmoreindiana.org/scholars/",
+     "ko": "소득 기준을 채우는 가정의 학생을 위한 인디애나의 조기 대학 약속 프로그램이에요.",
+     "en": "Indiana's early college promise program for students from families that meet income eligibility guidelines."
+    }
+   ]
+  },
+  {
+   "state": "IA",
+   "agency": "Iowa Department of Education (Iowa College Aid / Bureau of Iowa College Aid)",
+   "agency_url": "https://educate.iowa.gov/higher-ed/financial-aid",
+   "apply_ko": "FAFSA, 여러 주 프로그램은 Iowa Financial Aid Application도 필요",
+   "apply_en": "FAFSA; many state aid programs also require the Iowa Financial Aid Application",
+   "programs": [
+    {
+     "name": "Iowa Tuition Grant",
+     "kind": "need",
+     "url": "https://educate.iowa.gov/higher-ed/financial-aid/scholarships-grants/iowa-tuition-grant",
+     "ko": "아이오와의 대상 사립대에 다니는 아이오와 거주자에게 줘요.",
+     "en": "Awarded to Iowa residents enrolled at one of Iowa's eligible private colleges and universities."
+    },
+    {
+     "name": "All Iowa Opportunity Scholarship (AIOS)",
+     "kind": "need",
+     "url": "https://educate.iowa.gov/higher-ed/financial-aid/scholarships-grants/aios",
+     "ko": "아이오와의 대상 대학에 다니는 아이오와 학생을 위한 주 정부 장학금이에요.",
+     "en": "A state-funded scholarship program for Iowa students who attend an eligible Iowa college or university."
+    },
+    {
+     "name": "Future Ready Iowa Last-Dollar Scholarship",
+     "kind": "other",
+     "url": "https://educate.iowa.gov/higher-ed/financial-aid/scholarships-grants/last-dollar",
+     "ko": "아이오와 커뮤니티 칼리지 등에서 수요가 많은 직업으로 이어지는 과정을 듣는 아이오와 주민이 대상이에요.",
+     "en": "For Iowans enrolled in eligible programs of study leading to high-demand jobs at Iowa community colleges and participating colleges."
+    }
+   ]
+  },
+  {
+   "state": "KS",
+   "agency": "Kansas Board of Regents (KBOR)",
+   "agency_url": "https://www.kansasregents.gov/students/student_financial_aid/scholarships_and_grants",
+   "apply_ko": "FAFSA(여러 주 프로그램) + 캔자스주 온라인 장학금·보조금 신청서",
+   "apply_en": "FAFSA (for many state programs) plus the State of Kansas online scholarship and grant application",
+   "programs": [
+    {
+     "name": "Kansas Comprehensive Grant",
+     "kind": "need",
+     "url": "https://www.kansasregents.gov/students/student_financial_aid/scholarships_and_grants",
+     "ko": "재정 형편이 어려운 학생이 대상이에요. FAFSA에 대상 대학을 하나 이상 적어 내야 심사돼요.",
+     "en": "Available to students with financial need; to be considered you must complete and submit the FAFSA listing one or more eligible colleges."
+    },
+    {
+     "name": "Kansas State Scholarship",
+     "kind": "both",
+     "url": "https://www.kansasregents.gov/students/student_financial_aid/scholarships_and_grants",
+     "ko": "캔자스 고교 졸업자 상위 40~50% 안에서 12학년 때 State Scholar로 지정되고 재정 형편이 어려운 학생을 돕는 장학금이에요.",
+     "en": "Designed to assist students with financial need in the top 40-50% of Kansas high school graduates who are designated as state scholars during the senior year."
+    },
+    {
+     "name": "Kansas Promise Act Scholarship",
+     "kind": "other",
+     "url": "https://www.kansasregents.gov/students/student_financial_aid/promise-act-scholarship",
+     "ko": "캔자스 커뮤니티 칼리지·기술대 등에서 임금이 높고 수요가 많은 분야 과정을 듣는 학생을 지원해요.",
+     "en": "Assists students enrolled in specified high wage, high demand or critical need programs at eligible Kansas community colleges, technical colleges and certain private institutions."
+    }
+   ]
+  },
+  {
+   "state": "LA",
+   "agency": "Louisiana Office of Student Financial Assistance (LOSFA)",
+   "agency_url": "https://losfa.laregents.edu/paying-for-college/scholarships-grants/",
+   "apply_ko": "FAFSA(TOPS·GO Grant 등 주 지원 신청), TOPS는 TOPS 온라인 신청서로도 가능",
+   "apply_en": "FAFSA (applies for TOPS, GO Grant and other state aid); the TOPS Online Application is an alternative for TOPS",
+   "programs": [
+    {
+     "name": "Taylor Opportunity Program for Students (TOPS)",
+     "kind": "merit",
+     "url": "https://losfa.laregents.edu/tops/",
+     "ko": "승인된 학교·대학에 다니는 루이지애나 거주자를 위한 주 정부 성적 기준 지원이에요.",
+     "en": "A program of state merit-based aid for Louisiana residents who attend an approved school, college or university."
+    },
+    {
+     "name": "Louisiana GO Grant",
+     "kind": "need",
+     "url": "https://losfa.laregents.edu/paying-for-college/scholarships-grants/go-grant/",
+     "ko": "대학 비용에 추가 지원이 필요한 저소득·중간 소득 학생과 늦게 진학하는 학생을 돕는 가정 형편 기준 지원이에요.",
+     "en": "A need-based component of the state's financial aid plan to support nontraditional and low- to moderate-income students who need additional aid to afford college."
+    }
+   ]
+  },
+  {
+   "state": "ME",
+   "agency": "Finance Authority of Maine (FAME)",
+   "agency_url": "https://www.famemaine.com/affording-education/pay-for-school/maine-grant-tuition-programs/",
+   "apply_ko": "FAFSA",
+   "apply_en": "FAFSA",
+   "programs": [
+    {
+     "name": "Maine State Grant Program",
+     "kind": "need",
+     "url": "https://www.famemaine.com/affording-education/pay-for-school/maine-grant-tuition-programs/maine-state-grant-program/",
+     "ko": "메인주 학부생에게 주는 가정 형편 기준 보조금이에요(FAME 운영).",
+     "en": "Administered by FAME; provides need-based grants to Maine undergraduate students of all ages."
+    }
+   ]
+  },
+  {
+   "state": "MD",
+   "agency": "Maryland Higher Education Commission (MHEC), Office of Student Financial Assistance",
+   "agency_url": "https://mhec.maryland.gov/preparing/Pages/FinancialAid/descriptions.aspx",
+   "apply_ko": "FAFSA 또는 MHEC One-App",
+   "apply_en": "FAFSA or MHEC One-App",
+   "programs": [
+    {
+     "name": "Howard P. Rawlings Guaranteed Access (GA) Grant",
+     "kind": "need",
+     "url": "https://mhec.maryland.gov/preparing/Pages/FinancialAid/ProgramDescriptions/prog_gagrant.aspx",
+     "ko": "대학에 등록한 자격 있는 신청자에게 주는 가정 형편 기준 보조금이에요.",
+     "en": "A need-based grant that provides financial assistance to eligible applicants enrolled at postsecondary institutions."
+    },
+    {
+     "name": "Howard P. Rawlings Educational Assistance (EA) Grant",
+     "kind": "need",
+     "url": "https://mhec.maryland.gov/preparing/Pages/FinancialAid/ProgramDescriptions/prog_ea.aspx",
+     "ko": "Howard P. Rawlings Educational Excellence Awards의 하나로, 대학에 등록한 자격 있는 신청자에게 주는 가정 형편 기준 보조금이에요.",
+     "en": "Part of the Delegate Howard P. Rawlings Educational Excellence Awards; a need-based grant for eligible applicants enrolled at postsecondary institutions."
+    },
+    {
+     "name": "Maryland Community College Promise Scholarship",
+     "kind": "other",
+     "url": "https://mhec.maryland.gov/preparing/Pages/FinancialAid/ProgramDescriptions/prog_MDCommunityCollegePromiseScholarship.aspx",
+     "ko": "메릴랜드 커뮤니티 칼리지에 등록하는 학생에게 다른 지원을 받고 남은 금액을 채워 주는 장학금이에요.",
+     "en": "A last-dollar scholarship available to students who enroll at a Maryland community college."
+    }
+   ]
+  },
+  {
+   "state": "MA",
+   "agency": "Massachusetts Department of Higher Education, Office of Student Financial Assistance (OSFA)",
+   "agency_url": "https://www.mass.edu/osfa/programs/programs.asp",
+   "apply_ko": "FAFSA, FAFSA를 낼 수 없으면 MASFA",
+   "apply_en": "FAFSA, or the Massachusetts Application for State Financial Aid (MASFA) if ineligible to complete the FAFSA",
+   "programs": [
+    {
+     "name": "MASSGrant",
+     "kind": "need",
+     "url": "https://www.mass.edu/osfa/programs/massgrant.asp",
+     "ko": "매사추세츠에 사는 학부생에게 주는 가정 형편 기준 지원이에요(주 의회 재원).",
+     "en": "Funded by the state Legislature; provides need-based financial assistance to undergraduate students who reside in Massachusetts."
+    },
+    {
+     "name": "MASSGrant Plus",
+     "kind": "need",
+     "url": "https://www.mass.edu/osfa/programs/massgrantplus.asp",
+     "ko": "매사추세츠 주립대에 다니는 학생의 학비와 수수료를 돕는 지원이에요.",
+     "en": "For full- or part-time students enrolling in or attending a Massachusetts public college or university; helps cover tuition and fees."
+    },
+    {
+     "name": "John and Abigail Adams Scholarship",
+     "kind": "merit",
+     "url": "https://www.mass.edu/osfa/programs/adams.asp",
+     "ko": "10학년 MCAS 점수를 기준으로 하는 성적 기준 프로그램이에요. 매사추세츠 주립대 학비에서 일정 금액을 빼 줘요.",
+     "en": "A merit-based program, based on 10th grade MCAS scores, that provides a credit toward tuition at a Massachusetts state college or university."
+    }
+   ]
+  },
+  {
+   "state": "MS",
+   "agency": "Mississippi Office of Student Financial Aid",
+   "agency_url": "https://www.msfinancialaid.org/programs/",
+   "apply_ko": "주 정부 지원 신청서(MAAPP)를 해마다 제출, HELP는 FAFSA도 안내",
+   "apply_en": "State aid application (MAAPP) submitted each year; the HELP page also refers to the FAFSA",
+   "programs": [
+    {
+     "name": "Mississippi Tuition Assistance Grant (MTAG)",
+     "kind": "other",
+     "url": "https://www.msfinancialaid.org/programs/mtag-mississippi-tuition-assistance-grant/",
+     "ko": "주가 승인한 공립·비영리 사립 2년제·4년제 대학에 다니는 미시시피 거주자를 지원해요.",
+     "en": "Provides financial assistance to Mississippi residents attending state-approved public and private not-for-profit two-year and four-year colleges and universities."
+    },
+    {
+     "name": "Mississippi Eminent Scholars Grant (MESG)",
+     "kind": "merit",
+     "url": "https://www.msfinancialaid.org/programs/mesg-mississippi-eminent-scholars-grant/",
+     "ko": "성적이 우수한 고등학생이 대학에 진학할 수 있게 돕는 지원이에요.",
+     "en": "Provides educational opportunities for high-achieving high school students who wish to pursue postsecondary education."
+    },
+    {
+     "name": "Higher Education Legislative Plan (HELP)",
+     "kind": "need",
+     "url": "https://www.msfinancialaid.org/programs/help-higher-ed-legislative-plan/",
+     "ko": "재정 형편이 확인된 자격 있는 학생에게 학비를 지원해요.",
+     "en": "Designed to provide tuition assistance to qualified students with demonstrated financial need."
+    }
+   ]
+  },
+  {
+   "state": "MO",
+   "agency": "Missouri Department of Higher Education & Workforce Development (MDHEWD)",
+   "agency_url": "https://dhewd.mo.gov/ppc/grants-scholarships",
+   "apply_ko": "FAFSA (Access Missouri)",
+   "apply_en": "FAFSA (Access Missouri)",
+   "programs": [
+    {
+     "name": "Access Missouri Financial Assistance Program",
+     "kind": "need",
+     "url": "https://dhewd.mo.gov/ppc/grants-scholarships/access-mo",
+     "ko": "가정 형편 기준 프로그램이에요. FAFSA로 계산한 Student Aid Index로 자격을 판단해요.",
+     "en": "A need-based program; financial eligibility is determined by the Student Aid Index calculated through the FAFSA."
+    },
+    {
+     "name": "Bright Flight (Missouri Higher Education Academic Scholarship Program)",
+     "kind": "merit",
+     "url": "https://dhewd.mo.gov/ppc/grants-scholarships/bright-flight",
+     "ko": "성적 기준 프로그램이에요. 최상위권 고교 졸업 예정자가 미주리의 승인된 대학에 가도록 장려해요.",
+     "en": "A merit-based program that encourages top-ranked high school seniors to attend approved Missouri postsecondary schools."
+    },
+    {
+     "name": "A+ Scholarship Program",
+     "kind": "merit",
+     "url": "https://dhewd.mo.gov/ppc/grants-scholarships/a-plus",
+     "ko": "A+ 지정 고교 졸업자가 참여 커뮤니티 칼리지·직업 기술 학교에 다닐 때 받는 성적 기준 장학금이에요.",
+     "en": "A merit-based scholarship for eligible graduates of A+ designated high schools who attend participating public community colleges or vocational/technical schools."
+    }
+   ]
+  },
+  {
+   "state": "MT",
+   "agency": "Montana University System (Office of the Commissioner of Higher Education)",
+   "agency_url": "https://www.mus.edu/Prepare/Pay/Scholarships/",
+   "apply_ko": "MUS 장학금 신청서, 많은 장학금이 FAFSA도 요구",
+   "apply_en": "MUS scholarship application; the page notes that many scholarships require a FAFSA",
+   "programs": [
+    {
+     "name": "MUS Honor Scholarship",
+     "kind": "merit",
+     "url": "https://www.mus.edu/Prepare/Pay/Scholarships/MUS_Honor_Scholarship.html",
+     "ko": "몬태나 거주자를 위한 4년 갱신 장학금이에요. 고교 GPA 순위로 뽑고 최소 누적 GPA가 필요해요.",
+     "en": "A 4-year renewable scholarship for Montana residents, awarded on high school GPA ranking and requiring a minimum cumulative GPA."
+    },
+    {
+     "name": "Montana's STEM Scholarship",
+     "kind": "other",
+     "url": "https://www.mus.edu/Prepare/Pay/Scholarships/STEM_Scholarship.html",
+     "ko": "몬태나 거주자를 위한 주 정부 장학금이에요(Montana University System의 주 정부 장학금·보조금 목록에 있음).",
+     "en": "A state-funded scholarship for Montana residents listed among Montana University System and state-funded scholarships and grants."
+    }
+   ]
+  },
+  {
+   "state": "NV",
+   "agency": "Nevada System of Higher Education (NSHE)",
+   "agency_url": "https://nshe.nevada.edu/system-administration/departments/asa/students/financial-aid/",
+   "apply_ko": "FAFSA (Nevada Promise Scholarship·Silver State Opportunity Grant에 필요)",
+   "apply_en": "FAFSA (required for the Nevada Promise Scholarship and the Silver State Opportunity Grant)",
+   "programs": [
+    {
+     "name": "Governor Guinn Millennium Scholarship",
+     "kind": "merit",
+     "url": "https://nshe.nevada.edu/system-administration/departments/asa/students/financial-aid/millennium-scholarship/",
+     "ko": "네바다 안의 대학에 가기로 한 성적 우수 학생에게 줘요.",
+     "en": "Awarded to the state's brightest students who decide to attend college in Nevada."
+    },
+    {
+     "name": "Nevada Promise Scholarship",
+     "kind": "other",
+     "url": "https://nshe.nevada.edu/system-administration/departments/asa/students/financial-aid/nevada-promise-scholarship/",
+     "ko": "네바다 고교 졸업자가 커뮤니티 칼리지에 다닐 때 다른 지원을 받고 남은 금액을 채워 주는 장학금이에요.",
+     "en": "A last-dollar scholarship established by the Nevada Legislature for Nevada high school graduates to attend community college."
+    },
+    {
+     "name": "Silver State Opportunity Grant (SSOG)",
+     "kind": "need",
+     "url": "https://nshe.nevada.edu/system-administration/departments/asa/students/financial-aid/silver-state-opportunity-grant/",
+     "ko": "네바다주가 지원하는 재정지원 프로그램이에요. FAFSA를 내야 해요.",
+     "en": "Nevada's state-supported financial aid program created by the 2015 Legislature; requires a FAFSA."
+    }
+   ]
+  },
+  {
+   "state": "NM",
+   "agency": "New Mexico Higher Education Department (NMHED)",
+   "agency_url": "https://hed.nm.gov/financial-aid/",
+   "apply_ko": "Opportunity Scholarship은 따로 신청하지 않아요(공립대가 등록할 때 자동으로 줘요)",
+   "apply_en": "No separate application for the Opportunity Scholarship (public colleges award it automatically at enrollment)",
+   "programs": [
+    {
+     "name": "New Mexico Opportunity Scholarship",
+     "kind": "other",
+     "url": "https://hed.nm.gov/financial-aid/scholarships/opportunity-scholarship",
+     "ko": "뉴멕시코 공립대에 다니는 자격 있는 거주자의 학비와 수업별 수수료를 채워 줘요(풀타임·파트타임 모두).",
+     "en": "Covers tuition and course-specific fees for eligible New Mexico residents who attend any public college or university in the state part time or full time."
+    },
+    {
+     "name": "New Mexico Lottery Scholarship",
+     "kind": "other",
+     "url": "https://hed.nm.gov/financial-aid/scholarships/new-mexico-lottery-scholarship",
+     "ko": "고교를 갓 졸업한 뉴멕시코 학생이 주 안의 공립대에 풀타임으로 다니며 GPA 2.5를 유지하면 학비를 지원해요.",
+     "en": "Covers tuition for recent New Mexico high school graduates who attend a public college or university in the state full time and maintain a 2.5 GPA."
+    }
+   ]
+  },
+  {
+   "state": "ND",
+   "agency": "North Dakota University System (NDUS)",
+   "agency_url": "https://ndus.edu/paying-for-college/state-grants-and-scholarships",
+   "apply_ko": "FAFSA (State Grant)",
+   "apply_en": "FAFSA (State Grant)",
+   "programs": [
+    {
+     "name": "North Dakota State Grant (Student Financial Assistance Program)",
+     "kind": "need",
+     "url": "https://ndus.edu/paying-for-college/state-grant",
+     "ko": "처음 학부에 들어가는 노스다코타 거주자에게 주는 가정 형편 기준 보조금이에요(갚지 않아도 돼요).",
+     "en": "Provides non-repayable need-based grants to North Dakota residents who are first-time undergraduate students."
+    },
+    {
+     "name": "North Dakota Scholarship",
+     "kind": "merit",
+     "url": "https://ndus.edu/paying-for-college/nd-scholarship",
+     "ko": "노스다코타 안의 대학 진학을 준비하며 어려운 과목을 들은 고등학생을 격려하려고 만든 장학금이에요.",
+     "en": "Created to encourage and reward high school students for taking challenging coursework in preparation for attending a college or university within North Dakota."
+    }
+   ]
+  },
+  {
+   "state": "OH",
+   "agency": "Ohio Department of Higher Education (ODHE)",
+   "agency_url": "https://highered.ohio.gov/educators/financial-aid/sgs",
+   "apply_ko": "FAFSA (OCOG)",
+   "apply_en": "FAFSA (OCOG)",
+   "programs": [
+    {
+     "name": "Ohio College Opportunity Grant (OCOG)",
+     "kind": "need",
+     "url": "https://highered.ohio.gov/educators/financial-aid/sgs/ocog",
+     "ko": "FAFSA 기준으로 재정 형편이 가장 어려운 오하이오 거주자가 오하이오의 대상 대학에 다닐 때 받는 보조금이에요.",
+     "en": "Provides grant money to Ohio residents who demonstrate the highest levels of financial need, as determined by the FAFSA, at eligible Ohio colleges and universities."
+    },
+    {
+     "name": "Governor's Merit Scholarship",
+     "kind": "merit",
+     "url": "https://highered.ohio.gov/educators/financial-aid/sgs/gms",
+     "ko": "고교에서 상위 5%로 확인된 오하이오 학생이 대상이에요.",
+     "en": "For Ohio students determined to be in the top 5% of their high school class."
+    }
+   ]
+  },
+  {
+   "state": "OK",
+   "agency": "Oklahoma State Regents for Higher Education (OSRHE)",
+   "agency_url": "https://okhighered.org/admin-fac/FinAidResources/",
+   "apply_ko": "FAFSA(OTAG), Oklahoma's Promise는 8~12학년 때 따로 신청",
+   "apply_en": "FAFSA (OTAG); Oklahoma's Promise application (students apply in 8th-12th grade)",
+   "programs": [
+    {
+     "name": "Oklahoma's Promise",
+     "kind": "need",
+     "url": "https://okpromise.org/",
+     "ko": "8~12학년에 재학 중이고 가정 소득이 프로그램 기준 이하인 오클라호마 거주자가 대상이에요.",
+     "en": "For Oklahoma residents enrolled in 8th through 12th grade whose family's adjusted gross income does not exceed the program limits."
+    },
+    {
+     "name": "Oklahoma Tuition Aid Grant (OTAG)",
+     "kind": "need",
+     "url": "https://www.okcollegestart.org/Financial_Aid_Planning/Oklahoma_Grants/Oklahoma_Tuition_Aid_Grant.aspx",
+     "ko": "오클라호마 거주자를 위한 가정 형편 기준 보조금이에요. FAFSA를 내면 신청돼요.",
+     "en": "A need-based grant program for Oklahoma residents; students apply by completing the FAFSA."
+    }
+   ]
+  },
+  {
+   "state": "OR",
+   "agency": "Oregon Higher Education Coordinating Commission, Office of Student Access and Completion (OSAC)",
+   "agency_url": "https://oregonstudentaid.gov/grants/",
+   "apply_ko": "FAFSA 또는 ORSAA, Oregon Promise는 별도 신청서도 있어요",
+   "apply_en": "FAFSA or ORSAA (Oregon Student Aid Application); Oregon Promise also has its own application",
+   "programs": [
+    {
+     "name": "Oregon Opportunity Grant (OOG)",
+     "kind": "need",
+     "url": "https://oregonstudentaid.gov/grants/oregon-opportunity-grant/",
+     "ko": "오리건주에서 가장 큰 주 정부 가정 형편 기준 보조금이에요.",
+     "en": "Oregon's largest state-funded, need-based grant program for college students."
+    },
+    {
+     "name": "Oregon Promise Grant",
+     "kind": "other",
+     "url": "https://oregonstudentaid.gov/grants/oregon-promise-grant/",
+     "ko": "고교를 갓 졸업한 학생과 GED 취득자가 오리건 커뮤니티 칼리지에 다닐 때 학비를 돕는 주 정부 보조금이에요.",
+     "en": "A state grant that helps cover tuition costs at any Oregon community college for recent high school graduates and GED test graduates."
+    }
+   ]
+  },
+  {
+   "state": "RI",
+   "agency": "Rhode Island Office of the Postsecondary Commissioner (RIOPC)",
+   "agency_url": "https://riopc.edu/services/help-for-students/",
+   "apply_ko": "FAFSA (연방·주 재정지원의 첫 단계로 안내)",
+   "apply_en": "FAFSA (described by RIOPC as the first step for federal and state financial aid)",
+   "programs": [
+    {
+     "name": "Rhode Island Promise Scholarship",
+     "kind": "other",
+     "url": "https://riopc.edu/policies/rhode-island-promise-scholarship-program-policies-and-procedures/",
+     "ko": "로드아일랜드 학생이 대학 교육을 더 쉽게, 덜 부담스럽게 받을 수 있게 하려는 장학금이에요.",
+     "en": "Intended to make postsecondary education more accessible and affordable for Rhode Island students."
+    }
+   ]
+  },
+  {
+   "state": "SD",
+   "agency": "South Dakota Board of Regents (SDBOR)",
+   "agency_url": "https://sdbor.edu/cost-aid/scholarships/",
+   "apply_ko": "FAFSA (Needs-Based Scholarship Grant)",
+   "apply_en": "FAFSA (Needs-Based Scholarship Grant)",
+   "programs": [
+    {
+     "name": "South Dakota Opportunity Scholarship",
+     "kind": "merit",
+     "url": "https://sdbor.edu/cost-aid/scholarships/",
+     "ko": "사우스다코타의 인가 대학·기술 학교에 다니는 성적 최상위 고교 졸업자가 대상이에요.",
+     "en": "For South Dakota's most academically accomplished high school graduates attending an accredited university, college or technical school in South Dakota."
+    },
+    {
+     "name": "Needs-Based Scholarship Grant",
+     "kind": "need",
+     "url": "https://sdbor.edu/cost-aid/scholarships/",
+     "ko": "채워지지 않은 재정 필요가 있는 자격 있는 학생이 대상이에요. FAFSA를 내고 대학 재정지원 담당자와 함께 확인해요.",
+     "en": "For eligible students with unmet need; students complete the FAFSA and work with financial aid directors to determine unmet need."
+    }
+   ]
+  },
+  {
+   "state": "TN",
+   "agency": "Tennessee Higher Education Commission / Tennessee Student Assistance Corporation (THEC/TSAC)",
+   "agency_url": "https://www.collegefortn.org/tennessee-financial-aid/",
+   "apply_ko": "FAFSA 또는 THEC Student Portal 신청, Tennessee Promise는 별도 신청서",
+   "apply_en": "FAFSA or an application through the THEC Student Portal; Tennessee Promise also has its own application",
+   "programs": [
+    {
+     "name": "Tennessee HOPE Scholarship",
+     "kind": "merit",
+     "url": "https://www.collegefortn.org/tennessee-hope-scholarship/",
+     "ko": "테네시의 대상 고교를 졸업하고 16개월 안에 대상 대학에 입학한 신입생에게 줘요(주 복권 재원).",
+     "en": "Funded from state lottery proceeds and awarded to entering freshmen enrolled at an eligible postsecondary institution within sixteen months after graduating from a Tennessee eligible high school."
+    },
+    {
+     "name": "Tennessee Promise Scholarship",
+     "kind": "other",
+     "url": "https://www.collegefortn.org/tennessee-promise-scholarship/",
+     "ko": "장학금·멘토링·봉사 프로그램이에요. 다른 무상 지원으로 채워지지 않은 학비와 필수 수수료를 채워 줘요.",
+     "en": "A scholarship, mentoring and community service program that covers tuition and mandatory fees not covered by gift aid."
+    },
+    {
+     "name": "Tennessee Student Assistance Award (TSAA)",
+     "kind": "need",
+     "url": "https://www.collegefortn.org/tennessee-financial-aid/tennessee-student-assistance-award/",
+     "ko": "재정 형편이 어려운 테네시 거주 학부생에게 주는 지원이에요(갚지 않아도 돼요).",
+     "en": "Provides non-repayable financial assistance to financially needy undergraduate students who are residents of Tennessee."
+    }
+   ]
+  },
+  {
+   "state": "TX",
+   "agency": "Texas Higher Education Coordinating Board (THECB)",
+   "agency_url": "https://www.highered.texas.gov/students-families/",
+   "apply_ko": "FAFSA 또는 TASFA(Texas Application for State Financial Aid)",
+   "apply_en": "FAFSA or TASFA (Texas Application for State Financial Aid)",
+   "programs": [
+    {
+     "name": "Toward EXcellence, Access & Success (TEXAS) Grant",
+     "kind": "need",
+     "url": "https://comptroller.texas.gov/programs/education/msp/funding/aid/view/txtexas/",
+     "ko": "텍사스 공립 대학이나 보건 계열 기관에 다니는 재정 형편이 어려운 학생을 도우려고 주 의회가 만든 보조금이에요.",
+     "en": "Established by the Texas Legislature to provide aid to students with financial need who attend a Texas public university or health-related institution."
+    },
+    {
+     "name": "Texas Educational Opportunity Grant (TEOG)",
+     "kind": "need",
+     "url": "https://comptroller.texas.gov/programs/education/msp/funding/aid/view/txtexasII/",
+     "ko": "텍사스의 공립 2년제 커뮤니티 칼리지·기술대·주립 칼리지에 다니는 재정 형편이 어려운 학생에게 주는 보조금이에요.",
+     "en": "Provides grant aid to students with financial need enrolled in public two-year community colleges, public technical colleges or public state colleges in Texas."
+    }
+   ]
+  },
+  {
+   "state": "VT",
+   "agency": "Vermont Student Assistance Corporation (VSAC)",
+   "agency_url": "https://www.vsac.org/pay/student-aid-options/grants",
+   "apply_ko": "FAFSA와 버몬트 보조금 신청서(MyVSAC)",
+   "apply_en": "FAFSA and the Vermont grant application (MyVSAC)",
+   "programs": [
+    {
+     "name": "Vermont Grant",
+     "kind": "need",
+     "url": "https://www.vsac.org/pay/student-aid-options/grants",
+     "ko": "버몬트 거주자에게 가정 형편을 기준으로 주는 보조금이에요. 주 안의 대학이든 다른 주 대학이든 받을 수 있어요.",
+     "en": "Financial situation-based grants administered by VSAC on behalf of the State of Vermont for Vermont residents, whether attending an in-state or out-of-state institution."
+    }
+   ]
+  },
+  {
+   "state": "WA",
+   "agency": "Washington Student Achievement Council (WSAC)",
+   "agency_url": "https://wsac.wa.gov/sfa-overview",
+   "apply_ko": "FAFSA 또는 WASFA(Washington Application for State Financial Aid)",
+   "apply_en": "FAFSA or WASFA (Washington Application for State Financial Aid)",
+   "programs": [
+    {
+     "name": "Washington College Grant (WA Grant)",
+     "kind": "need",
+     "url": "https://wsac.wa.gov/wcg",
+     "ko": "고등학교 이후의 여러 교육·훈련 과정에 쓸 수 있게 자격 있는 사람에게 주는 지원이에요(주 정부의 가정 형편 기준 프로그램).",
+     "en": "Gives eligible people more money for more types of education and training beyond high school."
+    },
+    {
+     "name": "College Bound Scholarship",
+     "kind": "need",
+     "url": "https://wsac.wa.gov/college-bound",
+     "ko": "저소득 학생을 돕는 장학금이에요. 7·8학년(또는 새로 자격이 생긴 9학년) 때 무상·할인 급식 소득 기준에 해당한 학생이 대상이에요.",
+     "en": "Provides financial assistance to low-income students; for students income-eligible for free-and-reduced price lunch in 7th, 8th, or newly eligible in 9th grade."
+    }
+   ]
+  },
+  {
+   "state": "WV",
+   "agency": "West Virginia Higher Education Policy Commission (College for West Virginia, cfwv.com)",
+   "agency_url": "https://www.cfwv.com/financial-aid/",
+   "apply_ko": "Promise Scholarship 신청서와 FAFSA",
+   "apply_en": "Promise Scholarship application and FAFSA (PROMISE)",
+   "programs": [
+    {
+     "name": "PROMISE Scholarship",
+     "kind": "merit",
+     "url": "https://www.cfwv.com/financial-aid/promise-scholarship/",
+     "ko": "웨스트버지니아의 공립·사립 2년제·4년제 대학에 진학하는 고교 졸업자를 위한 성적 기준 지원이에요.",
+     "en": "A merit-based financial aid program for West Virginia high school graduates planning to attend one of the state's public or independent two- or four-year institutions."
+    },
+    {
+     "name": "West Virginia Higher Education Grant",
+     "kind": "need",
+     "url": "https://www.cfwv.com/financial-aid/wv-higher-education-grant/",
+     "ko": "재정 형편이 어려운 웨스트버지니아 학생이 대학에 다닐 수 있게 돕는 가정 형편 기준 지원이에요.",
+     "en": "A need-based financial aid program designed to ensure West Virginia students with financial need can pursue post-secondary education."
+    }
+   ]
+  }
+ ],
+ "not_listed": [
+  "CA",
+  "CT",
+  "DE",
+  "HI",
+  "ID",
+  "IL",
+  "KY",
+  "MI",
+  "MN",
+  "NC",
+  "NE",
+  "NH",
+  "NJ",
+  "NY",
+  "PA",
+  "SC",
+  "UT",
+  "VA",
+  "WI",
+  "WY"
+ ]
+}
