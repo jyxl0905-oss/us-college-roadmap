@@ -534,7 +534,7 @@ export default function MapPage({ profile }: MapPageProps) {
               {selected.overall_accept_rate != null && (
                 <span className="rounded-full bg-gray-100 px-2 py-0.5 text-gray-600">{t(`합격률 ${selected.overall_accept_rate}%`, `Accept ${selected.overall_accept_rate}%`)}</span>
               )}
-              {selected.intl_accept_rate !== null && (
+              {profile?.applicant_status !== 'domestic' && selected.intl_accept_rate !== null && (
                 <span className="rounded-full bg-gray-100 px-2 py-0.5 text-gray-600">{t(`국제 ${selected.intl_accept_rate}%`, `Intl. ${selected.intl_accept_rate}%`)}</span>
               )}
               {targetIds.has(selected.id) && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-amber-800">{t('내 목표 학교', 'My target')}</span>}

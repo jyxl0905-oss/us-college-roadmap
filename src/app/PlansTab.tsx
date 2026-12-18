@@ -16,10 +16,11 @@ interface ProgramSuggest extends ProgramLite { majors: string[]; intl_eligibilit
 interface PlansTabProps {
   userId: string
   majorKey?: string | null
+  domestic?: boolean // 시민권·영주권자
 }
 
 // F6 내 계획 — 텍스트 최소: 한 줄 입력 + 축 칩 + 시즌 칩. 리포트 6축에 점선으로 반영
-export default function PlansTab({ userId, majorKey }: PlansTabProps) {
+export default function PlansTab({ userId, majorKey, domestic = false }: PlansTabProps) {
   const [plans, setPlans] = useState<Plan[] | null>(null)
   const seasons = cycleSeasons()
   const [title, setTitle] = useState('')
@@ -79,10 +80,10 @@ export default function PlansTab({ userId, majorKey }: PlansTabProps) {
   const parent = majorParent(majorKey ?? null)
   const summerLabel = seasons[2].label
   const summerSuggest = programs
-    .filter((p) => p.type === 'summer' && p.intl_eligibility !== 'us_only')
+    .filter((p) => p.type === 'summer' && (domestic || p.intl_eligibility !== 'us_only')) // 시민권·영주권자는 미국 시민권이 필요한 프로그램도 추천
     .filter((p) => !majorKey || majorKey === 'undecided' || p.majors.includes(majorKey) || (parent != null && p.majors.includes(parent)))
     .filter((p) => !plans.some((x) => programKeyOf(x.ref) === p.key))
-    .sort((a, b) => Number(a.intl_eligibility !== 'open') - Number(b.intl_eligibility !== 'open'))
+    .sort((a, b) => (domestic ? 0 : Number(a.intl_eligibility !== 'open') - Number(b.intl_eligibility !== 'open')))
     .slice(0, 3)
 
   const active = plans.filter((p) => p.status !== 'done')

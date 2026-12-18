@@ -74,7 +74,8 @@ export default function ProgramsGuidePage({ profile, userId }: { profile: Profil
   const startCluster = openParam ? -1 : majorClusters.findIndex((c) => c.values.includes(majorParent(startMajor) ?? '') || c.values.includes(startMajor ?? ''))
   const [cluster, setCluster] = useState<number>(startCluster)
   const [kind, setKind] = useState<Kind>('all')
-  const [hideUs, setHideUs] = useState(!openParam)
+  const domestic = profile?.applicant_status === 'domestic' // 시민권·영주권자는 미국 시민권이 필요한 프로그램도 기본으로 보여 줌
+  const [hideUs, setHideUs] = useState(!openParam && !domestic)
   const [q, setQ] = useState('')
   const [open, setOpen] = useState<string | null>(openParam)
   const [plans, setPlans] = useState<Plan[]>([])
@@ -118,8 +119,8 @@ export default function ProgramsGuidePage({ profile, userId }: { profile: Profil
       .filter((p) => fmt === 'all' || p.format === fmt)
       .filter((p) => !needle || `${p.name} ${p.host} ${p.what_ko} ${p.what_en}`.toLowerCase().includes(needle))
       // 내 전공에 딱 맞는 것 먼저, 그다음 국제학생 참가 쉬운 순
-      .sort((a, b) => (startMajor ? Number(!a.majors.includes(startMajor)) - Number(!b.majors.includes(startMajor)) : 0) || order[a.intl_eligibility ?? 'null'] - order[b.intl_eligibility ?? 'null'])
-  }, [cluster, kind, hideUs, q, startMajor, fmt])
+      .sort((a, b) => (startMajor ? Number(!a.majors.includes(startMajor)) - Number(!b.majors.includes(startMajor)) : 0) || (domestic ? 0 : order[a.intl_eligibility ?? 'null'] - order[b.intl_eligibility ?? 'null']))
+  }, [cluster, kind, hideUs, q, startMajor, fmt, domestic])
 
   const usOnlyCount = programs.filter((p) => p.intl_eligibility === 'us_only').length
 

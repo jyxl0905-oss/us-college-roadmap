@@ -12,6 +12,7 @@ import FeedbackModal from '../nav/FeedbackModal'
 import ShareLinkCard from '../share/ShareLinkCard'
 import DeleteAccount from './DeleteAccount'
 import MyInfoSection from './MyInfoSection'
+import { US_STATES } from '../data/usStates'
 
 interface SettingsPageProps {
   userId: string
@@ -112,6 +113,17 @@ export default function SettingsPage({ userId, email, profile, onProfileChange }
               ))}
             </span>
           </Row>
+          {status === 'domestic' && (
+            <label data-state-row className="block px-4 py-3.5">
+              <span className="text-sm font-semibold text-gray-900">{t('거주하는 주', 'Home state')}</span>
+              <span className="mt-0.5 block text-xs leading-relaxed text-gray-400">{t('고르면 그 주 주립대의 주 거주자 학비와 합격률을 강조해서 보여 줘요.', 'We highlight in-state tuition and admit rates at your state’s public universities.')}</span>
+              <select value={profile.us_state ?? ''} onChange={(e) => void save({ ...profile, us_state: e.target.value || null })} className="mt-1.5 w-full rounded-lg border-2 border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:border-blue-600 focus:outline-none">
+                <option value="">{t('안 정함', 'Not set')}</option>
+                {US_STATES.map(([c, n]) => <option key={c} value={c}>{n} ({c})</option>)}
+                <option value="outside">{t('미국 밖에 살아요', 'I live outside the U.S.')}</option>
+              </select>
+            </label>
+          )}
           <Row title={t('사용하는 사람', 'Who’s using this')} sub={t('부모님으로 바꾸면 문구만 "자녀" 기준으로 바뀌고 기록은 그대로예요', 'Switching to parent only changes wording to “your child”; records stay the same')}>
             <span className="inline-flex shrink-0 rounded-full border border-gray-200 p-0.5">
               {(['student', 'parent'] as const).map((r) => (

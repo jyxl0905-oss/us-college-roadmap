@@ -30,8 +30,8 @@ export const fitLabels: Record<Fit, string> = bilingual<Fit>(
 // 예전 3단계('match')로 저장된 값 호환
 export const normalizeFit = (f: string | null | undefined): Fit | null =>
   f === 'match' ? 'target' : f && (fitOrder as string[]).includes(f) ? (f as Fit) : null
-export const fitHint = () =>
-  t('학생이 직접 정하는 분류예요 — 툴은 합격 가능성을 계산하지 않아요. 학교 카드의 SAT 중간 50%·국제학생 합격률을 보고 스스로 판단해 붙이세요. Reach(도전)→Hard Target(상향)→Target(적정)→Safety(안전) 네 그룹이 골고루 있는지가 리스트의 기본 골격이에요.', 'You set these yourself — the tool does not estimate admission chances. Use the SAT middle-50% and international acceptance rate on each school card to judge, and aim for a mix across Reach, Hard Target, Target and Safety.')
+export const fitHint = (domestic = false) =>
+  t(`학생이 직접 정하는 분류예요 — 툴은 합격 가능성을 계산하지 않아요. 학교 카드의 SAT 중간 50%·${domestic ? '합격률' : '국제학생 합격률'}을 보고 스스로 판단해 붙이세요. Reach(도전)→Hard Target(상향)→Target(적정)→Safety(안전) 네 그룹이 골고루 있는지가 리스트의 기본 골격이에요.`, `You set these yourself — the tool does not estimate admission chances. Use the SAT middle-50% and ${domestic ? 'acceptance rate' : 'international acceptance rate'} on each school card to judge, and aim for a mix across Reach, Hard Target, Target and Safety.`)
 
 // 라운드 칸 표시 순서 (F5 지원 학교 탭)
 export const roundSlots: { round: Round; label: string; rule: string }[] = [

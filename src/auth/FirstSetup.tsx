@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import { Check, Globe2, Landmark, Settings } from 'lucide-react'
 import { gradeName } from '../account/GradeCard'
+import { US_STATES } from '../data/usStates'
 import { t } from '../i18n'
 
 export type SetupStatus = 'intl' | 'domestic'
 const GRADES = [8, 9, 10, 11, 12]
 
 interface Props {
-  onSubmit: (status: SetupStatus, grade: number) => Promise<void>
+  onSubmit: (status: SetupStatus, grade: number, usState: string | null) => Promise<void>
   onLogout?: () => void
 }
 
@@ -15,6 +16,7 @@ interface Props {
 export default function FirstSetup({ onSubmit, onLogout }: Props) {
   const [status, setStatus] = useState<SetupStatus | null>(null)
   const [grade, setGrade] = useState<number | null>(null)
+  const [usState, setUsState] = useState('') // 시민권·영주권자만, 선택
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState(false)
   const ready = status !== null && grade !== null
@@ -24,7 +26,7 @@ export default function FirstSetup({ onSubmit, onLogout }: Props) {
     setSaving(true)
     setError(false)
     try {
-      await onSubmit(status, grade)
+      await onSubmit(status, grade, status === 'domestic' && usState ? usState : null)
     } catch {
       setError(true)
       setSaving(false)
@@ -62,6 +64,18 @@ export default function FirstSetup({ onSubmit, onLogout }: Props) {
           )
         })}
       </div>
+
+      {status === 'domestic' && (
+        <label data-setup-state className="mt-3 block rounded-xl bg-gray-50 px-3.5 py-3">
+          <span className="text-sm font-semibold text-gray-900">{t('어느 주에 살아요? (선택)', 'Which state do you live in? (optional)')}</span>
+          <span className="mt-0.5 block text-xs leading-relaxed text-gray-500">{t('고르면 그 주 주립대의 주 거주자 학비와 합격률을 강조해서 보여 줘요.', 'We’ll highlight in-state tuition and admit rates at your state’s public universities.')}</span>
+          <select value={usState} onChange={(e) => setUsState(e.target.value)} className="mt-2 w-full rounded-lg border-2 border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:border-blue-600 focus:outline-none">
+            <option value="">{t('나중에 고를게요', 'I’ll choose later')}</option>
+            {US_STATES.map(([c, n]) => <option key={c} value={c}>{n} ({c})</option>)}
+            <option value="outside">{t('미국 밖에 살아요', 'I live outside the U.S.')}</option>
+          </select>
+        </label>
+      )}
 
       <h2 className="mt-7 text-base font-bold text-gray-900"><span className="mr-1.5 text-blue-600">2</span>{t('지금 몇 학년인가요?', 'What grade are you in?')}</h2>
       <p className="mt-1 text-xs text-gray-500">{t('미국 학년 기준이에요. 부모님이라면 자녀의 학년을 골라 주세요.', 'U.S. grade level. Parents: pick your child’s grade.')}</p>

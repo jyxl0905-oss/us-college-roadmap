@@ -7,6 +7,7 @@ import ThemeToggle from './ThemeToggle'
 import FeedbackModal from './FeedbackModal'
 import { useNavState } from './navState'
 import { useCases } from '../cases/admitCases'
+import { useBusProfile } from '../assistant/profileBus'
 
 // 로그인 후 내비게이션 (2026-09 리디자인) — 폰: 하단 탭 바 / 컴퓨터: 왼쪽 메뉴
 // html에 has-bottom-nav / has-side-nav 클래스를 켜서 본문 여백·고정 버튼 위치를 CSS로 조정 (index.css)
@@ -16,6 +17,7 @@ export default function AppNav() {
   const path = usePath()
   const { loggedIn, onboarded, admin } = useNavState()
   const [moreOpen, setMoreOpen] = useState(false)
+  const domestic = useBusProfile()?.applicant_status === 'domestic' // 시민권·영주권자 — 국제학생용 메뉴는 숨김
   const [feedbackOpen, setFeedbackOpen] = useState(false)
   const hasCases = (useCases(loggedIn) ?? []).length > 0 // 합격 사례가 하나라도 있을 때만 메뉴에 보임
 
@@ -54,7 +56,7 @@ export default function AppNav() {
     { title: t('수업·시험', 'Classes & tests'), items: [
       { to: '/guide/ap', label: t('AP 가이드', 'AP guide'), icon: BookOpen, active: (p) => p === '/guide/ap' },
       { to: '/guide/courses', label: t('수업 난이도', 'Course rigor'), icon: GraduationCap, active: (p) => p === '/guide/courses' },
-      { to: '/guide/english', label: t('영어 시험', 'English tests'), icon: Languages, active: (p) => p === '/guide/english' },
+      ...(domestic ? [] : [{ to: '/guide/english', label: t('영어 시험', 'English tests'), icon: Languages, active: (p: string) => p === '/guide/english' }]),
     ] },
     { title: t('전공·활동', 'Majors & activities'), items: [
       { to: '/majors', label: t('전공 가이드', 'Major guides'), icon: Compass, active: (p) => p.startsWith('/major') },

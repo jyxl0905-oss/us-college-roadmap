@@ -94,6 +94,12 @@ export default function ScholarshipsPage({ profile }: { profile: ProfileRow | nu
           <h1 className="flex items-center gap-2 text-xl font-bold text-gray-900"><Award size={21} strokeWidth={2} />{t('국제학생 장학금 찾기', 'Scholarships for international students')}</h1>
         </div>
         <VerifiedBadge className="mt-3" date={data.verified_at} sources={t('각 대학 공식 장학금·국제학생 페이지 · CDS', 'College scholarship & international pages · CDS')} />
+        {profile?.applicant_status === 'domestic' && (
+          <button data-dom-aid-link onClick={() => navigate('/guide/cost?tab=aid')} className="mt-3 w-full rounded-xl border-2 border-blue-200 bg-blue-50/60 px-4 py-3 text-left active:bg-blue-100">
+            <span className="block text-sm font-semibold text-gray-900">{t('이 화면은 국제학생 기준이에요', 'This page is written for international students')}</span>
+            <span className="mt-0.5 block text-xs leading-relaxed text-gray-700">{t('시민권·영주권자는 조건이 달라요. FAFSA·주 정부 지원·National Merit 같은 미국 학생용 지원은 재정지원 가이드에 모아 뒀어요 →', 'Rules differ for U.S. citizens and permanent residents. FAFSA, state aid and National Merit are in the aid guide →')}</span>
+          </button>
+        )}
         <p className="mt-3 text-[13px] leading-relaxed text-gray-600">
           {t(`국제학생이 받을 수 있는 학교 자체 장학금(merit)을 공식 페이지 기준으로 정리했어요. ${eligible.length}곳이 국제학생에게 장학금을 준다고 밝혔어요. 금액·조건은 해마다 바뀌니 지원 전에 학교 페이지에서 꼭 확인하세요.`, `College-funded merit scholarships open to international students, from each school's official pages. ${eligible.length} schools say internationals can receive them. Amounts and rules change every year — confirm on the school's page before applying.`)}
         </p>

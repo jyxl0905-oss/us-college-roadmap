@@ -9,6 +9,9 @@ import SchoolLogo from '../browse/SchoolLogo'
 import { costRows, money, basisLabel, CostBreakdown, type CostRow } from '../browse/CostBlock'
 import VerifiedBadge from '../ui/VerifiedBadge'
 import costJson from '../data/cost.json'
+import { useViewAs } from '../lib/viewAs'
+import ViewAsToggle from '../browse/ViewAsToggle'
+import UsCostTab from './UsCostTab'
 
 interface IndexRow { id: number; name: string; name_ko: string | null; usnews_rank: number | null }
 interface AidRule { topic: string; statement_en: string; statement_ko: string; source_url: string; source_type: string }
@@ -24,9 +27,10 @@ type Kind = 'all' | 'private' | 'public'
 // 국제학생 1년 총비용 비교 + 재정지원 자격 (공식 출처 기반, 2026-09-24 확인, 사용자 승인)
 export default function CostGuidePage({ profile }: { profile: ProfileRow | null }) {
   const [tab, setTab] = useState<Tab>(() => (new URLSearchParams(window.location.search).get('tab') === 'aid' ? 'aid' : 'cost'))
+  const [viewAs, setViewAs] = useViewAs(profile) // 국제학생 기준 / 시민권·영주권자 기준 — 기본은 내 지원 신분
 
   useEffect(() => {
-    document.title = t('미국 대학 1년 비용 비교·국제학생 재정지원 자격 | 미국 대입 로드맵', 'US college cost per year & aid eligibility for international students | US College Roadmap')
+    document.title = t('미국 대학 1년 비용 비교·재정지원 자격 (국제학생·시민권자) | 미국 대입 로드맵', 'US college cost per year & aid eligibility — international and U.S. students | US College Roadmap')
     return () => { document.title = t('미국 대입 로드맵 — 미국 대학 입시 무료 관리 툴', 'US College Roadmap — free US college admissions planner') }
   }, [])
 
@@ -42,14 +46,17 @@ export default function CostGuidePage({ profile }: { profile: ProfileRow | null 
           <h1 className="text-xl font-bold text-gray-900">{t('비용·재정지원 가이드', 'Cost & financial aid guide')}</h1>
         </div>
         <VerifiedBadge className="mt-3" date={(costJson as { verified_at: string }).verified_at} sources={t('각 대학 공식 COA · 미 교육부', 'College COA pages · U.S. Dept. of Education')} />
-        <button onClick={() => navigate('/guide/scholarships')} className="mt-3 flex w-full items-center justify-between rounded-xl border-2 border-green-200 bg-green-50 px-4 py-2.5 text-left text-sm font-semibold text-green-800 active:bg-green-100">
-          {t('국제학생 장학금 찾기 — 자동 심사·금액·마감으로 거르기', 'Find scholarships for international students — filter by amount & deadline')}<span aria-hidden="true">→</span>
-        </button>
+        <div className="mt-3"><ViewAsToggle value={viewAs} onChange={setViewAs} /></div>
+        {viewAs === 'intl' && (
+          <button onClick={() => navigate('/guide/scholarships')} className="mt-3 flex w-full items-center justify-between rounded-xl border-2 border-green-200 bg-green-50 px-4 py-2.5 text-left text-sm font-semibold text-green-800 active:bg-green-100">
+            {t('국제학생 장학금 찾기 — 자동 심사·금액·마감으로 거르기', 'Find scholarships for international students — filter by amount & deadline')}<span aria-hidden="true">→</span>
+          </button>
+        )}
         <div className="mt-4 grid grid-cols-2 gap-2">
           {tabBtn('cost', t('1년 비용 비교', 'Cost per year'))}
           {tabBtn('aid', t('재정지원 자격', 'Aid eligibility'))}
         </div>
-        {tab === 'cost' ? <CostTab profile={profile} /> : <AidTab profile={profile} />}
+        {tab === 'cost' ? (viewAs === 'domestic' ? <UsCostTab profile={profile} /> : <CostTab profile={profile} />) : <AidTab key={viewAs} who0={viewAs === 'domestic' ? 'citizen' : 'intl'} />}
       </div>
     </div>
   )
@@ -199,8 +206,8 @@ function MarkIcon({ m }: { m: Mark }) {
   return <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-700"><AlertTriangle size={13} strokeWidth={2.4} /></span>
 }
 
-function AidTab({ profile }: { profile: ProfileRow | null }) {
-  const [who, setWho] = useState<'intl' | 'citizen'>(profile?.applicant_status === 'domestic' ? 'citizen' : 'intl')
+function AidTab({ who0 }: { who0: 'intl' | 'citizen' }) {
+  const [who, setWho] = useState<'intl' | 'citizen'>(who0)
   const [showSrc, setShowSrc] = useState(false)
 
   const whoBtn = (k: 'intl' | 'citizen', label: string) => (

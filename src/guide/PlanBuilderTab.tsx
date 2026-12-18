@@ -6,6 +6,7 @@ import type { ProfileRow } from '../lib/profile'
 import type { School } from '../lib/types'
 import { timingLabel } from '../lib/academics'
 import { costFor } from '../browse/CostBlock'
+import { useUsSchools } from '../browse/UsStudentBlock'
 import { loadUsData } from '../browse/UsStudentBlock'
 import SchoolLogo from '../browse/SchoolLogo'
 import { PLANS, REA_RULES, type PlanKey } from './applyPlansContent'
@@ -48,7 +49,8 @@ export default function PlanBuilderTab({ profile, schools }: { profile: ProfileR
   const top = rows[0]
   const intl = profile ? profile.applicant_status !== 'domestic' : true
   const reaRule = top?.plan === 'rea' ? REA_RULES.find((r) => top.school.name.includes(r.school)) : undefined
-  const topCost = top ? costFor(top.school.id) : undefined
+  const topCost = top && intl ? costFor(top.school.id) : undefined
+  const topUs = useUsSchools(!intl)?.get(top?.school.id ?? -1)
   // 마감이 8~12월인 RD(예: UC 11월 말)는 가을 쪽에 같이 보여줌
   const earlyRd = (r: PlanRow) => r.plan === 'rd' && Number(r.timing?.match(/^(\d{1,2})월/)?.[1] ?? 0) >= 8
   const fall = rows.filter((r) => (r.plan && ['ed', 'rea', 'ea', 'rolling'].includes(r.plan)) || earlyRd(r))
@@ -131,6 +133,7 @@ export default function PlanBuilderTab({ profile, schools }: { profile: ProfileR
                 {r.rank === 1 && r.plan === 'ed' && (
                   <ul className="mt-2 flex flex-col gap-1 rounded-lg bg-amber-50 px-3 py-2 text-[12px] leading-snug text-amber-900">
                     {topCost?.total && <li>{t(`1년 총비용(공식) ${fmt$(topCost.total)}`, `Official yearly cost ${fmt$(topCost.total)}`)}</li>}
+                    {topUs?.coa && <li>{t(`미국 학생 기준 1년 총비용 ${fmt$(topUs.coa)}${topUs.net_price != null ? ` · 평균 실제 부담액 ${fmt$(Math.max(0, topUs.net_price))}` : ''} (미 교육부)`, `Yearly cost for U.S. students ${fmt$(topUs.coa)}${topUs.net_price != null ? ` · avg. net price ${fmt$(Math.max(0, topUs.net_price))}` : ''} (U.S. Dept. of Education)`)}</li>}
                     {intl && r.school.need_blind_intl === false && <li>{t('국제학생은 need-aware예요. 재정지원을 신청하면 심사에 영향을 줄 수 있어요.', 'Need-aware for international students — applying for aid can affect admission.')}</li>}
                     {profile?.sat_status === 'none' && r.school.test_policy === 'test-required' && <li>{t('시험 점수 제출이 필수인데, 아직 SAT 계획이 없어요.', 'Test scores are required and you have no SAT plan yet.')}</li>}
                     <li>{t('ED 전에 스스로 확인: 다른 학교에 다 붙어도 여기를 고를 건가요?', 'Before ED, ask yourself: would you still choose this school if every other one admitted you?')}</li>

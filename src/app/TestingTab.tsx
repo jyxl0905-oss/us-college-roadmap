@@ -153,7 +153,10 @@ export default function TestingTab({ userId, profile, onProfileChange }: Testing
   }
 
   const best = bestSat(tests)
-  const groups: TestKind[] = ['sat', 'act', 'toefl', 'ielts', 'ap']
+  const [showEng, setShowEng] = useState(false)
+  // 시민권·영주권자는 영어 시험이 대부분 필요 없어서 접어 둠 — 기록이 있거나 직접 펼치면 보임
+  const engHidden = profile.applicant_status === 'domestic' && !showEng && !tests.some((x) => x.kind === 'toefl' || x.kind === 'ielts')
+  const groups: TestKind[] = engHidden ? ['sat', 'act', 'ap'] : ['sat', 'act', 'toefl', 'ielts', 'ap']
   // 학업 탭의 AP 과목 중 시험 기록이 아직 없는 것 (지금 듣는 과목 먼저)
   const apPending = pendingApCourses(courses, tests, currentGrade(profile, courses))
   const selfAps = tests.filter(isSelfAp)
@@ -352,6 +355,12 @@ export default function TestingTab({ userId, profile, onProfileChange }: Testing
           </div>
         )
       })}
+      {engHidden && (
+        <button data-show-eng onClick={() => setShowEng(true)} className="mt-6 w-full rounded-xl border-2 border-dashed border-gray-200 px-4 py-3 text-left text-sm text-gray-600 active:bg-gray-50">
+          <span className="font-semibold text-gray-800">{t('영어 시험(TOEFL·IELTS) 점수 적기', 'Add an English test (TOEFL / IELTS)')}</span>
+          <span className="mt-0.5 block text-xs text-gray-400">{t('시민권·영주권자는 필요 없는 경우가 많아요. 다만 영어로 수업받은 기간을 기준으로 요구하는 학교도 있어요.', 'Citizens and permanent residents often don’t need one, but some colleges decide by how long you studied in English.')}</span>
+        </button>
+      )}
     </AppShell>
   )
 }

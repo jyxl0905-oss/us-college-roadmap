@@ -372,7 +372,7 @@ export default function BoardPage({ userId, profile }: BoardPageProps) {
           {/* 학생이 직접 정하는 reach/match/safety */}
           <div className="mt-4 rounded-xl border-2 border-gray-200 bg-white px-4 py-4">
             <p className="font-semibold text-gray-900">{t('내 리스트에서 이 학교는?', 'Where does this school sit on my list?')}</p>
-            <p className="mt-0.5 text-xs text-gray-400">{fitHint()}</p>
+            <p className="mt-0.5 text-xs text-gray-400">{fitHint(profile.applicant_status === 'domestic')}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {fitOrder.map((f) => (
                 <button

@@ -220,7 +220,7 @@ export default function DeadlinesPage({ userId, profile }: DeadlinesPageProps) {
             {i.priority && <p>{timingLabel(i.timing)}</p>}
             <div className="mt-1 flex flex-wrap items-center gap-1 text-[11px]">
               {s.overall_accept_rate != null && <span className="rounded-full bg-gray-100 px-2 py-0.5">{t(`합격률 ${s.overall_accept_rate}%`, `Accept ${s.overall_accept_rate}%`)}</span>}
-              {s.intl_accept_rate !== null && <span className="rounded-full bg-gray-100 px-2 py-0.5">{t(`국제 ${s.intl_accept_rate}%`, `Intl. ${s.intl_accept_rate}%`)}</span>}
+              {profile.applicant_status !== 'domestic' && s.intl_accept_rate !== null && <span className="rounded-full bg-gray-100 px-2 py-0.5">{t(`국제 ${s.intl_accept_rate}%`, `Intl. ${s.intl_accept_rate}%`)}</span>}
               {edRate !== null ? <span className="rounded-full bg-red-50 px-2 py-0.5 text-red-700">{t(`ED 합격률 ${edRate}% (CDS ${s.ed_cds_year ?? ''})`, `ED accept ${edRate}% (CDS ${s.ed_cds_year ?? ''})`)}</span>
                 : early && (s.overall_accept_rate != null || s.intl_accept_rate !== null) ? <span className="text-gray-400">{t('전체 지원자 기준이에요. 이 방식만의 합격률은 공개되지 않았어요.', 'All applicants; this round’s rate isn’t published.')}</span> : null}
             </div>

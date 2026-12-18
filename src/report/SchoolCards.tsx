@@ -103,7 +103,7 @@ export default function SchoolCards({ schools, satBand, majorPrimary, aidStatus 
                   {t('합격률', 'Acceptance rate')} {s.overall_accept_rate}%
                 </span>
               )}
-              {s.need_blind_intl !== null && (
+              {aidStatus !== 'domestic' && s.need_blind_intl !== null && (
                 <span
                   className={`rounded-full px-2 py-1 ${s.need_blind_intl ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}
                 >

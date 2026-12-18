@@ -10,6 +10,7 @@ import { dataFitOf } from '../lib/dataFit'
 import { fitLabels } from '../board/boardLogic'
 import { majorLabel, directAdmitParent } from '../data/majors'
 import { costFor } from '../browse/CostBlock'
+import { useUsSchools, type UsSchool } from '../browse/UsStudentBlock'
 import { loadC7, factorLabel, type C7Row, type FactorKey } from '../lib/c7'
 import SchoolLogo from '../browse/SchoolLogo'
 import { EarlyResultsList } from '../browse/EarlyResultBlock'
@@ -44,7 +45,7 @@ const TABS = ['plans', 'timeline', 'whatif', 'mine', 'ed', 'rank', 'commonapp'] 
 type Tab = (typeof TABS)[number]
 
 // 규칙 기반 "맞는 점·고려할 점" — 공식 수치와 내 프로필만 사용
-function pointsFor(s: School, p: ProfileRow | null, c7: C7Row | undefined): Point[] {
+function pointsFor(s: School, p: ProfileRow | null, c7: C7Row | undefined, us?: UsSchool): Point[] {
   const out: Point[] = []
   const intl = p ? p.applicant_status !== 'domestic' : true
   if (s.ed2_offered && s.ed_offered) out.push({ ok: true, ko: 'ED2도 있어서, ED1을 다른 학교에 쓰고 여기를 ED2로 쓰는 선택지도 있어요.', en: 'Also offers ED2 — you could use ED1 elsewhere and apply here ED2.' })
@@ -54,7 +55,11 @@ function pointsFor(s: School, p: ProfileRow | null, c7: C7Row | undefined): Poin
     else if (s.meets_full_need_intl === true) out.push({ ok: true, ko: '국제학생에게도 필요한 재정지원을 전액 채워준다고 공식 발표했어요 (심사는 need-aware).', en: 'Meets full need for international students (admission is need-aware).' })
     else if (s.need_blind_intl === false) out.push({ ok: false, ko: '국제학생은 need-aware예요. 재정지원이 필요하면 ED 약속(합격 시 등록)과 비용을 함께 따져 봐야 해요.', en: 'Need-aware for international students — weigh ED’s binding commitment against cost if you need aid.' })
   }
-  const cost = costFor(s.id)
+  // 시민권·영주권자는 미국 학생 기준 숫자(미 교육부)로, 국제학생은 학교가 공개한 국제학생 예산으로
+  if (!intl) {
+    if (us?.coa) out.push({ ok: false, ko: `미국 학생 기준 1년 총비용 ${fmt$(us.coa)}${us.net_price != null ? ` · 보조금을 뺀 평균 실제 부담액 ${fmt$(Math.max(0, us.net_price))}` : ''} (미 교육부) — ED는 합격하면 등록해야 해서, 학교 계산기(Net Price Calculator)로 우리 집 금액을 먼저 확인하세요.`, en: `Yearly cost for U.S. students ${fmt$(us.coa)}${us.net_price != null ? ` · average net price after grants ${fmt$(Math.max(0, us.net_price))}` : ''} (U.S. Dept. of Education) — ED is binding, so run the school’s Net Price Calculator first.` })
+  }
+  const cost = intl ? costFor(s.id) : undefined
   if (cost?.total) out.push({ ok: false, ko: `1년 총비용(공식) ${fmt$(cost.total)} — ED는 합격하면 등록해야 해서, 가족과 비용을 먼저 확인하세요.`, en: `Official yearly cost ${fmt$(cost.total)} — ED is binding, so check the cost with your family first.` })
   if (p) {
     const fit = dataFitOf(p, s)
@@ -87,6 +92,8 @@ export default function ApplyPlansPage({ profile }: { profile: ProfileRow | null
   useEffect(() => { document.querySelector(`[data-tab="${tab}"]`)?.scrollIntoView({ inline: 'center', block: 'nearest' }) }, [tab])
   const [schools, setSchools] = useState<School[] | null>(null)
   const [c7, setC7] = useState<Map<number, C7Row> | null>(null)
+  const domestic = profile?.applicant_status === 'domestic'
+  const usMap = useUsSchools(domestic) // 시민권·영주권자만 미국 학생 기준 비용을 불러옴
   const [picked, setPicked] = useState<number[]>([])
   const [q, setQ] = useState('')
   const targets = useMemo(() => profile?.target_school_ids ?? [], [profile])
@@ -323,11 +330,12 @@ export default function ApplyPlansPage({ profile }: { profile: ProfileRow | null
         {compared.length > 0 && (
           <div className={`mt-2 grid gap-2 ${compared.length > 1 ? 'sm:grid-cols-2' : ''} ${compared.length > 2 ? 'lg:grid-cols-3' : ''}`}>
             {compared.map((s) => {
-              const pts = pointsFor(s, profile, c7?.get(s.id))
+              const us = usMap?.get(s.id)
+              const pts = pointsFor(s, profile, c7?.get(s.id), us)
               const good = pts.filter((x) => x.ok)
               const care = pts.filter((x) => !x.ok)
               const er = edRate(s)
-              const cost = costFor(s.id)
+              const cost = domestic ? undefined : costFor(s.id)
               return (
                 <div key={s.id} className="rounded-2xl border-2 border-gray-200 bg-white px-3.5 py-3">
                   <div className="flex items-start justify-between gap-2">
@@ -341,9 +349,11 @@ export default function ApplyPlansPage({ profile }: { profile: ProfileRow | null
                   <dl className="mt-2.5 grid grid-cols-2 gap-x-2 gap-y-1.5 text-[12px]">
                     <dt className="text-gray-500">{t('ED 합격률 (CDS)', 'ED admit rate (CDS)')}</dt><dd className="text-right font-semibold text-gray-900">{er !== null ? `${pct(er)}${s.ed_cds_year ? ` · ${s.ed_cds_year}` : ''}` : '—'}</dd>
                     <dt className="text-gray-500">{t('전체 합격률', 'Overall admit rate')}</dt><dd className="text-right font-semibold text-gray-900">{pct(s.overall_accept_rate) ?? '—'}</dd>
-                    <dt className="text-gray-500">{t('국제학생 합격률', 'Intl admit rate')}</dt><dd className="text-right font-semibold text-gray-900">{pct(s.intl_accept_rate) ?? '—'}</dd>
+                    {!domestic && <><dt className="text-gray-500">{t('국제학생 합격률', 'Intl admit rate')}</dt><dd className="text-right font-semibold text-gray-900">{pct(s.intl_accept_rate) ?? '—'}</dd></>}
                     <dt className="text-gray-500">SAT {t('중간 50%', 'mid-50%')}</dt><dd className="text-right font-semibold text-gray-900">{s.sat_mid50_low && s.sat_mid50_high ? `${s.sat_mid50_low}–${s.sat_mid50_high}` : '—'}</dd>
-                    <dt className="text-gray-500">{t('1년 총비용', 'Yearly cost')}</dt><dd className="text-right font-semibold text-gray-900">{cost?.total ? fmt$(cost.total) : '—'}</dd>
+                    {domestic
+                      ? <><dt className="text-gray-500">{t('평균 실제 부담액', 'Avg. net price')}</dt><dd className="text-right font-semibold text-gray-900">{us?.net_price != null ? fmt$(Math.max(0, us.net_price)) : '—'}</dd></>
+                      : <><dt className="text-gray-500">{t('1년 총비용', 'Yearly cost')}</dt><dd className="text-right font-semibold text-gray-900">{cost?.total ? fmt$(cost.total) : '—'}</dd></>}
                     <dt className="text-gray-500">{t('규모·위치', 'Size & place')}</dt><dd className="text-right font-semibold text-gray-900">{[s.ugds ? t(`학부 ${s.ugds.toLocaleString()}명`, `${s.ugds.toLocaleString()} undergrads`) : null, s.city && s.state ? `${s.city}, ${s.state}` : s.state].filter(Boolean).join(' · ') || '—'}</dd>
                   </dl>
                   {good.length > 0 && (

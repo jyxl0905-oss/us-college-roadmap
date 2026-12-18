@@ -38,6 +38,7 @@ export default function SchoolsListPage({ profile, userId, onProfileChange }: Sc
   const [sortByIntl, setSortByIntl] = useState(false)
   const [sortByInterest, setSortByInterest] = useState(false) // CDS C7 '관심 표현' 비중이 큰 학교부터
   const [needBlindOnly, setNeedBlindOnly] = useState(false)
+  const [myStateOnly, setMyStateOnly] = useState(false) // 시민권·영주권자: 내가 사는 주의 학교만
   const [testPolicy, setTestPolicy] = useState<'all' | 'test-required' | 'test-optional' | 'test-free'>('all')
   const [region, setRegion] = useState<'all' | Region>('all')
   const [testWeight, setTestWeight] = useState<'all' | Level>('all') // CDS C7 시험 점수 비중
@@ -105,9 +106,12 @@ export default function SchoolsListPage({ profile, userId, onProfileChange }: Sc
   const artMajor = [profile?.major_primary, profile?.major_secondary].find((m) => isArtMajor(m)) ?? null
 
   // 종합대/LAC 외의 조건은 공통 — 탭 전환 판단에도 같은 기준을 씀
+  const domestic = profile?.applicant_status === 'domestic'
+  const myState = domestic && profile?.us_state && profile.us_state !== 'outside' ? profile.us_state : null
   const passesFilters = (s: School, q: string) => {
+    if (myStateOnly && myState && s.state !== myState) return false
     if (q && !schoolMatches(s, q)) return false
-    if (needBlindOnly && s.need_blind_intl !== true) return false
+    if (!domestic && needBlindOnly && s.need_blind_intl !== true) return false
     if (testPolicy !== 'all' && s.test_policy !== testPolicy) return false
     if (region !== 'all' && schoolRegion(s) !== region) return false
     if (testWeight !== 'all' && (!c7 || effectiveTestLevel(c7.get(s.id), s.test_policy) !== testWeight)) return false
@@ -119,7 +123,7 @@ export default function SchoolsListPage({ profile, userId, onProfileChange }: Sc
     const q = query.trim().toLowerCase()
     return schools.filter((s) => (s.kind ?? 'university') === kind && passesFilters(s, q))
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [schools, kind, query, needBlindOnly, testPolicy, testWeight, c7, region, directAdmitMine, myMajor])
+  }, [schools, kind, query, myStateOnly, myState, domestic, needBlindOnly, testPolicy, testWeight, c7, region, directAdmitMine, myMajor])
 
   // 검색어가 지금 탭에는 없고 반대 탭에 있으면 자동 전환 (LAC 탭에서 '하버드'를 찾으면 종합대로)
   useEffect(() => {
@@ -231,18 +235,27 @@ export default function SchoolsListPage({ profile, userId, onProfileChange }: Sc
 
         {/* 필터 칩 */}
         <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
-          <button data-intl-top-link onClick={() => navigate('/schools/international')} className="shrink-0 rounded-full border-2 border-blue-200 bg-blue-50 px-3 py-1.5 text-sm font-medium text-blue-700 active:bg-blue-100">
-            {t('국제학생 많이 뽑은 학교 →', 'Most international students →')}
-          </button>
-          <button onClick={() => { setSortByIntl(!sortByIntl); setSortByInterest(false) }} className={chip(sortByIntl)}>
-            {t('국제학생 합격률순', 'Sort by intl. accept rate')}
-          </button>
+          {!domestic && (<>
+            <button data-intl-top-link onClick={() => navigate('/schools/international')} className="shrink-0 rounded-full border-2 border-blue-200 bg-blue-50 px-3 py-1.5 text-sm font-medium text-blue-700 active:bg-blue-100">
+              {t('국제학생 많이 뽑은 학교 →', 'Most international students →')}
+            </button>
+            <button onClick={() => { setSortByIntl(!sortByIntl); setSortByInterest(false) }} className={chip(sortByIntl)}>
+              {t('국제학생 합격률순', 'Sort by intl. accept rate')}
+            </button>
+          </>)}
+          {myState && (
+            <button data-my-state onClick={() => setMyStateOnly(!myStateOnly)} className={chip(myStateOnly)}>
+              {t(`내 주(${myState}) 학교만`, `My state (${myState}) only`)}
+            </button>
+          )}
           <button data-sort-interest onClick={() => { setSortByInterest(!sortByInterest); setSortByIntl(false) }} className={chip(sortByInterest)}>
             {t('관심 표현 많이 보는 순', 'Sort by demonstrated interest')}
           </button>
-          <button onClick={() => setNeedBlindOnly(!needBlindOnly)} className={chip(needBlindOnly)}>
-            {t('Need-blind만', 'Need-blind only')}
-          </button>
+          {!domestic && (
+            <button onClick={() => setNeedBlindOnly(!needBlindOnly)} className={chip(needBlindOnly)}>
+              {t('Need-blind만', 'Need-blind only')}
+            </button>
+          )}
           {myMajor && (
             <button onClick={() => setDirectAdmitMine(!directAdmitMine)} className={chip(directAdmitMine)}>
               {t('내 전공 직접 선발', 'Direct admit for my major')}
@@ -393,12 +406,12 @@ export default function SchoolsListPage({ profile, userId, onProfileChange }: Sc
                           {t(`합격률 ${s.overall_accept_rate}%`, `Accept ${s.overall_accept_rate}%`)}
                         </span>
                       )}
-                      {s.intl_accept_rate !== null && (
+                      {!domestic && s.intl_accept_rate !== null && (
                         <span className="rounded-full bg-gray-100 px-2 py-0.5 text-gray-600">
                           {t(`국제 합격률 ${s.intl_accept_rate}%`, `Intl. accept ${s.intl_accept_rate}%`)}
                         </span>
                       )}
-                      {s.need_blind_intl === true && (
+                      {!domestic && s.need_blind_intl === true && (
                         <span className="rounded-full bg-green-100 px-2 py-0.5 text-green-700">Need-blind</span>
                       )}
                       {s.test_policy === 'test-required' && (

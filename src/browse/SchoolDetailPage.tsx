@@ -309,9 +309,12 @@ export default function SchoolDetailPage({ slug, userId, profile, onProfileChang
             : <DomStatsBlock schoolId={s.id} schoolState={s.state} myState={profile?.us_state && profile.us_state !== 'outside' ? profile.us_state : null} />}
           <AidBlock school={s} status={viewAs} />
         </div>
-        <div className="mt-3">
-          <CostBlock schoolId={s.id} />
-        </div>
+        {/* 1년 비용(국제학생 공식 예산)은 국제학생으로 볼 때만 — 시민권·영주권자는 아래 미국 학생 기준 칸을 봄 */}
+        {viewAs === 'intl' && (
+          <div className="mt-3">
+            <CostBlock schoolId={s.id} />
+          </div>
+        )}
         <div className="mt-3 empty:hidden">
           <UsStudentBlock schoolId={s.id} profile={profile} viewDomestic={viewAs === 'domestic'} />
         </div>
@@ -355,15 +358,15 @@ export default function SchoolDetailPage({ slug, userId, profile, onProfileChang
             ...(s.test_ranges?.act ? [[t('ACT 종합 25–75%', 'ACT Composite 25th–75th'), `${s.test_ranges.act[0]} – ${s.test_ranges.act[1]}`]] : []),
             [t('전체 합격률', 'Overall accept rate'), dash(s.overall_accept_rate, '%')],
             // 국제학생 합격률이 공개되지 않은 학교는 행을 숨기고 위의 공식 전체 합격률만 보여줌
-            ...(s.intl_accept_rate != null ? [[t('국제학생 합격률', 'Intl. student accept rate'), dash(s.intl_accept_rate, '%')]] : []),
-            [
+            ...(viewAs === 'intl' && s.intl_accept_rate != null ? [[t('국제학생 합격률', 'Intl. student accept rate'), dash(s.intl_accept_rate, '%')]] : []),
+            ...(viewAs === 'intl' ? [[
               t('Need-blind (국제학생)', 'Need-blind (intl. students)'),
               s.need_blind_intl === true
                 ? t('네 — 재정 상황이 심사에 영향 없음', 'Yes — finances do not affect admission')
                 : s.need_blind_intl === false
                   ? t('아니요 (need-aware)', 'No (need-aware)')
                   : t('미공개', 'Not disclosed'),
-            ],
+            ]] : []),
             [
               t('관심 표현(Demonstrated Interest)', 'Demonstrated interest'),
               s.demonstrated_interest === true

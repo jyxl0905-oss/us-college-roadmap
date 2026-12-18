@@ -17,6 +17,13 @@ interface UsData { scorecard_url: string; css_year: string; css_url: string; sch
 let cache: Promise<UsData> | null = null
 export const loadUsData = () => (cache ??= import('../data/usData.json').then((m) => m.default as unknown as UsData))
 
+// 여러 학교의 미국 학생 기준 숫자가 한꺼번에 필요한 화면용 (on=false면 불러오지 않음)
+export function useUsSchools(on = true): Map<number, UsSchool> | null {
+  const [m, setM] = useState<Map<number, UsSchool> | null>(null)
+  useEffect(() => { if (on) void loadUsData().then((d) => setM(new Map(d.schools.map((s) => [s.id, s])))) }, [on])
+  return on ? m : null
+}
+
 const usd = (n: number | null) => (n == null ? '—' : n <= 0 ? t('$0 이하', '$0 or less') : `$${n.toLocaleString('en-US')}`)
 const BRACKETS = ['$0–30K', '$30–48K', '$48–75K', '$75–110K', '$110K+']
 

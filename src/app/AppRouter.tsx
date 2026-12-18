@@ -21,7 +21,7 @@ export default function AppRouter({ path, userId, profile, onProfileChange }: Ap
   const sub = path.replace(/^\/app\/?/, '').replace(/\/+$/, '')
   switch (sub) {
     case 'plans':
-      return <PlansTab userId={userId} majorKey={profile.major_primary} />
+      return <PlansTab userId={userId} majorKey={profile.major_primary} domestic={profile.applicant_status === 'domestic'} />
     case 'activities':
       return <ActivitiesTab userId={userId} />
     case 'testing':

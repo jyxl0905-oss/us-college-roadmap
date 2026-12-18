@@ -88,6 +88,12 @@ export default function EnglishGuidePage({ profile }: { profile: ProfileRow | nu
           <h1 className="text-xl font-bold text-gray-900">{t('영어 시험 기준·면제', 'English tests & waivers')}</h1>
         </div>
         <VerifiedBadge className="mt-3" date={(data as { verified_at: string }).verified_at} sources={t('각 대학 입학처 공식 페이지', 'College admissions pages')} />
+        {profile?.applicant_status === 'domestic' && (
+          <p data-dom-eng-note className="mt-3 rounded-xl border-2 border-blue-200 bg-blue-50/60 px-4 py-3 text-xs leading-relaxed text-gray-700">
+            <span className="block text-sm font-semibold text-gray-900">{t('시민권·영주권자도 확인이 필요할 수 있어요', 'Citizens and permanent residents may still need to check')}</span>
+            {t('영어 시험은 국적이 아니라 어떤 언어로 수업을 받았는지로 정하는 학교가 많아요. 아래 학교별 면제 기준에서 내 경우를 확인하세요.', 'Many colleges decide by your language of instruction, not citizenship. Check each school’s waiver rule below.')}
+          </p>
+        )}
 
         {/* 팩트 체크 */}
         <section className="mt-4 rounded-2xl border-2 border-gray-200 bg-white px-4 py-4">

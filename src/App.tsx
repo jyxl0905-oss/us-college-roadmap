@@ -20,7 +20,7 @@ import { usePath, navigate, redirect } from './lib/router'
 import { logout } from './lib/logout'
 import ErrorBoundary from './ErrorBoundary'
 import LoadErrorBanner from './LoadErrorBanner'
-import { demoProfile, DEMO_USER_ID } from './demo/demoProfile'
+import { demoProfile, devPublicProfile, DEMO_USER_ID } from './demo/demoProfile'
 import { getLang, t, setLang, savedLang } from './i18n'
 import TopNav from './nav/TopNav'
 import AppNav from './nav/AppNav'
@@ -306,7 +306,7 @@ function GateFlow({ userId, profile, onDone }: { userId: string; profile: Profil
 
 // 처음 로그인: 지원 신분과 학년 두 가지만 고르면 프로필을 만들고 바로 시작 (둘 다 설정에서 언제든 바꿀 수 있음)
 function StubCreator({ userId, onDone }: { userId: string; onDone: (p: ProfileRow) => void }) {
-  const create = async (status: SetupStatus, grade: number) => {
+  const create = async (status: SetupStatus, grade: number, usState: string | null) => {
     const { data } = await supabase!.auth.getUser()
     const meta = (data.user?.user_metadata ?? {}) as { full_name?: string; name?: string }
     const nickname = (meta.full_name || meta.name || data.user?.email?.split('@')[0] || '').trim().slice(0, 30) || null
@@ -323,7 +323,7 @@ function StubCreator({ userId, onDone }: { userId: string; onDone: (p: ProfileRo
       activity_spike: null, activity_leadership: null, activity_validation: null,
       quiz_answers: null, info_sources: null,
       research_consent: localStorage.getItem(RESEARCH_CONSENT_KEY) === '1',
-      lang: getLang(), ref_source: ref,
+      lang: getLang(), ref_source: ref, us_state: usState,
     }
     // 저장에 실패하면 여기서 던져서 화면에 '다시 눌러 주세요'가 뜸 (저장 안 된 프로필로 넘어가면 이후 저장이 조용히 0건이 됨)
     await saveProfile(userId, row)
@@ -363,7 +363,7 @@ function DevHomeTest() {
 // 개발 전용(/?setuptest): 처음 로그인했을 때의 두 가지 질문 → 고르면 그 값으로 대시보드 (저장 안 함)
 function DevSetupTest() {
   const [p, setP] = useState<ProfileRow | null>(null)
-  if (!p) return <Screen><FirstSetup onLogout={() => {}} onSubmit={async (status, grade) => { clearViewAs(); setP({ ...demoProfile(), applicant_status: status, grad_year: currentSchoolYearEnd() + (12 - grade) }) }} /></Screen>
+  if (!p) return <Screen><FirstSetup onLogout={() => {}} onSubmit={async (status, grade, usState) => { clearViewAs(); setP({ ...demoProfile(), applicant_status: status, us_state: usState, grad_year: currentSchoolYearEnd() + (12 - grade) }) }} /></Screen>
   return <WideScreen><Dashboard userId={DEMO_USER_ID} profile={p} onOpenGuide={() => {}} /></WideScreen>
 }
 
@@ -429,7 +429,7 @@ function AppRoutes() {
     } catch { /* ignore */ }
   }, [session])
   const [sessionLoading, setSessionLoading] = useState(isSupabaseConfigured)
-  const [profile, setProfile] = useState<ProfileRow | null>(null)
+  const [profile, setProfile] = useState<ProfileRow | null>(devPublicProfile)
   const [profileLoadedFor, setProfileLoadedFor] = useState<string | null>(null) // 프로필 조회를 마친 user id
   const [profileError, setProfileError] = useState<string | null>(null)
   const [profileRetry, setProfileRetry] = useState(0)
@@ -499,7 +499,7 @@ function AppRoutes() {
   }, [userId])
   useEffect(() => {
     if (!userId) {
-      setProfile(null)
+      setProfile(devPublicProfile())
       setProfileError(null)
       setProfileLoadedFor(null)
       return
