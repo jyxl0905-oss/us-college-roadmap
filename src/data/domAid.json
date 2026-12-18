@@ -1,6 +1,6 @@
 {
  "verified_at": "2026-12-18",
- "note": "각 주 정부·담당 기관 공식 페이지를 직접 열어 확인한 주만 실음. 금액·마감은 해마다 바뀌어 싣지 않음.",
+ "note": "주 정부·담당 기관 공식 페이지 내용. indirect 표시가 있는 주는 공식 페이지가 직접 열리지 않아 페이지 읽기 도구(reader) 또는 저장된 사본(archive)으로 읽은 내용 — 답할 때 '공식 페이지에서 꼭 다시 확인'을 함께 안내. 금액·마감은 해마다 바뀌어 싣지 않음.",
  "national": [
   {
    "topic": "fafsa",
@@ -136,6 +136,31 @@
    ]
   },
   {
+   "state": "CA",
+   "agency": "California Student Aid Commission (CSAC)",
+   "agency_url": "https://www.csac.ca.gov/programs",
+   "apply_ko": "FAFSA 또는 California Dream Act Application (CADAA)",
+   "apply_en": "FAFSA or California Dream Act Application (CADAA)",
+   "programs": [
+    {
+     "name": "Cal Grant",
+     "kind": "need",
+     "url": "https://www.csac.ca.gov/cal-grant",
+     "ko": "캘리포니아의 대표 재정지원으로 갚지 않아요. Cal Grant 대상 학교에 다니고 자격 조건을 채운 학생이 받아요.",
+     "en": "California's main financial aid program that does not need to be paid back, for students who attend a Cal Grant eligible institution and meet the eligibility criteria."
+    },
+    {
+     "name": "Middle Class Scholarship (MCS)",
+     "kind": "need",
+     "url": "https://www.csac.ca.gov/middle-class-scholarship",
+     "ko": "소득이 낮거나 중간인 가정의 학부생이 UC, CSU, 캘리포니아 커뮤니티 칼리지 학사 과정에 다닐 때 받는 장학금이에요.",
+     "en": "Provides low- to middle-income undergraduate students with a scholarship to attend a UC, CSU or California Community College bachelor's degree program."
+    }
+   ],
+   "indirect": "reader",
+   "caution": "공식 페이지를 직접 열어 확인하지 못한 주예요. 신청 전에 공식 페이지에서 꼭 다시 확인하라고 함께 안내해요."
+  },
+  {
    "state": "CO",
    "agency": "Colorado Department of Higher Education (CDHE)",
    "agency_url": "https://cdhe.colorado.gov/financial-aid-for-students",
@@ -159,6 +184,24 @@
    ]
   },
   {
+   "state": "CT",
+   "agency": "Connecticut Office of Higher Education (OHE)",
+   "agency_url": "https://portal.ct.gov/ohe/for-students",
+   "apply_ko": "FAFSA (가정 형편은 FAFSA로 계산해요)",
+   "apply_en": "FAFSA (financial need is calculated from the FAFSA)",
+   "programs": [
+    {
+     "name": "Roberta B. Willis Scholarship",
+     "kind": "both",
+     "url": "https://portal.ct.gov/ohe",
+     "ko": "코네티컷 고등교육청이 안내하는 주 장학금이에요. 가정 형편 기준과 가정 형편+성적 기준 두 종류가 있어요. 자세한 조건은 공식 페이지에서 확인하세요.",
+     "en": "A state scholarship listed by the Office of Higher Education, with need-based and need/merit-based awards. Check the official page for details."
+    }
+   ],
+   "indirect": "reader",
+   "caution": "공식 페이지를 직접 열어 확인하지 못한 주예요. 신청 전에 공식 페이지에서 꼭 다시 확인하라고 함께 안내해요."
+  },
+  {
    "state": "DC",
    "agency": "Office of the State Superintendent of Education (OSSE)",
    "agency_url": "https://osse.dc.gov/page/scholarships-and-grants-students",
@@ -180,6 +223,24 @@
      "en": "Provides need-based funding for eligible DC residents earning their first associate or first bachelor's degree at select area colleges and universities."
     }
    ]
+  },
+  {
+   "state": "DE",
+   "agency": "Delaware Higher Education Office (DHEO)",
+   "agency_url": "https://education.delaware.gov/families/college-career-life/college-scholarship-financial-aid/scholarships-and-financial-aid-resources/",
+   "apply_ko": null,
+   "apply_en": null,
+   "programs": [
+    {
+     "name": "SEED (Student Excellence Equals Degree) Scholarship",
+     "kind": "other",
+     "url": "https://www.dtcc.edu/admissions-financial-aid/financial-aid-scholarships/types-aid/seed",
+     "ko": "Delaware Technical Community College의 학비 무료 프로그램이에요. 학위 과정이나 직업 훈련 자격증 과정을 듣는 모든 나이의 델라웨어 주민이 대상이에요.",
+     "en": "A free-tuition program at Delaware Technical Community College for Delawareans of all ages pursuing an academic degree or workforce training certificate."
+    }
+   ],
+   "indirect": "reader",
+   "caution": "공식 페이지를 직접 열어 확인하지 못한 주예요. 신청 전에 공식 페이지에서 꼭 다시 확인하라고 함께 안내해요."
   },
   {
    "state": "FL",
@@ -235,6 +296,24 @@
    ]
   },
   {
+   "state": "HI",
+   "agency": "University of Hawaiʻi System",
+   "agency_url": "https://www.hawaii.edu/tuition/financial-aid/",
+   "apply_ko": "FAFSA",
+   "apply_en": "FAFSA",
+   "programs": [
+    {
+     "name": "Hawaiʻi Promise Program",
+     "kind": "need",
+     "url": "https://uhcc.hawaii.edu/admissions/hawaii-promise.php",
+     "ko": "가정 형편상 필요가 있는 하와이 거주자가 University of Hawaiʻi 커뮤니티 칼리지에 다닐 때 직접 교육비를 채워 주는 주 정부 지원이에요.",
+     "en": "A state-funded program for Hawaiʻi residents with financial need that covers direct educational costs at any University of Hawaiʻi Community College."
+    }
+   ],
+   "indirect": "reader",
+   "caution": "공식 페이지를 직접 열어 확인하지 못한 주예요. 신청 전에 공식 페이지에서 꼭 다시 확인하라고 함께 안내해요."
+  },
+  {
    "state": "IA",
    "agency": "Iowa Department of Education",
    "agency_url": "https://educate.iowa.gov/higher-ed/financial-aid",
@@ -279,6 +358,24 @@
      "en": "A grant for attending education and training programs in Idaho for in-demand careers. You must be in the current graduating class of an Idaho public, charter, private or home school or GED program, be an Idaho resident, enroll at an eligible Idaho institution and complete a Career Pathway Plan."
     }
    ]
+  },
+  {
+   "state": "IL",
+   "agency": "Illinois Student Assistance Commission (ISAC)",
+   "agency_url": "https://www.isac.org/",
+   "apply_ko": "FAFSA",
+   "apply_en": "FAFSA",
+   "programs": [
+    {
+     "name": "Monetary Award Program (MAP)",
+     "kind": "need",
+     "url": "https://www.isac.org/students/during-college/types-of-financial-aid/grants/monetary-award-program/",
+     "ko": "승인된 일리노이 대학에 다니고 가정 형편상 필요가 인정되는 일리노이 거주자에게 주는 보조금이에요. FAFSA에 적은 내용으로 판단해요.",
+     "en": "Grants for eligible Illinois residents who attend approved Illinois colleges and demonstrate financial need, based on the information provided on the FAFSA."
+    }
+   ],
+   "indirect": "archive",
+   "caution": "공식 페이지를 직접 열어 확인하지 못한 주예요. 신청 전에 공식 페이지에서 꼭 다시 확인하라고 함께 안내해요."
   },
   {
    "state": "IN",
@@ -332,6 +429,38 @@
      "en": "Assists students enrolled in specified high wage, high demand or critical need programs at eligible Kansas community colleges, technical colleges and certain private institutions."
     }
    ]
+  },
+  {
+   "state": "KY",
+   "agency": "Kentucky Higher Education Assistance Authority (KHEAA)",
+   "agency_url": "https://www.kheaa.com/web/scholarships-grants.faces",
+   "apply_ko": "FAFSA (CAP Grant를 신청하려면 꼭 내야 해요)",
+   "apply_en": "FAFSA (required to apply for the CAP Grant)",
+   "programs": [
+    {
+     "name": "Kentucky Educational Excellence Scholarship (KEES)",
+     "kind": "merit",
+     "url": "https://www.kheaa.com/web/scholarships-grants.faces",
+     "ko": "인증된 켄터키 고교에서 해마다 GPA 2.75 이상을 받은 학생에게 주는 성적 기준 장학금이에요. ACT/SAT와 AP·IB·Cambridge 점수로 더 받을 수 있어요.",
+     "en": "Merit-based scholarships for Kentucky students who earn at least a 2.75 GPA each year at a certified Kentucky high school, with additional awards for ACT/SAT and AP/IB/Cambridge scores."
+    },
+    {
+     "name": "College Access Program (CAP) Grant",
+     "kind": "need",
+     "url": "https://www.kheaa.com/web/scholarships-grants.faces",
+     "ko": "가정 형편이 어려운 켄터키 학부생이 대상 공립·사립대, 직업학교, 기술대에 다니도록 도와요.",
+     "en": "Helps Kentucky's financially needy undergraduate students attend eligible public and private colleges and universities, trade schools and technical colleges."
+    },
+    {
+     "name": "Kentucky Tuition Grant (KTG)",
+     "kind": "need",
+     "url": "https://www.kheaa.com/web/scholarships-grants.faces",
+     "ko": "켄터키 거주자가 켄터키의 대상 사립대에 다닐 때 받는 가정 형편 기준 지원이에요.",
+     "en": "Provides need-based aid to help Kentucky residents attend an eligible private college or university in Kentucky."
+    }
+   ],
+   "indirect": "reader",
+   "caution": "공식 페이지를 직접 열어 확인하지 못한 주예요. 신청 전에 공식 페이지에서 꼭 다시 확인하라고 함께 안내해요."
   },
   {
    "state": "LA",
@@ -447,6 +576,24 @@
      "en": "For students from the high school Class of 2023 and beyond whose family demonstrates financial need on the FAFSA; you must be a Michigan resident and enroll full time. It can be used at Michigan public universities, private colleges and community colleges."
     }
    ]
+  },
+  {
+   "state": "MN",
+   "agency": "Minnesota Office of Higher Education (OHE)",
+   "agency_url": "https://ohe.mn.gov/grant-scholarship/minnesota-state-grant",
+   "apply_ko": "FAFSA. FAFSA 대상이 아닌 학생은 Minnesota Alternative State Financial Aid Application",
+   "apply_en": "FAFSA, or the Minnesota Alternative State Financial Aid Application for students not eligible for the FAFSA",
+   "programs": [
+    {
+     "name": "Minnesota State Grant",
+     "kind": "need",
+     "url": "https://ohe.mn.gov/grant-scholarship/minnesota-state-grant",
+     "ko": "소득이 낮거나 중간인 가정의 학생이 미네소타의 대상 대학에서 교육비를 내도록 도와요.",
+     "en": "Helps students from low- and moderate-income families pay for educational expenses at eligible Minnesota colleges or universities."
+    }
+   ],
+   "indirect": "reader",
+   "caution": "공식 페이지를 직접 열어 확인하지 못한 주예요. 신청 전에 공식 페이지에서 꼭 다시 확인하라고 함께 안내해요."
   },
   {
    "state": "MO",
@@ -569,6 +716,56 @@
      "en": "Created to encourage and reward high school students for taking challenging coursework in preparation for attending a college or university within North Dakota."
     }
    ]
+  },
+  {
+   "state": "NE",
+   "agency": "Nebraska Coordinating Commission for Postsecondary Education (CCPE)",
+   "agency_url": "https://ccpe.nebraska.gov/financial-aid",
+   "apply_ko": "FAFSA",
+   "apply_en": "FAFSA",
+   "programs": [
+    {
+     "name": "Nebraska Opportunity Grant (NOG)",
+     "kind": "need",
+     "url": "https://ccpe.nebraska.gov/nebraska-opportunity-grant-nog",
+     "ko": "네브래스카 대학에 다니는 네브래스카 거주자 가운데 FAFSA로 정해지는 SAI(학생 지원 지수)가 기준 안에 드는 학생이 대상이에요.",
+     "en": "For Nebraska residents attending a Nebraska postsecondary institution who meet a Student Aid Index threshold determined by the FAFSA."
+    },
+    {
+     "name": "Access College Early (ACE) Scholarship Program",
+     "kind": "need",
+     "url": "https://ccpe.nebraska.gov/access-college-early-ace-scholarship-program",
+     "ko": "자격 있는 저소득 고등학생이 네브래스카 대학의 수업을 들을 때 학비와 필수 수수료를 내 줘요.",
+     "en": "Pays tuition and mandatory fees for qualified, low-income high school students to enroll in college courses from Nebraska colleges or universities."
+    }
+   ],
+   "indirect": "reader",
+   "caution": "공식 페이지를 직접 열어 확인하지 못한 주예요. 신청 전에 공식 페이지에서 꼭 다시 확인하라고 함께 안내해요."
+  },
+  {
+   "state": "NJ",
+   "agency": "New Jersey Higher Education Student Assistance Authority (HESAA)",
+   "agency_url": "https://www.hesaa.org/Pages/NJGrantsHome.aspx",
+   "apply_ko": "FAFSA. NJ Dreamer는 NJ Alternative Financial Aid Application",
+   "apply_en": "FAFSA, or the NJ Alternative Financial Aid Application for NJ Dreamers",
+   "programs": [
+    {
+     "name": "Tuition Aid Grant (TAG)",
+     "kind": "need",
+     "url": "https://www.hesaa.org/Pages/NJGrantsHome.aspx",
+     "ko": "뉴저지의 풀타임 학부생을 위한 가정 형편 기준 학비 보조금이에요.",
+     "en": "New Jersey's need-based Tuition Aid Grant program for NJ full-time undergraduates."
+    },
+    {
+     "name": "Garden State Guarantee (GSG)",
+     "kind": "need",
+     "url": "https://www.hesaa.org/Pages/gsg.aspx",
+     "ko": "뉴저지 4년제 공립대 3·4학년 학생의 학비 부담을 줄여 주는 가정 형편 기준 프로그램이에요.",
+     "en": "A need-based program that makes college more affordable for students in their third and fourth years at public four-year institutions in New Jersey."
+    }
+   ],
+   "indirect": "reader",
+   "caution": "공식 페이지를 직접 열어 확인하지 못한 주예요. 신청 전에 공식 페이지에서 꼭 다시 확인하라고 함께 안내해요."
   },
   {
    "state": "NM",
@@ -748,6 +945,38 @@
    ]
   },
   {
+   "state": "SC",
+   "agency": "South Carolina Commission on Higher Education (CHE)",
+   "agency_url": "https://che.sc.gov/students-families-and-military/scholarships-and-grants-sc-residents",
+   "apply_ko": "FAFSA (Need-based Grant)",
+   "apply_en": "FAFSA (Need-based Grant)",
+   "programs": [
+    {
+     "name": "Palmetto Fellows Scholarship",
+     "kind": "merit",
+     "url": "https://che.sc.gov/students-families-and-military/scholarships-and-grants-sc-residents",
+     "ko": "학업 성적이 가장 뛰어난 고교 졸업반 학생이 주 안의 대학에 다니도록 주는 성적 기준 장학금이에요.",
+     "en": "A merit-based program recognizing the most academically talented high school seniors and encouraging them to attend college in the state."
+    },
+    {
+     "name": "SC HOPE Scholarship",
+     "kind": "merit",
+     "url": "https://che.sc.gov/students-families-and-military/scholarships-and-grants-sc-residents",
+     "ko": "4년제 대학에 다니지만 LIFE·Palmetto Fellows 장학금 대상이 아닌 학생을 위한 성적 기준 장학금이에요.",
+     "en": "A merit-based scholarship for students attending a four-year institution who do not qualify for the LIFE or Palmetto Fellows Scholarship."
+    },
+    {
+     "name": "South Carolina Need-based Grant",
+     "kind": "need",
+     "url": "https://che.sc.gov/students-families-and-military/scholarships-and-grants-sc-residents",
+     "ko": "가정 형편이 가장 어려운 사우스캐롤라이나 학생에게 추가로 주는 지원이에요. FAFSA를 내야 해요.",
+     "en": "Provides additional aid to South Carolina's students with the greatest financial need; students must complete the FAFSA."
+    }
+   ],
+   "indirect": "reader",
+   "caution": "공식 페이지를 직접 열어 확인하지 못한 주예요. 신청 전에 공식 페이지에서 꼭 다시 확인하라고 함께 안내해요."
+  },
+  {
    "state": "SD",
    "agency": "South Dakota Board of Regents (SDBOR)",
    "agency_url": "https://sdbor.edu/cost-aid/scholarships/",
@@ -916,6 +1145,31 @@
    ]
   },
   {
+   "state": "WI",
+   "agency": "State of Wisconsin Higher Educational Aids Board (HEAB)",
+   "agency_url": "https://heab.state.wi.us/programs.html",
+   "apply_ko": "FAFSA (가정 형편 기준 프로그램)",
+   "apply_en": "FAFSA (need-based state programs)",
+   "programs": [
+    {
+     "name": "Wisconsin Grant",
+     "kind": "need",
+     "url": "https://heab.state.wi.us/programs.html",
+     "ko": "University of Wisconsin, Wisconsin Technical College, 부족 대학, 비영리 사립대의 학위·자격증 과정에 다니는 위스콘신 거주 학부생에게 주는 보조금이에요.",
+     "en": "Provides grant assistance to undergraduate Wisconsin residents enrolled in degree or certificate programs at University of Wisconsin, Wisconsin Technical College, Tribal and non-profit independent institutions."
+    },
+    {
+     "name": "Academic Excellence Scholarship (AES)",
+     "kind": "merit",
+     "url": "https://heab.state.wi.us/features/aes.html",
+     "ko": "위스콘신의 공립·사립 고교마다 GPA가 가장 높은 졸업반 학생에게 줘요.",
+     "en": "Awarded to Wisconsin high school seniors who have the highest grade point average in each public and private high school in the state."
+    }
+   ],
+   "indirect": "reader",
+   "caution": "공식 페이지를 직접 열어 확인하지 못한 주예요. 신청 전에 공식 페이지에서 꼭 다시 확인하라고 함께 안내해요."
+  },
+  {
    "state": "WV",
    "agency": "West Virginia Higher Education Policy Commission (College for West Virginia, cfwv.com)",
    "agency_url": "https://www.cfwv.com/financial-aid/",
@@ -956,17 +1210,6 @@
   }
  ],
  "not_listed": [
-  "CA",
-  "CT",
-  "DE",
-  "HI",
-  "IL",
-  "KY",
-  "MN",
-  "NE",
-  "NH",
-  "NJ",
-  "SC",
-  "WI"
+  "NH"
  ]
 }

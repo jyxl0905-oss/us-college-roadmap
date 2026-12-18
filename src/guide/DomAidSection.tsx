@@ -7,7 +7,7 @@ import { US_STATES } from '../data/usStates'
 // 주 정부 지원 프로그램(주마다 담당 기관·대표 프로그램·공식 링크). 금액·마감은 해마다 바뀌어서 싣지 않고 공식 페이지로 연결.
 interface National { topic: string; title_ko: string; title_en: string; ko: string; en: string; source_url: string }
 interface Program { name: string; kind: 'need' | 'merit' | 'both' | 'other'; url: string; ko: string; en: string }
-interface StateAid { state: string; agency: string; agency_url: string; apply_ko: string | null; apply_en: string | null; programs: Program[] }
+interface StateAid { state: string; agency: string; agency_url: string; apply_ko: string | null; apply_en: string | null; programs: Program[]; indirect?: 'reader' | 'archive' }
 interface DomAid { verified_at: string; national: National[]; states: StateAid[]; not_listed: string[] }
 
 let cache: Promise<DomAid> | null = null
@@ -56,6 +56,7 @@ export default function DomAidSection({ myState }: { myState: string | null }) {
           <p className="text-sm font-bold text-gray-900">{stateName(cur.state)}</p>
           <p className="mt-0.5 text-xs text-gray-600">{t('담당 기관', 'Agency')}: <a href={cur.agency_url} target="_blank" rel="noreferrer" className="text-blue-600 underline">{cur.agency} ↗</a></p>
           {(cur.apply_ko || cur.apply_en) && <p className="mt-0.5 text-xs text-gray-600">{t('신청할 때 내는 것', 'What you file')}: <span className="font-medium text-gray-800">{t(cur.apply_ko ?? cur.apply_en ?? '', cur.apply_en ?? '')}</span></p>}
+          {cur.indirect && <p data-dom-aid-indirect className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">{t('이 주의 공식 사이트는 한국에서 열리지 않아, 직접 열어 보지 못하고 다른 경로로 읽은 내용을 정리했어요. 신청하기 전에 공식 페이지에서 꼭 다시 확인하세요.', 'This state’s official site does not open from Korea, so this summary comes from an indirect reading of the page, not a direct visit. Please confirm on the official page before you apply.')}</p>}
           <div className="mt-2.5 flex flex-col gap-2">
             {cur.programs.map((p) => (
               <div key={p.name} className="rounded-lg bg-gray-50 px-3 py-2.5">
@@ -68,7 +69,7 @@ export default function DomAidSection({ myState }: { myState: string | null }) {
         </div>
       )}
       {d.not_listed.length > 0 && <p data-dom-aid-missing className="mt-2 text-xs leading-relaxed text-gray-500">{t(`아직 싣지 못한 주 ${d.not_listed.length}곳: ${d.not_listed.join(' · ')} — 공식 페이지를 직접 확인하지 못했어요. 이 주에 살면 “주 이름 + state financial aid”로 주 정부 담당 기관을 찾아보세요.`, `Not listed yet (${d.not_listed.length}): ${d.not_listed.join(' · ')} — we could not check the official pages directly. If you live there, search “your state + state financial aid” for the state agency.`)}</p>}
-      <p className="mt-2 text-[11px] leading-relaxed text-gray-400">{t(`각 주 정부·담당 기관 공식 페이지에서 확인한 내용이에요 (${d.verified_at} 확인). 주마다 대표 프로그램 몇 개만 실었어요 — 전체 목록은 담당 기관 페이지에 있어요.`, `Checked on each state agency’s official page (${d.verified_at}). Only a few main programs per state are listed — see the agency page for the full list.`)}</p>
+      <p className="mt-2 text-[11px] leading-relaxed text-gray-400">{t(`각 주 정부·담당 기관 공식 페이지 내용이에요 (${d.verified_at} 확인, 직접 열지 못한 주는 카드에 따로 표시). 주마다 대표 프로그램 몇 개만 실었어요 — 전체 목록은 담당 기관 페이지에 있어요.`, `From each state agency’s official page (${d.verified_at}; states we could not open directly are marked on their card). Only a few main programs per state are listed — see the agency page for the full list.`)}</p>
     </div>
   )
 }
