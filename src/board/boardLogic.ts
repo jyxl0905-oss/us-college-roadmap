@@ -156,22 +156,13 @@ export function c7Actions(s: School): DerivedItem[] {
 export const suppEssayTip = () =>
   t('이 학교의 보충 에세이가 묻는 것 = 이 학교가 보는 것 — 문항을 확인해 커스텀 항목으로 추가할 것', 'What this school’s supplement asks = what this school looks for — check the prompts and add them as custom items')
 
-// §3-E 조건 조합 자동 체크리스트
-export function autoItems(s: School, profile: ProfileRow, app: ApplicationRow | undefined): DerivedItem[] {
+// §3-E 조건 조합 자동 체크리스트 — 시험·영어·에세이·마감은 학교별 준비물(report/PrepChecklist)이 공식 자료로 만들어 주므로 여기서는 겹치지 않는 것만
+export function autoItems(s: School, profile: ProfileRow): DerivedItem[] {
   const isIntl = profile.applicant_status !== 'domestic'
   const items: DerivedItem[] = []
-  if (s.test_policy === 'test-optional') items.push(di('SAT 제출 여부 결정', 'Decide whether to submit SAT'))
-  if (isIntl)
-    items.push(
-      profile.toefl_status === 'exempt'
-        ? di('이 학교의 TOEFL 면제 기준(재학 연수·SAT 영어 등) 공식 확인', 'Officially confirm this school’s TOEFL waiver rule (years enrolled, SAT EBRW, etc.)')
-        : di('TOEFL 발송·면제 확인', 'Send TOEFL / confirm waiver'),
-    )
   if (isIntl && s.need_blind_intl === false) items.push(di('재정지원 신청 여부 결정', 'Decide whether to apply for financial aid'))
   if (profile.major_primary && s.direct_admit_majors.includes(directAdmitParent(profile.major_primary) as string))
     items.push(di('지원 전공 확정', 'Finalize the major you apply to'))
-  if (app?.round) items.push(di('마감 역산 일정 확인', 'Check the countdown schedule from the deadline'))
-  items.push(di('보충 에세이 문항 확인·목록화', 'Find and list the supplemental essay prompts'))
   return items
 }
 

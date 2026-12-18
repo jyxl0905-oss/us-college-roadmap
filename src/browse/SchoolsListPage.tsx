@@ -14,7 +14,6 @@ import { uniGroupOf, uniGroupTitles, uniGroups, rankBadge, USNEWS_EDITION, type 
 import RankTag from './RankTag'
 import { saveProfile, type ProfileRow } from '../lib/profile'
 import { setPrefillSchoolIds } from './prefill'
-import FitPicker from './FitPicker'
 import { t, bilingual, getLang } from '../i18n'
 import { Map as MapIcon, Palette, GraduationCap, Scale } from 'lucide-react'
 
@@ -52,7 +51,6 @@ export default function SchoolsListPage({ profile, userId, onProfileChange }: Sc
   }
   const toggleCompare = (id: number) => setCompareIds(toggleCompareId(compareIds, id))
   const [targetPending, setTargetPending] = useState(false)
-  const [fitPromptId, setFitPromptId] = useState<number | null>(null) // 방금 목표에 추가한 학교 — 티어 선택 유도
 
   // ＋ 추가: 로그인 시 목표 학교에 추가/제거 (상세 페이지와 같은 로직), 비로그인 시 이 학교로 온보딩 시작
   const toggleTarget = async (s: School) => {
@@ -74,7 +72,6 @@ export default function SchoolsListPage({ profile, userId, onProfileChange }: Sc
     try {
       await saveProfile(userId, updated)
       onProfileChange(updated)
-      setFitPromptId(isTargeted ? null : s.id)
     } catch {
       alert(t('저장에 실패했어요. 네트워크를 확인하고 다시 시도해주세요.', 'Could not save. Check your connection and try again.'))
     } finally {
@@ -435,27 +432,6 @@ export default function SchoolsListPage({ profile, userId, onProfileChange }: Sc
           <p className="mt-10 text-center text-sm text-gray-400">{t('조건에 맞는 학교가 없어요.', 'No schools match these filters.')}</p>
         )}
       </div>
-
-      {/* 목표 추가 직후: 티어(예측) 선택 — 하단 고정 바 (카드 레이아웃을 건드리지 않음) */}
-      {fitPromptId !== null && userId && (() => {
-        const ps = schools.find((x) => x.id === fitPromptId)
-        if (!ps) return null
-        return (
-          <div className="bottom-nav-offset fixed inset-x-0 bottom-0 z-30 border-t border-gray-200 bg-white/95 px-5 py-3 backdrop-blur">
-            <div className="mx-auto max-w-md">
-              <div className="flex items-center justify-between gap-2">
-                <p className="min-w-0 truncate text-sm font-medium text-gray-800">
-                  ✓ <span className="font-bold">{ps.name}</span> {t('추가됨 — 네 생각엔 이 학교, 너한테 뭐야?', 'added — your call, what is this school to you?')}
-                </p>
-                <button onClick={() => setFitPromptId(null)} className="shrink-0 text-xs text-gray-400 underline">{t('나중에', 'Later')}</button>
-              </div>
-              <div className="mt-2">
-                <FitPicker userId={userId} schoolId={ps.id} value={null} dataFit={null} onSaved={() => setFitPromptId(null)} />
-              </div>
-            </div>
-          </div>
-        )
-      })()}
 
       {showTop && (
         <button

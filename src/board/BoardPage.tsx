@@ -1,7 +1,7 @@
 import { PageSkeleton } from '../ui/Skeleton'
 import { isDemoUser, demoStore, demoId } from '../demo/demoData'
 import { loadSchools } from '../lib/schoolsCache'
-import { Target, AlertTriangle, X } from 'lucide-react'
+import { Target, AlertTriangle, X, ExternalLink, ChevronDown, Receipt } from 'lucide-react'
 import { tierSchoolsQuery } from '../lib/tierSchools'
 import { useEffect, useState } from 'react'
 import type { School } from '../lib/types'
@@ -13,12 +13,14 @@ import { timingSortKey } from '../deadlines/DeadlinesPage'
 import SchoolLogo from '../browse/SchoolLogo'
 import AppShell from '../app/AppShell'
 import BoardTable from './BoardTable'
+import AppFeeCalculator from '../report/AppFeeCalculator'
+import { prepItems, loadPrepCtx, PREP_PREFIX, type PrepCtx, type PrepItem } from '../report/PrepChecklist'
 import { t, localizeRows } from '../i18n'
-import { loadAppRecords, bestSat, type AppRecords } from '../app/appData'
+import { loadAppRecords, type AppRecords } from '../app/appData'
 import { profileGrade } from '../lib/profile'
 import { currentSeason } from '../lib/academics'
 import {
-  boardWarnings, offeredRounds, roundTiming, roundLabels, statusLabels, dDay, timingLabel, fitOrder, fitLabels, fitHint, normalizeFit,
+  boardWarnings, offeredRounds, roundTiming, roundLabels, statusLabels, dDay, timingLabel, fitOrder, fitLabels, normalizeFit,
   autoItems, c7Actions, c7Checkable, isFirstChoice, suppEssayTip,
   type ApplicationRow, type CustomTask, type Round, type AppStatus,
 } from './boardLogic'
@@ -30,14 +32,6 @@ interface BoardPageProps {
 
 // F4→F5 지원 학교(My Colleges) — 한 표로 지원 방식·상태 추적, 학교를 누르면 학교 맞춤 준비 + 내 원서 연동.
 // 추천 없음: 사실 고지·규칙 검증·정리·추적까지만
-// 사용자 지정 4단계 색: Reach #E74C3C(긴장·도전) / Hard Target #F39C12(신중) / Target #F1C40F(균형) / Safety #27AE60(안심)
-const fitActive: Record<string, string> = {
-  reach: 'border-[#E74C3C] bg-[#E74C3C]/10 text-[#C0392B]',
-  hard_target: 'border-[#F39C12] bg-[#F39C12]/10 text-[#B9770E]',
-  target: 'border-[#F1C40F] bg-[#F1C40F]/15 text-[#9A7D0A]',
-  safety: 'border-[#27AE60] bg-[#27AE60]/10 text-[#1E8449]',
-}
-
 export default function BoardPage({ userId, profile }: BoardPageProps) {
   const [schools, setSchools] = useState<School[] | null>(null)
   const [apps, setApps] = useState<ApplicationRow[]>([])
@@ -45,6 +39,9 @@ export default function BoardPage({ userId, profile }: BoardPageProps) {
   const [records, setRecords] = useState<AppRecords | null>(null)
   const [openId, setOpenId] = useState<number | null>(null) // 상세 열린 학교
   const [newTask, setNewTask] = useState('')
+  const [prep, setPrep] = useState<PrepCtx | null>(null) // 학교별 준비물을 만드는 공식 자료
+  const [feeOpen, setFeeOpen] = useState(false) // 표 아래 원서 총비용 계산기
+  useEffect(() => { void loadPrepCtx().then(setPrep) }, [])
   const [taskBusy, setTaskBusy] = useState(false) // 커스텀 항목 추가 중복 방지 (Enter 연타·더블탭)
 
   const saveFailed = (message: string) =>
@@ -225,9 +222,15 @@ export default function BoardPage({ userId, profile }: BoardPageProps) {
   ).length
   const warnings = boardWarnings(apps.filter((a) => schools.some((s) => s.id === a.school_id)), profile)
 
+  // 학교별 체크 항목: 공식 자료로 만든 준비물(prep:키로 저장) + 전공 확정·재정지원 신청 결정
+  const intl = profile.applicant_status !== 'domestic'
+  const checkItems = (s: School): (PrepItem & { text: string })[] => [
+    ...(prep ? prepItems(s, intl, prep.eng.get(s.id), prep.reqs.get(s.id), prep.css.get(s.id)).map((it) => ({ ...it, key: PREP_PREFIX + it.key, text: it.label })) : []),
+    ...autoItems(s, profile).map((a) => ({ key: a.key, label: a.text, text: a.text })),
+  ]
   const completion = (s: School) => {
     const app = appFor(s.id)
-    const auto = autoItems(s, profile, app)
+    const auto = checkItems(s)
     const c7 = c7Checkable(app) ? c7Actions(s) : []
     const customs = tasksFor(s.id).filter((t) => !t.title.startsWith('prep:') && !auto.some((a) => a.key === t.title) && !c7.some((c) => c.key === t.title))
     const total = auto.length + c7.length + customs.length
@@ -244,7 +247,7 @@ export default function BoardPage({ userId, profile }: BoardPageProps) {
   if (open) {
     const app = appFor(open.id)
     const rounds = offeredRounds(open)
-    const auto = autoItems(open, profile, app)
+    const auto = checkItems(open)
     const c7 = c7Actions(open)
     const checkable = c7Checkable(app)
     const customs = tasksFor(open.id).filter((t) => !t.title.startsWith('prep:') && !auto.some((a) => a.key === t.title) && !c7.some((c) => c.key === t.title))
@@ -295,12 +298,7 @@ export default function BoardPage({ userId, profile }: BoardPageProps) {
       </div>
     )
 
-    // 내 원서 연동 블록 — 사실 배치만 (판단 문구 없음)
-    const best = records ? bestSat(records.tests) : null
-    const satPos =
-      best && best.total !== null && open.sat_mid50_low !== null && open.sat_mid50_high !== null
-        ? Math.max(0, Math.min(1, (Number(best.total) - open.sat_mid50_low) / (open.sat_mid50_high - open.sat_mid50_low)))
-        : null
+    // 내 원서 연동 블록 — 사실 배치만 (판단 문구 없음). 점수 자리 비교는 목표 학교 카드·학교 비교에서 봄
     const c7Slugs = open.c7_very_important ?? []
     const activityCount = records?.activities.length ?? 0
     const honorTop = records?.honors.reduce<string | null>((acc, h) => {
@@ -313,29 +311,6 @@ export default function BoardPage({ userId, profile }: BoardPageProps) {
       <div className="mt-4 rounded-xl border-2 border-gray-200 bg-white px-4 py-4">
         <p className="font-semibold text-gray-900">{t('내 원서와 이 학교', 'My application vs. this school')}</p>
         <div className="mt-2 flex flex-col gap-2 text-sm text-gray-700">
-          <div>
-            <span className="text-gray-500">{t('내 SAT 최고점: ', 'My best SAT: ')}</span>
-            {best && best.total !== null ? (
-              <>
-                <span className="font-semibold">{best.total}</span>
-                {open.test_policy === 'test-free' ? (
-                  <span className="text-gray-500">{t(' · 이 학교는 시험 미반영', ' · this school does not consider tests')}</span>
-                ) : open.sat_mid50_low !== null && open.sat_mid50_high !== null ? (
-                  <span className="text-gray-500">{t(' · 합격자 중간 50% ', ' · admitted mid-50% ')}{open.sat_mid50_low}–{open.sat_mid50_high}</span>
-                ) : (
-                  <span className="text-gray-500">{t(' · 학교 범위 미공개', ' · range not published')}</span>
-                )}
-                {satPos !== null && (
-                  <div className="relative mt-1.5 h-2 rounded-full bg-gray-100">
-                    <div className="absolute inset-y-0 left-[25%] right-[25%] rounded-full bg-blue-200" />
-                    <div className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-blue-600 shadow" style={{ left: `${Math.round(25 + satPos * 50)}%` }} />
-                  </div>
-                )}
-              </>
-            ) : (
-              <button onClick={() => navigate('/app/testing')} className="text-blue-600 underline">{t('시험 탭에서 점수 기록', 'Record a score in the Testing tab')}</button>
-            )}
-          </div>
           <div>
             <span className="text-gray-500">{t(`내 활동 ${activityCount}/10 · 수상 최고 범위 `, `My activities ${activityCount}/10 · highest honor level `)}</span>
             <span className="font-semibold">{honorTop ? { school: t('교내', 'School'), regional: t('지역·주', 'Regional / State'), national: t('전국', 'National'), international: t('국제', 'International') }[honorTop] : t('없음', 'None')}</span>
@@ -363,30 +338,7 @@ export default function BoardPage({ userId, profile }: BoardPageProps) {
           {/* ED/ED2 배정 시 맞춤 준비 최상단 */}
           {first && <div className="mt-4">{fitBlock}</div>}
 
-          {/* 학생이 직접 정하는 reach/match/safety */}
-          <div className="mt-4 rounded-xl border-2 border-gray-200 bg-white px-4 py-4">
-            <p className="font-semibold text-gray-900">{t('내 리스트에서 이 학교는?', 'Where does this school sit on my list?')}</p>
-            <p className="mt-0.5 text-xs text-gray-400">{fitHint(profile.applicant_status === 'domestic')}</p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {fitOrder.map((f) => (
-                <button
-                  key={f}
-                  onClick={() => upsertApp(open.id, { fit: app?.fit === f ? null : f })}
-                  className={`rounded-full border-2 px-3 py-1.5 text-sm font-medium ${app?.fit === f ? fitActive[f] : 'border-gray-200 bg-white text-gray-600'}`}
-                >
-                  {fitLabels[f]}
-                </button>
-              ))}
-            </div>
-            <p className="mt-2 text-xs text-gray-500">
-              {t('참고: SAT 중간 50% ', 'For reference: SAT middle 50% ')}
-              {open.sat_mid50_low && open.sat_mid50_high ? `${open.sat_mid50_low}–${open.sat_mid50_high}` : t('미공개', 'not disclosed')}
-              {' · '}{open.intl_accept_rate != null && profile.applicant_status !== 'domestic'
-                ? `${t('국제학생 합격률 ', 'intl. accept rate ')}${open.intl_accept_rate}%`
-                : `${t('합격률 ', 'accept rate ')}${open.overall_accept_rate != null ? `${open.overall_accept_rate}%` : t('미공개', 'not disclosed')}`}
-              {' · '}<button onClick={() => navigate(`/schools/${slugify(open.name)}`)} className="text-blue-600 underline">{t('학교 카드 보기', 'See school card')}</button>
-            </p>
-          </div>
+          <button onClick={() => navigate(`/schools/${slugify(open.name)}`)} className="mt-3 text-xs font-semibold text-blue-600 underline">{t('이 학교의 숫자·공식 자료 전체 보기 →', 'See all numbers and official sources for this school →')}</button>
 
           {/* 라운드 배정 */}
           <div className="mt-4 rounded-xl border-2 border-gray-200 bg-white px-4 py-4">
@@ -460,17 +412,25 @@ export default function BoardPage({ userId, profile }: BoardPageProps) {
           {/* 체크리스트: 자동 + 커스텀 통합 */}
           <div className="mt-4 rounded-xl border-2 border-gray-200 bg-white px-4 py-4">
             <p className="font-semibold text-gray-900">{t('준비 체크리스트', 'Prep checklist')}</p>
+            <p className="mt-0.5 text-xs text-gray-400">{t('이 학교가 요구하는 것을 공식 자료로 모았어요. 성적표·추천서 같은 공통 서류는 학교마다 내는 방식이 달라 넣지 않았어요. 요건은 바뀔 수 있으니 제출 전에 공식 페이지를 확인하세요.', 'What this school asks for, gathered from official sources. Shared documents like transcripts and recommendations are not listed because submission differs by school. Requirements change — confirm on the official page before submitting.')}</p>
             <div className="mt-3 flex flex-col gap-2">
-              {auto.map(({ key, text: title }) => (
-                <label key={key} className="flex items-start gap-2 text-sm text-gray-700">
+              {auto.map(({ key, text: title, detail, link }) => (
+                <div key={key} className="flex items-start gap-2 text-sm text-gray-700">
                   <input
                     type="checkbox"
+                    aria-label={title}
                     checked={isItemDone(open.id, key)}
                     onChange={() => toggleDerivedItem(open.id, key)}
                     className="mt-0.5 h-4 w-4 shrink-0 accent-blue-600"
                   />
-                  <span className="min-w-0 break-words">{title}</span>
-                </label>
+                  <div className="min-w-0 flex-1">
+                    <p className={`break-words ${isItemDone(open.id, key) ? 'text-gray-400 line-through' : ''}`}>{title}</p>
+                    {detail && <p className="mt-0.5 break-words text-[12.5px] leading-relaxed text-gray-500">{detail}</p>}
+                    {link && (link.internal
+                      ? <button onClick={() => navigate(link.href)} className="mt-0.5 text-[12px] font-semibold text-blue-600 underline">{link.label}</button>
+                      : <a href={link.href} target="_blank" rel="noreferrer" className="mt-0.5 inline-flex items-center gap-0.5 text-[12px] font-semibold text-blue-600 underline">{link.label}<ExternalLink size={11} /></a>)}
+                  </div>
+                </div>
               ))}
               {customs.map((task) => (
                 <div key={task.id} className="flex items-start gap-2 text-sm text-gray-700">
@@ -553,6 +513,22 @@ export default function BoardPage({ userId, profile }: BoardPageProps) {
 
       <BoardTable userId={userId} demo={demo} profile={profile} schools={byTiming(schools)} essays={records?.essays ?? []} appFor={appFor} completion={completion}
           onPatch={(id, patch) => void upsertApp(id, patch)} onOpen={setOpenId} />
+
+      <button data-board-plan-link onClick={() => navigate('/guide/apply?tab=rank')} className="mt-3 text-xs font-semibold text-blue-600 underline">{t('어느 학교를 ED·EA로 쓸지 고민되면 → 순위별 지원 계획에서 정하고 이 표에 옮기기', 'Not sure which school gets ED/EA? → Plan by priority, then copy it here')}</button>
+
+      {profile.target_mode === 'schools' && schools.length > 0 && (
+        <div data-board-fee className="mt-4">
+          <button onClick={() => setFeeOpen(!feeOpen)} aria-expanded={feeOpen} className="flex w-full items-center gap-2 rounded-xl border-2 border-gray-200 bg-white px-4 py-3 text-left">
+            <Receipt size={16} strokeWidth={2} className="shrink-0 text-gray-700" />
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-semibold text-gray-900">{t('원서 총비용 계산기', 'Total application cost calculator')}</span>
+              <span className="block text-xs text-gray-500">{t('원서비에 점수 보내는 비용·CSS Profile 비용까지 더해 봐요', 'Adds score-sending and CSS Profile fees to the application fees')}</span>
+            </span>
+            <ChevronDown size={16} className={`shrink-0 text-gray-400 transition-transform ${feeOpen ? 'rotate-180' : ''}`} />
+          </button>
+          {feeOpen && <div className="mt-2"><AppFeeCalculator profile={profile} schools={schools} /></div>}
+        </div>
+      )}
 
     </AppShell>
   )
