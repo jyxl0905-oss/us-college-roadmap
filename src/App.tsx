@@ -608,7 +608,7 @@ function AppRoutes() {
   }
   // F2: 학교 비교 (?ids=1,2,3)
   if (path === '/compare' || path === '/compare/') {
-    return <ComparePage key={window.location.search} profile={profile} />
+    return <ComparePage key={window.location.search} profile={profile} userId={session?.user.id ?? (import.meta.env.DEV && profile ? DEMO_USER_ID : null)} />
   }
   if (path === '/privacy' || path === '/privacy/') return <LegalPage kind="privacy" />
   if (path === '/terms' || path === '/terms/') return <LegalPage kind="terms" />

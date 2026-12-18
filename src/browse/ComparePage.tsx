@@ -18,20 +18,23 @@ import { t, getLang } from '../i18n'
 import { timingLabel } from '../lib/academics'
 import { AlertTriangle } from 'lucide-react'
 import { loadC7, LEVEL_STYLE, levelLabel, type C7Row } from '../lib/c7'
+import CompareCharts, { COMPARE_COLORS } from './CompareCharts'
 
 
-// URL ?ids=3,1,5 → 비교할 학교 id (최대 3)
+// URL ?ids=3,1,5 → 비교할 학교 id (최대 6 — 그래프로 한눈에 볼 수 있는 수)
 export function compareIdsFromUrl(): number[] {
   const raw = new URLSearchParams(window.location.search).get('ids') ?? ''
-  return [...new Set(raw.split(',').map(Number).filter((n) => Number.isInteger(n) && n > 0))].slice(0, 3)
+  return [...new Set(raw.split(',').map(Number).filter((n) => Number.isInteger(n) && n > 0))].slice(0, 6)
 }
 
 interface ComparePageProps {
   profile: ProfileRow | null
+  userId?: string | null
 }
 
 // F2: 학교 비교 테이블 — 열=학교, 항목명 열은 가로 스크롤 시 고정
-export default function ComparePage({ profile }: ComparePageProps) {
+export default function ComparePage({ profile, userId = null }: ComparePageProps) {
+  const [showTable, setShowTable] = useState(false)
   const [schools, setSchools] = useState<School[] | null>(null)
   const [viewAs, setViewAs] = useViewAs(profile) // 국제학생용 / 시민권·영주권자용 보기
   const [c7, setC7] = useState<Map<number, C7Row> | null>(null)
@@ -278,15 +281,24 @@ export default function ComparePage({ profile }: ComparePageProps) {
           <ViewAsToggle value={viewAs} onChange={setViewAs} />
         </div>
 
-        <div className="mt-3 overflow-x-auto rounded-xl border-2 border-gray-200 bg-white">
+        <div className="mt-3">
+          <CompareCharts schools={schools} profile={profile} userId={userId} viewAs={viewAs} />
+        </div>
+
+        <button data-table-toggle onClick={() => setShowTable((v) => !v)} aria-expanded={showTable} className="mt-4 flex w-full items-center justify-between rounded-xl border-2 border-gray-200 bg-white px-4 py-3 text-left text-sm font-semibold text-gray-900 active:bg-gray-50">
+          {t('표로 자세히 비교하기 (시험 정책·마감·재정지원·학교가 보는 것)', 'Detailed table (test policy, deadlines, aid, what they look for)')}
+          <span className="text-gray-400">{showTable ? '−' : '+'}</span>
+        </button>
+        {showTable && (
+        <div className="mt-2 overflow-x-auto rounded-xl border-2 border-gray-200 bg-white">
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr>
                 <th className="sticky left-0 z-10 min-w-24 border-b border-gray-200 bg-gray-50 px-3 py-3 text-left text-xs font-medium text-gray-400">
                   {t('항목', 'Item')}
                 </th>
-                {schools.map((s) => (
-                  <th key={s.id} className="min-w-36 border-b border-gray-200 px-3 py-3 text-left align-top">
+                {schools.map((s, i) => (
+                  <th key={s.id} className="min-w-36 border-b border-gray-200 px-3 py-3 text-left align-top" style={{ borderTop: `3px solid ${COMPARE_COLORS[i % COMPARE_COLORS.length]}` }}>
                     <button onClick={() => navigate(`/schools/${slugify(s.name)}`)} className="text-left">
                       <SchoolLogo schoolId={s.id} name={s.name} size={28} />
                       <span className="mt-1 block font-semibold leading-snug text-gray-900">{s.name}</span>
@@ -312,9 +324,6 @@ export default function ComparePage({ profile }: ComparePageProps) {
             </tbody>
           </table>
         </div>
-
-        {mySat === null && profile && (
-          <p className="mt-3 text-xs text-gray-400">{t('SAT 응시 후 프로필을 업데이트하면 내 위치 마커가 표시돼요.', 'Update your profile after taking the SAT to see your position marker.')}</p>
         )}
       </div>
 

@@ -250,7 +250,7 @@ export default function ReportView({ userId, profile, onLogout, onOpenGuide, dem
             <div className="no-print flex gap-3 text-sm">
               {schools.length >= 2 && (
                 <button
-                  onClick={() => navigate(`/compare?ids=${schools.slice(0, 3).map((s) => s.id).join(',')}`)}
+                  onClick={() => navigate(`/compare?ids=${schools.slice(0, 6).map((s) => s.id).join(',')}`)}
                   className="text-blue-600"
                 >
                   {t('비교하기', 'Compare')}
