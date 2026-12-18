@@ -77,7 +77,7 @@ export default function LandingPage({ onEmailLogin }: { onEmailLogin: () => void
       </div>
       <p className="mt-2 text-center text-xs text-gray-500">{t('예시 학생(11학년·CS 지망)의 대시보드와 내 원서 전체를 로그인 없이 둘러볼 수 있어요.', 'Browse a sample student’s full dashboard and application workspace (grade 11, CS) without signing in.')}</p>
       <p className="mt-1 text-center text-[11px] text-gray-400">{t('시작하면 ', 'By continuing you agree to the ')}<button onClick={() => navigate('/terms')} className="underline">{t('이용약관', 'Terms')}</button>{t('과 ', ' and ')}<button onClick={() => navigate('/privacy')} className="underline">{t('개인정보처리방침', 'Privacy Policy')}</button>{t('에 동의한 것으로 봐요.', '.')}</p>
-      <p className="mt-1 text-center text-xs text-gray-500">{t('학부모님도 쓸 수 있어요 — 시작할 때 "부모님이에요"를 고르면 자녀의 성적·과목을 기록하고 자녀의 위치를 볼 수 있어요.', 'Parents welcome — choose “I’m a parent” to track your child’s grades and courses and see where they stand.')}</p>
+      <p className="mt-1 text-center text-xs text-gray-500">{t('학부모님도 쓸 수 있어요 — 설정에서 "부모"로 바꾸면 자녀의 성적·과목을 기록하고 자녀의 위치를 볼 수 있어요.', 'Parents welcome — switch to “Parent” in Settings to track your child’s grades and courses and see where they stand.')}</p>
       {error && <p className="mt-2 text-center text-sm text-red-600">{error}</p>}
     </>
   )
@@ -225,7 +225,7 @@ export default function LandingPage({ onEmailLogin }: { onEmailLogin: () => void
           <p className="text-[26px] font-bold leading-tight tracking-[-0.035em] md:text-[38px]">
             {t('4년의 입시,', 'Four years of admissions,')} <span className="font-light text-blue-200/80">{t('이번 시즌부터.', 'starting this season.')}</span>
           </p>
-          <p className="mt-3 text-sm text-blue-100/70 md:text-base">{t('학년만 고르면 바로 시작할 수 있어요. 전부 무료예요.', 'Just pick your grade to start. It’s all free.')}</p>
+          <p className="mt-3 text-sm text-blue-100/70 md:text-base">{t('두 가지만 고르면 바로 시작할 수 있어요. 전부 무료예요.', 'Answer two quick questions to start. It’s all free.')}</p>
           <div className="mx-auto mt-7 flex max-w-md flex-col gap-2.5 sm:flex-row">
             <button onClick={() => void googleLogin()} className="flex flex-1 items-center justify-center gap-2.5 rounded-full bg-white px-5 py-3.5 text-[15px] font-bold text-gray-900 active:bg-gray-100">
               <GoogleIcon />

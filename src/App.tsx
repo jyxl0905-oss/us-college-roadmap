@@ -5,9 +5,11 @@ import { emptyAnswers, type OnboardingAnswers } from './lib/types'
 import { supabase, isSupabaseConfigured } from './lib/supabase'
 import { answersToRow, loadProfile, saveProfile, type ProfileRow } from './lib/profile'
 import { setRole } from './lib/role'
-import { currentSeasonLabel } from './lib/academics'
+import { currentSeasonLabel, currentSchoolYearEnd } from './lib/academics'
 import EmailStep, { RESEARCH_CONSENT_KEY } from './auth/EmailStep'
 import NicknameStep from './auth/NicknameStep'
+import FirstSetup, { type SetupStatus } from './auth/FirstSetup'
+import { clearViewAs } from './lib/viewAs'
 import RolloverGate from './RolloverGate'
 import { markSeenGrade } from './lib/seenGrade'
 import { setCheckinPending, clearCheckinPending } from './lib/checkinPending'
@@ -302,58 +304,36 @@ function GateFlow({ userId, profile, onDone }: { userId: string; profile: Profil
   )
 }
 
-// 구글 로그인 직후: 온보딩 없이 최소 프로필(스텁) 자동 생성 → 바로 메인
+// 처음 로그인: 지원 신분과 학년 두 가지만 고르면 프로필을 만들고 바로 시작 (둘 다 설정에서 언제든 바꿀 수 있음)
 function StubCreator({ userId, onDone }: { userId: string; onDone: (p: ProfileRow) => void }) {
-  const [failed, setFailed] = useState(false)
-  const [attempt, setAttempt] = useState(0)
-  useEffect(() => {
-    let cancelled = false
-    setFailed(false)
-    ;(async () => {
-      const { data } = await supabase!.auth.getUser()
-      const meta = (data.user?.user_metadata ?? {}) as { full_name?: string; name?: string }
-      const nickname = (meta.full_name || meta.name || data.user?.email?.split('@')[0] || '').trim().slice(0, 30) || null
-      const prefill = readPrefillSchoolIds()
-      let ref: string | null = null
-      try { ref = localStorage.getItem('ref_source') } catch { /* ignore */ }
-      const row: ProfileRow = {
-        nickname,
-        grad_year: null, applicant_status: null, has_counselor: null, school_accredited: null,
-        major_primary: null, major_secondary: null,
-        target_mode: prefill.length > 0 ? 'schools' : null, target_school_ids: prefill, target_tier: null,
-        gpa_band: null, math_course: null, sat_status: null, sat_band: null,
-        ap_completed: null, ap_current: null, toefl_status: null,
-        activity_spike: null, activity_leadership: null, activity_validation: null,
-        quiz_answers: null, info_sources: null,
-        research_consent: localStorage.getItem(RESEARCH_CONSENT_KEY) === '1',
-        lang: getLang(), ref_source: ref,
-      }
-      try {
-        await saveProfile(userId, row)
-        clearPrefill()
-        logEvent(userId, 'signup')
-        if (!cancelled) onDone({ ...row, user_id: userId })
-      } catch {
-        // 저장 안 된 프로필로 진행하면 이후 저장이 조용히 0건이 됨 → 재시도 화면
-        if (!cancelled) setFailed(true)
-      }
-    })()
-    return () => { cancelled = true }
-  }, [userId, attempt]) // eslint-disable-line react-hooks/exhaustive-deps
-  if (failed) {
-    return (
-      <Screen>
-        <div className="py-16 text-center">
-          <p className="flex justify-center text-amber-500"><AlertTriangle size={40} strokeWidth={1.9} /></p>
-          <h1 className="mt-4 text-xl font-bold text-gray-900">{t('가입을 마무리하지 못했어요', "Couldn't finish signing you up")}</h1>
-          <p className="mt-3 text-sm text-gray-500">{t('네트워크 상태를 확인하고 다시 시도해 주세요.', 'Check your connection and try again.')}</p>
-          <button onClick={() => setAttempt((n) => n + 1)} className="mt-6 w-full rounded-xl bg-blue-600 px-4 py-3.5 font-semibold text-white active:bg-blue-700">{t('다시 시도', 'Retry')}</button>
-          <button onClick={() => logout()} className="mt-3 w-full rounded-xl border-2 border-gray-200 bg-white px-4 py-3.5 font-semibold text-gray-700 active:bg-gray-50">{t('로그아웃', 'Log out')}</button>
-        </div>
-      </Screen>
-    )
+  const create = async (status: SetupStatus, grade: number) => {
+    const { data } = await supabase!.auth.getUser()
+    const meta = (data.user?.user_metadata ?? {}) as { full_name?: string; name?: string }
+    const nickname = (meta.full_name || meta.name || data.user?.email?.split('@')[0] || '').trim().slice(0, 30) || null
+    const prefill = readPrefillSchoolIds()
+    let ref: string | null = null
+    try { ref = localStorage.getItem('ref_source') } catch { /* ignore */ }
+    const row: ProfileRow = {
+      nickname,
+      grad_year: currentSchoolYearEnd() + (12 - grade), applicant_status: status, has_counselor: null, school_accredited: null,
+      major_primary: null, major_secondary: null,
+      target_mode: prefill.length > 0 ? 'schools' : null, target_school_ids: prefill, target_tier: null,
+      gpa_band: null, math_course: null, sat_status: null, sat_band: null,
+      ap_completed: null, ap_current: null, toefl_status: null,
+      activity_spike: null, activity_leadership: null, activity_validation: null,
+      quiz_answers: null, info_sources: null,
+      research_consent: localStorage.getItem(RESEARCH_CONSENT_KEY) === '1',
+      lang: getLang(), ref_source: ref,
+    }
+    // 저장에 실패하면 여기서 던져서 화면에 '다시 눌러 주세요'가 뜸 (저장 안 된 프로필로 넘어가면 이후 저장이 조용히 0건이 됨)
+    await saveProfile(userId, row)
+    clearPrefill()
+    markSeenGrade(userId, row.grad_year) // 방금 고른 학년이라 '새 학년' 확인 창은 띄우지 않음
+    clearViewAs() // 로그인 전에 화면에서 골라 둔 보기 대신 방금 고른 신분을 따라가게
+    logEvent(userId, 'signup')
+    onDone({ ...row, user_id: userId })
   }
-  return <LoadingScreen />
+  return <Screen><FirstSetup onSubmit={create} onLogout={() => logout()} /></Screen>
 }
 
 function LoadingScreen() {
@@ -378,6 +358,13 @@ function DevHomeTest() {
   return <WideScreen>{report
     ? <ReportView userId={DEMO_USER_ID} profile={p} demo onLogout={() => {}} onOpenGuide={() => {}} />
     : <Dashboard userId={DEMO_USER_ID} profile={p} onOpenGuide={() => {}} />}</WideScreen>
+}
+
+// 개발 전용(/?setuptest): 처음 로그인했을 때의 두 가지 질문 → 고르면 그 값으로 대시보드 (저장 안 함)
+function DevSetupTest() {
+  const [p, setP] = useState<ProfileRow | null>(null)
+  if (!p) return <Screen><FirstSetup onLogout={() => {}} onSubmit={async (status, grade) => { clearViewAs(); setP({ ...demoProfile(), applicant_status: status, grad_year: currentSchoolYearEnd() + (12 - grade) }) }} /></Screen>
+  return <WideScreen><Dashboard userId={DEMO_USER_ID} profile={p} onOpenGuide={() => {}} /></WideScreen>
 }
 
 // 개발 전용(/?dashtest): 대시보드. seen_grade_… / checkin_pending_… 값을 바꾸면 새 학년 안내·시즌 체크인 줄도 확인 가능
@@ -603,6 +590,11 @@ function AppRoutes() {
       )
     return <AdminPage email={session.user.email ?? null} />
   }
+  // 처음 로그인한 계정(프로필 없음)은 어느 주소로 들어와도 두 가지 질문부터 — 고르고 나면 보던 주소가 그대로 열림
+  // (약관·개인정보·공유 리포트는 그대로 열고, 홈은 아래에서 예전 답변 확인 뒤 같은 화면을 띄움)
+  if (session && !profile && !profileError && path !== '/' && path !== '' && !/^\/(privacy|terms|s)(\/|$)/.test(path) && !loadPending()) {
+    return <StubCreator userId={session.user.id} onDone={setProfile} />
+  }
   if (path === '/map' || path === '/map/') {
     return <MapPage profile={profile} />
   }
@@ -815,6 +807,7 @@ function AppRoutes() {
   if (import.meta.env.DEV && window.location.search.includes('obtest')) return <OnboardingFlow />
   // 개발 전용: /?hometest 로 설문 전(스텁 프로필) 메인 화면 확인 (예시 기록, 저장 안 함, 프로덕션 빌드에서 제거됨)
   if (import.meta.env.DEV && window.location.search.includes('hometest')) return <DevHomeTest />
+  if (import.meta.env.DEV && window.location.search.includes('setuptest')) return <DevSetupTest />
   // 개발 전용: /?dashtest 로 로그인 없이 대시보드(가입자용 모양) 확인 (예시 기록, 저장 안 됨, 프로덕션 빌드에서 제거됨)
   if (import.meta.env.DEV && window.location.search.includes('pickstest')) return <Screen><DevPicksTest /></Screen>
   if (import.meta.env.DEV && window.location.search.includes('dashtest')) return <DevDashTest />
@@ -918,7 +911,7 @@ function AppRoutes() {
       }} />
     }
     if (!pending) {
-      // 답변이 없으면 온보딩 강제 대신 최소 프로필을 만들고 바로 메인으로 (개편: 온보딩은 리포트 게이트에서)
+      // 답변이 없으면 지원 신분·학년 두 가지만 묻고 바로 시작
       return <StubCreator userId={session.user.id} onDone={setProfile} />
     }
     return (
