@@ -5,6 +5,7 @@ import type { School } from '../lib/types'
 import { satBandMid } from '../lib/score'
 import SchoolLogo from '../browse/SchoolLogo'
 import { t, getLang } from '../i18n'
+import { DomAidLine } from '../browse/DomAidDeadline'
 import AidBlock from '../browse/AidBlock'
 
 interface SchoolCardsProps {
@@ -126,6 +127,7 @@ export default function SchoolCards({ schools, satBand, majorPrimary, aidStatus 
             )}
 
             {aidStatus !== null && <div className="mt-2"><AidBlock school={s} status={aidStatus} compact /></div>}
+            {aidStatus === 'domestic' && <div className="mt-1 empty:hidden"><DomAidLine schoolId={s.id} /></div>}
             {s.what_they_value && s.what_they_value !== 'PLACEHOLDER' && (
               <p className="mt-2 text-xs leading-relaxed text-gray-500">
                 <span className="font-medium text-gray-600">{t('이 학교가 보는 것:', 'What this school looks for:')}</span>{' '}

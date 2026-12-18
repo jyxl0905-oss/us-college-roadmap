@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Landmark, ExternalLink, BadgeCheck } from 'lucide-react'
 import { t, getLang } from '../i18n'
 import type { ProfileRow } from '../lib/profile'
+import DomAidDeadline, { useAidDeadline } from './DomAidDeadline'
 
 // 미국 학생(시민권·영주권) 기준 비용·성과 — College Scorecard(미 교육부), CSS Profile 목록(College Board), 주립대 자동 합격(각 대학·UC 공식)
 export interface UsSchool {
@@ -37,6 +38,7 @@ export default function UsStudentBlock({ schoolId, profile, viewDomestic }: { sc
     })
     return () => { alive = false }
   }, [schoolId])
+  const aid = useAidDeadline(schoolId) // 학교 재정지원처가 직접 밝힌 서류·마감 (있는 학교만)
   if (!d) return null
   const { s, auto, meta } = d
   const intl = viewDomestic != null ? !viewDomestic : profile ? profile.applicant_status !== 'domestic' : getLang() === 'ko' // 비로그인: 한국어 방문자는 국제학생으로 가정
@@ -86,10 +88,11 @@ export default function UsStudentBlock({ schoolId, profile, viewDomestic }: { sc
 
       <div className="mt-3 flex flex-wrap gap-2 text-[12px]">
         {s.npc_url && <a href={s.npc_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-full bg-blue-600 px-3 py-1 font-semibold text-white">{t('우리 집 기준으로 계산 (Net Price Calculator)', 'Estimate for your family (Net Price Calculator)')}<ExternalLink size={12} /></a>}
-        <span className="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-1 text-gray-700">
+        {!(aid && !intl) && <span className="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-1 text-gray-700">
           {(intl ? s.css_intl : s.css_domestic) ? t(`재정지원 신청: FAFSA + CSS Profile (${meta.css_year})`, `Aid forms: FAFSA + CSS Profile (${meta.css_year})`) : intl ? t(`CSS Profile 국제학생 요구 목록에 없음 (${meta.css_year})`, `Not on the CSS Profile list for international students (${meta.css_year})`) : t(`재정지원 신청: FAFSA (CSS Profile 목록에 없음, ${meta.css_year})`, `Aid forms: FAFSA (not on the CSS Profile list, ${meta.css_year})`)}
-        </span>
+        </span>}
       </div>
+      {!intl && <DomAidDeadline schoolId={schoolId} />}
 
       <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
         {[
