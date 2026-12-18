@@ -80,7 +80,7 @@ export function MusicSchoolCard({ s, defaultOpen = false }: { s: MusicSchool; de
       </button>
       {open && (
         <dl className="mt-2 space-y-2 border-t border-gray-100 pt-2.5 text-[13px] leading-relaxed">
-          <div><dt className="font-semibold text-gray-900">{t('오디션', 'Audition')}{s.audition_window ? ` · ${s.audition_window}` : ''}</dt><dd className="text-gray-700">{t(s.audition_note[0], s.audition_note[1])}</dd></div>
+          <div><dt className="font-semibold text-gray-900">{t('오디션', 'Audition')}{s.audition_window ? ` · ${timingLabel(s.audition_window)}` : ''}</dt><dd className="text-gray-700">{t(s.audition_note[0], s.audition_note[1])}</dd></div>
           {s.platform && <div><dt className="font-semibold text-gray-900">{t('지원 방식', 'How to apply')}</dt><dd className="text-gray-700">{s.platform}{s.early_option ? ` · ${s.early_option}` : ''}{s.degrees?.length ? ` · ${s.degrees.join(', ')}` : ''}</dd></div>}
           <div><dt className="font-semibold text-gray-900">{t('시험·영어', 'Tests & English')}</dt><dd className="text-gray-700">{[s.test_policy && L(TP[s.test_policy]), eng && t(`최소 ${eng}`, `Minimum ${eng}`)].filter(Boolean).join(' · ') || '—'}{s.english_note ? ` — ${t(s.english_note[0], s.english_note[1])}` : ''}</dd></div>
           {(costLine(s) || rateLine(s)) && <div><dt className="font-semibold text-gray-900">{t('비용·합격률', 'Cost & admit rate')}</dt><dd className="text-gray-700">{[costLine(s), rateLine(s)].filter(Boolean).join(' · ')}</dd></div>}

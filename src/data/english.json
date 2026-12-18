@@ -6775,7 +6775,7 @@
    "us_hs": "unclear",
    "us_hs_years": 3,
    "us_hs_extra_ko": "지정 국가(미국 포함 여부는 명시 안 됨)에서 3년 이상 다니고 졸업해야 해요",
-   "us_hs_extra_en": "3+ years of attendance and graduation in approved countries (U.S. inclusion not explicitly stated in fetch summary)"
+   "us_hs_extra_en": "3+ years of attendance and graduation in approved countries (whether the U.S. counts is not stated)"
   },
   {
    "id": 244,

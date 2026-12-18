@@ -60,7 +60,21 @@ export function timingLabel(raw: string | null | undefined): string | null {
     return t(raw, `Rolling (no deadline; ${kind} ${timingLabelEn(inner[0])})`)
   }
   const m = raw.match(/^(\d{1,2})월\s*(초|중순|말)?$/)
-  if (!m) return raw
+  if (!m) {
+    // 기간·여러 시기가 섞인 글 (예: '12월 초~1월 초', '2월 초~중순(RD)') — 영어 화면에서는 시기 낱말만 영어로 바꿈
+    if (!/\d{1,2}월/.test(raw)) return raw
+    let month = ''
+    const en = raw
+      .replace(/(\d{1,2})월\s*(초|중순|말)?|~\s*(초|중순|말)/g, (_all, mo: string | undefined, part: string | undefined, part2: string | undefined) => {
+        if (mo) month = MONTHS_EN[Number(mo) - 1] ?? month
+        const p = part ?? part2
+        const prefix = p === '초' ? 'early ' : p === '중순' ? 'mid-' : p === '말' ? 'late ' : ''
+        return `${mo ? '' : '~'}${prefix}${month}`
+      })
+      .replace(/\s*~\s*/g, '–')
+      .replace(/([A-Za-z])\(/g, '$1 (')
+    return t(raw, en)
+  }
   const month = MONTHS_EN[Number(m[1]) - 1]
   if (!month) return raw
   const part = m[2] === '초' ? 'early ' : m[2] === '중순' ? 'mid-' : m[2] === '말' ? 'late ' : ''
