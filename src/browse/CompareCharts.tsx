@@ -89,8 +89,7 @@ export default function CompareCharts({ schools, profile, userId, viewAs }: { sc
   // 전공 — 내 희망 전공(또는 그 상위 계열)의 순위 목록이 있으면 그걸 먼저
   const majorKeys = Object.keys(RANKINGS)
   const myMajorKey = [profile?.major_primary, majorParent(profile?.major_primary ?? null)].find((k): k is string => !!k && !!RANKINGS[k]) ?? null
-  const [majorKey, setMajorKey] = useState<string>(myMajorKey ?? 'cs')
-  useEffect(() => { if (myMajorKey) setMajorKey(myMajorKey) }, [myMajorKey])
+  const [showAllMajors, setShowAllMajors] = useState(false)
 
   const rateOf = (s: School) => (intl ? s.intl_accept_rate ?? s.overall_accept_rate ?? null : s.overall_accept_rate ?? null)
   const hasSat = (s: School) => s.test_policy !== 'test-free' && s.sat_mid50_low != null && s.sat_mid50_high != null
@@ -122,8 +121,9 @@ export default function CompareCharts({ schools, profile, userId, viewAs }: { sc
   const maxEarn = Math.max(1, ...schools.map((s) => usOf(s)?.earnings_10yr ?? 0))
   const maxDebt = Math.max(1, ...schools.map((s) => usOf(s)?.median_debt ?? 0))
 
-  const rk = RANKINGS[majorKey]
-  const matrixRows = majorKeys.filter((k) => RANKINGS[k].items.some((x) => schools.some((s) => s.id === x.school_id)))
+  // 비교하는 학교가 하나라도 순위 목록에 있는 전공만, 내 전공을 맨 위로
+  const ladderRows = majorKeys.filter((k) => RANKINGS[k].items.some((x) => schools.some((s) => s.id === x.school_id))).sort((a, b) => (a === myMajorKey ? -1 : b === myMajorKey ? 1 : 0))
+  const edition = RANKINGS[majorKeys[0]]?.edition ?? null
   const noStats = mine.loaded && mine.sat == null && mine.gpa == null
   const posChip = (s: School) => {
     if (mine.sat == null || !hasSat(s)) return null
@@ -340,68 +340,66 @@ export default function CompareCharts({ schools, profile, userId, viewAs }: { sc
         </Box>
       )}
 
-      {/* 6) 전공 순위 */}
-      {rk && (
-        <Box id="major" icon={Trophy} title={t('전공 순위 비교', 'Program rankings')} hint={t('U.S. News가 공개한 전공별 상위권 목록에 이 학교들이 있는지 보여 줘요.', 'Whether these schools appear on U.S. News’ published top lists by major.')}>
-          <select value={majorKey} onChange={(e) => setMajorKey(e.target.value)} aria-label={t('전공 고르기', 'Choose a major')} className="w-full rounded-lg border-2 border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:border-blue-600 focus:outline-none">
-            {majorKeys.map((k) => <option key={k} value={k}>{mLabel(k)}{k === myMajorKey ? t(' · 내 전공', ' · my major') : ''}</option>)}
-          </select>
-          <div className="mt-2.5 flex flex-col gap-2">
-            {schools.map((s, i) => {
-              const hit = rk.items.find((x) => x.school_id === s.id)
-              const maxRank = Math.max(...rk.items.map((x) => x.rank))
+      {/* 6) 전공 순위 — 전공마다 한 줄: 왼쪽 칸일수록 순위가 높고, 학교 로고가 자기 순위 칸에 놓임 */}
+      <Box id="major" icon={Trophy} title={t('전공 순위 비교', 'Program rankings')} hint={t('전공마다 한 줄이에요. 로고가 왼쪽에 있을수록 그 전공 순위가 높아요.', 'One row per major. The further left a logo sits, the higher that program ranks.')}>
+        {ladderRows.length === 0 ? (
+          <p className="text-sm text-gray-500">{t('비교하는 학교 가운데 U.S. News 전공 순위(상위권 목록)에 있는 곳이 없어요. 목록에 없다고 전공이 약하다는 뜻은 아니에요.', 'None of these schools appear on the published U.S. News program top lists. That does not mean the programs are weak.')}</p>
+        ) : (
+          <div data-major-ladder className="flex flex-col gap-3.5">
+            {(showAllMajors ? ladderRows : ladderRows.slice(0, 4)).map((k) => {
+              const items = RANKINGS[k].items
+              const cols = Math.min(10, Math.max(...items.map((x) => x.rank)))
+              const hits = schools.map((s, i) => ({ s, i, rank: items.find((x) => x.school_id === s.id)?.rank ?? null }))
+              const listed = hits.filter((h) => h.rank != null).sort((a, b) => a.rank! - b.rank!)
+              const missing = hits.filter((h) => h.rank == null)
+              const best = listed[0]
               return (
-                <div key={s.id} className="grid grid-cols-[minmax(0,7.5rem)_1fr_auto] items-center gap-2">
-                  <Name s={s} i={i} />
-                  <div className="h-3 overflow-hidden rounded-full bg-gray-100">{hit && <div className="h-full rounded-full" style={{ width: `${Math.max(8, ((maxRank + 1 - hit.rank) / maxRank) * 100)}%`, background: COMPARE_COLORS[i % COMPARE_COLORS.length] }} />}</div>
-                  <span className={`w-20 text-right text-[12px] tabular-nums ${hit ? 'font-bold text-gray-900' : 'text-gray-400'}`}>{hit ? t(`${hit.rank}위`, `#${hit.rank}`) : t('목록에 없음', 'Not listed')}</span>
+                <div key={k} data-ladder-row={k} className={`rounded-xl px-3 py-2.5 ${k === myMajorKey ? 'bg-blue-50 ring-1 ring-blue-200' : 'bg-gray-50'}`}>
+                  <p className="flex flex-wrap items-center gap-x-1.5 text-[13px] font-bold text-gray-900">{mLabel(k)}{k === myMajorKey && <span className="rounded-full bg-blue-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">{t('내 전공', 'My major')}</span>}</p>
+                  {best && <p className="mt-0.5 text-[11.5px] text-gray-600">{t(`이 중 가장 높은 곳: ${short(best.s)} ${best.rank}위`, `Highest here: ${short(best.s)} #${best.rank}`)}</p>}
+                  <div className="mt-2 grid items-end gap-0.5" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
+                    {Array.from({ length: cols }, (_, c) => {
+                      const here = listed.filter((h) => Math.min(h.rank!, cols) === c + 1)
+                      return (
+                        <div key={c} className="flex flex-col items-center gap-1">
+                          <div className="flex min-h-6 flex-col items-center justify-end gap-1">{here.map((h) => <Mark key={h.s.id} s={h.s} i={h.i} size={24} />)}</div>
+                          <div className={`h-1.5 w-full rounded-full ${here.length > 0 ? 'bg-gray-400' : 'bg-gray-200'}`} />
+                          <span className={`text-[10px] tabular-nums ${here.length > 0 ? 'font-bold text-gray-900' : 'text-gray-400'}`}>{c + 1 === cols && items.some((x) => x.rank > cols) ? `${cols}+` : c + 1}</span>
+                        </div>
+                      )
+                    })}
+                  </div>
+                  <div className="mt-0.5 flex justify-between text-[10px] text-gray-400"><span>{t('← 순위 높음', '← higher rank')}</span><span>{t('위', 'rank')}</span></div>
+                  {missing.length > 0 && <p className="mt-1.5 flex flex-wrap items-center gap-1 text-[11px] text-gray-500">{t('상위권 목록에 없음:', 'Not on the top list:')}{missing.map((h) => <span key={h.s.id} className="inline-flex items-center gap-1 opacity-70"><Mark s={h.s} i={h.i} size={16} /></span>)}</p>}
                 </div>
               )
             })}
+            {ladderRows.length > 4 && <button data-more-majors onClick={() => setShowAllMajors((v) => !v)} className="rounded-lg border-2 border-gray-200 bg-white px-3 py-2 text-[13px] font-semibold text-gray-700 active:bg-gray-50">{showAllMajors ? t('접기', 'Show less') : t(`다른 전공 ${ladderRows.length - 4}개 더 보기`, `Show ${ladderRows.length - 4} more majors`)}</button>}
           </div>
-          {matrixRows.length > 0 && (
-            <div data-major-matrix className="mt-4">
-              <p className="text-xs font-semibold text-gray-500">{t('전공별 순위 한눈에', 'Rankings across majors')}</p>
-              <div className="mt-1.5 overflow-x-auto">
-                <table className="w-full border-collapse text-[12px]">
-                  <thead><tr><th className="py-1 pr-2 text-left font-medium text-gray-400">{t('전공', 'Major')}</th>{schools.map((s, i) => <th key={s.id} className="px-1 py-1 text-center"><span className="inline-flex"><Mark s={s} i={i} size={22} /></span></th>)}</tr></thead>
-                  <tbody>
-                    {matrixRows.map((k) => (
-                      <tr key={k} className={`border-t border-gray-100 ${k === myMajorKey ? 'bg-blue-50/60' : ''}`}>
-                        <td className="max-w-[7.5rem] py-1.5 pr-2 text-left leading-tight text-gray-700"><button onClick={() => setMajorKey(k)} className={`text-left ${k === majorKey ? 'font-bold text-gray-900' : ''}`}>{mLabel(k)}{k === myMajorKey && <span className="ml-1 text-[10px] font-semibold text-blue-700">{t('내 전공', 'mine')}</span>}</button></td>
-                        {schools.map((s, i) => {
-                          const hit = RANKINGS[k].items.find((x) => x.school_id === s.id)
-                          return <td key={s.id} className="px-1 py-1.5 text-center">{hit ? <span className="inline-flex min-w-7 justify-center rounded-md px-1 py-0.5 text-[11.5px] font-bold tabular-nums text-white" style={{ background: COMPARE_COLORS[i % COMPARE_COLORS.length], opacity: hit.rank <= 3 ? 1 : hit.rank <= 6 ? 0.8 : 0.6 }}>{hit.rank}</span> : <span className="text-gray-300">·</span>}</td>
-                        })}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="mt-1 text-[11px] text-gray-400">{t('숫자는 U.S. News가 공개한 전공 순위예요(상위권만 공개). 점(·)은 목록에 없다는 뜻이에요. 전공 이름을 누르면 위 막대가 바뀌어요.', 'Numbers are U.S. News program ranks (only top schools are published). A dot means not listed. Tap a major to switch the bars above.')}</p>
+        )}
+        {schools.some((s) => (s.direct_admit_majors ?? []).length > 0) && (
+          <div data-direct-admit className="mt-4">
+            <p className="text-xs font-semibold text-gray-500">{t('지원할 때 전공을 정해야 하나요?', 'Do you choose a major when you apply?')}</p>
+            <div className="mt-1.5 flex flex-col gap-1.5">
+              {schools.map((s, i) => {
+                const list = s.direct_admit_majors ?? []
+                const mine = directAdmitParent(profile?.major_primary ?? null)
+                const hit = mine != null && list.includes(mine)
+                return (
+                  <div key={s.id} className="grid grid-cols-[minmax(0,7.5rem)_1fr] items-center gap-2">
+                    <Name s={s} i={i} />
+                    {hit ? <span className="w-fit rounded-full bg-amber-100 px-2 py-0.5 text-[11.5px] font-semibold text-amber-800">{t('내 전공은 정해서 지원해요', 'Your major is direct admit')}</span>
+                      : list.length > 0 ? <span className="w-fit rounded-full bg-gray-100 px-2 py-0.5 text-[11.5px] font-medium text-gray-700">{mine ? t(`내 전공은 아니에요 · 다른 전공 ${list.length}개는 정해서 지원`, `Not your major · ${list.length} other majors are direct admit`) : t(`${list.length}개 전공은 정해서 지원해요`, `${list.length} majors are direct admit`)}</span>
+                      : <span className="text-[12px] text-gray-400">{t('전공을 정하지 않고 지원할 수 있어요', 'You can apply without a set major')}</span>}
+                  </div>
+                )
+              })}
             </div>
-          )}
-          {schools.some((s) => (s.direct_admit_majors ?? []).length > 0) && (
-            <div data-direct-admit className="mt-4">
-              <p className="text-xs font-semibold text-gray-500">{t('지원할 때 전공을 정해야 하는 곳 (Direct admit)', 'Majors you apply into directly (direct admit)')}</p>
-              <div className="mt-1.5 flex flex-col gap-1.5">
-                {schools.map((s, i) => {
-                  const list = s.direct_admit_majors ?? []
-                  const mine = directAdmitParent(profile?.major_primary ?? null)
-                  return (
-                    <div key={s.id} className="grid grid-cols-[minmax(0,7.5rem)_1fr] items-center gap-2">
-                      <Name s={s} i={i} />
-                      {list.length > 0 ? <div className="flex flex-wrap gap-1">{list.map((m) => <span key={m} className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${m === mine ? 'bg-amber-100 text-amber-800 ring-1 ring-amber-300' : 'bg-gray-100 text-gray-700'}`}>{majorLabel(m)}{m === mine ? t(' · 내 전공', ' · mine') : ''}</span>)}</div> : <span className="text-[12px] text-gray-400">{t('전공별 직접 선발 없음', 'No direct-admit majors')}</span>}
-                    </div>
-                  )
-                })}
-              </div>
-              <p className="mt-1 text-[11px] text-gray-400">{t('표시된 전공은 그 전공(단과대)으로 바로 뽑아서, 입학 뒤에 옮기기 어려울 수 있어요. 출처: 각 대학 입학처.', 'Listed majors admit directly into the program or college, so switching later can be hard. Source: each admissions office.')}</p>
-            </div>
-          )}
-          <Source>{t(`막대가 길수록 순위가 높아요. 공개된 상위 ${rk.items.length}곳만 있어서, 목록에 없다고 그 전공이 약하다는 뜻은 아니에요. 출처: U.S. News 학부 프로그램 랭킹${rk.edition ? ` (${rk.edition})` : ''}.`, `Longer bar = higher rank. Only the top ${rk.items.length} are published, so “not listed” does not mean a weak program. Source: U.S. News undergraduate program rankings${rk.edition ? ` (${rk.edition})` : ''}.`)} <a href={rk.url} target="_blank" rel="noreferrer" className="text-blue-600 underline">{t('원본 ↗', 'Original ↗')}</a></Source>
-        </Box>
-      )}
+            <p className="mt-1 text-[11px] text-gray-400">{t('정해서 지원하는 전공은 그 전공(단과대)으로 바로 뽑아서, 입학 뒤에 옮기기 어려울 수 있어요. 어떤 전공인지는 학교 상세 화면에 있어요. 출처: 각 대학 입학처.', 'Direct-admit majors admit straight into the program or college, so switching later can be hard. Each school page lists them. Source: each admissions office.')}</p>
+          </div>
+        )}
+        <Source>{t(`U.S. News가 공개한 전공별 상위권 목록(전공마다 10곳 안팎)만 있어서, 목록에 없다고 그 전공이 약하다는 뜻은 아니에요. 출처: U.S. News 학부 프로그램 랭킹${edition ? ` (${edition})` : ''}.`, `Only the published U.S. News top lists (about 10 schools per major) are shown, so “not listed” does not mean a weak program. Source: U.S. News undergraduate program rankings${edition ? ` (${edition})` : ''}.`)} <button onClick={() => navigate('/majors')} className="text-blue-600 underline">{t('전공 둘러보기 →', 'Explore majors →')}</button></Source>
+      </Box>
 
       {/* 7) 위치 */}
       <Box id="location" icon={MapPin} title={t('위치', 'Location')} hint={t('학교가 어디에 있는지 지도에서 한눈에 보세요.', 'See where each school is on the map.')}>
