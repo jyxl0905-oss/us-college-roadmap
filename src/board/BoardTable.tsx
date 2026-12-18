@@ -1,0 +1,145 @@
+import { useEffect, useState } from 'react'
+import type { School } from '../lib/types'
+import type { ProfileRow } from '../lib/profile'
+import type { Essay } from '../app/appData'
+import { supabase } from '../lib/supabase'
+import { loadSchoolReqs, type SchoolReq } from '../lib/schoolReqs'
+import { loadFees, type FeeRow } from '../report/AppFeeCalculator'
+import { OFFERED } from '../browse/InterviewBlock'
+import SchoolLogo from '../browse/SchoolLogo'
+import { t, getLang } from '../i18n'
+import { offeredRounds, roundLabels, roundTiming, statusLabels, timingLabel, dDay, type ApplicationRow, type AppStatus, type Round } from './boardLogic'
+
+// 지원 학교 '표로 보기' — 학교마다 지원 방식·마감 시기·시험·에세이·추천인·인터뷰·원서비·할 일·상태를 한 줄로.
+// 시험·인터뷰·원서비·마감 시기는 각 대학 공식 자료, 에세이·추천인·할 일은 학생이 적어 둔 기록. 추천·판단 없음
+const TEST: Record<string, [string, string]> = { 'test-required': ['필수', 'Required'], 'test-optional': ['선택', 'Optional'], 'test-free': ['안 봄', 'Not considered'] }
+const STATUSES: AppStatus[] = ['preparing', 'submitted', 'waiting', 'accepted', 'waitlisted', 'deferred', 'rejected']
+const ROUND_ORDER: (Round | null)[] = ['ed', 'rea', 'ea', 'ed2', 'rd', null]
+const usd = (n: number) => `$${n.toLocaleString('en-US')}`
+const none = <span className="text-gray-300">—</span>
+
+interface Props {
+  userId: string
+  demo: boolean
+  profile: ProfileRow
+  schools: School[]
+  essays: Essay[]
+  appFor: (schoolId: number) => ApplicationRow | undefined
+  completion: (s: School) => { done: number; total: number }
+  onPatch: (schoolId: number, patch: Partial<ApplicationRow>) => void
+  onOpen: (schoolId: number) => void
+}
+
+export default function BoardTable({ userId, demo, profile, schools, essays, appFor, completion, onPatch, onOpen }: Props) {
+  const [reqs, setReqs] = useState<Map<number, SchoolReq>>(new Map())
+  const [fees, setFees] = useState<Map<number, FeeRow>>(new Map())
+  const [recs, setRecs] = useState<{ school_ids: number[]; status: string }[]>([])
+  useEffect(() => {
+    void loadSchoolReqs().then(setReqs)
+    void loadFees().then((d) => setFees(new Map(d.schools.map((r) => [r.id, r]))))
+    if (demo || !supabase) return
+    supabase.from('recommenders').select('school_ids, status').eq('user_id', userId).then(({ data }) => setRecs((data ?? []) as { school_ids: number[]; status: string }[]))
+  }, [userId, demo])
+
+  const intl = profile.applicant_status !== 'domestic'
+  const feeOf = (id: number) => { const f = fees.get(id); return f ? (intl ? f.fee : f.fee_dom ?? f.fee) : null }
+  const rows = [...schools].sort((a, b) => ROUND_ORDER.indexOf(appFor(a.id)?.round ?? null) - ROUND_ORDER.indexOf(appFor(b.id)?.round ?? null))
+  const feeKnown = rows.map((s) => feeOf(s.id)).filter((n): n is number => n != null)
+  const th = 'whitespace-nowrap px-2.5 py-2 text-left text-[11px] font-semibold text-gray-500'
+  const td = 'whitespace-nowrap px-2.5 py-2 align-middle'
+  const sel = 'rounded-lg border border-gray-200 bg-white px-1.5 py-1 text-[12px] text-gray-900 focus:border-blue-600 focus:outline-none'
+
+  return (
+    <div data-board-table className="mt-4">
+      <p className="text-[11px] text-gray-400 md:hidden">{t('옆으로 밀어 보세요 →', 'Swipe sideways →')}</p>
+      <div className="mt-1 overflow-x-auto rounded-xl border-2 border-gray-200 bg-white">
+        <table className="w-full min-w-[880px] border-collapse text-[12.5px] text-gray-800">
+          <thead>
+            <tr className="border-b border-gray-200 bg-gray-50">
+              <th className={`${th} sticky left-0 z-10 bg-gray-50`}>{t('학교', 'School')}</th>
+              <th className={th}>{t('지원 방식', 'Round')}</th>
+              <th className={th}>{t('마감 시기', 'Deadline')}</th>
+              <th className={th}>{t('시험 점수', 'Tests')}</th>
+              <th className={th}>{t('내 에세이', 'My essays')}</th>
+              <th className={th}>{t('추천인', 'Recommenders')}</th>
+              <th className={th}>{t('인터뷰', 'Interview')}</th>
+              <th className={`${th} text-right`}>{t('원서비', 'App fee')}</th>
+              <th className={th}>{t('할 일', 'To-dos')}</th>
+              <th className={th}>{t('상태', 'Status')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((s) => {
+              const app = appFor(s.id)
+              const offered = offeredRounds(s)
+              const timing = roundTiming(s, app?.round ?? null)
+              const dd = dDay(app?.student_deadline)
+              const mine = essays.filter((e) => e.school_id === s.id)
+              const essayDone = mine.filter((e) => e.status === 'done').length
+              const recN = recs.filter((r) => r.status !== 'declined' && r.school_ids?.includes(s.id)).length
+              const iv = reqs.get(s.id)?.interview?.offered ?? null
+              const fee = feeOf(s.id)
+              const { done, total } = completion(s)
+              const test = s.test_policy ? TEST[s.test_policy] : null
+              return (
+                <tr key={s.id} data-board-row={s.id} className="border-b border-gray-100 last:border-0">
+                  <td className={`${td} sticky left-0 z-10 max-w-[150px] bg-white md:max-w-[220px]`}>
+                    <button onClick={() => onOpen(s.id)} className="flex w-full items-center gap-2 text-left" title={s.name}>
+                      <SchoolLogo schoolId={s.id} name={s.name} size={22} />
+                      <span className="min-w-0 truncate font-semibold text-gray-900 underline-offset-2 hover:underline">{getLang() === 'en' ? s.name : s.name_ko || s.name}</span>
+                    </button>
+                  </td>
+                  <td className={td}>
+                    <select aria-label={t('지원 방식', 'Round')} value={app?.round ?? ''} onChange={(e) => onPatch(s.id, { round: (e.target.value || null) as Round | null })} className={sel}>
+                      <option value="">{t('미정', 'Not set')}</option>
+                      {offered.map((o) => <option key={o.round} value={o.round}>{roundLabels[o.round]}</option>)}
+                    </select>
+                  </td>
+                  <td className={td}>
+                    {timing ? <span>{timingLabel(timing)}</span> : app?.round ? none : <span className="text-gray-400">{t('방식부터 고르기', 'Pick a round')}</span>}
+                    {dd !== null && dd >= 0 && <span className={`ml-1.5 font-semibold ${dd <= 14 ? 'text-red-600' : 'text-blue-700'}`}>D-{dd}</span>}
+                  </td>
+                  <td className={td}>{test ? t(test[0], test[1]) : none}</td>
+                  <td className={td} title={s.essay_req ?? undefined}>
+                    {mine.length > 0 ? <span>{t(`${mine.length}개 중 ${essayDone}개 완료`, `${essayDone} of ${mine.length} done`)}</span>
+                      : s.essay_req ? <span className="text-gray-400">{t('아직 안 적음', 'None added yet')}</span> : none}
+                  </td>
+                  <td className={td}>{recN > 0 ? t(`${recN}명 연결`, `${recN} linked`) : none}</td>
+                  <td className={td}>{iv ? t(OFFERED[iv].ko, OFFERED[iv].en) : none}</td>
+                  <td className={`${td} text-right tabular-nums`}>{fee != null ? (fee === 0 ? t('무료', 'Free') : usd(fee)) : none}</td>
+                  <td className={td}>
+                    {total > 0 ? (
+                      <span className="flex items-center gap-1.5">
+                        <span className="h-1.5 w-12 overflow-hidden rounded-full bg-gray-100"><span className="block h-full rounded-full bg-blue-600" style={{ width: `${Math.round((done / total) * 100)}%` }} /></span>
+                        <span className="tabular-nums text-gray-500">{done}/{total}</span>
+                      </span>
+                    ) : none}
+                  </td>
+                  <td className={td}>
+                    <select aria-label={t('상태', 'Status')} value={app?.status ?? 'preparing'} onChange={(e) => onPatch(s.id, { status: e.target.value as AppStatus })} className={sel}>
+                      {STATUSES.map((k) => <option key={k} value={k}>{statusLabels[k]}</option>)}
+                    </select>
+                  </td>
+                </tr>
+              )
+            })}
+          </tbody>
+          {feeKnown.length > 0 && (
+            <tfoot>
+              <tr className="border-t border-gray-200 bg-gray-50 text-[12px]">
+                <td className={`${td} sticky left-0 z-10 bg-gray-50 font-semibold text-gray-700`}>{t(`${rows.length}곳`, `${rows.length} schools`)}</td>
+                <td colSpan={6} className={`${td} text-right text-gray-500`}>{t(`원서비 합계 (${feeKnown.length}곳 기준)`, `App fees total (${feeKnown.length} schools)`)}</td>
+                <td data-board-fee-total className={`${td} text-right font-bold tabular-nums text-gray-900`}>{usd(feeKnown.reduce((a, b) => a + b, 0))}</td>
+                <td colSpan={2} />
+              </tr>
+            </tfoot>
+          )}
+        </table>
+      </div>
+      <p className="mt-2 text-[11px] leading-relaxed text-gray-500">
+        {t('마감은 대략의 시기만 보여 줘요 — 정확한 날짜는 꼭 학교 공식 페이지에서 확인하세요. 시험·인터뷰·원서비는 각 대학 공식 자료이고, 에세이·추천인·할 일은 내가 적어 둔 기록이에요. 추천서를 몇 장 내야 하는지는 학교마다 달라서 Common App의 학교별 요구 사항에서 확인해야 해요.',
+          'Deadlines show the rough timing only — always confirm exact dates on the school’s official page. Tests, interview and fees come from each college’s official materials; essays, recommenders and to-dos are your own records. How many recommendations a college needs varies — check its Common App requirements.')}
+      </p>
+    </div>
+  )
+}

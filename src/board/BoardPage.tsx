@@ -1,7 +1,7 @@
 import { PageSkeleton } from '../ui/Skeleton'
 import { isDemoUser, demoStore, demoId } from '../demo/demoData'
 import { loadSchools } from '../lib/schoolsCache'
-import { Target, AlertTriangle, PartyPopper, X } from 'lucide-react'
+import { Target, AlertTriangle, PartyPopper, X, LayoutGrid, Table2 } from 'lucide-react'
 import { tierSchoolsQuery } from '../lib/tierSchools'
 import { useEffect, useState } from 'react'
 import type { School } from '../lib/types'
@@ -12,6 +12,7 @@ import type { ProfileRow } from '../lib/profile'
 import { timingSortKey } from '../deadlines/DeadlinesPage'
 import SchoolLogo from '../browse/SchoolLogo'
 import AppShell from '../app/AppShell'
+import BoardTable from './BoardTable'
 import { t, localizeRows } from '../i18n'
 import { loadAppRecords, bestSat, type AppRecords } from '../app/appData'
 import { profileGrade } from '../lib/profile'
@@ -51,6 +52,9 @@ export default function BoardPage({ userId, profile }: BoardPageProps) {
   const [openId, setOpenId] = useState<number | null>(null) // 상세 열린 학교
   const [newTask, setNewTask] = useState('')
   const [slotPicker, setSlotPicker] = useState<number | null>(null) // 라운드 선택 시트 열린 학교
+  // 보기 방식: 라운드 칸(기본) / 표 — 고른 쪽을 기억
+  const [view, setView] = useState<'slots' | 'table'>(() => { try { return localStorage.getItem('board_view') === 'table' ? 'table' : 'slots' } catch { return 'slots' } })
+  const pickView = (v: 'slots' | 'table') => { setView(v); try { localStorage.setItem('board_view', v) } catch { /* 저장 못 해도 화면은 바뀜 */ } }
   const [taskBusy, setTaskBusy] = useState(false) // 커스텀 항목 추가 중복 방지 (Enter 연타·더블탭)
 
   const saveFailed = (message: string) =>
@@ -585,7 +589,14 @@ export default function BoardPage({ userId, profile }: BoardPageProps) {
   }
 
   return (
-    <AppShell tab="colleges" title={t('지원 학교', 'My colleges')}>
+    <AppShell tab="colleges" title={t('지원 학교', 'My colleges')} wide={view === 'table'}>
+      <div data-board-view className="mt-3 inline-flex rounded-xl bg-gray-100 p-1 text-xs font-semibold">
+        {([['slots', LayoutGrid, t('칸으로 보기', 'Round slots')], ['table', Table2, t('표로 보기', 'Table')]] as const).map(([v, Icon, label]) => (
+          <button key={v} onClick={() => pickView(v)} aria-pressed={view === v} className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 ${view === v ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500'}`}>
+            <Icon size={14} strokeWidth={2} />{label}
+          </button>
+        ))}
+      </div>
       <p className="mt-3 text-sm text-gray-600">
         {roundCounts.length > 0 ? roundCounts.map((x) => `${roundLabels[x.r]} ${x.n}`).join(' · ') : t('라운드 미배정', 'No rounds assigned')}
         {' | '}{t('제출', 'Submitted')} {submittedCount}/{schools.length}
@@ -627,8 +638,13 @@ export default function BoardPage({ userId, profile }: BoardPageProps) {
         )
       })()}
 
+      {view === 'table' && (
+        <BoardTable userId={userId} demo={demo} profile={profile} schools={byTiming(schools)} essays={records?.essays ?? []} appFor={appFor} completion={completion}
+          onPatch={(id, patch) => void upsertApp(id, patch)} onOpen={setOpenId} />
+      )}
+
       {/* 라운드 칸 */}
-      {roundSlots.map(({ round, label, rule }) => {
+      {view === 'slots' && roundSlots.map(({ round, label, rule }) => {
         const list = rowsFor(round)
         const timing = list[0] ? roundTiming(list[0], round) : null
         return (
@@ -654,7 +670,7 @@ export default function BoardPage({ userId, profile }: BoardPageProps) {
       })}
 
       {/* 미배정 */}
-      <div className="mt-6">
+      {view === 'slots' && <div className="mt-6">
         <h2 className="font-semibold text-gray-900">
           {t('미배정', 'Unassigned')} <span className="ml-1 text-xs font-normal text-gray-400">{t(`${unassigned.length}곳`, `${unassigned.length}`)}</span>
         </h2>
@@ -666,7 +682,7 @@ export default function BoardPage({ userId, profile }: BoardPageProps) {
             unassigned.map(card)
           )}
         </div>
-      </div>
+      </div>}
     </AppShell>
   )
 }
