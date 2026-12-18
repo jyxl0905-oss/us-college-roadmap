@@ -52,7 +52,6 @@ const MajorsIndexPage = lazy(() => import('./major/MajorsIndexPage'))
 const CourseGuidePage = lazy(() => import('./guide/CourseGuidePage'))
 const ApGuidePage = lazy(() => import('./guide/ApGuidePage'))
 const CostGuidePage = lazy(() => import('./guide/CostGuidePage'))
-const ScholarshipsPage = lazy(() => import('./guide/ScholarshipsPage'))
 const EssaysThatWorkedPage = lazy(() => import('./guide/EssaysThatWorkedPage'))
 const AdmitCasesPage = lazy(() => import('./cases/AdmitCasesPage'))
 const CaseProfilePage = lazy(() => import('./cases/CaseProfilePage'))
@@ -691,7 +690,7 @@ function AppRoutes() {
     return <CaseProfilePage id={Number(caseId[1])} loggedIn={!!session || (import.meta.env.DEV && window.location.search.includes('casetest=in'))} />
   }
   if (path === '/guide/scholarships' || path === '/guide/scholarships/') {
-    return <ScholarshipsPage profile={profile} />
+    return <CostGuidePage profile={profile} initialTab="sch" /> // 장학금 찾기는 비용·재정지원 가이드의 탭으로 합침
   }
   if (path === '/guide/cost' || path === '/guide/cost/') {
     return <CostGuidePage profile={profile} />

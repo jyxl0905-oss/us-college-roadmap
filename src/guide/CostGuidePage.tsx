@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { ChevronDown, Pin, Check, X, AlertTriangle, Globe, Briefcase } from 'lucide-react'
 import { t } from '../i18n'
 import { goBack, navigate, slugify } from '../lib/router'
@@ -13,6 +13,7 @@ import { useViewAs } from '../lib/viewAs'
 import ViewAsToggle from '../browse/ViewAsToggle'
 import UsCostTab from './UsCostTab'
 import DomAidSection from './DomAidSection'
+const ScholarshipsPage = lazy(() => import('./ScholarshipsPage'))
 
 interface IndexRow { id: number; name: string; name_ko: string | null; usnews_rank: number | null }
 interface AidRule { topic: string; statement_en: string; statement_ko: string; source_url: string; source_type: string }
@@ -21,22 +22,25 @@ const nameOf = new Map((schoolsIndex as IndexRow[]).map((s) => [s.id, s]))
 const rules = (aidData as { rules: AidRule[] }).rules
 const MAX = Math.max(...costRows.map((r) => r.total ?? 0))
 
-type Tab = 'cost' | 'aid'
+type Tab = 'cost' | 'aid' | 'sch'
 type Sort = 'asc' | 'desc' | 'rank'
 type Kind = 'all' | 'private' | 'public'
 
 // 국제학생 1년 총비용 비교 + 재정지원 자격 (공식 출처 기반, 2026-09-24 확인, 사용자 승인)
-export default function CostGuidePage({ profile }: { profile: ProfileRow | null }) {
-  const [tab, setTab] = useState<Tab>(() => (new URLSearchParams(window.location.search).get('tab') === 'aid' ? 'aid' : 'cost'))
+// 장학금 찾기(/guide/scholarships)도 이 화면의 세 번째 탭으로 합침 — 예전 주소는 그 탭이 열린 채로 보여 줌
+export default function CostGuidePage({ profile, initialTab }: { profile: ProfileRow | null; initialTab?: Tab }) {
+  const [tab, setTab] = useState<Tab>(() => { const q = new URLSearchParams(window.location.search).get('tab'); return q === 'aid' || q === 'sch' ? q : initialTab ?? 'cost' })
   const [viewAs, setViewAs] = useViewAs(profile) // 국제학생 기준 / 시민권·영주권자 기준 — 기본은 내 지원 신분
 
   useEffect(() => {
-    document.title = t('미국 대학 1년 비용 비교·재정지원 자격 (국제학생·시민권자) | 미국 대입 로드맵', 'US college cost per year & aid eligibility — international and U.S. students | US College Roadmap')
+    document.title = tab === 'sch'
+      ? t('국제학생 장학금 찾기 — 미국 대학 merit 장학금 비교 | 미국 대입 로드맵', 'Scholarships for international students at U.S. colleges | US College Roadmap')
+      : t('미국 대학 1년 비용 비교·재정지원 자격 (국제학생·시민권자) | 미국 대입 로드맵', 'US college cost per year & aid eligibility — international and U.S. students | US College Roadmap')
     return () => { document.title = t('미국 대입 로드맵 — 미국 대학 입시 무료 관리 툴', 'US College Roadmap — free US college admissions planner') }
-  }, [])
+  }, [tab])
 
   const tabBtn = (k: Tab, label: string) => (
-    <button onClick={() => setTab(k)} className={`rounded-xl border-2 px-3 py-2 text-sm font-semibold ${tab === k ? 'border-gray-900 bg-gray-900 text-white' : 'border-gray-200 bg-white text-gray-600'}`}>{label}</button>
+    <button data-cost-tab={k} onClick={() => setTab(k)} className={`rounded-xl border-2 px-2 py-2 text-sm font-semibold ${tab === k ? 'border-gray-900 bg-gray-900 text-white' : 'border-gray-200 bg-white text-gray-600'}`}>{label}</button>
   )
 
   return (
@@ -46,18 +50,20 @@ export default function CostGuidePage({ profile }: { profile: ProfileRow | null 
           <button onClick={() => goBack('/')} aria-label={t('뒤로', 'Back')} className="rounded-lg p-2 text-gray-500 active:bg-gray-100">←</button>
           <h1 className="text-xl font-bold text-gray-900">{t('비용·재정지원 가이드', 'Cost & financial aid guide')}</h1>
         </div>
-        <VerifiedBadge className="mt-3" date={(costJson as { verified_at: string }).verified_at} sources={t('각 대학 공식 COA · 미 교육부', 'College COA pages · U.S. Dept. of Education')} />
-        <div className="mt-3"><ViewAsToggle value={viewAs} onChange={setViewAs} /></div>
-        {viewAs === 'intl' && (
-          <button onClick={() => navigate('/guide/scholarships')} className="mt-3 flex w-full items-center justify-between rounded-xl border-2 border-green-200 bg-green-50 px-4 py-2.5 text-left text-sm font-semibold text-green-800 active:bg-green-100">
-            {t('국제학생 장학금 찾기 — 자동 심사·금액·마감으로 거르기', 'Find scholarships for international students — filter by amount & deadline')}<span aria-hidden="true">→</span>
-          </button>
-        )}
-        <div className="mt-4 grid grid-cols-2 gap-2">
-          {tabBtn('cost', t('1년 비용 비교', 'Cost per year'))}
+        <div className="mt-4 grid grid-cols-3 gap-1.5">
+          {tabBtn('cost', t('1년 비용', 'Cost per year'))}
           {tabBtn('aid', t('재정지원 자격', 'Aid eligibility'))}
+          {tabBtn('sch', t('장학금 찾기', 'Scholarships'))}
         </div>
-        {tab === 'cost' ? (viewAs === 'domestic' ? <UsCostTab profile={profile} /> : <CostTab profile={profile} />) : <AidTab key={viewAs} who0={viewAs === 'domestic' ? 'citizen' : 'intl'} myState={profile?.us_state ?? null} />}
+        {tab === 'sch' ? (
+          <Suspense fallback={null}><ScholarshipsPage profile={profile} embedded onShowAid={() => setTab('aid')} /></Suspense>
+        ) : (
+          <>
+            <VerifiedBadge className="mt-3" date={(costJson as { verified_at: string }).verified_at} sources={t('각 대학 공식 COA · 미 교육부', 'College COA pages · U.S. Dept. of Education')} />
+            <div className="mt-3"><ViewAsToggle value={viewAs} onChange={setViewAs} /></div>
+            {tab === 'cost' ? (viewAs === 'domestic' ? <UsCostTab profile={profile} /> : <CostTab profile={profile} />) : <AidTab key={viewAs} who0={viewAs === 'domestic' ? 'citizen' : 'intl'} myState={profile?.us_state ?? null} />}
+          </>
+        )}
       </div>
     </div>
   )

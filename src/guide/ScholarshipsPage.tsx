@@ -35,7 +35,7 @@ const dlLabel = (dl: string) => {
   return `${({ 초: 'early', 중순: 'mid', 말: 'late' } as Record<string, string>)[m[2]]} ${mon}`
 }
 
-export default function ScholarshipsPage({ profile }: { profile: ProfileRow | null }) {
+export default function ScholarshipsPage({ profile, embedded = false, onShowAid }: { profile: ProfileRow | null; embedded?: boolean; onShowAid?: () => void }) {
   const [schools, setSchools] = useState<School[] | null>(null)
   const [proc, setProc] = useState<Proc>('all')
   const [amt, setAmt] = useState<Amt>(0)
@@ -48,8 +48,9 @@ export default function ScholarshipsPage({ profile }: { profile: ProfileRow | nu
   const [showNo, setShowNo] = useState(false)
 
   useEffect(() => {
-    document.title = t('국제학생 장학금 찾기 — 미국 대학 merit 장학금 비교 | 미국 대입 로드맵', 'Scholarships for international students at U.S. colleges | US College Roadmap')
     void loadSchools().then(setSchools)
+    if (embedded) return // 가이드 안의 탭일 때는 가이드가 제목을 정함
+    document.title = t('국제학생 장학금 찾기 — 미국 대학 merit 장학금 비교 | 미국 대입 로드맵', 'Scholarships for international students at U.S. colleges | US College Roadmap')
     return () => { document.title = t('미국 대입 로드맵 — 미국 대학 입시 무료 관리 툴', 'US College Roadmap — free US college admissions planner') }
   }, [])
 
@@ -87,15 +88,17 @@ export default function ScholarshipsPage({ profile }: { profile: ProfileRow | nu
   const name = (s: School) => (getLang() === 'ko' && s.name_ko ? s.name_ko : s.name)
 
   return (
-    <div className="min-h-dvh bg-gray-50">
-      <div className="mx-auto max-w-md px-5 py-6 pb-16 lg:max-w-3xl">
-        <div className="flex items-center gap-3">
-          <button onClick={() => goBack('/')} aria-label={t('뒤로', 'Back')} className="rounded-lg p-2 text-gray-500 active:bg-gray-100">←</button>
-          <h1 className="flex items-center gap-2 text-xl font-bold text-gray-900"><Award size={21} strokeWidth={2} />{t('국제학생 장학금 찾기', 'Scholarships for international students')}</h1>
-        </div>
+    <div className={embedded ? '' : 'min-h-dvh bg-gray-50'}>
+      <div className={embedded ? '' : 'mx-auto max-w-md px-5 py-6 pb-16 lg:max-w-3xl'}>
+        {!embedded && (
+          <div className="flex items-center gap-3">
+            <button onClick={() => goBack('/')} aria-label={t('뒤로', 'Back')} className="rounded-lg p-2 text-gray-500 active:bg-gray-100">←</button>
+            <h1 className="flex items-center gap-2 text-xl font-bold text-gray-900"><Award size={21} strokeWidth={2} />{t('국제학생 장학금 찾기', 'Scholarships for international students')}</h1>
+          </div>
+        )}
         <VerifiedBadge className="mt-3" date={data.verified_at} sources={t('각 대학 공식 장학금·국제학생 페이지 · CDS', 'College scholarship & international pages · CDS')} />
         {profile?.applicant_status === 'domestic' && (
-          <button data-dom-aid-link onClick={() => navigate('/guide/cost?tab=aid')} className="mt-3 w-full rounded-xl border-2 border-blue-200 bg-blue-50/60 px-4 py-3 text-left active:bg-blue-100">
+          <button data-dom-aid-link onClick={() => (onShowAid ? onShowAid() : navigate('/guide/cost?tab=aid'))} className="mt-3 w-full rounded-xl border-2 border-blue-200 bg-blue-50/60 px-4 py-3 text-left active:bg-blue-100">
             <span className="block text-sm font-semibold text-gray-900">{t('이 화면은 국제학생 기준이에요', 'This page is written for international students')}</span>
             <span className="mt-0.5 block text-xs leading-relaxed text-gray-700">{t('시민권·영주권자는 조건이 달라요. FAFSA·주 정부 지원·National Merit 같은 미국 학생용 지원은 재정지원 가이드에 모아 뒀어요 →', 'Rules differ for U.S. citizens and permanent residents. FAFSA, state aid and National Merit are in the aid guide →')}</span>
           </button>

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { AlertTriangle, ArrowDown, ArrowUp, ExternalLink, ListOrdered, Search, X } from 'lucide-react'
+import { AlertTriangle, ArrowDown, ArrowUp, ClipboardList, ExternalLink, ListOrdered, Search, X } from 'lucide-react'
+import { supabase } from '../lib/supabase'
 import { t } from '../i18n'
 import { navigate, slugify } from '../lib/router'
 import type { ProfileRow } from '../lib/profile'
@@ -57,6 +58,33 @@ export default function PlanBuilderTab({ profile, schools }: { profile: ProfileR
   const winter = rows.filter((r) => r.plan === 'rd' && !earlyRd(r))
   const backup = rows.find((r) => r.ed2Backup)
   const nameOf = (s: School) => t(s.name_ko ?? s.name, s.name)
+
+  // 이 계획을 내 원서 → 지원 표에 옮기기 (로그인한 학생, 목표 학교에 있는 학교만). 분류·상태·직접 적은 마감일은 건드리지 않음
+  const [uid, setUid] = useState<string | null>(null)
+  const [applying, setApplying] = useState(false)
+  useEffect(() => { void supabase?.auth.getSession().then(({ data }) => setUid(data.session?.user.id ?? null)) }, [])
+  const targetIds = new Set(profile?.target_mode === 'schools' ? profile.target_school_ids : [])
+  const movable = rows.filter((r) => r.plan && r.plan !== 'rolling' && targetIds.has(r.school.id))
+  const applyToBoard = async () => {
+    if (!supabase || !uid || applying || movable.length === 0) return
+    const summary = movable.map((r) => `${nameOf(r.school)} → ${planName(r.plan!)}`).join('\n')
+    if (!window.confirm(t(`지원 표의 지원 방식을 이 계획대로 바꿀까요?\n\n${summary}`, `Set these rounds in your application table?\n\n${summary}`))) return
+    setApplying(true)
+    const ids = movable.map((r) => r.school.id)
+    const { data: existing, error: readErr } = await supabase.from('applications').select('school_id').eq('user_id', uid).in('school_id', ids)
+    let failed = !!readErr
+    const have = new Set((existing ?? []).map((x) => Number(x.school_id)))
+    for (const r of failed ? [] : movable) {
+      const now = new Date().toISOString()
+      const { error } = have.has(r.school.id)
+        ? await supabase.from('applications').update({ round: r.plan, updated_at: now }).eq('user_id', uid).eq('school_id', r.school.id)
+        : await supabase.from('applications').insert({ user_id: uid, school_id: r.school.id, round: r.plan, status: 'preparing', updated_at: now })
+      if (error) failed = true
+    }
+    setApplying(false)
+    if (failed) { alert(t('저장하지 못했어요. 네트워크를 확인하고 다시 시도해주세요.', 'Could not save. Check your connection and try again.')); return }
+    navigate('/app/colleges')
+  }
   const line = (r: PlanRow) => `${nameOf(r.school)} — ${planName(r.plan!)}${r.timing && r.plan !== 'rolling' ? ` (${timingLabel(r.timing)})` : ''}`
 
   return (
@@ -114,6 +142,12 @@ export default function PlanBuilderTab({ profile, schools }: { profile: ProfileR
       {rows.length > 0 && (
         <>
           <h3 className="mt-5 text-sm font-bold text-gray-900">{t('규칙에 맞춘 지원 방식', 'Plans that fit the rules')}</h3>
+          {uid && movable.length > 0 && (
+            <div data-plan-to-board className="mt-2 flex flex-wrap items-center gap-2 rounded-xl border-2 border-blue-100 bg-blue-50 px-3 py-2.5">
+              <p className="min-w-0 flex-1 text-[12.5px] leading-snug text-blue-900">{t(`목표 학교에 있는 ${movable.length}곳의 지원 방식을 내 지원 표에 그대로 옮길 수 있어요.`, `Copy the rounds for ${movable.length} of your target schools into your application table.`)}</p>
+              <button onClick={() => void applyToBoard()} disabled={applying} className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-blue-600 px-3 py-2 text-[12.5px] font-bold text-white active:bg-blue-700 disabled:opacity-60"><ClipboardList size={14} strokeWidth={2} />{t('지원 표에 반영', 'Save to table')}</button>
+            </div>
+          )}
           <div className="mt-2 flex flex-col gap-2">
             {rows.map((r) => (
               <div key={r.school.id} className="rounded-2xl border-2 border-gray-200 bg-white px-3.5 py-3">

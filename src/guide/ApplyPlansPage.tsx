@@ -14,7 +14,7 @@ import { useUsSchools, type UsSchool } from '../browse/UsStudentBlock'
 import { loadC7, factorLabel, type C7Row, type FactorKey } from '../lib/c7'
 import SchoolLogo from '../browse/SchoolLogo'
 import { EarlyResultsList } from '../browse/EarlyResultBlock'
-import { PLANS, TIMELINE, OUTCOMES, REA_RULES, SOURCES, type PlanKey } from './applyPlansContent'
+import { PLANS, OUTCOMES, REA_RULES, SOURCES, type PlanKey } from './applyPlansContent'
 import WhatIfTab from './WhatIfTab'
 import PlanBuilderTab from './PlanBuilderTab'
 import CommonAppTab from './CommonAppTab'
@@ -41,7 +41,8 @@ const hasPlanData = (s: School) => s.ed_offered !== undefined && s.ed_offered !=
 const edRate = (s: School) => (s.ed_applied && s.ed_admitted && s.ed_applied >= 30 ? (s.ed_admitted / s.ed_applied) * 100 : null)
 
 interface Point { ok: boolean; ko: string; en: string }
-const TABS = ['plans', 'timeline', 'whatif', 'mine', 'ed', 'rank', 'commonapp'] as const
+// '내 학교' 탭과 1년 일정표는 뺌 — 같은 내용이 내 원서 → 지원 표와 마감 캘린더에 있음
+const TABS = ['plans', 'timeline', 'whatif', 'ed', 'rank', 'commonapp'] as const
 type Tab = (typeof TABS)[number]
 
 // 규칙 기반 "맞는 점·고려할 점" — 공식 수치와 내 프로필만 사용
@@ -146,15 +147,14 @@ export default function ApplyPlansPage({ profile }: { profile: ProfileRow | null
             <div className="flex w-max min-w-full gap-1 rounded-xl bg-gray-200/70 p-1" role="tablist">
               {([
                 ['plans', t('제도 비교', 'Plans')],
-                ['timeline', t('일정·결과', 'Timeline')],
+                ['timeline', t('조기 지원 결과', 'Early results')],
                 ['whatif', t('떨어지면?', 'What if…?')],
-                ['mine', t('내 학교', 'My schools')],
                 ['ed', t('ED 고민', 'ED choice')],
                 ['rank', t('지원 계획', 'My plan')],
                 ['commonapp', t('Common App 팁', 'Common App')],
               ] as [Tab, string][]).map(([k, label]) => (
                 <button key={k} role="tab" aria-selected={tab === k} data-tab={k} onClick={() => setTab(k)} className={`flex-1 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[12.5px] font-semibold ${tab === k ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600'}`}>
-                  {label}{k === 'mine' && mine.length > 0 && <span className="ml-1 text-[10.5px] text-gray-400">{mine.length}</span>}
+                  {label}
                 </button>
               ))}
             </div>
@@ -229,19 +229,13 @@ export default function ApplyPlansPage({ profile }: { profile: ProfileRow | null
         </>)}
 
         {tab === 'timeline' && (<>
-        {/* 일정 */}
-        <h2 className="mt-4 text-sm font-bold text-gray-900">{t('1년 일정 (보통)', 'Typical timeline')}</h2>
-        <ol className="mt-2 rounded-2xl border-2 border-gray-200 bg-white px-4 py-3">
-          {TIMELINE.map((x, i) => (
-            <li key={i} className="flex gap-3 py-1.5 text-[13px]">
-              <span className="w-24 shrink-0 font-bold text-gray-900">{t(x.when[0], x.when[1])}</span>
-              <span className="text-gray-700">{t(x.what[0], x.what[1])}</span>
-            </li>
-          ))}
-        </ol>
+        <div data-apply-links className="mt-4 flex flex-wrap gap-2">
+          <button onClick={() => navigate('/deadlines')} className="rounded-full border-2 border-gray-200 bg-white px-3 py-1.5 text-[12px] font-semibold text-gray-700 active:bg-gray-50">{t('학교별 마감 시기는 마감 캘린더에서 →', 'Per-school deadlines: Deadlines calendar →')}</button>
+          {profile && <button onClick={() => navigate('/app/colleges')} className="rounded-full border-2 border-gray-200 bg-white px-3 py-1.5 text-[12px] font-semibold text-gray-700 active:bg-gray-50">{t('내 목표 학교의 지원 방식은 지원 표에서 →', 'Your schools’ plans: application table →')}</button>}
+        </div>
 
         {/* 조기 지원 결과 */}
-        <h2 className="mt-6 text-sm font-bold text-gray-900">{t('조기 지원 결과는 세 가지', 'Three early-round outcomes')}</h2>
+        <h2 className="mt-4 text-sm font-bold text-gray-900">{t('조기 지원 결과는 세 가지', 'Three early-round outcomes')}</h2>
         <div className="mt-2 grid gap-2 sm:grid-cols-3">
           {OUTCOMES.map((o) => (
             <div key={o.title[1]} className="rounded-2xl border-2 border-gray-200 bg-white px-3.5 py-3">
@@ -254,42 +248,6 @@ export default function ApplyPlansPage({ profile }: { profile: ProfileRow | null
         <button onClick={() => setTab('whatif')} className="mt-3 text-[12px] font-semibold text-blue-600 underline">{t('떨어지면 RD로 다시 지원할 수 있나? 보류되면? → 상황별로 보기', 'Can I reapply if denied? What if deferred? → See by situation')}</button>
 
         <EarlyResultsList />
-        </>)}
-
-        {tab === 'mine' && (<>
-        {/* 내 목표 학교의 지원 방식 */}
-        <h2 className="mt-4 text-sm font-bold text-gray-900">{t('내 목표 학교는 어떤 방식으로 지원할 수 있나', 'How you can apply to your target schools')}</h2>
-        {!profile ? (
-          <p className="mt-2 rounded-2xl border-2 border-dashed border-gray-200 bg-white px-4 py-4 text-[13px] text-gray-600">
-            {t('로그인하고 목표 학교를 고르면, 학교마다 ED·EA·REA·RD 중 무엇이 되는지 여기서 한 번에 보여줘요.', 'Sign in and pick target schools to see which plans each one offers here.')}
-            <button onClick={() => navigate('/')} className="ml-1 font-semibold text-blue-600 underline">{t('시작하기', 'Get started')}</button>
-          </p>
-        ) : mine.length === 0 ? (
-          <p className="mt-2 rounded-2xl border-2 border-dashed border-gray-200 bg-white px-4 py-4 text-[13px] text-gray-600">
-            {t('아직 목표 학교를 직접 고르지 않았어요. 목표 학교를 고르면 학교마다 지원 방식을 보여줘요.', 'You haven’t picked specific target schools yet. Pick some to see their plans here.')}
-            <button onClick={() => navigate('/targets')} className="ml-1 font-semibold text-blue-600 underline">{t('목표 학교 고르기', 'Pick targets')}</button>
-          </p>
-        ) : (
-          <div className="mt-2 flex flex-col gap-1.5">
-            {mine.map((s) => {
-              const ps = plansOf(s)
-              return (
-                <div key={s.id} className="flex items-start gap-3 rounded-xl border-2 border-gray-200 bg-white px-3 py-2.5">
-                  <SchoolLogo schoolId={s.id} name={s.name} size={28} />
-                  <div className="min-w-0 flex-1">
-                    <button onClick={() => navigate(`/schools/${slugify(s.name)}`)} className="text-left text-[13px] font-bold text-gray-900 hover:underline">{t(s.name_ko ?? s.name, s.name)}</button>
-                    <div className="mt-1 flex flex-wrap gap-1">
-                      {hasPlanData(s) && ps.length ? ps.map((x) => chip(x.key, x.timing)) : <span className="text-[11.5px] text-gray-400">{t('지원 방식 확인 전 — 학교 입학처에서 확인하세요', 'Plans not verified yet — check the admissions site')}</span>}
-                    </div>
-                  </div>
-                  {s.deadlines_source_url && <a href={s.deadlines_source_url} target="_blank" rel="noreferrer" aria-label={t('공식 마감 페이지', 'Official deadlines page')} className="shrink-0 p-1 text-gray-400 hover:text-blue-600"><ExternalLink size={14} /></a>}
-                </div>
-              )
-            })}
-            <button onClick={() => navigate('/deadlines')} className="self-start text-[12px] font-semibold text-blue-600 underline">{t('마감 캘린더에서 날짜순으로 보기 →', 'See them by date in Deadlines →')}</button>
-          </div>
-        )}
-
         </>)}
 
         {tab === 'ed' && (<>
