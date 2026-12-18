@@ -9282,7 +9282,7 @@
    "rule_en": "Automatic admission to the College of Liberal Arts & Sciences for Iowa residents with a Regent Admission Index (RAI) of 245+",
    "detail_ko": "아이오와 리전트 이사회가 정한 제도로, 아이오와 고교 졸업자가 RAI 245점 이상이고 필수 고교 과목을 이수하면 자동 합격이에요. RAI는 시험 점수·GPA·핵심 과목 수로 계산하고, 245점 미만은 개별 심사를 받아요.",
    "detail_en": "Set by the Iowa Board of Regents: Iowa high school graduates with an RAI of at least 245 who took the minimum required high school courses qualify for automatic admission. The RAI combines test score, GPA and number of core courses; below 245 is reviewed individually.",
-   "source_url": "https://www.iowaregents.edu/institutions/higher-education-links/regent-admission-index"
+   "source_url": "https://www.iowaregents.edu/institutions/regent-admission-index"
   },
   {
    "school_ids": [
@@ -9383,8 +9383,8 @@
    "state": "ALL",
    "rule_ko": "GPA 3.0, 또는 ACT 22·SAT 1100, 또는 GPA 2.7 + ACT 19·SAT 990이면 입학 보장",
    "rule_en": "Guaranteed admission with a 3.0 GPA, or ACT 22 / SAT 1100, or a 2.7 GPA with ACT 19 / SAT 990",
-   "detail_ko": "권장 대학 준비 과목을 이수한 신입생은 GPA 3.0 이상, 또는 ACT 22점·SAT 1100점 이상, 또는 GPA 2.7 이상에 ACT 19점·SAT 990점 이상이면 입학이 보장돼요. 그 밖의 지원자는 별도 심사로 검토해요.",
-   "detail_en": "First-time freshmen who completed the recommended college preparatory courses get guaranteed admission with a 3.0 GPA, or an ACT composite of 22 / SAT of 1100, or at least a 2.7 GPA plus ACT 19 / SAT 990. Others are considered through admission by review.",
+   "detail_ko": "권장 대학 준비 과목을 이수한 신입생은 GPA 3.0 이상, 또는 ACT 22점·SAT 1100점 이상, 또는 GPA 2.7 이상에 ACT 19점·SAT 990점 이상이면 입학이 보장돼요. 어느 경우든 모든 지원자가 ACT/SAT 점수를 내야 해요. 그 밖의 지원자는 별도 심사로 검토해요.",
+   "detail_en": "First-time freshmen who completed the recommended college preparatory courses get guaranteed admission with a 3.0 GPA, or an ACT composite of 22 / SAT of 1100, or at least a 2.7 GPA plus ACT 19 / SAT 990. All applicants must submit an ACT/SAT score. Others are considered through admission by review.",
    "source_url": "https://www.mtsu.edu/how-to-apply/undergraduate/"
   },
   {
@@ -9438,8 +9438,8 @@
    "state": "ALL",
    "rule_ko": "석차·시험 점수 조합 기준 충족 시 입학 보장 (상위 10%는 점수 기준 없음)",
    "rule_en": "Assured admission by class rank and test score (top 10%: no minimum score)",
-   "detail_ko": "상위 10%는 점수 기준이 없고, 상위 25%(상위 10% 제외)는 ACT 24·SAT 1180, 2분위는 ACT 26·SAT 1240, 3분위는 ACT 27·SAT 1280 이상이면 입학이 보장돼요. 4분위는 개별 심사를 받고, 상위 10% 자동 합격에는 Distinguished 졸업장이 필요해요.",
-   "detail_en": "Assured with: top 10% (no minimum score); first quarter outside the top 10% with ACT 24 / SAT 1180; second quarter with ACT 26 / SAT 1240; third quarter with ACT 27 / SAT 1280. Fourth-quarter applicants go to application review, and Top 10% automatic admission requires the Distinguished diploma.",
+   "detail_ko": "상위 10%는 점수 기준이 없고, 상위 25%(상위 10% 제외)는 ACT 24·SAT 1180, 2분위는 ACT 26·SAT 1240, 3분위는 ACT 27·SAT 1280 이상이면 입학이 보장돼요. 4분위는 개별 심사를 받아요. 상위 10% 자동 합격에는 Distinguished 졸업장, 또는 공식 페이지에 적힌 다른 조건(내용과 난이도가 같은 과목 이수 등) 중 하나가 필요해요.",
+   "detail_en": "Assured with: top 10% (no minimum score); first quarter outside the top 10% with ACT 24 / SAT 1180; second quarter with ACT 26 / SAT 1240; third quarter with ACT 27 / SAT 1280. Fourth-quarter applicants go to application review. For Top 10% automatic admission you also need the Distinguished Level of Achievement or one of the alternatives the page lists (e.g., coursework equal in content and rigor).",
    "source_url": "https://www.depts.ttu.edu/admissions/apply/status/first_freshmen/"
   },
   {
@@ -9682,8 +9682,8 @@
    "state": "IN",
    "rule_ko": "Indiana Pre-Admissions — Enrollment Honors Plus Seal 졸업장을 받는 인디애나 거주자 입학 보장 경로",
    "rule_en": "Indiana Pre-Admissions — guaranteed admission path for Indiana residents earning the Enrollment Honors Plus Seal diploma",
-   "detail_ko": "Enrollment Honors Plus Seal이 붙은 인디애나 졸업장을 받을 예정인 인디애나 거주자가 대상이에요. 공인 대입 시험 점수를 내고, 11월 초(Early Action) 또는 2월 초(Regular Decision) 마감까지 원서를 모두 내야 해요.",
-   "detail_en": "For Indiana residents on track to graduate with the Indiana Diploma with the Enrollment Honors Plus Seal who submit a nationally recognized college entrance exam score and a complete application by the early November early action or early February regular decision deadline.",
+   "detail_ko": "Enrollment Honors Plus Seal이 붙은 인디애나 졸업장을 받을 예정인 인디애나 거주자가 대상이에요. 공인 대입 시험 점수를 내고, 11월 초(Early Action) 또는 2월 초(Regular Decision) 마감까지 원서를 모두 내야 해요. 이 졸업장을 주는 인디애나 고교에 다녀야 하고(홈스쿨 학생은 대상이 아니에요), 단과대·전공은 보장되지 않아요.",
+   "detail_en": "For Indiana residents on track to graduate with the Indiana Diploma with the Enrollment Honors Plus Seal who submit a nationally recognized college entrance exam score and a complete application by the early November early action or early February regular decision deadline. You must attend an Indiana high school that grants this diploma (homeschool students are not eligible), and admission to a specific school or major is not guaranteed.",
    "source_url": "https://bloomington.iu.edu/admissions/paths/indiana-residents.html"
   },
   {
@@ -9693,8 +9693,8 @@
    "state": "IN",
    "rule_ko": "Indiana Resident Admissions — Enrollment Honors Plus Seal 졸업장을 받는 인디애나 거주자 입학 보장 경로",
    "rule_en": "Indiana Resident Admissions — guaranteed admission path for Indiana residents earning the Enrollment Honors Plus Seal diploma",
-   "detail_ko": "인디애나 거주자이고, 주 졸업장 요건을 따르는 인디애나 고교에 다니며, Enrollment Honors Plus Seal을 받을 예정이어야 해요. 원서는 내야 하고, 특정 전공은 보장되지 않아요(음악·연극무용·건축 등은 추가 절차 필요). 홈스쿨 학생은 대상이 아니에요.",
-   "detail_en": "You must be an Indiana resident, attend an Indiana high school that follows the state diploma requirements, and be on track to earn the Enrollment Honors Plus Seal; you still submit an application. It does not guarantee a specific program or major (e.g., music, theatre and dance, architecture need extra steps), and homeschool students are not eligible.",
+   "detail_ko": "인디애나 거주자이고, 주 졸업장 요건을 따르는 인디애나 고교에 다니며, Enrollment Honors Plus Seal을 받을 예정이어야 해요. 원서는 내야 하고, 특정 전공은 보장되지 않아요(음악·연극무용·건축 등은 추가 절차 필요). 홈스쿨·타주 학교 학생은 이 경로의 대상이 아니지만 원서는 낼 수 있어요.",
+   "detail_en": "You must be an Indiana resident, attend an Indiana high school that follows the state diploma requirements, and be on track to earn the Enrollment Honors Plus Seal; you still submit an application. It does not guarantee a specific program or major (e.g., music, theatre and dance, architecture need extra steps), and homeschool or out-of-state school students fall outside this path but can still apply.",
    "source_url": "https://www.bsu.edu/admissions/undergraduate-admissions/apply-now/high-school-students"
   },
   {
