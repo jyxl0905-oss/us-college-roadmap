@@ -96,7 +96,7 @@ export default function LandingPage({ onEmailLogin }: { onEmailLogin: () => void
     <div className="min-h-dvh bg-gray-50">
       <div className="mx-auto max-w-md px-5 pb-12 pt-8 md:max-w-6xl md:px-10 md:pt-14">
         {/* 1. 히어로 — 좌: 메시지·버튼 / 우: 대시보드 미리보기 */}
-        <div className="md:grid md:grid-cols-[1.05fr_1fr] md:items-center md:gap-14">
+        <div className="md:grid md:grid-cols-[1.05fr_1fr] md:items-center md:gap-14 xl:grid-cols-[0.78fr_1fr] xl:gap-10">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1.5 text-[13px] font-semibold text-blue-700">
               <Check size={14} strokeWidth={2.4} />
@@ -121,7 +121,7 @@ export default function LandingPage({ onEmailLogin }: { onEmailLogin: () => void
           </div>
 
           {/* 대시보드 미리보기 (예시 학생) */}
-          <div className="mt-8 min-h-[480px] md:mt-0"><Suspense fallback={null}><HeroPreview /></Suspense></div>
+          <div className="mt-8 min-h-[480px] min-w-0 md:mt-0"><Suspense fallback={null}><HeroPreview /></Suspense></div>
         </div>
 
         {/* 2. 숫자 띠 — 전부 실제 데이터 개수 */}
