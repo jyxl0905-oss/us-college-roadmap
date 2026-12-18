@@ -52,6 +52,7 @@ export default function TestingTab({ userId, profile, onProfileChange }: Testing
   const [apOpen, setApOpen] = useState<{ name: string; mode: 'score' | 'plan' } | null>(null) // 듣는 AP 과목에서 연 입력 칸
   const [selfName, setSelfName] = useState<string | null>(null) // 독학 AP 과목 추가 칸 (null = 닫힘)
   const [nextAp, setNextAp] = useState<{ name: string; grade: number } | null>(null) // 들을 예정인 AP 과목 추가 칸 (null = 닫힘)
+  const [showEng, setShowEng] = useState(false) // 영어 시험 칸 펼침 — 훅은 아래 "불러오는 중" return보다 위에 있어야 함
   const busyRef = useRef(false) // 저장·삭제 중복 요청 방지 (더블탭)
 
   useEffect(() => {
@@ -153,7 +154,6 @@ export default function TestingTab({ userId, profile, onProfileChange }: Testing
   }
 
   const best = bestSat(tests)
-  const [showEng, setShowEng] = useState(false)
   // 시민권·영주권자는 영어 시험이 대부분 필요 없어서 접어 둠 — 기록이 있거나 직접 펼치면 보임
   const engHidden = profile.applicant_status === 'domestic' && !showEng && !tests.some((x) => x.kind === 'toefl' || x.kind === 'ielts')
   const groups: TestKind[] = engHidden ? ['sat', 'act', 'ap'] : ['sat', 'act', 'toefl', 'ielts', 'ap']
