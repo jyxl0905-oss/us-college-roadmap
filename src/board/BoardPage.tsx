@@ -544,9 +544,9 @@ export default function BoardPage({ userId, profile }: BoardPageProps) {
               <span className="text-xs text-gray-400">{t(`(${schools.length}개 중 ${labeled}개 분류)`, `(${labeled} of ${schools.length} labeled)`)}</span>
             </div>
             {labeled > 0 && missing.length > 0 && (
-              <p className="mt-1 text-xs text-gray-500">{t(`아직 없는 그룹: ${missing.map((f) => fitLabels[f]).join(', ')} — 학교 이름을 눌러 정해 붙여보세요.`, `Not yet on your list: ${missing.map((f) => fitLabels[f]).join(', ')} — open a school to label it.`)}</p>
+              <p className="mt-1 text-xs text-gray-500">{t(`아직 없는 그룹: ${missing.map((f) => fitLabels[f]).join(', ')} — 표의 “내 분류” 칸에서 정해 붙여보세요.`, `Not yet on your list: ${missing.map((f) => fitLabels[f]).join(', ')} — label them in the table’s “My label” column.`)}</p>
             )}
-            {labeled === 0 && <p className="mt-1 text-xs text-gray-500">{t('학교를 열어 Reach/Match/Safety를 직접 정해보세요 — 툴은 판단하지 않고 학생 라벨만 저장해요.', 'Open a school and set Reach/Match/Safety yourself — the tool only stores your label.')}</p>}
+            {labeled === 0 && <p className="mt-1 text-xs text-gray-500">{t('표의 “내 분류” 칸에서 Reach/Target/Safety를 직접 정해보세요 — 툴은 판단하지 않고 내가 고른 분류만 저장해요.', 'Set Reach/Target/Safety yourself in the table’s “My label” column — the tool only stores your label.')}</p>}
           </div>
         )
       })()}

@@ -8,13 +8,17 @@ import { loadFees, type FeeRow } from '../report/AppFeeCalculator'
 import { OFFERED } from '../browse/InterviewBlock'
 import SchoolLogo from '../browse/SchoolLogo'
 import { t, getLang } from '../i18n'
-import { offeredRounds, roundLabels, roundSlots, roundTiming, statusLabels, timingLabel, dDay, type ApplicationRow, type AppStatus, type Round } from './boardLogic'
+import { offeredRounds, roundLabels, roundSlots, roundTiming, statusLabels, timingLabel, dDay, fitOrder, fitLabels, type ApplicationRow, type AppStatus, type Round, type Fit } from './boardLogic'
 
 // 지원 학교 표 — 학교마다 지원 방식·마감 시기·시험·에세이·추천인·인터뷰·원서비·할 일·상태를 한 줄로.
 // 시험·인터뷰·원서비·마감 시기는 각 대학 공식 자료, 에세이·추천인·할 일은 학생이 적어 둔 기록. 추천·판단 없음
 const TEST: Record<string, [string, string]> = { 'test-required': ['필수', 'Required'], 'test-optional': ['선택', 'Optional'], 'test-free': ['안 봄', 'Not considered'] }
 const STATUSES: AppStatus[] = ['preparing', 'submitted', 'waiting', 'accepted', 'waitlisted', 'deferred', 'rejected']
 const ROUND_ORDER: (Round | null)[] = ['ed', 'rea', 'ea', 'ed2', 'rd', null]
+// 분류 점 색 — 지원 학교 상세와 같은 사용자 지정 4단계 색
+const FIT_DOT: Record<Fit, string> = { reach: '#E74C3C', hard_target: '#F39C12', target: '#F1C40F', safety: '#27AE60' }
+// 표에서는 짧은 이름만(뜻은 위 '내 리스트 균형'에 함께 적혀 있음)
+const FIT_SHORT: Record<Fit, string> = { reach: 'Reach', hard_target: 'Hard Target', target: 'Target', safety: 'Safety' }
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`
 const none = <span className="text-gray-300">—</span>
 
@@ -45,18 +49,19 @@ export default function BoardTable({ userId, demo, profile, schools, essays, app
   const feeOf = (id: number) => { const f = fees.get(id); return f ? (intl ? f.fee : f.fee_dom ?? f.fee) : null }
   const rows = [...schools].sort((a, b) => ROUND_ORDER.indexOf(appFor(a.id)?.round ?? null) - ROUND_ORDER.indexOf(appFor(b.id)?.round ?? null))
   const feeKnown = rows.map((s) => feeOf(s.id)).filter((n): n is number => n != null)
-  const th = 'whitespace-nowrap px-2.5 py-2 text-left text-[11px] font-semibold text-gray-500'
-  const td = 'whitespace-nowrap px-2.5 py-2 align-middle'
+  const th = 'whitespace-nowrap px-2 py-2 text-left text-[11px] font-semibold text-gray-500'
+  const td = 'whitespace-nowrap px-2 py-2 align-middle'
   const sel = 'rounded-lg border border-gray-200 bg-white px-1.5 py-1 text-[12px] text-gray-900 focus:border-blue-600 focus:outline-none'
 
   return (
     <div data-board-table className="mt-4">
       <p className="text-[11px] text-gray-400 md:hidden">{t('옆으로 밀어 보세요 →', 'Swipe sideways →')}</p>
       <div className="mt-1 overflow-x-auto rounded-xl border-2 border-gray-200 bg-white">
-        <table className="w-full min-w-[880px] border-collapse text-[12.5px] text-gray-800">
+        <table className="w-full min-w-[960px] border-collapse text-[12.5px] text-gray-800">
           <thead>
             <tr className="border-b border-gray-200 bg-gray-50">
               <th className={`${th} sticky left-0 z-10 bg-gray-50`}>{t('학교', 'School')}</th>
+              <th className={th}>{t('내 분류', 'My label')}</th>
               <th className={th}>{t('지원 방식', 'Round')}</th>
               <th className={th}>{t('마감 시기', 'Deadline')}</th>
               <th className={th}>{t('시험 점수', 'Tests')}</th>
@@ -83,11 +88,20 @@ export default function BoardTable({ userId, demo, profile, schools, essays, app
               const test = s.test_policy ? TEST[s.test_policy] : null
               return (
                 <tr key={s.id} data-board-row={s.id} className="border-b border-gray-100 last:border-0">
-                  <td className={`${td} sticky left-0 z-10 max-w-[150px] bg-white md:max-w-[220px]`}>
+                  <td className={`${td} sticky left-0 z-10 max-w-[150px] bg-white md:max-w-[200px]`}>
                     <button onClick={() => onOpen(s.id)} className="flex w-full items-center gap-2 text-left" title={s.name}>
                       <SchoolLogo schoolId={s.id} name={s.name} size={22} />
                       <span className="min-w-0 truncate font-semibold text-gray-900 underline-offset-2 hover:underline">{getLang() === 'en' ? s.name : s.name_ko || s.name}</span>
                     </button>
+                  </td>
+                  <td className={td}>
+                    <span className="flex items-center gap-1.5">
+                      <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: app?.fit ? FIT_DOT[app.fit] : 'transparent', boxShadow: app?.fit ? undefined : 'inset 0 0 0 1px #cbd5e1' }} />
+                      <select data-board-fit aria-label={t('내 분류', 'My label')} value={app?.fit ?? ''} onChange={(e) => onPatch(s.id, { fit: (e.target.value || null) as Fit | null })} className={sel}>
+                        <option value="">{t('미정', 'Not set')}</option>
+                        {fitOrder.map((f) => <option key={f} value={f} title={fitLabels[f]}>{FIT_SHORT[f]}</option>)}
+                      </select>
+                    </span>
                   </td>
                   <td className={td}>
                     <select aria-label={t('지원 방식', 'Round')} value={app?.round ?? ''} onChange={(e) => onPatch(s.id, { round: (e.target.value || null) as Round | null })} className={sel}>
@@ -128,7 +142,7 @@ export default function BoardTable({ userId, demo, profile, schools, essays, app
             <tfoot>
               <tr className="border-t border-gray-200 bg-gray-50 text-[12px]">
                 <td className={`${td} sticky left-0 z-10 bg-gray-50 font-semibold text-gray-700`}>{t(`${rows.length}곳`, `${rows.length} schools`)}</td>
-                <td colSpan={6} className={`${td} text-right text-gray-500`}>{t(`원서비 합계 (${feeKnown.length}곳 기준)`, `App fees total (${feeKnown.length} schools)`)}</td>
+                <td colSpan={7} className={`${td} text-right text-gray-500`}>{t(`원서비 합계 (${feeKnown.length}곳 기준)`, `App fees total (${feeKnown.length} schools)`)}</td>
                 <td data-board-fee-total className={`${td} text-right font-bold tabular-nums text-gray-900`}>{usd(feeKnown.reduce((a, b) => a + b, 0))}</td>
                 <td colSpan={2} />
               </tr>
@@ -145,8 +159,8 @@ export default function BoardTable({ userId, demo, profile, schools, essays, app
         </ul>
       </details>
       <p className="mt-2 text-[11px] leading-relaxed text-gray-500">
-        {t('마감은 대략의 시기만 보여 줘요 — 정확한 날짜는 꼭 학교 공식 페이지에서 확인하세요. 시험·인터뷰·원서비는 각 대학 공식 자료이고, 에세이·추천인·할 일은 내가 적어 둔 기록이에요. 추천서를 몇 장 내야 하는지는 학교마다 달라서 Common App의 학교별 요구 사항에서 확인해야 해요.',
-          'Deadlines show the rough timing only — always confirm exact dates on the school’s official page. Tests, interview and fees come from each college’s official materials; essays, recommenders and to-dos are your own records. How many recommendations a college needs varies — check its Common App requirements.')}
+        {t('마감은 대략의 시기만 보여 줘요 — 정확한 날짜는 꼭 학교 공식 페이지에서 확인하세요. 시험·인터뷰·원서비는 각 대학 공식 자료이고, 분류·에세이·추천인·할 일은 내가 직접 정하고 적어 둔 기록이에요(툴은 합격 가능성을 계산하지 않아요). 추천서를 몇 장 내야 하는지는 학교마다 달라서 Common App의 학교별 요구 사항에서 확인해야 해요.',
+          'Deadlines show the rough timing only — always confirm exact dates on the school’s official page. Tests, interview and fees come from each college’s official materials; labels, essays, recommenders and to-dos are your own (the tool does not estimate admission chances). How many recommendations a college needs varies — check its Common App requirements.')}
       </p>
     </div>
   )
