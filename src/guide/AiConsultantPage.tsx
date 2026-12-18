@@ -122,7 +122,7 @@ export default function AiConsultantPage() {
       <div className="mx-auto max-w-md px-5 py-6 pb-16 lg:max-w-3xl">
         <div className="flex items-center gap-3">
           <button onClick={() => goBack('/')} aria-label={t('뒤로', 'Back')} className="rounded-lg p-2 text-gray-500 active:bg-gray-100">←</button>
-          <h1 className="text-xl font-bold text-gray-900">{t('AI 입시 컨설턴트', 'AI admissions counselor')}</h1>
+          <h1 className="text-xl font-bold text-gray-900">{t('AI 컨설턴트 자료', 'AI counselor kit')}</h1>
         </div>
         <p className="mt-3 text-sm leading-relaxed text-gray-600">
           {t('ChatGPT, Gemini, Claude 같은 AI가 미국 대학 입시 컨설턴트처럼 상담하게 만드는 지침이에요. 이 사이트가 공식 페이지에서 확인해 둔 자료를 함께 넣었어요. 무료예요.', 'Instructions that make ChatGPT, Gemini or Claude counsel you like a US college admissions counselor, bundled with the official-source data this site has verified. Free.')}

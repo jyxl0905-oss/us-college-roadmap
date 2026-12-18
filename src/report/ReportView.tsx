@@ -8,7 +8,6 @@ import { downloadDocx } from '../lib/report-doc'
 import { navigate } from '../lib/router'
 import QuickAppPanel from './QuickAppPanel'
 import ShareInvite from './ShareInvite'
-import ShareLinkCard from '../share/ShareLinkCard'
 import { t } from '../i18n'
 import { downloadIcs, nextCheckinDate } from '../lib/ics'
 import { majorLabel } from '../data/majors'
@@ -306,7 +305,6 @@ export default function ReportView({ userId, profile, onLogout, onOpenGuide, dem
       {!demo && (<>
       <div className="no-print mt-8 flex flex-col gap-2">
         <ShareInvite userId={userId} className="w-full rounded-xl border-2 border-green-200 bg-green-50 px-4 py-3 text-left font-medium text-green-800 active:bg-green-100" />
-        <ShareLinkCard userId={userId} />
       </div>
 
       {/* 리마인더: 캘린더 파일 (알림 이메일 켜고 끄기는 설정으로 이동) */}
@@ -361,7 +359,7 @@ export default function ReportView({ userId, profile, onLogout, onOpenGuide, dem
       <div className="mt-3 rounded-2xl border border-gray-100 bg-white p-4 text-sm">
         <p className="font-semibold text-gray-900">{t('바로 가기', 'Shortcuts')}</p>
         <div className="mt-2 flex flex-col gap-1.5">
-          <button data-shortcut-ai onClick={() => navigate('/guide/ai')} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-gray-700 hover:bg-gray-50"><Bot size={16} strokeWidth={2} />{t('AI 입시 컨설턴트', 'AI admissions counselor')}<span className="ml-auto rounded-full bg-blue-50 px-1.5 py-0.5 text-[10px] font-bold text-blue-700">{t('추천', 'Recommended')}</span></button>
+          <button data-shortcut-ai onClick={() => navigate('/guide/ai')} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-gray-700 hover:bg-gray-50"><Bot size={16} strokeWidth={2} />{t('AI 컨설턴트 자료 (ChatGPT·Claude용)', 'AI counselor kit (ChatGPT, Claude)')}<span className="ml-auto rounded-full bg-blue-50 px-1.5 py-0.5 text-[10px] font-bold text-blue-700">{t('추천', 'Recommended')}</span></button>
           {!graduated && (
             <button onClick={() => document.getElementById('checklist')?.scrollIntoView({ behavior: 'smooth' })} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-gray-700 hover:bg-gray-50">
               <CircleCheck size={16} strokeWidth={2} />{t('이번 시즌 체크리스트', 'This season’s checklist')} <span className="text-xs text-gray-400">{commonItems.concat(intlItems).filter((i) => checkedIds.has(i.id)).length}/{commonItems.length + intlItems.length}</span>

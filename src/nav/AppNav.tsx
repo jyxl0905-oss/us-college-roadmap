@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { BarChart3, Target, FileText, Search, Menu, Compass, CalendarDays, BookOpen, GraduationCap, Map, MessageCircle, X, Home, Shield, Wallet, Trophy, Languages, Settings, Award, PenLine, Music, ListChecks, Bot, UserCheck } from 'lucide-react'
+import { BarChart3, Target, FileText, Search, Menu, Compass, CalendarDays, BookOpen, GraduationCap, MessageCircle, X, Home, Shield, Wallet, Trophy, Languages, Settings, PenLine, Music, ListChecks, Bot, UserCheck } from 'lucide-react'
 import { navigate, usePath } from '../lib/router'
 import { t } from '../i18n'
 import LangToggle from '../i18n/LangToggle'
@@ -51,7 +51,6 @@ export default function AppNav() {
     { title: t('학교·일정', 'Schools & dates'), items: [
       { to: '/guide/apply', label: t('지원 방식 가이드', 'Application plans'), icon: ListChecks, active: (p) => p === '/guide/apply' },
       { to: '/deadlines', label: t('마감 캘린더', 'Deadlines'), icon: CalendarDays, active: (p) => p.startsWith('/deadlines') },
-      { to: '/map', label: t('대학 지도', 'College map'), icon: Map, active: (p) => p === '/map' },
     ] },
     { title: t('수업·시험', 'Classes & tests'), items: [
       { to: '/guide/ap', label: t('AP 가이드', 'AP guide'), icon: BookOpen, active: (p) => p === '/guide/ap' },
@@ -65,9 +64,8 @@ export default function AppNav() {
     ] },
     { title: t('에세이·비용', 'Essays & cost'), items: [
       { to: '/guide/essays', label: t('합격 에세이', 'Essays that worked'), icon: PenLine, active: (p) => p === '/guide/essays' },
-      { to: '/guide/cost', label: t('비용·재정지원', 'Cost & aid'), icon: Wallet, active: (p) => p === '/guide/cost' },
-      { to: '/guide/scholarships', label: t('장학금 찾기', 'Scholarships'), icon: Award, active: (p) => p === '/guide/scholarships' },
-      { to: '/guide/ai', label: t('AI 컨설턴트', 'AI counselor'), icon: Bot, active: (p) => p === '/guide/ai' },
+      { to: '/guide/cost', label: t('비용·재정지원·장학금', 'Cost, aid & scholarships'), icon: Wallet, active: (p) => p === '/guide/cost' || p === '/guide/scholarships' },
+      { to: '/guide/ai', label: t('AI 컨설턴트 자료', 'AI counselor kit'), icon: Bot, active: (p) => p === '/guide/ai' },
     ] },
     { title: t('계정', 'Account'), items: [
       { to: '/settings', label: t('설정', 'Settings'), icon: Settings, active: (p) => p.startsWith('/settings') },

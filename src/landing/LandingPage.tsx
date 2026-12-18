@@ -207,7 +207,7 @@ export default function LandingPage({ onEmailLogin }: { onEmailLogin: () => void
               <button onClick={() => navigate('/guide/programs')} className="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 active:bg-gray-50">{t('대회·서머', 'Programs')}</button>
               <button onClick={() => navigate('/guide/cost')} className="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 active:bg-gray-50">{t('비용·재정지원', 'Cost & aid')}</button>
               <button onClick={() => navigate('/map')} className="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 active:bg-gray-50">{t('대학 지도', 'College map')}</button>
-              <button onClick={() => navigate('/guide/ai')} className="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 active:bg-gray-50">{t('AI 컨설턴트', 'AI counselor')}</button>
+              <button onClick={() => navigate('/guide/ai')} className="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 active:bg-gray-50">{t('AI 컨설턴트 자료', 'AI counselor kit')}</button>
             </div>
           </div>
           <div className="rounded-2xl border-2 border-gray-200 bg-white p-5">

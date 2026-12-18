@@ -6,13 +6,11 @@ import { ClipboardList, LayoutDashboard, CalendarRange, Activity, PencilLine, Bo
 export type AppTab = 'home' | 'plans' | 'activities' | 'testing' | 'education' | 'targets' | 'colleges' | 'writing' | 'recommenders' | 'interest'
 
 export const appTabs: { key: AppTab; label: string; path: string }[] = [
-  { key: 'home', get label() { return t('대시보드', 'Dashboard') }, path: '/app' },
+  { key: 'home', get label() { return t('전체 보기', 'Overview') }, path: '/app' },
   { key: 'plans', get label() { return t('계획', 'Plans') }, path: '/app/plans' },
   { key: 'activities', get label() { return t('활동', 'Activities') }, path: '/app/activities' },
   { key: 'testing', get label() { return t('시험', 'Testing') }, path: '/app/testing' },
   { key: 'education', get label() { return t('학업', 'Education') }, path: '/app/education' },
-  // 목표 학교 화면(/targets)으로 바로 가는 줄 — 내 원서 밖의 화면이라 눌러서 이동만 함
-  { key: 'targets', get label() { return t('목표 학교', 'Targets') }, path: '/targets' },
   { key: 'colleges', get label() { return t('지원', 'Colleges') }, path: '/app/colleges' },
   { key: 'writing', get label() { return t('에세이', 'Essays') }, path: '/app/writing' },
   { key: 'recommenders', get label() { return t('추천서', 'Recs') }, path: '/app/recommenders' },

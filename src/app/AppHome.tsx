@@ -12,9 +12,6 @@ import { t } from '../i18n'
 import { gpaBandLabels } from '../onboarding/labels'
 import { loadAppRecords, ACTIVITY_MAX, HONOR_MAX, essayStatusKo, type AppRecords } from './appData'
 import { loadPlans, cycleSeasons, type Plan } from './plans'
-import ReadinessCard, { useReadiness } from './ReadinessCard'
-import AiKitNotice from '../guide/AiKitNotice'
-import DashboardStats from './DashboardStats'
 
 const GUIDE_KEY = 'commonapp_guide_collapsed'
 
@@ -73,7 +70,6 @@ export default function AppHome({ userId, profile, onProfileChange }: AppHomePro
 
   const grade = profileGrade(profile)
   const targetCount = profile.target_mode === 'schools' ? profile.target_school_ids.length : 0
-  const readiness = useReadiness(userId, profile, rec)
   const tierMode = profile.target_mode === 'tier' && profile.target_tier !== null // 티어 목표도 지원 학교 탭이 열림
 
   // 시험: 점수 기록 / 응시 예정(날짜만) / 준비 중(표시만)
@@ -102,12 +98,11 @@ export default function AppHome({ userId, profile, onProfileChange }: AppHomePro
 
   return (
     <AppShell tab="home" title={t('내 원서', 'My application')}>
-      {/* 📋 원서 준비도 — 기록할수록 올라가는 %, 지금 할 일 */}
-      {readiness && <div className="mt-4"><ReadinessCard r={readiness} intro={profile.grad_year !== null} /></div>}
-      <AiKitNotice className="mt-4" />
-
-      {/* 대시보드 — 지금 GPA·시험 점수·준비 중·응시 예정일 */}
-      {rec && <DashboardStats rec={rec} profile={profile} />}
+      {/* 원서 준비도·성적 요약은 홈 화면 한 곳에서만 보여 줌 (겹침 정리) */}
+      <button data-app-home-link onClick={() => navigate(isDemoUser(userId) ? '/demo' : '/')} className="mt-4 flex w-full items-center justify-between rounded-xl border-2 border-blue-100 bg-blue-50 px-4 py-3 text-left text-sm font-semibold text-blue-800 active:bg-blue-100">
+        <span>{t('원서 준비도와 지금 성적은 홈에서 한눈에 봐요', 'See your readiness and current scores on Home')}</span>
+        <span aria-hidden="true">→</span>
+      </button>
 
       <p className="mt-3 text-sm text-gray-500">
         {t(`실제 Common App 형식 그대로, ${grade}학년부터 미리 채워두는 나만의 원서예요. 12학년 원서 시즌에 여기서 그대로 옮기면 돼요.`, `Your own application in the real Common App format, filled in ahead of time from grade ${grade}. In 12th-grade application season, just copy it over.`)}

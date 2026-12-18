@@ -14,7 +14,7 @@ export default function AiKitNotice({ className = '' }: { className?: string }) 
   return (
     <div data-ai-kit-notice className={`no-print relative rounded-2xl border-2 border-blue-200 bg-white px-4 py-3.5 ${className}`}>
       <button onClick={done} aria-label={t('닫기', 'Close')} className="absolute right-2 top-2 rounded-lg p-1.5 text-gray-400 active:bg-gray-100"><X size={16} /></button>
-      <p className="flex items-center gap-1.5 pr-8 text-sm font-semibold text-gray-900"><Bot size={16} strokeWidth={2} className="text-blue-600" />{t('새로 생겼어요 · AI 입시 컨설턴트', 'New · AI admissions counselor')}</p>
+      <p className="flex items-center gap-1.5 pr-8 text-sm font-semibold text-gray-900"><Bot size={16} strokeWidth={2} className="text-blue-600" />{t('새로 생겼어요 · AI 컨설턴트 자료 (ChatGPT·Claude용)', 'New · AI counselor kit (for ChatGPT, Claude)')}</p>
       <p className="mt-1 text-sm leading-relaxed text-gray-600">
         {t('ChatGPT·Gemini·Claude에 넣으면 입시 컨설턴트처럼 상담해 주는 지침을 무료로 받을 수 있어요. 복사해서 붙여 넣기만 하면 돼요.', 'Free instructions that make ChatGPT, Gemini or Claude counsel you like an admissions counselor. Just copy and paste.')}
       </p>
