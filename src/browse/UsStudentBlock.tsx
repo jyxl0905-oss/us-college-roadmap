@@ -111,6 +111,7 @@ export default function UsStudentBlock({ schoolId, profile, viewDomestic }: { sc
       {auto && (
         <div className={`mt-3 rounded-lg px-3 py-2.5 ${myState === auto.state ? 'bg-emerald-50 ring-1 ring-emerald-200' : 'bg-gray-50'}`}>
           <p className="flex items-center gap-1 text-[13px] font-semibold text-gray-900"><BadgeCheck size={15} className="text-emerald-600" />{t(auto.rule_ko, auto.rule_en)}{myState === auto.state && <span className="ml-1 text-[11px] text-emerald-700">{t('· 내 주', '· your state')}</span>}</p>
+          <p className="mt-0.5 text-[11px] font-medium text-gray-500">{auto.state === 'ALL' ? t('공식 페이지에 거주 주 조건이 따로 적혀 있지 않아요', 'The official page states no state-residency limit') : t(`${auto.state}주 고등학교 학생 대상`, `For students at ${auto.state} high schools`)}</p>
           <p className="mt-0.5 text-[12px] leading-relaxed text-gray-600">{t(auto.detail_ko, auto.detail_en)} <a href={auto.source_url} target="_blank" rel="noreferrer" className="text-blue-600 underline">{t('공식 출처 ↗', 'Official source ↗')}</a></p>
         </div>
       )}

@@ -257,6 +257,7 @@ export default function TargetsPage({ userId, profile }: { userId: string; profi
                   schools={schools}
                   satBand={profile.sat_status === 'taken' ? profile.sat_band : null}
                   majorPrimary={profile.major_primary}
+                  aidStatus={profile.applicant_status === 'domestic' ? 'domestic' : null}
                 />
               </div>
             )}

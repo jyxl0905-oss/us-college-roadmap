@@ -259,7 +259,7 @@ async function buildContext(q: string, schoolIds: number[], topics: Set<string>,
       }, site, ad?.source_url ?? s.aid_source_url ?? u0?.npc_url);
       if (!intl && ad && need("deadlines") && !need("aid")) add(ctx, `${who} — 재정지원 서류 마감 시기 (미국 시민권·영주권자)`, { 신청_서류: ad.forms, ED: ad.ed, EA: ad.ea, RD: ad.rd, 학년도: ad.cycle }, site, ad.source_url);
       const auto = !intl ? (usAll?.auto_admit as any[] | undefined)?.find((a) => a.school_ids?.includes(id)) : null;
-      if (auto) add(ctx, `${who} — 주립대 자동 합격 규칙 (${auto.state}주 학생)`, { 규칙: lang === "en" ? auto.rule_en : auto.rule_ko, 설명: lang === "en" ? auto.detail_en : auto.detail_ko, 해당_주: auto.state }, site, auto.source_url);
+      if (auto) add(ctx, `${who} — 주립대 자동 합격 규칙 (${auto.state === "ALL" ? "공식 페이지에 거주 주 조건 없음" : `${auto.state}주 학생`})`, { 규칙: lang === "en" ? auto.rule_en : auto.rule_ko, 설명: lang === "en" ? auto.detail_en : auto.detail_ko, 해당_주: auto.state === "ALL" ? "거주 주 조건 없음" : auto.state }, site, auto.source_url);
       if (need("aid") && intl) add(ctx, `${who} — 국제학생 재정지원·장학금`, { ...pick(s, ["need_blind_intl", "meets_full_need_intl", "meets_full_need_all", "no_loan", "intl_aid_count", "intl_aid_avg", "intl_aid_year", "merit_intl", "merit_intl_en", "merit_note", "merit_note_en"]), scholarship: m.sch?.get(id) ?? null }, site, s.aid_source_url);
       if (need("essays") && (s.essay_req || s.essay_req_en)) add(ctx, `${who} — 보충 에세이 문항`, pick(s, ["essay_req", "essay_req_en", "essay_cycle"]), site, s.essay_source_url);
       if (s.portfolio_req && (need("reqs") || need("essays"))) add(ctx, `${who} — 포트폴리오`, pick(s, ["portfolio_req", "portfolio_req_en"]), site, s.portfolio_source_url);
@@ -362,8 +362,9 @@ async function buildContext(q: string, schoolIds: number[], topics: Set<string>,
   }
   // 주립대 자동 합격 규칙 (시민권·영주권자, 주 거주 학생 대상)
   if (!intl && topics.has("autoAdmit")) {
-    const ua = await load("usData.json").catch(() => null);
-    if (ua?.auto_admit?.length) add(ctx, "주립대 자동 합격·보장 입학 규칙 (그 주에 사는 학생 대상, 각 대학·주 공식)", (ua.auto_admit as any[]).map((a) => ({ 주: a.state, 규칙: lang === "en" ? a.rule_en : a.rule_ko, 설명: lang === "en" ? a.detail_en : a.detail_ko, 출처: a.source_url })), "/schools", null);
+    const [ua, ix] = await Promise.all([load("usData.json").catch(() => null), load("schools.index.json").catch(() => [])]);
+    const nameOf = new Map((ix as any[]).map((x) => [Number(x.id), x.name]));
+    if (ua?.auto_admit?.length) add(ctx, "주립대 자동 합격·보장 입학 규칙 (그 주에 사는 학생 대상, 각 대학·주 공식)", (ua.auto_admit as any[]).map((a) => ({ 주: a.state === "ALL" ? "거주 주 조건 없음" : a.state, 학교: (a.school_ids as number[]).map((i) => nameOf.get(i) ?? `#${i}`), 규칙: lang === "en" ? a.rule_en : a.rule_ko, 설명: lang === "en" ? a.detail_en : a.detail_ko, 출처: a.source_url })), "/schools", null);
   }
   return ctx;
 }

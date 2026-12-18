@@ -9272,6 +9272,442 @@
    "detail_ko": "캘리포니아 거주자이고 참여 고교에 다니며, 10~11학년 A-G 과목 GPA 3.0 이상과 12학년 전 필수 A-G 과목 이수가 조건이에요. 지원한 캠퍼스에 모두 떨어져도 자리가 있는 UC 캠퍼스 한 곳에 입학을 제안받아요 (최소 요건 충족 시).",
    "detail_en": "For California residents at participating high schools with a 3.0+ GPA in 10th–11th grade A-G courses and required A-G courses done before senior year. If not admitted to any campus you chose, you are offered a spot at a UC campus with space (if minimum requirements are met).",
    "source_url": "https://admission.universityofcalifornia.edu/admission-requirements/freshman-requirements/california-residents/local-guarantee-elc.html"
+  },
+  {
+   "school_ids": [
+    155
+   ],
+   "state": "IA",
+   "rule_ko": "아이오와 거주자 RAI(Regent Admission Index) 245점 이상이면 문리대(CLAS) 자동 합격",
+   "rule_en": "Automatic admission to the College of Liberal Arts & Sciences for Iowa residents with a Regent Admission Index (RAI) of 245+",
+   "detail_ko": "아이오와 리전트 이사회가 정한 제도로, 아이오와 고교 졸업자가 RAI 245점 이상이고 필수 고교 과목을 이수하면 자동 합격이에요. RAI는 시험 점수·GPA·핵심 과목 수로 계산하고, 245점 미만은 개별 심사를 받아요.",
+   "detail_en": "Set by the Iowa Board of Regents: Iowa high school graduates with an RAI of at least 245 who took the minimum required high school courses qualify for automatic admission. The RAI combines test score, GPA and number of core courses; below 245 is reviewed individually.",
+   "source_url": "https://www.iowaregents.edu/institutions/higher-education-links/regent-admission-index"
+  },
+  {
+   "school_ids": [
+    163
+   ],
+   "state": "ALL",
+   "rule_ko": "RAI(Regent Admission Index) 245점 이상이면 자동 합격",
+   "rule_en": "Automatic offer of admission with a Regent Admission Index (RAI) of 245+",
+   "detail_ko": "RAI 245점 이상이고 최소 고교 과목 요건을 채우면 자동으로 합격 통보를 받아요. 245점 미만이면 개별 심사를 받아요.",
+   "detail_en": "Applicants with an RAI of at least 245 who meet the minimum high school course requirements are automatically offered admission. Below 245, applications get an individual academic review.",
+   "source_url": "https://www.admissions.iastate.edu/freshman/requirements.php"
+  },
+  {
+   "school_ids": [
+    193
+   ],
+   "state": "ALL",
+   "rule_ko": "GPA 3.25 이상, 또는 ACT 21·SAT 1060 이상(GPA 2.0 이상)이면 문리대 자동 합격",
+   "rule_en": "Assured admission to the College of Liberal Arts & Sciences with a 3.25 GPA, or ACT 21 / SAT 1060 with a 2.0 GPA",
+   "detail_ko": "성적표를 내고 누적 GPA(가중·비가중 모두 가능) 3.25 이상이거나, ACT 21점·SAT 1060점 이상이면서 GPA 2.0 이상이면 문리대(College of Liberal Arts & Sciences)에 자동 합격해요. 일부 단과대·전공은 기준이 더 높아요.",
+   "detail_en": "First-year students who submit a transcript are automatically admitted to KU's College of Liberal Arts & Sciences with a cumulative GPA (weighted or unweighted) of 3.25+, or an ACT of 21 / SAT of 1060 with at least a 2.0 GPA. Some schools and programs ask for more.",
+   "source_url": "https://admissions.ku.edu/apply"
+  },
+  {
+   "school_ids": [
+    200
+   ],
+   "state": "ALL",
+   "rule_ko": "GPA 3.25 이상, 또는 ACT 21·SAT 1060 이상이면 입학 보장",
+   "rule_en": "Assured admission with a 3.25 GPA, or ACT 21 / SAT 1060",
+   "detail_ko": "누적 고교 GPA(가중·비가중 모두 가능) 3.25 이상이거나 ACT 21점·SAT 1060점 이상이면 입학이 보장돼요. 고교 때 들은 대학 학점이 있으면 그 GPA도 2.0 이상이어야 하고, 일부 전공은 기준이 달라요.",
+   "detail_en": "Assured with a cumulative high school GPA (weighted or unweighted) of 3.25+, or an ACT composite of 21 / SAT of 1060+; if you took college credit in high school you also need a 2.0 GPA on it. Some majors have different requirements.",
+   "source_url": "https://www.k-state.edu/admissions/undergrad/manhattan/apply/incoming-freshmen/requirements.html"
+  },
+  {
+   "school_ids": [
+    285
+   ],
+   "state": "ALL",
+   "rule_ko": "비가중 GPA 2.25 이상, 또는 ACT 21·SAT 1060 이상이면 입학 보장",
+   "rule_en": "Assured admission with a 2.25 unweighted GPA, or ACT 21 / SAT 1060",
+   "detail_ko": "누적 비가중 GPA 2.25 이상(4.0 만점)이거나 ACT 21점·SAT 1060점 이상이면 입학이 보장돼요(시험 점수는 선택). 고교 때 들은 대학 학점이 있으면 그 GPA가 2.0 이상이어야 해요.",
+   "detail_en": "Freshmen are assured admission with a cumulative unweighted GPA of 2.25+ on a 4.0 scale, or an ACT composite of 21 / SAT of 1060+ (test optional). College credit taken in high school needs a 2.0 GPA.",
+   "source_url": "https://www.wichita.edu/admissions/undergraduate/qa.php"
+  },
+  {
+   "school_ids": [
+    275
+   ],
+   "state": "ALL",
+   "rule_ko": "핵심 과목 GPA 2.5 이상이면 입학 보장",
+   "rule_en": "Guaranteed admission with a core GPA of 2.5+",
+   "detail_ko": "11학년을 마쳤고 핵심 과목 GPA 2.5 이상(4.0 만점)으로 졸업할 예정이면 입학이 보장돼요. 필수 핵심 과목 14개도 이수해야 해요.",
+   "detail_en": "NAU offers guaranteed admission to students who have finished junior year and are on track to graduate with a core GPA of 2.5+ on a 4.0 scale. You also need the 14 required core courses.",
+   "source_url": "https://nau.edu/admissions/freshman-students/admission-requirements/"
+  },
+  {
+   "school_ids": [
+    223,
+    268,
+    291,
+    327,
+    335
+   ],
+   "state": "MI",
+   "rule_ko": "MAAP — 미시간 고교 졸업자 GPA 3.0 이상이면 입학 보장",
+   "rule_en": "Michigan Assured Admission Pact (MAAP) — Michigan high school graduates with a 3.0+ GPA are assured admission",
+   "detail_ko": "협약에 참여한 미시간 공립대는 누적 GPA 3.0 이상(4.0 만점)인 미시간 고교 졸업자를 모두 합격시켜요. 고교 졸업 후 첫 가을 학기 입학에 적용되고, 정해진 원서 마감은 지켜야 해요.",
+   "detail_en": "Participating Michigan public universities admit all Michigan high school graduates with a cumulative GPA of 3.0 or above on a 4.0 scale. It applies to the first fall semester after high school graduation, and you must still apply by the regular application deadlines.",
+   "source_url": "https://oakland.edu/maap/index"
+  },
+  {
+   "school_ids": [
+    161
+   ],
+   "state": "TN",
+   "rule_ko": "테네시 고교생 상위 10% 또는 UT Core GPA 4.0 이상 + ACT 24·SAT 1160 이상이면 입학 보장",
+   "rule_en": "Guaranteed admission for Tennessee students in the top 10% or with a 4.0 UT Core GPA, plus ACT 24 / SAT 1160",
+   "detail_ko": "테네시에 거주하는 미국 시민으로 테네시 고교를 졸업하는 학생이 대상이에요. ACT 24점(SAT 1160점) 이상이면서 ACT 수학·영어 각 19점(SAT 수학 510·ERW 500) 이상이고, 11학년까지 성적 기준 상위 10% 또는 UT Core GPA 4.0 이상이어야 해요. 11월 초까지 지원하고 11월 중순까지 서류를 내야 하며, 전공은 보장되지 않아요.",
+   "detail_en": "For U.S. citizens domiciled in Tennessee and graduating from a Tennessee high school: ACT 24+ (SAT 1160+) with ACT Math 19+ and English 19+ (SAT Math 510+, ERW 500+), and either top 10% of class or a 4.0+ UT Core GPA, based on grades through junior year. Apply by early November with materials by mid-November; your major is not guaranteed.",
+   "source_url": "https://admissions.utk.edu/guaranteed-admission/"
+  },
+  {
+   "school_ids": [
+    364
+   ],
+   "state": "TN",
+   "rule_ko": "테네시 고교생 GPA·ACT 조합 기준 충족 시 입학 보장",
+   "rule_en": "Guaranteed admission for Tennessee high school students who meet a GPA + ACT/SAT combination",
+   "detail_ko": "테네시 고교생이 지원하면 GPA 2.85에 ACT 18점(SAT 960), 또는 GPA 2.5에 ACT 21점(SAT 1060), 또는 GPA 3.2 이상이나 상위 10%에 ACT 23점 이상일 때 입학이 보장돼요. 모든 지원자가 ACT·SAT 점수를 내야 하고, GPA와 석차는 11학년까지의 성적표로 정해요.",
+   "detail_en": "Tennessee high school students who apply are guaranteed admission with a 2.85 GPA and ACT 18 (SAT 960), or a 2.5 GPA and ACT 21 (SAT 1060), or a 3.2 GPA or top 10% of class with ACT 23+. All applicants must submit ACT/SAT scores; GPA and rank come from the junior-year transcript.",
+   "source_url": "https://www.utc.edu/seniors"
+  },
+  {
+   "school_ids": [
+    345
+   ],
+   "state": "ALL",
+   "rule_ko": "GPA 3.0, 또는 ACT 22·SAT 1100, 또는 GPA 2.7 + ACT 19·SAT 990이면 입학 보장",
+   "rule_en": "Guaranteed admission with a 3.0 GPA, or ACT 22 / SAT 1100, or a 2.7 GPA with ACT 19 / SAT 990",
+   "detail_ko": "권장 대학 준비 과목을 이수한 신입생은 GPA 3.0 이상, 또는 ACT 22점·SAT 1100점 이상, 또는 GPA 2.7 이상에 ACT 19점·SAT 990점 이상이면 입학이 보장돼요. 그 밖의 지원자는 별도 심사로 검토해요.",
+   "detail_en": "First-time freshmen who completed the recommended college preparatory courses get guaranteed admission with a 3.0 GPA, or an ACT composite of 22 / SAT of 1100, or at least a 2.7 GPA plus ACT 19 / SAT 990. Others are considered through admission by review.",
+   "source_url": "https://www.mtsu.edu/how-to-apply/undergraduate/"
+  },
+  {
+   "school_ids": [
+    39
+   ],
+   "state": "WI",
+   "rule_ko": "Wisconsin Guarantee — 위스콘신 고교 상위 5% 입학 보장",
+   "rule_en": "Wisconsin Guarantee — top 5% of a Wisconsin high school class are guaranteed admission",
+   "detail_ko": "위스콘신의 공립·사립·부족 고교에서 11학년 말 석차가 상위 5%인 학생이 대상이에요(졸업반 15명 초과). 가을 학기 원서와 서류를 11월 초까지 내야 해요. 위스콘신 홈스쿨·온라인 학교 학생은 ACT 전국 상위 2%(2027 지원 기준 33점), 위스콘신 거주 National Merit 최종 후보도 대상이에요. 특정 전공은 보장되지 않아요.",
+   "detail_en": "For students at a Wisconsin public, private or tribal high school ranked in the top 5% at the end of junior year (class of more than 15). Apply for fall with all materials by early November; Wisconsin homeschool/virtual students qualify with an ACT at the national 98th percentile (33 for the 2027 cycle) and Wisconsin National Merit finalists also qualify. A specific major is not guaranteed.",
+   "source_url": "https://admissions.wisc.edu/wisconsin-guarantee/"
+  },
+  {
+   "school_ids": [
+    283
+   ],
+   "state": "WI",
+   "rule_ko": "Wisconsin Guarantee — 위스콘신 고교 상위 10% 입학 보장 (UW–Madison 제외 모든 UW 대학)",
+   "rule_en": "Wisconsin Guarantee — top 10% of a Wisconsin high school class are guaranteed admission (all UW universities except UW–Madison)",
+   "detail_ko": "위스콘신 고교에서 11학년 말 석차가 상위 10%인 신입생 지원자는 일반 마감 안에 지원하면 UW–Madison을 뺀 모든 UW 대학에 입학이 보장돼요. ACT 전국 상위 10%인 위스콘신 홈스쿨 학생과 National Merit 최종 후보도 대상이고, 특정 전공·단과대는 보장되지 않아요.",
+   "detail_en": "First-year applicants from Wisconsin high schools in the top 10% of their class at the end of 11th grade are guaranteed admission to all UW universities except UW–Madison if they apply by the regular deadline. Wisconsin homeschoolers with an ACT at the national 90th percentile and National Merit finalists also qualify; a specific major, college or school is not guaranteed.",
+   "source_url": "https://www.wisconsin.edu/wisconsin-guarantee/"
+  },
+  {
+   "school_ids": [
+    170
+   ],
+   "state": "TX",
+   "rule_ko": "텍사스 고등학교 졸업반 상위 10% 자동 합격",
+   "rule_en": "Automatic admission for the top 10% of an accredited Texas high school class",
+   "detail_ko": "텍사스 주법에 따라, 인가된 텍사스 고교를 상위 10%로 졸업하고 Distinguished Level of Achievement를 받은 신입생은 자동 합격이에요. 입학 직전 2개 학년도 안에 졸업해야 하고, 홈스쿨·GED 지원자는 SAT 1320점 또는 ACT 28점 이상이면 상위 10%로 인정돼요.",
+   "detail_en": "Under Texas law, first-time freshmen who graduate in the top 10% of an accredited Texas high school with the Distinguished Level of Achievement are automatically admitted. You must have graduated within the two school years before entry; homeschool/GED applicants with SAT 1320+ or ACT 28+ are treated as top 10%.",
+   "source_url": "https://enroll.utdallas.edu/freshman/criteria/"
+  },
+  {
+   "school_ids": [
+    187
+   ],
+   "state": "ALL",
+   "rule_ko": "상위 10%, 또는 핵심 과목 GPA 3.5 이상, 또는 SAT 1250·ACT 26 이상이면 자동 합격",
+   "rule_en": "Assured admission with a top 10% class rank, a 3.5+ core GPA, or SAT 1250 / ACT 26",
+   "detail_ko": "상위 10% 석차, 비가중 GPA 3.5 이상(UH가 영어·수학·과학·사회 성적으로 계산), SAT 1250점·ACT 26점 이상 중 하나만 채우면 자동 합격이에요. 일부 전공은 대학 일반 기준보다 높은 추가 요건이 있어요.",
+   "detail_en": "UH gives automatic admission for any one of: top 10% class rank, a 3.5+ unweighted GPA (calculated by UH from English, math, science and social studies grades), or SAT 1250+ / ACT 26+. Some majors have additional requirements beyond general admission.",
+   "source_url": "https://www.uh.edu/undergraduate-admissions/apply/incoming-freshman/"
+  },
+  {
+   "school_ids": [
+    221
+   ],
+   "state": "ALL",
+   "rule_ko": "석차·시험 점수 조합 기준 충족 시 입학 보장 (상위 10%는 점수 기준 없음)",
+   "rule_en": "Assured admission by class rank and test score (top 10%: no minimum score)",
+   "detail_ko": "상위 10%는 점수 기준이 없고, 상위 25%(상위 10% 제외)는 ACT 24·SAT 1180, 2분위는 ACT 26·SAT 1240, 3분위는 ACT 27·SAT 1280 이상이면 입학이 보장돼요. 4분위는 개별 심사를 받고, 상위 10% 자동 합격에는 Distinguished 졸업장이 필요해요.",
+   "detail_en": "Assured with: top 10% (no minimum score); first quarter outside the top 10% with ACT 24 / SAT 1180; second quarter with ACT 26 / SAT 1240; third quarter with ACT 27 / SAT 1280. Fourth-quarter applicants go to application review, and Top 10% automatic admission requires the Distinguished diploma.",
+   "source_url": "https://www.depts.ttu.edu/admissions/apply/status/first_freshmen/"
+  },
+  {
+   "school_ids": [
+    243
+   ],
+   "state": "ALL",
+   "rule_ko": "상위 30%, 또는 비가중 GPA 3.25, 또는 핵심 과목 GPA 3.0, 또는 ACT 22·SAT 1100이면 입학 보장",
+   "rule_en": "Guaranteed admission with a top 30% class rank, a 3.25 unweighted GPA, a 3.0 core GPA, or ACT 22 / SAT 1100",
+   "detail_ko": "다음 중 하나면 돼요: 졸업반 상위 30%, 누적 비가중 GPA 3.25 이상, 듀얼 크레딧 12학점 이상에서 비가중 GPA 3.0 이상, 핵심 과목(영어·수학·과학 각 4년, 사회 3년) 비가중 GPA 3.0 이상, ACT 22점·SAT 1100점 이상. 입학 학기에 따라 기준이 달라질 수 있고 원서 절차는 마쳐야 해요.",
+   "detail_en": "Any one qualifies: top 30% of class; cumulative unweighted GPA of 3.25+; unweighted 3.0+ in at least 12 hours of dual credit; unweighted 3.0+ in core courses (4 years each of English, math and science, 3 of social science); or ACT 22 / SAT 1100. The page notes requirements vary by start term and you must complete the application.",
+   "source_url": "https://www.unt.edu/admissions/freshman/admission-requirements.html"
+  },
+  {
+   "school_ids": [
+    252
+   ],
+   "state": "ALL",
+   "rule_ko": "고교 졸업반 상위 25% 입학 보장 (그다음 25%는 SAT 1170·ACT 24 이상)",
+   "rule_en": "Guaranteed admission for the top 25% of a high school class (second 25%: SAT 1170 / ACT 24)",
+   "detail_ko": "상위 25%는 점수 기준 없이 입학이 보장되고, 그다음 25%는 SAT 1170점 또는 ACT 24점 이상이면 보장돼요. 대학에 합격해도 특정 전공 합격이 보장되지는 않고, 기준에 못 미치면 종합 심사를 받아요.",
+   "detail_en": "Top 25% of class: guaranteed with no minimum score. Second 25%: guaranteed with SAT 1170 or ACT 24. Admission to the university does not guarantee a specific academic program; others get holistic review.",
+   "source_url": "https://future.utsa.edu/freshman/admissions/"
+  },
+  {
+   "school_ids": [
+    279
+   ],
+   "state": "ALL",
+   "rule_ko": "석차·시험 점수 조합 기준 충족 시 입학 보장 (상위 25%는 점수 기준 없음)",
+   "rule_en": "Assured admission by class rank and test score (top 25%: no minimum score)",
+   "detail_ko": "Distinguished·Recommended(또는 동등) 졸업장이 있어야 하고, 상위 25%는 점수 기준이 없어요. 2분위는 ACT 22·SAT 1090, 3분위는 ACT 26·SAT 1250, 4분위는 ACT 29·SAT 1330 이상(한 번의 시험 점수)이면 입학이 보장돼요. McCoy 경영대 전공은 정원 제한이 있어요.",
+   "detail_en": "Requires a Distinguished/Recommended (or equivalent) diploma plus: top 25% (no minimum score); 2nd quartile ACT 22 / SAT 1090; 3rd quartile ACT 26 / SAT 1250; 4th quartile ACT 29 / SAT 1330 (single sitting). McCoy College of Business majors are limited access.",
+   "source_url": "https://www.admissions.txst.edu/future-students/freshman/admission-requirements.html"
+  },
+  {
+   "school_ids": [
+    265
+   ],
+   "state": "ALL",
+   "rule_ko": "고교 졸업반 상위 10% 입학 보장",
+   "rule_en": "Guaranteed admission for the top 10% of a high school class",
+   "detail_ko": "고교 졸업반 상위 10%면 입학이 보장된다고 대학이 밝히고 있어요. 그 밖의 신입생 지원자는 종합 심사를 받아요.",
+   "detail_en": "UTRGV states that applicants in the top 10 percent of their high school class are guaranteed admission. All other entering freshmen are reviewed holistically.",
+   "source_url": "https://www.utrgv.edu/admissions/freshman/index.htm"
+  },
+  {
+   "school_ids": [
+    354
+   ],
+   "state": "ALL",
+   "rule_ko": "상위 10%, 또는 비가중 GPA 3.0 이상, 또는 GPA·시험 점수 조합 충족 시 자동 합격",
+   "rule_en": "Automatic admission with a top 10% rank, a 3.0+ unweighted GPA, or a GPA + test score combination",
+   "detail_ko": "다음 중 하나면 돼요: 상위 10%(Distinguished 졸업장), 비가중 GPA 3.0 이상(시험 점수 없어도 가능), GPA 2.5~2.99에 ACT 22·SAT 1110, GPA 2.25~2.49에 ACT 25·SAT 1210, 듀얼 크레딧 GPA 2.5 이상에 이전 가능 학점 12학점 이상. 정해진 졸업장 유형(Foundation with Endorsement·Distinguished·Recommended 등)으로 졸업해야 해요.",
+   "detail_en": "Any one qualifies: top 10% with a Distinguished diploma; unweighted GPA 3.0+ (with or without scores); GPA 2.5–2.99 with ACT 22 / SAT 1110; GPA 2.25–2.49 with ACT 25 / SAT 1210; or dual credit GPA 2.5+ with 12+ transferable hours. You must graduate with an eligible diploma type (e.g., Foundation with Endorsement, Distinguished, Recommended).",
+   "source_url": "https://catalog.shsu.edu/undergraduate/academic-policies-procedures/admission-standards/"
+  },
+  {
+   "school_ids": [
+    49
+   ],
+   "state": "GA",
+   "rule_ko": "조지아 인가 고교 수석·차석 졸업자 입학 보장",
+   "rule_en": "Guaranteed admission for valedictorians and salutatorians of accredited Georgia high schools",
+   "detail_ko": "졸업생이 50명 이상인 조지아 SACS 인가 고교의 수석·차석 졸업자는 입학이 보장돼요. Early Action이나 Regular Decision 마감 안에 지원하고, 리전트 이사회의 연구대학 최소 요건을 채우고, 학교 담당자가 석차를 확인해 줘야 해요.",
+   "detail_en": "UGA guarantees admission to the top two graduates of SACS-accredited Georgia high schools with 50 or more graduates. Apply by the Early Action or Regular Decision deadline, meet Board of Regents minimums for a research university, and have your rank verified by a school official.",
+   "source_url": "https://admissions.uga.edu/apply/first-year-applicants/first-year-criteria/valedictorians-salutatorians/"
+  },
+  {
+   "school_ids": [
+    32
+   ],
+   "state": "GA",
+   "rule_ko": "Georgia Tech Scholars Program — 조지아 고교 수석·차석 졸업자 합격 제안",
+   "rule_en": "Georgia Tech Scholars Program — admission offered to valedictorians and salutatorians of Georgia high schools",
+   "detail_ko": "졸업생이 50명을 넘는 조지아 SACS 인가 고교에서 12학년 4월 초까지 수석·차석으로 지명된 학생이 대상이에요. Early Action이나 Regular Decision 마감 안에 지원하고, 리전트 이사회 요건을 채우고, SAT ERW 480·수학 530 이상(또는 ACT 영어 17·수학 21 이상)이며, Pre-Calculus 이상 수학을 이수해야 해요.",
+   "detail_en": "For valedictorians or salutatorians of SACS-accredited Georgia high schools with more than 50 graduates, named by early April of senior year. Apply by the Early Action or Regular Decision deadline, meet Board of Regents requirements, score SAT ERW 480+ and Math 530+ (or ACT English 17+ and Math 21+), and complete pre-calculus or higher.",
+   "source_url": "https://admission.gatech.edu/first-year/gtscholars"
+  },
+  {
+   "school_ids": [
+    210
+   ],
+   "state": "CO",
+   "rule_ko": "콜로라도 고교 졸업자 GPA 3.0 이상 입학 보장 (2027 여름·가을 시범 운영)",
+   "rule_en": "Guaranteed admission for Colorado high school graduates with a 3.0+ GPA (Summer/Fall 2027 pilot)",
+   "detail_ko": "콜로라도 고교(공립·사립·차터, 또는 콜로라도 주소의 홈스쿨)를 졸업하고, 2027 여름·가을 학기에 지원하며, 6학기 이상 성적 기준 누적 GPA가 3.0 이상이면 돼요. 경쟁이 심한 전공의 직접 입학은 보장되지 않고, 낙제·미이수 성적이 반복되거나 품행 문제가 있으면 일반 심사를 받아요.",
+   "detail_en": "Graduate from a Colorado high school (public, private, charter, or homeschool with a Colorado address), apply for Summer or Fall 2027, and have a cumulative GPA of 3.0+ with at least six semesters of work. Direct entry to more competitive majors is not guaranteed, and recurring failing/incomplete grades or conduct issues trigger standard review.",
+   "source_url": "https://admissions.colostate.edu/2026/10/13/csu-announces-guaranteed-admission-program-for-colorado-students/"
+  },
+  {
+   "school_ids": [
+    41,
+    177,
+    217,
+    234,
+    257,
+    272
+   ],
+   "state": "OH",
+   "rule_ko": "Ohio Guaranteed Admission — 오하이오 고교 상위 5%는 모든 주립대 본캠퍼스 입학 보장",
+   "rule_en": "Ohio Guaranteed Admission — top 5% of an Ohio high school class are guaranteed main-campus admission at every state university",
+   "detail_ko": "오하이오 고등교육부가 운영하는 주 제도예요. 졸업반 상위 5%는 모든 주립대 본캠퍼스 입학이 보장되고, 상위 10%는 모든 오하이오 공립대 학부 입학이 보장돼요(분교·지역 캠퍼스일 수 있음). 보충 과목이 필요하다고 판단되면 대학이 본캠퍼스 입학을 미루거나 조건을 붙일 수 있고, 고교가 주 포털로 학생을 추천해요.",
+   "detail_en": "State program run by the Ohio Department of Higher Education: the top 5% of each graduating class are guaranteed admission to the main campus of every state university, and the top 10% are guaranteed undergraduate admission to every Ohio public university (possibly at a branch or regional campus). A university may delay or condition main-campus admission if remedial coursework is needed; high schools nominate students through the state portal.",
+   "source_url": "https://dam.assets.ohio.gov/image/upload/highered.ohio.gov/guaranteed-admission/Ohio_Guaranteed_Admission.pdf"
+  },
+  {
+   "school_ids": [
+    175
+   ],
+   "state": "SC",
+   "rule_ko": "사우스캐롤라이나 고교 졸업반 상위 10% 컬럼비아 캠퍼스 합격 보장",
+   "rule_en": "Admission to the Columbia campus for the top 10% of a South Carolina high school class",
+   "detail_ko": "사우스캐롤라이나 공립 고교 졸업자(또는 졸업생 20명 이상인 사립학교를 다니는 주 거주자)가 12월 초까지 신입생으로 지원하고, 대학 준비 과목을 C 미만 없이 이수하면 돼요. 석차는 11학년 말 기준이고, 1지망 전공은 보장되지 않아요.",
+   "detail_en": "Graduate from a S.C. public high school (or be a S.C. resident at an independent school with 20+ graduates), apply as a first-time freshman by early December, and complete the college prep curriculum with no grade below a C. Rank is taken at the end of junior year; your first-choice major is not guaranteed.",
+   "source_url": "https://sc.edu/about/offices_and_divisions/undergraduate_admissions/apply/for_freshmen/index.php"
+  },
+  {
+   "school_ids": [
+    286
+   ],
+   "state": "ID",
+   "rule_ko": "아이다호 고교 12학년 비가중 GPA 3.00 이상(또는 ISAT 영어·수학 3 이상) 자동 합격",
+   "rule_en": "Automatic admission for Idaho high school seniors with a 3.00+ unweighted GPA (or ISAT level 3+ in ELA and Math)",
+   "detail_ko": "인가 고교에 다니는 아이다호 거주 12학년이 대상이에요. 누적 비가중 GPA가 3.00~4.00이거나 ISAT 영어(ELA)·수학이 모두 3 이상이면 자동 합격 기준을 충족하고, 필요한 서류가 모두 접수되면 합격해요. 시험 점수는 보지 않아요.",
+   "detail_en": "For Idaho resident seniors at an accredited high school: a cumulative unweighted GPA of 3.00–4.00, or ISAT scores of at least 3 in both ELA and Math, meets automatic admission standards and you are admitted once all required items are received. Test scores are not used.",
+   "source_url": "https://www.boisestate.edu/admissions/apply/resident/"
+  },
+  {
+   "school_ids": [
+    290
+   ],
+   "state": "ALL",
+   "rule_ko": "고교 GPA 3.0 이상이면 일반 입학 보장",
+   "rule_en": "Guaranteed general admission with a 3.0+ high school GPA",
+   "detail_ko": "NIU는 시험 점수를 보지 않아요. GPA가 3.0 이상이면 일반 입학이 보장되고, 일부 정원 제한 프로그램은 추가 요건이 있어요. 3.0 미만은 종합 심사를 받아요.",
+   "detail_en": "NIU is test-free: a GPA of 3.0 or higher guarantees general admission, and ACT/SAT scores are not considered. Some limited-admission programs have additional requirements; below 3.0 is reviewed holistically.",
+   "source_url": "https://www.niu.edu/admissions/path/first-year/test-free.shtml"
+  },
+  {
+   "school_ids": [
+    213
+   ],
+   "state": "ALL",
+   "rule_ko": "핵심 과목 이수 + GPA 3.0·ACT 20·SAT 1040·상위 50% 중 하나면 입학 보장",
+   "rule_en": "Guaranteed admission with the core courses plus a 3.0 GPA, ACT 20 / SAT 1040, or top-half class rank",
+   "detail_ko": "핵심 과목 요건을 채우고 누적 GPA 3.0, ACT 20점 이상, SAT 1040점 이상, 졸업반 상위 50% 중 하나를 충족하면 입학이 보장돼요. 공대 등 일부 단과대는 기준이 더 높아요.",
+   "detail_en": "You are guaranteed admission if you meet the core course requirements and at least one of: a 3.0 cumulative GPA, ACT 20+, SAT 1040+, or rank in the top half of your class. Some colleges (e.g., Engineering) set higher requirements.",
+   "source_url": "https://admissions.unl.edu/apply/admission-requirements/first-year/"
+  },
+  {
+   "school_ids": [
+    266
+   ],
+   "state": "ALL",
+   "rule_ko": "비가중 GPA 3.00 이상이면 입학 보장",
+   "rule_en": "Assured admission with a 3.00+ unweighted GPA",
+   "detail_ko": "누적 비가중 고교 GPA가 3.00~4.00이면 입학이 보장돼요. High School Success Curriculum(영어·수학·과학 각 4년, 사회 3년, 추가 과목 4년) 이수 여부를 함께 봐요. GPA 2.50~2.99는 지원 프로그램과 함께 합격하고, ACT·SAT는 현재 필수가 아니에요.",
+   "detail_en": "First-time students with a cumulative unweighted high school GPA of 3.00–4.00 are assured admission, considered together with completion of the High School Success Curriculum (4 years each of English, math and science, 3 of social science, 4 of additional coursework). A GPA of 2.50–2.99 is admitted with support; ACT/SAT is not currently required.",
+   "source_url": "https://www.uwyo.edu/admissions/apply.html"
+  },
+  {
+   "school_ids": [
+    207
+   ],
+   "state": "ALL",
+   "rule_ko": "고교 GPA 3.5 이상이면 입학 보장 (Guaranteed University Admission)",
+   "rule_en": "Guaranteed University Admission with a 3.5+ high school GPA",
+   "detail_ko": "고교 GPA가 3.5 이상(성적표에 가중 GPA가 있으면 가중 기준)인 신입생 지원자가 대상이에요. Common App으로 1월 중순까지 서류를 모두 내야 하고, 예술대(School of the Arts) 프로그램은 대상이 아니에요.",
+   "detail_en": "First-year applicants with a high school GPA of 3.5 or higher (weighted, if shown on the transcript) qualify. Apply through the Common App with all materials by mid-January; School of the Arts programs are not eligible.",
+   "source_url": "https://admissions.vcu.edu/apply-to-vcu/undergraduate/guaranteed-university-admission/"
+  },
+  {
+   "school_ids": [
+    368
+   ],
+   "state": "WA",
+   "rule_ko": "Western Guaranteed Admissions — 워싱턴주 고교생 GPA 2.75 이상 입학 보장 (2027 가을부터)",
+   "rule_en": "Western Guaranteed Admissions — Washington high school students with a 2.75+ GPA (from Fall 2027)",
+   "detail_ko": "워싱턴주 고교에 다니고 누적 GPA가 2.75 이상이며 주 표준 졸업 요건을 채울 예정이면 돼요. 원서는 내야 하고, 대학 입학만 보장되며 전공별로 별도 요건이 있을 수 있어요.",
+   "detail_en": "Open to students attending a Washington state high school with a cumulative GPA of at least 2.75 who are on track to complete standard state graduation requirements. You must still apply; the guarantee is to the university, and individual majors may have their own requirements.",
+   "source_url": "https://admissions.wwu.edu/guaranteed-admissions"
+  },
+  {
+   "school_ids": [
+    227
+   ],
+   "state": "ALL",
+   "rule_ko": "GPA 3.0 + 상위 1/3, 또는 핵심 과목 GPA 3.0 + ACT 21·SAT 1060, 또는 ACT 24·SAT 1160이면 입학 보장",
+   "rule_en": "Assured admission with a 3.0 GPA and top one-third rank, a 3.0 core GPA with ACT 21 / SAT 1060, or ACT 24 / SAT 1160",
+   "detail_ko": "성취 기준 하나와 교과 요건을 모두 채워야 해요. 누적 GPA 3.00 이상에 졸업반 상위 1/3, 또는 필수 핵심 15과목 GPA 3.00 이상에 ACT 21·SAT 1060, 또는 ACT 24·SAT 1160 이상이면 돼요. 인가 고교를 졸업해야 해요.",
+   "detail_en": "Meet one performance standard plus all curricular requirements: a cumulative GPA of 3.00+ and rank in the top one-third of your class; or a 3.00+ GPA in the 15 required core courses with ACT 21 / SAT 1060; or ACT 24 / SAT 1160. You must graduate from an accredited high school.",
+   "source_url": "https://catalog.okstate.edu/about/admissions/"
+  },
+  {
+   "school_ids": [
+    30,
+    52,
+    131,
+    132,
+    260,
+    333
+   ],
+   "state": "FL",
+   "rule_ko": "Talented Twenty — 플로리다 고교 상위 20%면 주립대 한 곳 입학 보장",
+   "rule_en": "Talented Twenty — top 20% of a Florida high school class are guaranteed a place at a State University System school",
+   "detail_ko": "플로리다 주립대 이사회 규정이에요. 정원과 예산 범위 안에서, 플로리다 고교 졸업반 상위 20%인 신입 지원자는 주립대 시스템 대학 한 곳에 입학이 허가되지만 1지망 대학이 보장되지는 않아요. 일반·AICE·IB 졸업장으로 졸업하고 SAT·ACT·CLT 점수를 내야 하며, 세 곳에서 불합격하고 합격이 없을 때 이사회에 요청할 수 있어요.",
+   "detail_en": "Board of Governors rule: within space and fiscal limits, a first-time applicant ranked in the top 20% of a Florida high school class is granted admission to a university in the system, but not necessarily the first choice. You must graduate with a standard, AICE or IB diploma and submit SAT, ACT or CLT scores; the Board appeal requires three denials and no acceptances.",
+   "source_url": "https://www.flbog.edu/wp-content/uploads/2025/11/6.002-Admission-of-Undergraduate-FTIC_2025_Final-1.pdf"
+  },
+  {
+   "school_ids": [
+    62,
+    109,
+    113,
+    171
+   ],
+   "state": "NY",
+   "rule_ko": "SUNY Top 10% Promise — 뉴욕 고교 상위 10%면 참여 SUNY 캠퍼스 10곳 중 최소 한 곳 합격",
+   "rule_en": "SUNY Top 10% Promise — top 10% of a New York high school class are admitted to at least one of ten participating SUNY campuses",
+   "detail_ko": "참여 뉴욕 고교의 상위 10% 12학년이 대상이에요. Advanced Regents나 IB 디플로마를 받을 예정이거나, Regents(또는 동등한 사립학교) 디플로마에 더해 SAT 1100점 이상, ACT 23점 이상, AP 3점 이상 2과목, IB 5점 이상 2과목 중 하나를 갖춰야 해요. SUNY 원서에서 참여를 선택하면 합격한 캠퍼스를 알려 주고, 특정 캠퍼스는 보장되지 않아요.",
+   "detail_en": "For seniors at participating New York high schools in the top 10% who are on track for an Advanced Regents or IB diploma, or for a Regents (or equivalent private school) diploma plus one of: SAT 1100+, ACT 23+, two AP scores of 3+, or two IB scores of 5+. You opt in on the SUNY application and SUNY tells you which campus admitted you; a specific campus is not guaranteed.",
+   "source_url": "https://www.suny.edu/attend/top10-promise/"
+  },
+  {
+   "school_ids": [
+    346
+   ],
+   "state": "ALL",
+   "rule_ko": "GPA 3.0, 또는 상위 50%, 또는 ACT 21 + GPA 2.7이면 자동 합격",
+   "rule_en": "Automatic admission with a 3.0 GPA, top 50% class rank, or ACT 21 with a 2.7 GPA",
+   "detail_ko": "누적 고교 GPA 3.0 이상, 졸업반 상위 50%, ACT 21점 이상에 GPA 2.7 이상 중 하나면 자동 합격이에요. 그 밖의 지원자는 종합 심사를 받아요.",
+   "detail_en": "You are automatically admitted with any one of: a cumulative high school GPA of 3.0+, a rank in the top 50% of your class, or an ACT composite of 21+ with at least a 2.7 GPA. Others go through a comprehensive review.",
+   "source_url": "https://www.mnsu.edu/become-a-student/undergraduate-students/requirements/"
+  },
+  {
+   "school_ids": [
+    99
+   ],
+   "state": "IN",
+   "rule_ko": "Indiana Pre-Admissions — Enrollment Honors Plus Seal 졸업장을 받는 인디애나 거주자 입학 보장 경로",
+   "rule_en": "Indiana Pre-Admissions — guaranteed admission path for Indiana residents earning the Enrollment Honors Plus Seal diploma",
+   "detail_ko": "Enrollment Honors Plus Seal이 붙은 인디애나 졸업장을 받을 예정인 인디애나 거주자가 대상이에요. 공인 대입 시험 점수를 내고, 11월 초(Early Action) 또는 2월 초(Regular Decision) 마감까지 원서를 모두 내야 해요.",
+   "detail_en": "For Indiana residents on track to graduate with the Indiana Diploma with the Enrollment Honors Plus Seal who submit a nationally recognized college entrance exam score and a complete application by the early November early action or early February regular decision deadline.",
+   "source_url": "https://bloomington.iu.edu/admissions/paths/indiana-residents.html"
+  },
+  {
+   "school_ids": [
+    251
+   ],
+   "state": "IN",
+   "rule_ko": "Indiana Resident Admissions — Enrollment Honors Plus Seal 졸업장을 받는 인디애나 거주자 입학 보장 경로",
+   "rule_en": "Indiana Resident Admissions — guaranteed admission path for Indiana residents earning the Enrollment Honors Plus Seal diploma",
+   "detail_ko": "인디애나 거주자이고, 주 졸업장 요건을 따르는 인디애나 고교에 다니며, Enrollment Honors Plus Seal을 받을 예정이어야 해요. 원서는 내야 하고, 특정 전공은 보장되지 않아요(음악·연극무용·건축 등은 추가 절차 필요). 홈스쿨 학생은 대상이 아니에요.",
+   "detail_en": "You must be an Indiana resident, attend an Indiana high school that follows the state diploma requirements, and be on track to earn the Enrollment Honors Plus Seal; you still submit an application. It does not guarantee a specific program or major (e.g., music, theatre and dance, architecture need extra steps), and homeschool students are not eligible.",
+   "source_url": "https://www.bsu.edu/admissions/undergraduate-admissions/apply-now/high-school-students"
+  },
+  {
+   "school_ids": [
+    220
+   ],
+   "state": "UT",
+   "rule_ko": "Utah Direct — 협력 유타 학군 학생 비가중 GPA 3.5 유지 시 입학 보장 제안",
+   "rule_en": "Utah Direct — guaranteed admission offer for students in partner Utah districts with a 3.5 unweighted GPA",
+   "detail_ko": "협력 학군·학교(Canyons, Davis, Granite, Park City, Provo City, Salt Lake City 학군 등) 학생만 대상이에요. 핵심 교과를 충실히 듣고 누적 비가중 GPA 3.5를 유지하면 12학년 초에 입학 보장 제안을 받아요. 원서는 내야 하고, 추가 과목·오디션·별도 지원이 필요한 전공은 보장되지 않아요.",
+   "detail_en": "Only for students in partner districts and schools (e.g., Canyons, Davis, Granite, Park City, Provo City and Salt Lake City districts): those who took a full load of core academic courses and kept a cumulative unweighted GPA of 3.5 get an offer of guaranteed admission at the start of senior year. You still apply, and majors needing extra coursework, auditions or separate applications are not guaranteed.",
+   "source_url": "https://admissions.utah.edu/information-resources/utah-direct/"
   }
- ]
+ ],
+ "auto_admit_verified_at": "2026-12-18"
 }

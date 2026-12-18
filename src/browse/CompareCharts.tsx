@@ -10,6 +10,7 @@ import { bestSat, loadAppRecords } from '../app/appData'
 import { computeGpa } from '../app/gpa'
 import { costFor } from './CostBlock'
 import { useUsSchools } from './UsStudentBlock'
+import SchoolLogo from './SchoolLogo'
 import { majorLabel, majorParent } from '../data/majors'
 import rankingsData from '../data/major-rankings.json'
 
@@ -50,8 +51,15 @@ function Box({ icon: Icon, title, hint, children, id }: { icon: typeof BarChart3
     </section>
   )
 }
-const Dot = ({ i }: { i: number }) => <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-white" style={{ background: COMPARE_COLORS[i % COMPARE_COLORS.length] }}>{i + 1}</span>
-const Name = ({ s, i }: { s: School; i: number }) => <span className="flex min-w-0 items-center gap-1.5"><Dot i={i} /><span className="truncate text-[13px] font-medium text-gray-800">{short(s)}</span></span>
+// 학교 로고 + 그래프 색 번호 (로고를 못 불러오면 색 번호만 보임)
+const Mark = ({ s, i, size = 26 }: { s: School; i: number; size?: number }) => (
+  <span className="relative inline-flex shrink-0 items-center justify-center rounded-md text-[11px] font-bold text-white" style={{ width: size, height: size, background: COMPARE_COLORS[i % COMPARE_COLORS.length] }}>
+    {i + 1}
+    <span className="absolute inset-0"><SchoolLogo schoolId={s.id} name={s.name} size={size} /></span>
+    <span className="absolute -bottom-1 -right-1 inline-flex h-3.5 w-3.5 items-center justify-center rounded-full text-[9px] font-bold leading-none text-white ring-2 ring-white" style={{ background: COMPARE_COLORS[i % COMPARE_COLORS.length] }}>{i + 1}</span>
+  </span>
+)
+const Name = ({ s, i }: { s: School; i: number }) => <span className="flex min-w-0 items-center gap-2"><Mark s={s} i={i} /><span className="line-clamp-2 break-keep text-[12.5px] font-medium leading-tight text-gray-800">{short(s)}</span></span>
 const Source = ({ children }: { children: React.ReactNode }) => <p className="mt-2.5 text-[11px] leading-relaxed text-gray-400">{children}</p>
 
 // 가로 막대 한 줄 (값이 없으면 '미공개')
@@ -223,13 +231,16 @@ export default function CompareCharts({ schools, profile, userId, viewAs }: { sc
             )}
             {points.map(({ s, i }) => (
               <g key={s.id}>
-                <circle cx={px(mid(s))} cy={py(rateOf(s)!)} r={8} fill={COMPARE_COLORS[i % COMPARE_COLORS.length]} stroke="#fff" strokeWidth={1.5} />
-                <text x={px(mid(s))} y={py(rateOf(s)!) + 3} textAnchor="middle" fontSize={9} fontWeight={700} fill="#fff">{i + 1}</text>
+                <circle cx={px(mid(s))} cy={py(rateOf(s)!)} r={11} fill="#fff" stroke={COMPARE_COLORS[i % COMPARE_COLORS.length]} strokeWidth={2.5} />
+                <text x={px(mid(s))} y={py(rateOf(s)!) + 3} textAnchor="middle" fontSize={9} fontWeight={700} fill={COMPARE_COLORS[i % COMPARE_COLORS.length]}>{i + 1}</text>
+                <foreignObject x={px(mid(s)) - 7} y={py(rateOf(s)!) - 7} width={14} height={14}><SchoolLogo schoolId={s.id} name={s.name} size={14} /></foreignObject>
+                <circle cx={px(mid(s)) + 9} cy={py(rateOf(s)!) + 8} r={5} fill={COMPARE_COLORS[i % COMPARE_COLORS.length]} stroke="#fff" strokeWidth={1} />
+                <text x={px(mid(s)) + 9} y={py(rateOf(s)!) + 10.5} textAnchor="middle" fontSize={6.5} fontWeight={700} fill="#fff">{i + 1}</text>
               </g>
             ))}
           </svg>
           <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
-            {schools.map((s, i) => <span key={s.id} className="flex items-center gap-1 text-[11.5px] text-gray-700"><Dot i={i} />{short(s)}{rateOf(s) != null ? <span className="tabular-nums text-gray-500"> {rateOf(s)}%</span> : null}{!(hasSat(s) && rateOf(s) != null) && <span className="text-gray-400"> {t('(SAT 범위나 합격률이 없어 점이 없어요)', '(no dot: SAT range or admit rate missing)')}</span>}</span>)}
+            {schools.map((s, i) => <span key={s.id} className="flex items-center gap-1.5 text-[11.5px] text-gray-700"><Mark s={s} i={i} size={18} />{short(s)}{rateOf(s) != null ? <span className="tabular-nums text-gray-500"> {rateOf(s)}%</span> : null}{!(hasSat(s) && rateOf(s) != null) && <span className="text-gray-400"> {t('(SAT 범위가 없어 그래프에 점이 없어요)', '(not plotted: no SAT range)')}</span>}</span>)}
           </div>
           <Source>{t('학교의 위치만 보여 주는 그림이에요 — 합격 가능성을 뜻하지 않아요. 출처: 각 대학 Common Data Set.', 'This only shows where schools sit — it says nothing about your chances. Source: each college’s Common Data Set.')}</Source>
         </Box>
