@@ -31,7 +31,7 @@ import { Eye, Compass, AlertTriangle, ClipboardList, CalendarDays, RefreshCw, Pe
 const OnboardingFlow = lazy(() => import('./onboarding/OnboardingFlow'))
 const DevPicksTest = lazy(() => import('./report/AiSchoolPicks').then(async (m) => { const d = await import('./demo/demoProfile'); return { default: () => <m.default userId="pickstest" profile={d.demoProfile()} /> } }))
 const DevInterestTest = lazy(() => import('./app/InterestTab').then(async (m) => { const d = await import('./demo/demoProfile'); return { default: () => <m.default userId={d.DEMO_USER_ID} profile={d.demoProfile()} /> } }))
-const DevPlansTest = lazy(() => import('./app/PlansTab').then(async (m) => { const d = await import('./demo/demoProfile'); return { default: () => <m.default userId={d.DEMO_USER_ID} majorKey="cs" /> } }))
+const DevPlansTest = lazy(() => import('./app/PlansTab').then(async (m) => { const d = await import('./demo/demoProfile'); return { default: () => <m.default userId={d.DEMO_USER_ID} majorKey="cs" domestic={d.devPublicProfile()?.applicant_status === 'domestic'} /> } }))
 const SharedReportPage = lazy(() => import('./share/SharedReportPage'))
 const SettingsPage = lazy(() => import('./account/SettingsPage'))
 const DevSettings = lazy(() => import('./account/SettingsPage').then(async (m) => { const d = await import('./demo/demoProfile'); return { default: () => { const [p, setP] = useState(d.demoProfile()); return <m.default userId={d.DEMO_USER_ID} email="dev@example.com" profile={p} onProfileChange={setP} /> } } }))
