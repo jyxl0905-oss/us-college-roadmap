@@ -1,7 +1,7 @@
 import { PageSkeleton } from '../ui/Skeleton'
 import { isDemoUser, demoStore, demoId } from '../demo/demoData'
 import { loadSchools } from '../lib/schoolsCache'
-import { Target, AlertTriangle, PartyPopper, X, LayoutGrid, Table2 } from 'lucide-react'
+import { Target, AlertTriangle, X } from 'lucide-react'
 import { tierSchoolsQuery } from '../lib/tierSchools'
 import { useEffect, useState } from 'react'
 import type { School } from '../lib/types'
@@ -18,7 +18,7 @@ import { loadAppRecords, bestSat, type AppRecords } from '../app/appData'
 import { profileGrade } from '../lib/profile'
 import { currentSeason } from '../lib/academics'
 import {
-  boardWarnings, offeredRounds, roundTiming, roundLabels, statusLabels, roundSlots, dDay, timingLabel, fitOrder, fitLabels, fitHint, normalizeFit,
+  boardWarnings, offeredRounds, roundTiming, roundLabels, statusLabels, dDay, timingLabel, fitOrder, fitLabels, fitHint, normalizeFit,
   autoItems, c7Actions, c7Checkable, isFirstChoice, suppEssayTip,
   type ApplicationRow, type CustomTask, type Round, type AppStatus,
 } from './boardLogic'
@@ -28,7 +28,7 @@ interface BoardPageProps {
   profile: ProfileRow
 }
 
-// F4→F5 지원 학교(My Colleges) — 라운드 칸 배치·상태 추적·학교 맞춤 준비 + 내 원서 연동.
+// F4→F5 지원 학교(My Colleges) — 한 표로 지원 방식·상태 추적, 학교를 누르면 학교 맞춤 준비 + 내 원서 연동.
 // 추천 없음: 사실 고지·규칙 검증·정리·추적까지만
 // 사용자 지정 4단계 색: Reach #E74C3C(긴장·도전) / Hard Target #F39C12(신중) / Target #F1C40F(균형) / Safety #27AE60(안심)
 const fitActive: Record<string, string> = {
@@ -36,12 +36,6 @@ const fitActive: Record<string, string> = {
   hard_target: 'border-[#F39C12] bg-[#F39C12]/10 text-[#B9770E]',
   target: 'border-[#F1C40F] bg-[#F1C40F]/15 text-[#9A7D0A]',
   safety: 'border-[#27AE60] bg-[#27AE60]/10 text-[#1E8449]',
-}
-const fitBadge: Record<string, string> = {
-  reach: 'bg-[#E74C3C]/15 text-[#C0392B]',
-  hard_target: 'bg-[#F39C12]/15 text-[#B9770E]',
-  target: 'bg-[#F1C40F]/20 text-[#9A7D0A]',
-  safety: 'bg-[#27AE60]/15 text-[#1E8449]',
 }
 
 export default function BoardPage({ userId, profile }: BoardPageProps) {
@@ -51,10 +45,6 @@ export default function BoardPage({ userId, profile }: BoardPageProps) {
   const [records, setRecords] = useState<AppRecords | null>(null)
   const [openId, setOpenId] = useState<number | null>(null) // 상세 열린 학교
   const [newTask, setNewTask] = useState('')
-  const [slotPicker, setSlotPicker] = useState<number | null>(null) // 라운드 선택 시트 열린 학교
-  // 보기 방식: 라운드 칸(기본) / 표 — 고른 쪽을 기억
-  const [view, setView] = useState<'slots' | 'table'>(() => { try { return localStorage.getItem('board_view') === 'table' ? 'table' : 'slots' } catch { return 'slots' } })
-  const pickView = (v: 'slots' | 'table') => { setView(v); try { localStorage.setItem('board_view', v) } catch { /* 저장 못 해도 화면은 바뀜 */ } }
   const [taskBusy, setTaskBusy] = useState(false) // 커스텀 항목 추가 중복 방지 (Enter 연타·더블탭)
 
   const saveFailed = (message: string) =>
@@ -212,7 +202,7 @@ export default function BoardPage({ userId, profile }: BoardPageProps) {
       <AppShell tab="colleges" title={t('지원 학교', 'My colleges')}>
         <div className="py-12 text-center">
           <Target size={40} strokeWidth={1.9} className="mx-auto block text-blue-600" />
-          <p className="mt-3 text-sm text-gray-500">{t('목표 학교를 설정하면 라운드 칸이 생성돼요.', 'Set your target schools to create round slots.')}</p>
+          <p className="mt-3 text-sm text-gray-500">{t('목표 학교를 설정하면 지원 준비 표가 만들어져요.', 'Set your target schools to build your application table.')}</p>
           <button
             onClick={() => navigate('/schools')}
             className="mt-6 w-full rounded-xl bg-blue-600 px-4 py-3.5 font-semibold text-white active:bg-blue-700"
@@ -517,86 +507,9 @@ export default function BoardPage({ userId, profile }: BoardPageProps) {
     )
   }
 
-  // ─── 지원 학교 메인: 라운드 칸 ───
-  const unassigned = byTiming(schools.filter((s) => !appFor(s.id)?.round))
-  const rowsFor = (r: Round) => byTiming(schools.filter((s) => appFor(s.id)?.round === r))
-
-  const card = (s: School) => {
-    const app = appFor(s.id)
-    const first = isFirstChoice(app)
-    const timing = roundTiming(s, app?.round ?? null) ?? s.rd_timing ?? null
-    const { done, total } = completion(s)
-    const dd = dDay(app?.student_deadline)
-    return (
-      <div
-        key={s.id}
-        className={`rounded-xl border-2 bg-white px-3.5 py-3 ${first ? 'border-blue-600 ring-1 ring-blue-600' : 'border-gray-200'}`}
-      >
-        <button onClick={() => setOpenId(s.id)} className="w-full text-left">
-          <div className="flex items-center gap-2.5">
-            <SchoolLogo schoolId={s.id} name={s.name} size={30} />
-            <div className="min-w-0 flex-1">
-              <p className="truncate font-semibold text-gray-900">{s.name}</p>
-              <p className="flex flex-wrap items-center gap-x-2 text-xs text-gray-500">
-                {app?.fit && <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${fitBadge[app.fit]}`}>{fitLabels[app.fit]}</span>}
-                <span>{statusLabels[app?.status ?? 'preparing']}</span>
-                {timing && <span>{t('마감 ', 'Due ')}{timingLabel(timing)}</span>}
-                {dd !== null && dd >= 0 && <span className={dd <= 14 ? 'font-semibold text-red-600' : 'text-blue-700'}>D-{dd}</span>}
-              </p>
-            </div>
-            {first && <span className="shrink-0 rounded-full bg-blue-600 px-2 py-0.5 text-[11px] font-medium text-white">{t('1지망', 'First choice')}</span>}
-          </div>
-          {total > 0 && (
-            <div className="mt-2 flex items-center gap-2">
-              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-gray-100">
-                <div className="h-full rounded-full bg-blue-600" style={{ width: `${Math.round((done / total) * 100)}%` }} />
-              </div>
-              <span className="text-[11px] text-gray-400">{done}/{total}</span>
-            </div>
-          )}
-        </button>
-        <button
-          onClick={() => setSlotPicker(slotPicker === s.id ? null : s.id)}
-          className="mt-2 w-full rounded-lg border-2 border-dashed border-gray-200 py-1.5 text-xs font-medium text-gray-500 active:bg-gray-50"
-        >
-          {app?.round ? t('라운드 바꾸기', 'Change round') : t('라운드 칸에 넣기', 'Put in a round slot')}
-        </button>
-        {slotPicker === s.id && (
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {offeredRounds(s).map(({ round, timing }) => (
-              <button
-                key={round}
-                onClick={() => {
-                  upsertApp(s.id, { round: app?.round === round ? null : round })
-                  setSlotPicker(null)
-                }}
-                className={`rounded-full border-2 px-2.5 py-1 text-xs font-medium ${
-                  app?.round === round ? 'border-blue-600 bg-blue-600 text-white' : 'border-blue-200 bg-blue-50 text-blue-700'
-                }`}
-              >
-                {roundLabels[round]}{timing && <span className="ml-1 font-normal opacity-80">{timingLabel(timing)}</span>}
-              </button>
-            ))}
-            {app?.round && (
-              <button onClick={() => { upsertApp(s.id, { round: null }); setSlotPicker(null) }} className="rounded-full border-2 border-gray-200 px-2.5 py-1 text-xs text-gray-500">
-                {t('미배정으로', 'Unassign')}
-              </button>
-            )}
-          </div>
-        )}
-      </div>
-    )
-  }
-
+  // ─── 지원 학교 메인: 표 ───
   return (
-    <AppShell tab="colleges" title={t('지원 학교', 'My colleges')} wide={view === 'table'}>
-      <div data-board-view className="mt-3 inline-flex rounded-xl bg-gray-100 p-1 text-xs font-semibold">
-        {([['slots', LayoutGrid, t('칸으로 보기', 'Round slots')], ['table', Table2, t('표로 보기', 'Table')]] as const).map(([v, Icon, label]) => (
-          <button key={v} onClick={() => pickView(v)} aria-pressed={view === v} className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 ${view === v ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500'}`}>
-            <Icon size={14} strokeWidth={2} />{label}
-          </button>
-        ))}
-      </div>
+    <AppShell tab="colleges" title={t('지원 학교', 'My colleges')} wide>
       <p className="mt-3 text-sm text-gray-600">
         {roundCounts.length > 0 ? roundCounts.map((x) => `${roundLabels[x.r]} ${x.n}`).join(' · ') : t('라운드 미배정', 'No rounds assigned')}
         {' | '}{t('제출', 'Submitted')} {submittedCount}/{schools.length}
@@ -631,58 +544,16 @@ export default function BoardPage({ userId, profile }: BoardPageProps) {
               <span className="text-xs text-gray-400">{t(`(${schools.length}개 중 ${labeled}개 분류)`, `(${labeled} of ${schools.length} labeled)`)}</span>
             </div>
             {labeled > 0 && missing.length > 0 && (
-              <p className="mt-1 text-xs text-gray-500">{t(`아직 없는 그룹: ${missing.map((f) => fitLabels[f]).join(', ')} — 학교 카드에서 정해 붙여보세요.`, `Not yet on your list: ${missing.map((f) => fitLabels[f]).join(', ')} — label them from each school card.`)}</p>
+              <p className="mt-1 text-xs text-gray-500">{t(`아직 없는 그룹: ${missing.map((f) => fitLabels[f]).join(', ')} — 학교 이름을 눌러 정해 붙여보세요.`, `Not yet on your list: ${missing.map((f) => fitLabels[f]).join(', ')} — open a school to label it.`)}</p>
             )}
             {labeled === 0 && <p className="mt-1 text-xs text-gray-500">{t('학교를 열어 Reach/Match/Safety를 직접 정해보세요 — 툴은 판단하지 않고 학생 라벨만 저장해요.', 'Open a school and set Reach/Match/Safety yourself — the tool only stores your label.')}</p>}
           </div>
         )
       })()}
 
-      {view === 'table' && (
-        <BoardTable userId={userId} demo={demo} profile={profile} schools={byTiming(schools)} essays={records?.essays ?? []} appFor={appFor} completion={completion}
+      <BoardTable userId={userId} demo={demo} profile={profile} schools={byTiming(schools)} essays={records?.essays ?? []} appFor={appFor} completion={completion}
           onPatch={(id, patch) => void upsertApp(id, patch)} onOpen={setOpenId} />
-      )}
 
-      {/* 라운드 칸 */}
-      {view === 'slots' && roundSlots.map(({ round, label, rule }) => {
-        const list = rowsFor(round)
-        const timing = list[0] ? roundTiming(list[0], round) : null
-        return (
-          <div key={round} className="mt-5">
-            <div className="flex items-baseline justify-between">
-              <h2 className="font-semibold text-gray-900">
-                {label} <span className="ml-1 text-xs font-normal text-gray-400">{t(`${list.length}곳`, `${list.length}`)}</span>
-              </h2>
-              {timing && <span className="text-xs text-gray-500">{t('대개 ', 'Usually ')}{timingLabel(timing)}</span>}
-            </div>
-            <p className="text-[11px] text-gray-400">{rule}</p>
-            <div className="mt-2 grid gap-2 md:grid-cols-2">
-              {list.length === 0 ? (
-                <div className="rounded-xl border-2 border-dashed border-gray-200 px-3 py-3 text-center text-xs text-gray-400 md:col-span-2">
-                  {t('비어 있음', 'Empty')}
-                </div>
-              ) : (
-                list.map(card)
-              )}
-            </div>
-          </div>
-        )
-      })}
-
-      {/* 미배정 */}
-      {view === 'slots' && <div className="mt-6">
-        <h2 className="font-semibold text-gray-900">
-          {t('미배정', 'Unassigned')} <span className="ml-1 text-xs font-normal text-gray-400">{t(`${unassigned.length}곳`, `${unassigned.length}`)}</span>
-        </h2>
-        <p className="text-[11px] text-gray-400">{t('카드의 [라운드 칸에 넣기]로 위 칸에 배치해요. 그 학교가 제공하는 라운드만 보여요.', 'Use [Put in a round slot] on a card to place it above. Only rounds that school offers are shown.')}</p>
-        <div className="mt-2 grid gap-2 md:grid-cols-2">
-          {unassigned.length === 0 ? (
-            <p className="text-xs text-gray-400 md:col-span-2">{t('전부 배정됐어요', 'All assigned')} <PartyPopper size={13} strokeWidth={2} className="inline -mt-0.5" /></p>
-          ) : (
-            unassigned.map(card)
-          )}
-        </div>
-      </div>}
     </AppShell>
   )
 }

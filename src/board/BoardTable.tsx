@@ -8,9 +8,9 @@ import { loadFees, type FeeRow } from '../report/AppFeeCalculator'
 import { OFFERED } from '../browse/InterviewBlock'
 import SchoolLogo from '../browse/SchoolLogo'
 import { t, getLang } from '../i18n'
-import { offeredRounds, roundLabels, roundTiming, statusLabels, timingLabel, dDay, type ApplicationRow, type AppStatus, type Round } from './boardLogic'
+import { offeredRounds, roundLabels, roundSlots, roundTiming, statusLabels, timingLabel, dDay, type ApplicationRow, type AppStatus, type Round } from './boardLogic'
 
-// 지원 학교 '표로 보기' — 학교마다 지원 방식·마감 시기·시험·에세이·추천인·인터뷰·원서비·할 일·상태를 한 줄로.
+// 지원 학교 표 — 학교마다 지원 방식·마감 시기·시험·에세이·추천인·인터뷰·원서비·할 일·상태를 한 줄로.
 // 시험·인터뷰·원서비·마감 시기는 각 대학 공식 자료, 에세이·추천인·할 일은 학생이 적어 둔 기록. 추천·판단 없음
 const TEST: Record<string, [string, string]> = { 'test-required': ['필수', 'Required'], 'test-optional': ['선택', 'Optional'], 'test-free': ['안 봄', 'Not considered'] }
 const STATUSES: AppStatus[] = ['preparing', 'submitted', 'waiting', 'accepted', 'waitlisted', 'deferred', 'rejected']
@@ -136,6 +136,14 @@ export default function BoardTable({ userId, demo, profile, schools, essays, app
           )}
         </table>
       </div>
+      <details data-board-rounds className="mt-2 text-[12px] text-gray-600">
+        <summary className="cursor-pointer font-semibold text-gray-700">{t('지원 방식마다 뭐가 다른가요?', 'How do the rounds differ?')}</summary>
+        <ul className="mt-1 flex flex-col gap-0.5">
+          {roundSlots.filter(({ round }) => schools.some((s) => offeredRounds(s).some((o) => o.round === round))).map(({ round, label, rule }) => (
+            <li key={round}><span className="font-semibold text-gray-800">{label}</span> — {rule}</li>
+          ))}
+        </ul>
+      </details>
       <p className="mt-2 text-[11px] leading-relaxed text-gray-500">
         {t('마감은 대략의 시기만 보여 줘요 — 정확한 날짜는 꼭 학교 공식 페이지에서 확인하세요. 시험·인터뷰·원서비는 각 대학 공식 자료이고, 에세이·추천인·할 일은 내가 적어 둔 기록이에요. 추천서를 몇 장 내야 하는지는 학교마다 달라서 Common App의 학교별 요구 사항에서 확인해야 해요.',
           'Deadlines show the rough timing only — always confirm exact dates on the school’s official page. Tests, interview and fees come from each college’s official materials; essays, recommenders and to-dos are your own records. How many recommendations a college needs varies — check its Common App requirements.')}
