@@ -453,7 +453,8 @@ export default function AdminPage({ email, demo, demoUsage }: { email: string | 
   const onboardedN = funnelData?.onboarded ?? null
   // 목표 학교 단계는 전체 기준 집계라 학교별로 볼 때는 뺌
   const funnel = [
-    { label: '가입 (구글/이메일 로그인)', n: T.profiles },
+    { label: '가입 (구글/이메일 로그인)', n: T.auth_users },
+    ...(T.auth_users > T.profiles ? [{ label: '시작 질문(신분·학년) 완료', n: T.profiles }] : []),
     { label: '학년 입력', n: onboardedN ?? 0 },
     ...(usage && !school ? [{ label: '목표 학교 담기', n: usage.features.targets ?? 0 }] : []),
     { label: '내 원서 기록 사용자', n: appUsersMax },
@@ -512,7 +513,7 @@ export default function AdminPage({ email, demo, demoUsage }: { email: string | 
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
               <Tile big icon={Eye} accent="blue" label="누적 방문자" value={visits?.visitors_total ?? '…'} sub={visits?.since ? `${visits.since}부터 · 브라우저 기준` : '오늘부터 집계'} />
               <Tile big icon={CalendarDays} accent="violet" label="오늘 방문자" value={visits?.today ?? '…'} sub={visits ? `7일 ${visits.last_7d} · 30일 ${visits.last_30d}` : undefined} />
-              <Tile big icon={UserPlus} accent="green" label="총 가입자" value={T.profiles} sub={`7일 +${T.new_7d} · 30일 +${T.new_30d}`} />
+              <Tile big icon={UserPlus} accent="green" label="총 가입자" value={T.auth_users} sub={`7일 +${T.new_7d} · 30일 +${T.new_30d}${T.auth_users > T.profiles ? ` · 시작 질문 전 ${T.auth_users - T.profiles}` : ''}`} />
               <Tile big icon={Activity} accent="amber" label="활성 회원 (7일)" value={T.active_7d} sub={`30일 ${T.active_30d}`} />
             </div>
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
