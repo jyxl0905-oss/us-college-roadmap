@@ -23,10 +23,12 @@ import SchoolLogo from '../browse/SchoolLogo'
 import FitPicker, { saveFit, fitChipColors } from '../browse/FitPicker'
 import { fitLabels, normalizeFit, type Fit } from '../board/boardLogic'
 import { dataFitOf } from '../lib/dataFit'
+import { useMine } from '../lib/useMine'
 
 // 목표 학교 전용 페이지 — 상단 바에서 바로 진입 (리포트 스크롤 없이). 카드 내용은 리포트의 목표 학교 섹션과 동일
 export default function TargetsPage({ userId, profile }: { userId: string; profile: ProfileRow }) {
   const [schools, setSchools] = useState<School[] | null>(null)
+  const mine = useMine(userId, profile)
   const [fits, setFits] = useState<Record<number, Fit | null>>({})
 
   const demo = isDemoUser(userId)
@@ -258,6 +260,8 @@ export default function TargetsPage({ userId, profile }: { userId: string; profi
                   satBand={profile.sat_status === 'taken' ? profile.sat_band : null}
                   majorPrimary={profile.major_primary}
                   aidStatus={profile.applicant_status === 'domestic' ? 'domestic' : null}
+                  mine={mine}
+                  myState={profile.applicant_status === 'domestic' && profile.us_state && profile.us_state !== 'outside' ? profile.us_state : null}
                 />
               </div>
             )}

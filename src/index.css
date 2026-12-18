@@ -232,8 +232,10 @@ h1.text-xl, h1.text-2xl { font-weight: 800; }
 .map-state-label { fill: #94a3b8; font-weight: 600; letter-spacing: 0.06em; }
 .map-city-dot { fill: #64748b; }
 .map-city-label { fill: #64748b; font-style: italic; }
+.mini-map-land { fill: #d9e0ea; }
 @media screen {
   html.dark .map-state { fill: #1d232e; stroke: #303a4a; }
+  html.dark .mini-map-land { fill: #364050; }
   html.dark .map-dot-ring { stroke: #181c24; }
   html.dark .map-label { fill: #e8ebf1; stroke: #0f1115; }
   html.dark .map-logo-bg { fill: #e8ebf1; stroke: #3a4254; }

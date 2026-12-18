@@ -46,7 +46,13 @@ export default function Dashboard({ userId, profile, onOpenGuide, demo = false }
   // 원서 준비도의 '항목별 진행'을 펼치면 그 칸만 길어지게 — 펼치기 직전 높이를 기억해 옆 칸은 그 높이에 머묾 (null = 접힘, 세 칸 같은 높이)
   const topRow = useRef<HTMLDivElement>(null)
   const [rowH, setRowH] = useState<number | null>(null)
-  const onBreakdown = (open: boolean) => setRowH(open ? ((topRow.current?.firstElementChild as HTMLElement | null)?.offsetHeight ?? null) : null)
+  const openCards = useRef(new Set<string>()) // 지금 펼쳐진 칸 (원서 준비도 / 목표 학교)
+  const onExpand = (key: string) => (open: boolean, height?: number) => {
+    const was = openCards.current.size > 0
+    if (open) openCards.current.add(key); else openCards.current.delete(key)
+    if (open && !was) setRowH(height ?? (topRow.current?.firstElementChild as HTMLElement | null)?.offsetHeight ?? null)
+    else if (openCards.current.size === 0) setRowH(null)
+  }
 
   useEffect(() => { loadAppRecords(userId).then(setRec).catch(() => { /* 전역 안내 띠가 표시함 */ }) }, [userId])
   // 첫 화면 방문 기록 — 예전 리포트 첫 화면과 같은 이벤트 이름을 이어 씀(운영 통계가 끊기지 않게)
@@ -101,8 +107,8 @@ export default function Dashboard({ userId, profile, onOpenGuide, demo = false }
 
         {/* 맨 위 줄: 원서 준비도 · 목표 학교 · (넓은 화면) 내 원서 — 같은 높이의 낮은 칸 세 개. 아래 줄(본문 | 바로 가기)도 같은 세로 칸 나눔을 써서 세로선이 맞음. 폰에서는 위아래로(내 원서는 아래 탭 줄) */}
         <div ref={topRow} data-dash-top style={rowH != null ? ({ '--row-h': `${rowH}px` } as CSSProperties) : undefined} className={`mt-4 grid gap-4 ${demo ? 'lg:grid-cols-2' : COLS} ${rowH != null ? 'lg:items-start lg:[&>*]:min-h-[var(--row-h)]' : ''}`}>
-          {!graduated && (readiness ? <ReadinessCard r={readiness} intro={!demo} compact onToggle={onBreakdown} /> : <div className="min-h-48 animate-pulse rounded-2xl bg-gray-100" />)}
-          <TargetSchoolRows schools={schools} profile={profile} mySat={mySat} satExact={best?.total != null} rounds={rounds} className={`min-w-0 ${graduated ? 'lg:col-span-2' : ''}`} />
+          {!graduated && (readiness ? <ReadinessCard r={readiness} intro={!demo} compact onToggle={onExpand('ready')} /> : <div className="min-h-48 animate-pulse rounded-2xl bg-gray-100" />)}
+          <TargetSchoolRows schools={schools} profile={profile} mySat={mySat} satExact={best?.total != null} rounds={rounds} onToggle={onExpand('targets')} className={`min-w-0 ${graduated ? 'lg:col-span-2' : ''}`} />
           {!demo && <div data-dash-app className="hidden lg:flex lg:flex-col lg:gap-3"><CaseListCard /><QuickAppPanel userId={userId} todo={graduated ? null : readiness} className="flex-1" compact /></div>}
         </div>
         {/* 폰·태블릿: 내 원서 칸이 없으므로 맨 위 줄 바로 아래에 */}

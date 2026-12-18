@@ -1,4 +1,5 @@
-import { Target, Search, Sparkles } from 'lucide-react'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { Target, Search, Sparkles, ChevronDown } from 'lucide-react'
 import type { School } from '../lib/types'
 import type { ProfileRow } from '../lib/profile'
 import { navigate, slugify } from '../lib/router'
@@ -7,7 +8,8 @@ import SchoolLogo from '../browse/SchoolLogo'
 import { tierLabels } from '../onboarding/labels'
 
 // 대시보드의 목표 학교 — 한 칸 안에 학교마다 두 줄(이름 / SAT 중간 50%와 내 점수 자리) + 오른쪽에 합격률. 숫자는 전부 DB의 공식 값, 합격 가능성 표현 없음
-const SHOW = 5 // 더 있으면 제목 옆 숫자와 '전체 보기'로
+const SHOW = 5 // 더 있으면 아래 '나머지 N곳 더 보기'로 그 자리에서 펼침 (고른 상태를 이 브라우저에 기억)
+const KEY = 'dash_targets_all'
 
 interface Props {
   schools: School[]
@@ -16,16 +18,27 @@ interface Props {
   satExact: boolean // 실제 점수인지(구간 대표값이면 false)
   rounds: Record<number, string> // school_id → 'ED' 같은 지원 방식 이름
   className?: string
+  onToggle?: (open: boolean, height?: number) => void // 펼치거나 접기 직전에 알림 + 그때의 칸 높이 (대시보드가 옆 칸 높이를 그대로 두는 데 씀)
 }
 
-export default function TargetSchoolRows({ schools, profile, mySat, satExact, rounds, className = '' }: Props) {
+export default function TargetSchoolRows({ schools, profile, mySat, satExact, rounds, className = '', onToggle }: Props) {
   const domestic = profile.applicant_status === 'domestic'
   const tierMode = profile.target_mode === 'tier' && profile.target_tier !== null
-  const shown = schools.slice(0, SHOW)
+  const [all, setAll] = useState(false)
+  const box = useRef<HTMLElement>(null)
+  const extra = schools.length - SHOW
+  // 지난번에 펼쳐 뒀으면 다시 펼침 — 접힌 높이를 먼저 잰 뒤에 펼쳐야 옆 칸이 같이 늘어나지 않음
+  useLayoutEffect(() => {
+    let saved = false
+    try { saved = localStorage.getItem(KEY) === '1' } catch { /* 저장소를 못 쓰면 접힌 채로 */ }
+    if (saved && extra > 0) { onToggle?.(true, box.current?.offsetHeight); setAll(true) }
+  }, [extra > 0]) // eslint-disable-line react-hooks/exhaustive-deps
+  const toggle = () => { onToggle?.(!all, all ? undefined : box.current?.offsetHeight); try { localStorage.setItem(KEY, all ? '0' : '1') } catch { /* 기억 못 해도 펼치기는 됨 */ } setAll(!all) }
+  const shown = all ? schools : schools.slice(0, SHOW)
   const satText = mySat === null ? null : satExact ? String(mySat) : `≈${mySat}`
 
   return (
-    <section data-dash-targets className={`flex flex-col overflow-hidden rounded-2xl border-2 border-gray-200 bg-white ${className}`}>
+    <section ref={box} data-dash-targets className={`flex flex-col overflow-hidden rounded-2xl border-2 border-gray-200 bg-white ${className}`}>
       <div className="flex items-baseline justify-between gap-2 px-4 pt-4">
         <h2 className="flex items-center gap-1.5 font-semibold text-gray-900"><Target size={17} strokeWidth={2} />{t('목표 학교', 'Target schools')}{schools.length > 0 && !tierMode && <span className="text-sm font-medium text-gray-400">{schools.length}</span>}</h2>
         {schools.length > 0 && <button onClick={() => navigate('/targets')} className="text-sm font-medium text-blue-600">{t('전체 보기 →', 'See all →')}</button>}
@@ -73,6 +86,11 @@ export default function TargetSchoolRows({ schools, profile, mySat, satExact, ro
               </button>
             )
           })}
+          {extra > 0 && (
+            <button data-dash-targets-more onClick={toggle} aria-expanded={all} className="flex w-full items-center justify-center gap-1 border-t border-gray-100 px-4 py-2.5 text-sm font-semibold text-blue-600 active:bg-gray-50">
+              {all ? t('접기', 'Show less') : t(`나머지 ${extra}곳 더 보기`, `Show ${extra} more`)}<ChevronDown size={16} className={`transition-transform ${all ? 'rotate-180' : ''}`} />
+            </button>
+          )}
         </div>
       )}
       {schools.length > 0 && (

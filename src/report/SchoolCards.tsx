@@ -1,6 +1,10 @@
 import { directAdmitParent } from '../data/majors'
 import RankTag from '../browse/RankTag'
-import { Palette, AlertTriangle } from 'lucide-react'
+import { lazy, Suspense } from 'react'
+import { Palette, AlertTriangle, MapPin } from 'lucide-react'
+import { regionLabels, schoolRegion } from '../browse/region'
+import { US_STATES } from '../data/usStates'
+import { navigate } from '../lib/router'
 import type { School } from '../lib/types'
 import { satBandMid } from '../lib/score'
 import SchoolLogo from '../browse/SchoolLogo'
@@ -8,25 +12,47 @@ import { t, getLang } from '../i18n'
 import { DomAidLine } from '../browse/DomAidDeadline'
 import AidBlock from '../browse/AidBlock'
 
+const MiniUsMap = lazy(() => import('../browse/MiniUsMap'))
+
 interface SchoolCardsProps {
   schools: School[]
   satBand: string | null // 프로필 SAT 밴드 (응시한 경우만)
   majorPrimary: string | null
   aidStatus?: 'intl' | 'domestic' | null // 재정지원 한 줄 표시용 (지원 신분)
   twoColumn?: boolean // 데스크톱(md+)에서 카드 2열 그리드
+  mine?: { gpa: number | null; sat: number | null; loaded: boolean } | null // 내 원서에 적어 둔 UW GPA·SAT (주면 카드에 내 자리를 표시)
+  myState?: string | null // 내가 사는 주 (시민권·영주권자)
 }
 
 // 목표 학교 카드 (모바일 우선이라 테이블 대신 카드 목록)
-export default function SchoolCards({ schools, satBand, majorPrimary, aidStatus = null, twoColumn = false }: SchoolCardsProps) {
-  const mySat = satBand ? (satBandMid[satBand] ?? null) : null
+export default function SchoolCards({ schools, satBand, majorPrimary, aidStatus = null, twoColumn = false, mine = null, myState = null }: SchoolCardsProps) {
+  const mySat = mine?.sat ?? (satBand ? (satBandMid[satBand] ?? null) : null)
+  const myGpa = mine?.gpa ?? null
+  // GPA 눈금은 모든 카드가 같게 — 카드끼리 점의 자리를 그대로 견줄 수 있게 (4.0 만점으로 발표한 학교만)
+  const gpa4 = (s: School) => (s.avg_gpa != null && s.avg_gpa_scale === '4.0 scale' ? s.avg_gpa : null)
+  const gLo = Math.min(3, Math.floor((Math.min(4, ...schools.map((s) => gpa4(s) ?? 4), myGpa ?? 4) - 0.05) * 2) / 2)
+  const gx = (v: number) => Math.max(0, Math.min(100, ((v - gLo) / (4 - gLo)) * 100))
+  const anyGpa = schools.some((s) => gpa4(s) != null)
 
   return (
+    <>
+    {mine && (anyGpa || mySat != null) && (
+      <p data-card-legend className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-gray-500">
+        <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded-full border-2 border-white bg-blue-600 shadow" />{t('나', 'Me')}</span>
+        {anyGpa && <span className="inline-flex items-center gap-1.5"><span className="h-3 w-1.5 rounded-full bg-blue-300" />{t('학교 신입생 평균 GPA', 'School’s average GPA')}</span>}
+        <span className="inline-flex items-center gap-1.5"><span className="h-2 w-4 rounded-full bg-blue-200" />{t('합격자 가운데 50%의 SAT', 'Middle 50% SAT')}</span>
+      </p>
+    )}
     <div className={twoColumn ? "flex flex-col gap-3 md:grid md:grid-cols-2 md:items-start" : "flex flex-col gap-3"}>
       {schools.map((s) => {
+        const g4 = gpa4(s)
+        const stName = s.state ? US_STATES.find(([c]) => c === s.state)?.[1] ?? s.state : null
+        const reg = schoolRegion(s)
+        const place = [s.city, stName].filter(Boolean).join(', ')
         const hasRange = s.sat_mid50_low !== null && s.sat_mid50_high !== null && s.sat_mid50_high > s.sat_mid50_low
         const markerPct =
           mySat !== null && hasRange
-            ? Math.max(0, Math.min(1, (mySat - s.sat_mid50_low!) / (s.sat_mid50_high! - s.sat_mid50_low!)))
+            ? Math.max(-0.5, Math.min(1.5, (mySat - s.sat_mid50_low!) / (s.sat_mid50_high! - s.sat_mid50_low!))) // 범위 밖이면 띠 바깥에 찍음
             : null
         const directAdmitWarning =
           majorPrimary !== null && s.direct_admit_majors.includes(directAdmitParent(majorPrimary) as string)
@@ -48,12 +74,46 @@ export default function SchoolCards({ schools, satBand, majorPrimary, aidStatus 
               <RankTag s={s} className="shrink-0 text-[11px]" />
             </div>
 
+            {(place || reg) && (
+              <div data-card-location className="mt-2.5 flex items-center gap-2.5">
+                <Suspense fallback={<span className="h-10 w-16 shrink-0" />}><MiniUsMap schoolId={s.id} label={t(`${place || s.name} 위치`, `Location of ${s.name}`)} className="h-10 w-16 shrink-0" /></Suspense>
+                <p className="min-w-0 text-xs leading-snug text-gray-500">
+                  <MapPin size={12} strokeWidth={2} className="-mt-0.5 mr-0.5 inline text-gray-400" />
+                  {place && <span className="font-semibold text-gray-800">{place}</span>}
+                  {reg && <span>{place ? ' · ' : ''}{regionLabels[reg]}</span>}
+                  {s.ugds != null && <span> · {t(`학부생 ${s.ugds.toLocaleString('en-US')}명`, `${s.ugds.toLocaleString('en-US')} undergrads`)}</span>}
+                  {myState != null && s.state === myState && <span className="ml-1 whitespace-nowrap rounded-full bg-emerald-100 px-1.5 py-0.5 text-[10.5px] font-semibold text-emerald-800">{t('내 주', 'My state')}</span>}
+                </p>
+              </div>
+            )}
+
             {s.avg_gpa != null && (
-              <p className="mt-2.5 text-xs text-gray-500">
-                {t('신입생 평균 GPA', 'Avg. GPA')} <span className="font-semibold text-gray-800">{s.avg_gpa}{s.avg_gpa_scale === '100 scale' ? '/100' : ''}</span>
-                {s.avg_gpa_scale === 'weighted' && <span className="text-gray-400"> (weighted)</span>}
-                {s.avg_gpa_year && <span className="text-gray-400"> · {s.avg_gpa_year}</span>}
-              </p>
+              <div data-card-gpa className="mt-2.5">
+                <p className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-gray-500">
+                  <span>{t('신입생 평균 GPA', 'Avg. GPA')} <span className="font-semibold text-gray-800">{g4 != null ? g4.toFixed(2) : s.avg_gpa}{s.avg_gpa_scale === '100 scale' ? '/100' : ''}</span>
+                  {s.avg_gpa_scale === 'weighted' && <span className="text-gray-400"> (weighted)</span>}
+                  {s.avg_gpa_year && <span className="text-gray-400"> · {s.avg_gpa_year}</span>}</span>
+                  {g4 != null && myGpa != null && (<>
+                    <span className="text-gray-300">|</span>
+                    <span>{t('내 UW GPA', 'My UW GPA')} <span className="font-semibold text-gray-800">{myGpa.toFixed(2)}</span></span>
+                    <span data-card-gpa-pos className={`rounded-full px-1.5 py-0.5 text-[10.5px] font-semibold ${myGpa >= g4 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>{myGpa >= g4 ? t('평균 이상', 'At or above avg.') : t('평균 아래', 'Below avg.')}</span>
+                  </>)}
+                </p>
+                {g4 != null && (
+                  <div className="mt-1">
+                    <div className="relative mx-2 h-4">
+                      <div className="absolute -inset-x-2 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-gray-100" />
+                      <div className="absolute top-1/2 h-3.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-300" style={{ left: `${gx(g4)}%` }} title={t(`학교 평균 ${g4.toFixed(2)}`, `School average ${g4.toFixed(2)}`)} />
+                      {myGpa != null && <div data-card-gpa-me className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-blue-600 shadow" style={{ left: `${gx(myGpa)}%` }} title={t(`내 UW GPA ${myGpa.toFixed(2)}`, `My UW GPA ${myGpa.toFixed(2)}`)} />}
+                    </div>
+                    <div className="flex justify-between text-[10.5px] tabular-nums text-gray-400"><span>GPA {gLo.toFixed(1)}</span><span>4.0</span></div>
+                  </div>
+                )}
+                {s.avg_gpa_scale === 'weighted' && mine && <p className="mt-0.5 text-[11px] text-gray-400">{t('가중치를 넣은 평균이라 내 UW GPA와 바로 견줄 수 없어요.', 'This is a weighted average, so it can’t be compared with your UW GPA.')}</p>}
+                {g4 != null && mine?.loaded && myGpa == null && (
+                  <button onClick={() => navigate('/app/education')} className="mt-0.5 text-xs text-blue-600 underline">{t('내 원서에 과목 성적을 적으면 내 자리가 표시돼요 →', 'Add your grades in My App to see where you sit →')}</button>
+                )}
+              </div>
             )}
             {s.test_policy === 'test-free' ? (
               <p className="mt-3 rounded-lg bg-blue-50 px-3 py-2 text-xs text-blue-900">
@@ -138,5 +198,7 @@ export default function SchoolCards({ schools, satBand, majorPrimary, aidStatus 
         )
       })}
     </div>
+    {mine && (anyGpa || mySat != null) && <p className="mt-2 text-[11px] leading-relaxed text-gray-400">{t('점과 막대는 숫자의 자리만 보여 줘요 — 합격 가능성이 아니에요. GPA는 학교마다 계산 방식이 달라서 참고용이에요. 출처: 각 대학 Common Data Set·입학처, 위치는 미국 교육부 College Scorecard.', 'Dots and bars only show where the numbers sit — not your chances. GPA methods differ by school, so treat it as a rough guide. Sources: each college’s Common Data Set or admissions office; locations from the U.S. Dept. of Education College Scorecard.')}</p>}
+    </>
   )
 }
