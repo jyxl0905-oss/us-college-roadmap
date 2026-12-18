@@ -18,7 +18,7 @@ const ring = (r: number[][]) => {
   return out.length < 6 ? '' : 'M' + out.map((p) => `${Math.round(p[0])},${Math.round(p[1])}`).join('L') + 'Z'
 }
 let outline: string | null = null
-const nation = () => {
+export const nation = () => {
   if (outline == null) {
     const topo = statesTopo as unknown as Topology<{ nation: GeometryCollection }>
     const fc = feature(topo, topo.objects.nation) as unknown as { features: { geometry: Geom }[] }
@@ -26,6 +26,12 @@ const nation = () => {
   }
   return outline
 }
+
+// 학교 id → 지도 위 자리 (좌표가 없으면 null)
+export const spot = (schoolId: number | string): [number, number] | null => { const c = coords[String(schoolId)]; return c ? project([c[1], c[0]]) : null }
+export const allSpots = (): [string, [number, number]][] => Object.keys(coords).map((id) => [id, spot(id)] as [string, [number, number] | null]).filter((x): x is [string, [number, number]] => x[1] !== null)
+export const MAP_W = W
+export const MAP_H = H
 
 export default function MiniUsMap({ schoolId, label, className = '' }: { schoolId: number; label: string; className?: string }) {
   const c = coords[String(schoolId)]
