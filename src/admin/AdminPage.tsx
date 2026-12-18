@@ -4,7 +4,6 @@ import { supabase } from '../lib/supabase'
 import { navigate } from '../lib/router'
 import { majorLabel } from '../data/majors'
 import { gpaBandLabels, mathCourseLabels, satStatusLabels, toeflStatusLabels, tierLabels } from '../onboarding/labels'
-import { axisKo, axisOrder, type Axis } from '../lib/score'
 import { gradeFromGradYear } from '../lib/academics'
 
 // 운영자 통계 대시보드 — DB 함수 admin_stats()(SECURITY DEFINER, 이메일 화이트리스트)가 집계만 반환.
@@ -31,7 +30,7 @@ interface Stats {
   quiz: { respondents: number; avg_correct: number | null; per_item: { id: number; question: string; correct_rate: number }[] }
   clarity: { id: number; question: string; avg: number; n: number }[]
   checklist_progress: { avg_done_rate: number | null; by_season: { season: string; users: number; avg_done_rate: number | null }[] }
-  axis_avg: Partial<Record<Axis, number>>
+  axis_avg: Record<string, number>
   most_checked: { title: string; n: number }[]
   least_checked: { title: string; n: number; grade: number; season: string }[]
   app_usage: Record<string, { rows: number; users: number; done?: number; with_round?: number }>
@@ -131,6 +130,19 @@ function Lines({ points }: { points: { day: string; n: number; users: number }[]
   )
 }
 
+// admin_usage() — 월별 누적(방문자·가입자), 기능을 쓴 회원 수, 방문자가 처음 들어온 페이지. 집계만
+export interface Usage {
+  monthly: { month: string; users_new: number; users_total: number; visitors_new: number | null; visitors_total: number | null; visitors_month: number | null; active_members: number }[]
+  members: number
+  features: Dist
+  targets_avg: number | null
+  roles: Dist
+  cases_published: number
+  landing: { total: number; en: number; logged_in: number; sections: Dist; top: { path: string; n: number }[] }
+}
+const featureUseKo: Record<string, string> = { grade: '학년 입력', targets: '목표 학교 담기', courses: '성적(과목) 입력', test_scores: '시험 점수 입력', activities: '활동 기록', honors: '수상 기록', essays: '에세이', applications: '지원 학교·라운드', recommenders: '추천서', interest_logs: '관심 표현 기록', plans: '계획', ai_helper: 'AI 도우미 (90일)', ai_picks: 'AI 학교 추천 (90일)', ai_consent: 'AI 프로필 참고 동의' }
+const sectionKo: Record<string, string> = { home: '첫 화면', school: '학교 상세', schools: '학교 목록·지도·비교', major: '전공', guide: '가이드', demo: '체험 모드', other: '기타' }
+
 type AdminTab = 'overview' | 'users' | 'engagement' | 'feedback' | 'ops'
 interface Visits { since: string | null; visitors_total: number; visits_total: number; today: number; last_7d: number; last_30d: number; returning: number; members_ever: number; by_day: { d: string; n: number }[] }
 
@@ -152,16 +164,16 @@ type Accent = 'blue' | 'green' | 'violet' | 'amber' | 'gray'
 const ACCENT: Record<Accent, string> = { blue: 'bg-blue-50 text-blue-600', green: 'bg-green-50 text-green-600', violet: 'bg-violet-50 text-violet-600', amber: 'bg-amber-50 text-amber-600', gray: 'bg-gray-100 text-gray-500' }
 
 // AI 도우미 사용 집계 (admin_ai_stats) — 비용은 Haiku 5.5 요금($0.10/$0.50 per 1M 토큰) 기준 최대 추정(캐시 할인 미반영)
-interface AiStats { today: number; last_30d: number; users_30d: number; up: number; down: number; in_tokens_30d: number; out_tokens_30d: number; not_in_site: string[] }
+interface AiStats { today: number; last_30d: number; users_30d: number; picks_30d?: number; picks_users_30d?: number; up: number; down: number; in_tokens_30d: number; out_tokens_30d: number; not_in_site: string[] }
 function AiCard({ a }: { a: AiStats | null }) {
-  if (!a) return <Card title="AI 도우미"><p className="text-sm text-gray-400">불러오는 중…</p></Card>
+  if (!a) return <Card title="AI 도우미·AI 학교 추천"><p className="text-sm text-gray-400">불러오는 중…</p></Card>
   const cost = (a.in_tokens_30d * 0.1 + a.out_tokens_30d * 0.5) / 1e6
   return (
-    <Card title="AI 도우미" hint="최근 30일 · 비용은 최대 추정 · 기록은 90일 후 자동 삭제">
+    <Card title="AI 도우미·AI 학교 추천" hint="최근 30일 · 비용은 최대 추정 · 기록은 90일 후 자동 삭제">
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Tile label="오늘 질문" value={a.today} />
-        <Tile label="30일 질문" value={a.last_30d} sub={`${a.users_30d}명`} />
-        <Tile label="👍 / 👎" value={`${a.up} / ${a.down}`} />
+        <Tile label="30일 사용" value={a.last_30d} sub={`${a.users_30d}명 · 추천 포함`} />
+        <Tile label="AI 학교 추천 (30일)" value={a.picks_30d ?? 0} sub={`${a.picks_users_30d ?? 0}명 · 👍 ${a.up} / 👎 ${a.down}`} />
         <Tile label="30일 비용(추정)" value={`$${cost.toFixed(2)}`} />
       </div>
       {a.not_in_site.length > 0 && (
@@ -189,7 +201,7 @@ function Tile({ label, value, sub, icon: Icon, accent = 'gray', big = false }: {
 
 function Card({ title, hint, action, children }: { title: string; hint?: string; action?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:p-5">
+    <section className="min-w-0 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 className="font-semibold text-gray-900">{title}</h2>
@@ -205,11 +217,10 @@ function Card({ title, hint, action, children }: { title: string; hint?: string;
 const statusKo: Record<string, string> = { intl: '국제학생', domestic: '시민권·영주권', unknown: '모름', '?': '미입력' }
 const ynKo: Record<string, string> = { yes: '예', no: '아니오', unknown: '모름', '?': '미입력' }
 const targetModeKo: Record<string, string> = { schools: '구체 학교', tier: '티어만', undecided: '미정', '?': '미입력' }
-const levelKo: Record<string, string> = { 1: '아직 없음', 2: '어느 정도', 3: '뚜렷함', '?': '미입력' }
 const infoKo: Record<string, string> = { youtube: '유튜브', blog_cafe: '블로그·카페', hagwon: '학원·컨설팅', school: '학교 카운슬러', friends: '친구·선배', parents: '부모님', none: '없음' }
 interface FunnelData { members: number; onboarded: number; members_7d: number; onboarded_7d: number }
 
-const eventKo: Record<string, string> = { signup: '가입', login: '로그인', check: '체크', report_view: '리포트 열람', board_view: '지원 보드 열람', round_assigned: '라운드 배정' }
+const eventKo: Record<string, string> = { signup: '가입', login: '로그인', check: '체크', report_view: '홈 화면 열람', board_view: '지원 보드 열람', round_assigned: '라운드 배정' }
 const appKo: Record<string, string> = { activities: '활동', honors: '수상', test_scores: '시험 점수', courses: '과목', essays: '에세이', plans: '계획', applications: '지원 학교', custom_tasks: '커스텀 항목' }
 const roundKo: Record<string, string> = { ed: 'ED', ed2: 'ED II', ea: 'EA', rea: 'REA', rd: 'RD', unassigned: '미배정' }
 // 학년 계산은 앱 공통 규칙(8월 1일 롤오버, academics.ts)과 동일하게
@@ -245,7 +256,6 @@ function normalize(raw: Stats): Stats {
 }
 
 // 서버 상태 — DB·Auth 응답 속도 실측 + 최근 활동 시각. 느리면 Supabase 일시정지/장애 신호
-// 월별 운영 기록 — stats_snapshots (매일 크론이 이번 달 행을 갱신, 지난 달 행 = 월말 기록)
 // 데이터 갱신 스케줄 — 연 2회 배치 + 9월 순위. 현재 달에 해당하는 항목을 강조
 function RefreshScheduleCard() {
   const month = new Date().getMonth() + 1
@@ -274,56 +284,38 @@ function RefreshScheduleCard() {
   )
 }
 
-function SnapshotsCard() {
-  const [rows, setRows] = useState<{ month: string; data: Record<string, number | null>; updated_at: string }[] | null>(null)
-  useEffect(() => {
-    if (!supabase) return
-    supabase.rpc('admin_snapshots').then(({ data }) => setRows((data as typeof rows) ?? []), () => setRows([]))
-  }, [])
+// 월별 기록 — 누적 방문자와 누적 가입자를 한 표에서. 지금 DB에서 바로 계산 (그 달 말 기준 누적, 이번 달은 오늘까지)
+function MonthlyCard({ u, since }: { u: Usage | null; since?: string | null }) {
   const n = (v: number | null | undefined) => (v === null || v === undefined ? '—' : v.toLocaleString())
+  const plus = (v: number | null | undefined) => (v === null || v === undefined ? '' : `+${v.toLocaleString()}`)
   return (
-    <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:p-5">
-      <h2 className="font-semibold text-gray-900">📈 월별 기록</h2>
-      <p className="mt-0.5 text-xs text-gray-400">매일 자동 저장 — 달이 넘어가면 그 달의 마지막 값이 월말 기록으로 남아요. 원서의 성장 지표용.</p>
-      {!rows ? (
-        <p className="mt-2 text-sm text-gray-400">불러오는 중…</p>
-      ) : rows.length === 0 ? (
-        <p className="mt-2 text-sm text-gray-400">아직 기록이 없어요 (다음 크론 실행 때 첫 행이 생겨요)</p>
-      ) : (
-        <div className="mt-2 overflow-x-auto">
-          <table className="w-full min-w-[560px] text-sm">
+    <Card title="📈 월별 기록" hint={`누적 = 그 달 말까지 합계 (이번 달은 오늘까지)${since ? ` · 방문자는 ${since}부터 집계` : ''}`}>
+      {!u ? <p className="text-sm text-gray-400">불러오는 중…</p> : u.monthly.length === 0 ? <p className="text-sm text-gray-400">아직 기록이 없어요</p> : (
+        <div className="overflow-x-auto">
+          <table data-monthly className="w-full text-sm">
             <thead>
               <tr className="text-left text-xs text-gray-400">
-                <th className="py-1 pr-3 font-medium">월</th>
-                <th className="py-1 pr-3 font-medium">가입자(누적)</th>
-                <th className="py-1 pr-3 font-medium">리포트 완료</th>
-                <th className="py-1 pr-3 font-medium">신규</th>
-                <th className="py-1 pr-3 font-medium">MAU</th>
-                <th className="py-1 pr-3 font-medium">체크 수</th>
-                <th className="py-1 pr-3 font-medium">리포트</th>
-                <th className="py-1 pr-3 font-medium">피드백</th>
-                <th className="py-1 font-medium">설문 평점</th>
+                <th className="py-1 pr-2 font-medium">월</th>
+                <th className="py-1 pr-2 font-medium">누적 방문자</th>
+                <th className="py-1 pr-2 font-medium">누적 가입자</th>
+                <th className="py-1 font-medium">활동 회원</th>
               </tr>
             </thead>
             <tbody>
-              {rows.map((r) => (
+              {u.monthly.map((r) => (
                 <tr key={r.month} className="border-t border-gray-100 text-gray-800">
-                  <td className="py-1.5 pr-3 font-semibold tabular-nums">{r.month}</td>
-                  <td className="py-1.5 pr-3 tabular-nums">{n(r.data.total_users)}</td>
-                  <td className="py-1.5 pr-3 tabular-nums">{n(r.data.onboarded)}</td>
-                  <td className="py-1.5 pr-3 tabular-nums">+{n(r.data.new_users_month)}</td>
-                  <td className="py-1.5 pr-3 tabular-nums">{n(r.data.mau)}</td>
-                  <td className="py-1.5 pr-3 tabular-nums">{n(r.data.checks_total)}</td>
-                  <td className="py-1.5 pr-3 tabular-nums">{n(r.data.reports_total)}</td>
-                  <td className="py-1.5 pr-3 tabular-nums">{n(r.data.feedback_total)}</td>
-                  <td className="py-1.5 tabular-nums">{r.data.helpful_avg ?? '—'}{r.data.surveys ? ` (${r.data.surveys}명)` : ''}</td>
+                  <td className="py-2 pr-2 font-semibold tabular-nums">{r.month}</td>
+                  <td className="py-2 pr-2 tabular-nums"><strong className="text-base text-gray-900">{n(r.visitors_total)}</strong> <span className="text-xs text-green-600">{plus(r.visitors_new)}</span></td>
+                  <td className="py-2 pr-2 tabular-nums"><strong className="text-base text-gray-900">{n(r.users_total)}</strong> <span className="text-xs text-green-600">{plus(r.users_new)}</span></td>
+                  <td className="py-2 tabular-nums text-gray-600">{n(r.active_members)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
+          <p className="mt-2 text-xs text-gray-400">초록 숫자 = 그 달에 새로 늘어난 수 · 방문자는 브라우저 기준(운영자 제외) · 활동 회원 = 그 달에 로그인해서 쓴 회원</p>
         </div>
       )}
-    </div>
+    </Card>
   )
 }
 
@@ -394,7 +386,7 @@ function HealthCard({ compact = false }: { compact?: boolean }) {
   )
 }
 
-export default function AdminPage({ email, demo }: { email: string | null; demo?: Stats }) {
+export default function AdminPage({ email, demo, demoUsage }: { email: string | null; demo?: Stats; demoUsage?: Usage }) {
   const [stats, setStats] = useState<Stats | null>(demo ? normalize(demo) : null)
   const [extra, setExtra] = useState<Extra | null>(null)
   const [funnelData, setFunnelData] = useState<FunnelData | null>(null) // 개편 퍼널: 가입(구글)→리포트 완료
@@ -421,11 +413,12 @@ export default function AdminPage({ email, demo }: { email: string | null; demo?
   const [loadingStats, setLoadingStats] = useState(false)
   const [visits, setVisits] = useState<Visits | null>(null)
   const [ai, setAi] = useState<AiStats | null>(null)
+  const [usage, setUsage] = useState<Usage | null>(demoUsage ?? null)
   const [tab, setTabState] = useState<AdminTab>(() => { try { return (localStorage.getItem('admin_tab') as AdminTab) || 'overview' } catch { return 'overview' } })
   const setTab = (k: AdminTab) => { setTabState(k); try { localStorage.setItem('admin_tab', k) } catch { /* ignore */ } window.scrollTo(0, 0) }
   const [reload, setReload] = useState(0)
   // 새로고침 — 모든 집계를 다시 받아옴
-  const refresh = () => { setExtra(null); setFunnelData(null); setBySchool(null); setVisits(null); setFeedback(null); setAi(null); setReload((n) => n + 1) }
+  const refresh = () => { setExtra(null); setFunnelData(null); setBySchool(null); setVisits(null); setFeedback(null); setAi(null); setUsage(null); setReload((n) => n + 1) }
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -442,6 +435,7 @@ export default function AdminPage({ email, demo }: { email: string | null; demo?
     if (!bySchool) supabase.rpc('admin_stats_schools').then(({ data }) => { if (data) setBySchool(data as SchoolRow[]) }, () => {})
     if (!visits) supabase.rpc('admin_visits').then(({ data }) => { if (data) setVisits(data as Visits) }, () => {})
     if (!ai) supabase.rpc('admin_ai_stats').then(({ data }) => { if (data) setAi(data as AiStats) }, () => {})
+    if (!usage) supabase.rpc('admin_usage').then(({ data }) => { if (data) setUsage(data as Usage) }, () => {})
     if (!feedback) supabase.rpc('admin_feedback').then(({ data }) => { if (data) setFeedback(data as typeof feedback) }, () => {})
   }, [demo, school, reload]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -457,11 +451,11 @@ export default function AdminPage({ email, demo }: { email: string | null; demo?
   const T = stats.totals
   const appUsersMax = Math.max(0, ...Object.values(stats.app_usage).map((v) => v.users))
   const onboardedN = funnelData?.onboarded ?? null
+  // 목표 학교 단계는 전체 기준 집계라 학교별로 볼 때는 뺌
   const funnel = [
     { label: '가입 (구글/이메일 로그인)', n: T.profiles },
-    { label: '학년 입력 (리포트 열림)', n: onboardedN ?? T.reports_users },
-    { label: '리포트 열람 사용자', n: T.reports_users },
-    { label: '체크 1개 이상', n: T.checks_users },
+    { label: '학년 입력', n: onboardedN ?? 0 },
+    ...(usage && !school ? [{ label: '목표 학교 담기', n: usage.features.targets ?? 0 }] : []),
     { label: '내 원서 기록 사용자', n: appUsersMax },
     { label: '2개월 이상 재방문', n: T.multi_month_users },
   ]
@@ -527,15 +521,16 @@ export default function AdminPage({ email, demo }: { email: string | null; demo?
               <Tile icon={FileText} label="학년 입력" value={onboardedN ?? '–'} sub={onboardedN !== null ? pct(onboardedN, T.profiles) + ' 전환' : '학년 입력 기준'} />
               <Tile icon={Users} label="재방문 회원 (2개월+)" value={T.multi_month_users} sub={pct(T.multi_month_users, T.profiles) + ' 리텐션'} />
             </div>
+            <MonthlyCard u={usage} since={visits?.since} />
             <div className="grid gap-4 lg:grid-cols-2">
               <Card title="일별 방문자" hint="최근 30일 · 로그인 안 한 방문자 포함 · 운영자 제외">{visits ? <VisitBars v={visits} /> : <p className="text-sm text-gray-400">불러오는 중…</p>}</Card>
-              <Card title="일별 활동 (최근 30일)" hint="이벤트 = 로그인·체크·리포트 열람 등 모든 기록">
+              <Card title="일별 활동 (최근 30일)" hint="이벤트 = 로그인·홈 화면 열람·체크 등 모든 기록">
           <Lines points={stats.events_by_day} />
           <div className="mt-3"><BarList data={stats.events_by_type_30d} labels={eventKo} /></div>
               </Card>
             </div>
             <div className="grid gap-4 lg:grid-cols-2">
-        <Card title="사용자 퍼널" hint="가입 → 온보딩 → 리포트 → 체크 → 내 원서 → 재방문. 어디서 이탈하는지 보는 용도">
+        <Card title="사용자 퍼널" hint="가입 → 학년 입력 → 목표 학교 → 내 원서 → 재방문. 어디서 이탈하는지 보는 용도">
           <div className="flex flex-col gap-1.5">
             {funnel.map((f, i) => (
               <div key={f.label} className="flex items-center gap-2 text-sm">
@@ -567,10 +562,10 @@ export default function AdminPage({ email, demo }: { email: string | null; demo?
             {bySchool && bySchool.length > 0 && (
               <Card title="🏫 학교별 현황" hint="학교 이름은 학생이 직접 입력 · 행 클릭 = 그 학교 기준으로 통계 전환 · ✏️ = 이름 정리(같은 이름으로 바꾸면 병합)">
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[900px] text-sm">
+            <table className="w-full min-w-[780px] text-sm">
               <thead>
                 <tr className="text-left text-xs text-gray-400">
-                  <th className="py-1 pr-2">학교</th><th className="pr-2">가입</th><th className="pr-2">30일 활성</th><th className="pr-2">재방문</th><th className="pr-2">리포트</th><th className="pr-2">체크</th><th className="pr-2">평균 완료율</th><th className="pr-2">내 원서</th><th className="pr-2">카운슬러 없음</th><th className="pr-2">국제학생</th><th className="pr-2">인기 전공</th><th className="pr-2">인기 목표 학교</th>
+                  <th className="py-1 pr-2">학교</th><th className="pr-2">가입</th><th className="pr-2">30일 활성</th><th className="pr-2">재방문</th><th className="pr-2">체크</th><th className="pr-2">내 원서</th><th className="pr-2">카운슬러 없음</th><th className="pr-2">국제학생</th><th className="pr-2">인기 전공</th><th className="pr-2">인기 목표 학교</th>
                 </tr>
               </thead>
               <tbody>
@@ -594,9 +589,7 @@ export default function AdminPage({ email, demo }: { email: string | null; demo?
                       <td className="pr-2 tabular-nums text-gray-700">{r.users}</td>
                       <td className="pr-2 tabular-nums text-gray-500">{r.active_30d}</td>
                       <td className="pr-2 tabular-nums text-gray-500">{r.returning_users} <span className="text-gray-400">({pct(r.returning_users, r.users)})</span></td>
-                      <td className="pr-2 tabular-nums text-gray-500">{r.report_users}</td>
                       <td className="pr-2 tabular-nums text-gray-500">{r.check_users}</td>
-                      <td className="pr-2 tabular-nums text-gray-500">{r.avg_done_rate != null ? Math.round(r.avg_done_rate * 100) + '%' : '–'}</td>
                       <td className="pr-2 tabular-nums text-gray-500">{r.app_users}</td>
                       <td className="pr-2 tabular-nums text-gray-500">{r.no_counselor} <span className="text-gray-400">({pct(r.no_counselor, r.users)})</span></td>
                       <td className="pr-2 tabular-nums text-gray-500">{r.intl} <span className="text-gray-400">({pct(r.intl, r.users)})</span></td>
@@ -684,19 +677,12 @@ export default function AdminPage({ email, demo }: { email: string | null; demo?
             <div><p className="mb-1 text-xs font-medium text-gray-500">TOEFL 상태</p><BarList data={stats.toefl_status} labels={{ ...toeflStatusLabels, '?': '미입력' }} /></div>
           </div>
         </Card>
-        <Card title="활동 자가진단 (온보딩)" hint="1=아직 없음 · 2=어느 정도 · 3=뚜렷함">
-          <div className="grid gap-4 sm:grid-cols-3">
-            <div><p className="mb-1 text-xs font-medium text-gray-500">대표 활동</p><BarList data={stats.activity_self.spike} labels={levelKo} /></div>
-            <div><p className="mb-1 text-xs font-medium text-gray-500">리더십</p><BarList data={stats.activity_self.leadership} labels={levelKo} /></div>
-            <div><p className="mb-1 text-xs font-medium text-gray-500">교외 인정</p><BarList data={stats.activity_self.validation} labels={levelKo} /></div>
-          </div>
-        </Card>
-            </div>
         <Card title="목표 학교 Top 15" hint="구체 학교를 고른 사용자 기준, 중복 선택 포함">
           {stats.top_schools.length === 0 ? <p className="text-sm text-gray-400">아직 데이터 없음</p> : (
             <BarList data={Object.fromEntries(stats.top_schools.map((s) => [s.name, s.n]))} total={T.profiles} />
           )}
         </Card>
+            </div>
           </div>
         )}
 
@@ -704,8 +690,8 @@ export default function AdminPage({ email, demo }: { email: string | null; demo?
           <div className="grid gap-4">
             <AiCard a={ai} />
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-              <Tile label="리포트 발급" value={T.reports_total} sub={`${T.reports_users}명`} />
-              <Tile label="체크 완료" value={T.checks_total} sub={`${T.checks_users}명 · 평균 완료율 ${stats.checklist_progress.avg_done_rate != null ? Math.round(stats.checklist_progress.avg_done_rate * 100) + '%' : '–'}`} />
+              <Tile label="목표 학교 담은 회원" value={usage?.features.targets ?? '…'} sub={usage ? `${pct(usage.features.targets ?? 0, usage.members)} · 평균 ${usage.targets_avg ?? '–'}곳` : undefined} />
+              <Tile label="체크 완료" value={T.checks_total} sub={`${T.checks_users}명`} />
               <Tile label="알림 메일 발송" value={stats.reminders_sent} sub={`수신 거부 ${T.reminder_opt_out}`} />
               <Tile label="연구 동의" value={T.research_consent} sub={pct(T.research_consent, T.profiles)} />
             </div>
@@ -719,15 +705,9 @@ export default function AdminPage({ email, demo }: { email: string | null; demo?
           </table>
           {Object.keys(stats.rounds).length > 0 && (<><p className="mb-1 mt-3 text-xs font-medium text-gray-500">지원 라운드 배정</p><BarList data={stats.rounds} labels={roundKo} /></>)}
         </Card>
-        <Card title="시즌별 체크리스트 완료율">
-          {stats.checklist_progress.by_season.length === 0 ? <p className="text-sm text-gray-400">아직 데이터 없음</p> : (
-            <table className="w-full text-sm">
-              <thead><tr className="text-left text-xs text-gray-400"><th className="py-1">시즌</th><th>리포트 사용자</th><th>평균 완료율</th></tr></thead>
-              <tbody>{stats.checklist_progress.by_season.map((s) => (
-                <tr key={s.season} className="border-t border-gray-50"><td className="py-1.5 text-gray-700">{s.season}</td><td className="text-gray-500">{s.users}</td><td className="text-gray-500">{s.avg_done_rate != null ? Math.round(s.avg_done_rate * 100) + '%' : '–'}</td></tr>
-              ))}</tbody>
-            </table>
-          )}
+        <Card title="기능을 쓴 회원 수" hint="전체 회원 중 그 기능을 한 번이라도 쓴 사람 · AI는 기록이 남아 있는 최근 90일 기준">
+          {!usage ? <p className="text-sm text-gray-400">불러오는 중…</p> : <BarList data={usage.features} labels={featureUseKo} total={usage.members} />}
+          {usage && <p className="mt-3 text-xs text-gray-500">공개한 합격 사례 {usage.cases_published}건{Object.keys(usage.roles).length > 1 && <> · 학부모 계정 {usage.roles.parent ?? 0}명</>}</p>}
         </Card>
             </div>
         <Card title="많이 체크된 항목 / 아무도 안 한 공통 항목" hint="콘텐츠 개선용 — 안 하는 항목은 문구·난도·시기 점검 대상">
@@ -739,9 +719,14 @@ export default function AdminPage({ email, demo }: { email: string | null; demo?
           </ul>
         </Card>
             <div className="grid gap-4 lg:grid-cols-2">
-        <Card title="6축 평균 점수" hint="각 사용자의 최신 리포트 스냅샷 기준 평균 (0-100)">
-          <BarList data={Object.fromEntries(axisOrder.filter((a) => stats.axis_avg[a] != null).map((a) => [a, stats.axis_avg[a] as number]))} labels={axisKo} total={0} />
-          <p className="mt-1 text-xs text-gray-400">막대 옆 숫자는 평균 점수(비율 아님)</p>
+        <Card title="방문자가 처음 들어온 페이지" hint="최근 30일 · 로그인 안 한 방문자 포함 · 한국어·영어 주소를 합쳐서 셈">
+          {!usage ? <p className="text-sm text-gray-400">불러오는 중…</p> : usage.landing.total === 0 ? <p className="text-sm text-gray-400">아직 데이터 없음</p> : (<>
+            <p className="text-sm text-gray-700">방문 {usage.landing.total.toLocaleString()}건 · 영어 화면 {pct(usage.landing.en, usage.landing.total)} · 로그인한 방문 {pct(usage.landing.logged_in, usage.landing.total)}</p>
+            <p className="mb-1 mt-3 text-xs font-medium text-gray-500">어떤 종류의 화면으로 들어왔나</p>
+            <BarList data={usage.landing.sections} labels={sectionKo} />
+            <p className="mb-1 mt-4 text-xs font-medium text-gray-500">많이 들어온 주소</p>
+            <BarList data={Object.fromEntries(usage.landing.top.map((x) => [x.path, x.n]))} total={usage.landing.total} />
+          </>)}
         </Card>
         <Card title="퀴즈·명확성 — 사용자 입시 이해도" hint="퀴즈 정답률이 낮은 문항 = 사용자가 가장 모르는 것 (콘텐츠 우선순위)">
           <p className="text-sm text-gray-700">퀴즈 응답 {stats.quiz.respondents}명 · 평균 {stats.quiz.avg_correct ?? '–'} / 5 정답</p>
@@ -829,7 +814,6 @@ export default function AdminPage({ email, demo }: { email: string | null; demo?
         {tab === 'ops' && (
           <div className="grid gap-4">
             <HealthCard />
-            <SnapshotsCard />
             <RefreshScheduleCard />
           </div>
         )}

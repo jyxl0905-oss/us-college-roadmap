@@ -67,8 +67,8 @@ const IntlTopPage = lazy(() => import('./browse/IntlTopPage'))
 // 개발용: /admin?demo=1 → 샘플 데이터로 레이아웃 확인 (프로덕션 빌드에서 제거됨)
 const AdminDemo = import.meta.env.DEV
   ? lazy(async () => {
-      const [{ default: Page }, { default: demo }] = await Promise.all([import('./admin/AdminPage'), import('./admin/demo-stats.json')])
-      return { default: () => <Page email="demo" demo={demo as unknown as Parameters<typeof Page>[0]['demo']} /> }
+      const [{ default: Page }, { default: demo }, { default: usage }] = await Promise.all([import('./admin/AdminPage'), import('./admin/demo-stats.json'), import('./admin/demo-usage.json')])
+      return { default: () => <Page email="demo" demo={demo as unknown as Parameters<typeof Page>[0]['demo']} demoUsage={usage as unknown as Parameters<typeof Page>[0]['demoUsage']} /> }
     })
   : () => null
 import LandingPage from './landing/LandingPage'
