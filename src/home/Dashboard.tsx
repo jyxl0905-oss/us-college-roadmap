@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef, type CSSProperties } from 'react'
-import { BarChart3, BookOpen, CalendarDays, ChevronRight, CircleCheck, ClipboardList, Compass, Eye, Flag, GraduationCap, Settings, Target, Bot } from 'lucide-react'
+import { BarChart3, BookOpen, CalendarDays, ChevronRight, CircleCheck, ClipboardList, Compass, Eye, Flag, GraduationCap, Settings, Target, Bot, Star } from 'lucide-react'
 import { PageSkeleton } from '../ui/Skeleton'
 import type { ProfileRow } from '../lib/profile'
 import { supabase } from '../lib/supabase'
@@ -213,7 +213,13 @@ export default function Dashboard({ userId, profile, onOpenGuide, demo = false }
           <div data-dash-shortcuts className="rounded-2xl border border-gray-100 bg-white p-4 text-sm">
             <p className="font-semibold text-gray-900">{t('바로 가기', 'Shortcuts')}</p>
             <div className="mt-2 flex flex-col gap-1.5">
-              <button data-shortcut-ai onClick={() => navigate('/guide/ai')} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-gray-700 hover:bg-gray-50"><Bot size={16} strokeWidth={2} />{t('AI 컨설턴트 자료 (ChatGPT·Claude용)', 'AI counselor kit (ChatGPT, Claude)')}<span className="ml-auto rounded-full bg-blue-50 px-1.5 py-0.5 text-[10px] font-bold text-blue-700">{t('추천', 'Recommended')}</span></button>
+              <button data-shortcut-ai onClick={() => navigate('/guide/ai')} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-gray-700 hover:bg-gray-50"><Bot size={16} strokeWidth={2} className="shrink-0" />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate">{t('AI 컨설턴트 자료', 'AI counselor kit')}</span>
+                  <span className="block truncate text-[11px] font-normal text-gray-400">{t('ChatGPT·Claude에 넣어 쓰기', 'For ChatGPT and Claude')}</span>
+                </span>
+                <span data-shortcut-badge className="inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap rounded-full bg-blue-600 px-2 py-[3px] text-[10.5px] font-semibold leading-none text-white shadow-sm"><Star size={9} strokeWidth={0} fill="currentColor" aria-hidden="true" />{t('추천', 'Pick')}</span>
+              </button>
               <button onClick={() => navigate('/reports/current')} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-gray-700 hover:bg-gray-50"><CircleCheck size={16} strokeWidth={2} />{t('이번 시즌 체크리스트', 'This season’s checklist')}{!graduated && <span className="text-xs text-gray-400">{r.doneCount}/{r.totalCount}</span>}</button>
               <button onClick={() => navigate('/targets')} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-gray-700 hover:bg-gray-50"><Target size={16} strokeWidth={2} />{t('목표 학교 · 재정지원 순위', 'Targets · aid ranking')}</button>
               <button onClick={() => navigate('/deadlines')} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-gray-700 hover:bg-gray-50"><CalendarDays size={16} strokeWidth={2} />{t('마감 캘린더', 'Deadline calendar')}</button>
