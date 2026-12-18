@@ -123,6 +123,9 @@ const TOPICS: Record<string, RegExp> = {
 const LIST_RE = /어디|어느 학교|어떤 학교|학교들|목록|리스트|추천|순위|랭킹|비교|곳은|곳이|곳 |몇 곳|중에|which (school|college|universit)|list|ranking|compare|top \d+|schools? (that|with)|칼리지들|대학들|주에 있는|캘리포니아|뉴욕|텍사스|매사추세츠|보스턴|state/i;
 
 // 학교 요약표 (전체 학교 한 줄씩) — 함수가 살아 있는 동안 한 번만 만들고, 질문 조건으로 걸러서 넣음
+// 재정지원 서류 마감: 그 학교에 있는 지원 라운드만 보냄 (없는 라운드를 "날짜 없음"으로 답하지 않도록)
+const aidRounds = (ad: any) => Object.fromEntries([["ED", ad.ed], ["EA", ad.ea], ["RD", ad.rd]].filter(([, v]) => v));
+
 interface TRow { s: any; f: any; m: any; u: any; text: string; textDom: string }
 let schoolTable: Promise<TRow[]> | null = null;
 function buildSchoolTable(): Promise<TRow[]> {
@@ -254,10 +257,10 @@ async function buildContext(q: string, schoolIds: number[], topics: Set<string>,
       if (need("aid") && !intl) add(ctx, `${who} — 재정지원 (미국 시민권·영주권자 기준)`, {
         ...pick(s, ["meets_full_need_all", "no_loan", "merit_note", "merit_note_en"]),
         신청_서류: ad?.forms ?? (u0 ? (u0.css_domestic ? ["FAFSA", "CSS Profile"] : ["FAFSA"]) : null),
-        재정지원_서류_마감_시기: ad ? { ED: ad.ed, EA: ad.ea, RD: ad.rd, 종류: ad.kind === "priority" ? "우선 마감" : ad.kind === "required" ? "마감" : ad.kind === "mixed" ? "우선 마감과 최종 마감이 따로 있음" : null, 학년도: ad.cycle } : "사이트에 없음",
+        재정지원_서류_마감_시기: ad ? { ...aidRounds(ad), 종류: ad.kind === "priority" ? "우선 마감" : ad.kind === "required" ? "마감" : ad.kind === "mixed" ? "우선 마감과 최종 마감이 따로 있음" : null, 학년도: ad.cycle } : "사이트에 없음",
         ...(u0 ? { 평균_실제부담액_USD: u0.net_price, 가정소득_구간별_평균_실제부담액_USD: Object.fromEntries(BR.map((b, i) => [b, u0.net_by_income?.[i] ?? null])), Pell_받는_학생_퍼센트: u0.pell_pct, 졸업생_중간_부채_USD: u0.median_debt } : {}),
       }, site, ad?.source_url ?? s.aid_source_url ?? u0?.npc_url);
-      if (!intl && ad && need("deadlines") && !need("aid")) add(ctx, `${who} — 재정지원 서류 마감 시기 (미국 시민권·영주권자)`, { 신청_서류: ad.forms, ED: ad.ed, EA: ad.ea, RD: ad.rd, 학년도: ad.cycle }, site, ad.source_url);
+      if (!intl && ad && need("deadlines") && !need("aid")) add(ctx, `${who} — 재정지원 서류 마감 시기 (미국 시민권·영주권자)`, { 신청_서류: ad.forms, ...aidRounds(ad), 학년도: ad.cycle }, site, ad.source_url);
       const auto = !intl ? (usAll?.auto_admit as any[] | undefined)?.find((a) => a.school_ids?.includes(id)) : null;
       if (auto) add(ctx, `${who} — 주립대 자동 합격 규칙 (${auto.state === "ALL" ? "공식 페이지에 거주 주 조건 없음" : `${auto.state}주 학생`})`, { 규칙: lang === "en" ? auto.rule_en : auto.rule_ko, 설명: lang === "en" ? auto.detail_en : auto.detail_ko, 해당_주: auto.state === "ALL" ? "거주 주 조건 없음" : auto.state }, site, auto.source_url);
       if (need("aid") && intl) add(ctx, `${who} — 국제학생 재정지원·장학금`, { ...pick(s, ["need_blind_intl", "meets_full_need_intl", "meets_full_need_all", "no_loan", "intl_aid_count", "intl_aid_avg", "intl_aid_year", "merit_intl", "merit_intl_en", "merit_note", "merit_note_en"]), scholarship: m.sch?.get(id) ?? null }, site, s.aid_source_url);
@@ -413,7 +416,7 @@ const RECO_SYSTEM = `당신은 "미국 대입 로드맵"(uscollegeroadmap.com)�
 ## 규칙
 1. <school_table>에 있는 학교만, 줄 맨 앞의 #번호(id)로 골라요. 표에 없는 학교는 고르지 않아요.
 2. 8곳을 골라요. <already_targets>에 있는 학교는 빼요. 미술·디자인 전문학교는 학생의 희망 전공이 예술·디자인일 때만 골라요.
-3. 고를 때 보는 것: 희망 전공, 과목과 성적, 시험 점수, 활동·수상, 지원 신분(<audience>가 국제학생이면 국제학생 재정지원·장학금 정보, 시민권·영주권자면 주립/사립과 학비·평균 실제부담액·full need 정책. 학생이 사는 주가 기록에 있으면 그 주 주립대의 주 거주자 학비도 볼 만한 점이에요), <wish>에 적은 바람(지역·장학금·시험 정책 등).
+3. 고를 때 보는 것: 희망 전공, 과목과 성적, 시험 점수, 활동·수상, 지원 신분(<audience>가 국제학생이면 국제학생 재정지원·장학금 정보, 시민권·영주권자면 주립/사립과 학비·평균 실제부담액·full need 정책. 학생이 사는 주가 기록에 있으면 그 주 주립대의 주 거주자 학비도 볼 만한 점이에요. 주 거주자 학비는 학생이 사는 주의 주립대에만 해당해요 — 다른 주의 주립대나 사는 주를 모를 때는 reason에 타주 학비를 써요), <wish>에 적은 바람(지역·장학금·시험 정책 등).
 4. 합격률이 서로 다른 학교를 섞어요. 학생 SAT가 학교의 SAT 중간 50% 범위 안이거나 위인 학교와, 범위 아래인 학교를 함께 넣어요.
 5. reason은 학교마다 1~2문장. 학생 기록의 사실과 표에 적힌 사실만 써요(예: "CS 희망이고 국제학생 메리트 장학금이 있어요", "시험 선택 제출이고 ED가 있어요"). 표에 없는 내용(전공 순위, 평판, 분위기, 취업 등)은 쓰지 않아요. 숫자는 표에 적힌 그대로만 써요.
 6. 합격 가능성은 절대 말하지 않아요. "붙을 수 있다", 확률, 가능성, 안정권, 상향·적정·하향, reach·match·safety 같은 표현을 쓰지 않아요.
