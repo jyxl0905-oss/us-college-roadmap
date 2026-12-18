@@ -18,13 +18,21 @@ import { t, getLang } from '../i18n'
 import { timingLabel } from '../lib/academics'
 import { AlertTriangle } from 'lucide-react'
 import { loadC7, LEVEL_STYLE, levelLabel, type C7Row } from '../lib/c7'
-import CompareCharts, { COMPARE_COLORS } from './CompareCharts'
+import CompareCharts from './CompareCharts'
+import { schoolMatches } from '../data/schoolAliases'
+import { Check, Plus, Search } from 'lucide-react'
 
 
-// URL ?ids=3,1,5 → 비교할 학교 id (최대 6 — 그래프로 한눈에 볼 수 있는 수)
+// URL ?ids=3,1,5 → 비교 후보 학교 id (목표 학교 전부 등). 그중 그래프에 올리는 학교는 최대 6곳(&sel=3,1) — 한눈에 볼 수 있는 수
+export const MAX_COMPARE = 6
 export function compareIdsFromUrl(): number[] {
   const raw = new URLSearchParams(window.location.search).get('ids') ?? ''
-  return [...new Set(raw.split(',').map(Number).filter((n) => Number.isInteger(n) && n > 0))].slice(0, 6)
+  return [...new Set(raw.split(',').map(Number).filter((n) => Number.isInteger(n) && n > 0))].slice(0, 40)
+}
+function selFromUrl(cands: number[]): number[] {
+  const raw = new URLSearchParams(window.location.search).get('sel')
+  const picked = raw ? [...new Set(raw.split(',').map(Number))].filter((n) => cands.includes(n)) : []
+  return (picked.length >= 2 ? picked : cands).slice(0, MAX_COMPARE)
 }
 
 interface ComparePageProps {
@@ -35,18 +43,29 @@ interface ComparePageProps {
 // F2: 학교 비교 테이블 — 열=학교, 항목명 열은 가로 스크롤 시 고정
 export default function ComparePage({ profile, userId = null }: ComparePageProps) {
   const [showTable, setShowTable] = useState(false)
-  const [schools, setSchools] = useState<School[] | null>(null)
+  const [list, setList] = useState<School[] | null>(null)
+  const [cands, setCands] = useState<number[]>(compareIdsFromUrl) // 고를 수 있는 학교
+  const [sel, setSel] = useState<number[]>(() => selFromUrl(compareIdsFromUrl())) // 그래프에 올린 학교 (최대 6)
+  const [q, setQ] = useState('')
   const [viewAs, setViewAs] = useViewAs(profile) // 국제학생용 / 시민권·영주권자용 보기
   const [c7, setC7] = useState<Map<number, C7Row> | null>(null)
-  const ids = compareIdsFromUrl()
   useEffect(() => { void loadC7().then(setC7) }, [])
 
+  useEffect(() => { void loadSchools().then(setList) }, [])
+  // 고른 학교를 주소에 남김 — 새로고침·공유해도 같은 화면
   useEffect(() => {
-    loadSchools().then((list) =>
-      setSchools(ids.map((id) => list.find((s) => s.id === id)).filter(Boolean) as School[]),
-    )
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ids.join(',')])
+    const u = new URL(window.location.href)
+    u.searchParams.set('ids', cands.join(','))
+    if (cands.length > sel.length || sel.some((id, i) => cands[i] !== id)) u.searchParams.set('sel', sel.join(',')); else u.searchParams.delete('sel')
+    window.history.replaceState(window.history.state, '', u.pathname + u.search.replace(/%2C/g, ','))
+  }, [cands, sel])
+  const byId = (id: number) => list?.find((s) => s.id === id)
+  const schools = list ? (sel.map(byId).filter(Boolean) as School[]) : null
+  const candSchools = list ? (cands.map(byId).filter(Boolean) as School[]) : []
+  const full = sel.length >= MAX_COMPARE
+  const toggle = (id: number) => setSel((v) => (v.includes(id) ? v.filter((x) => x !== id) : v.length >= MAX_COMPARE ? v : [...v, id]))
+  const addSchool = (id: number) => { setCands((v) => (v.includes(id) ? v : [...v, id].slice(0, 40))); setSel((v) => (v.includes(id) || v.length >= MAX_COMPARE ? v : [...v, id])); setQ('') }
+  const found = q.trim().length >= 2 && list ? list.filter((s) => !cands.includes(s.id) && schoolMatches(s, q)).slice(0, 6) : []
 
   const mySat =
     profile && profile.sat_status === 'taken' && profile.sat_band ? satBandMid[profile.sat_band] : null
@@ -54,7 +73,7 @@ export default function ComparePage({ profile, userId = null }: ComparePageProps
     profile?.major_primary && profile.major_primary !== 'undecided' ? profile.major_primary : null
 
   if (schools === null) return <PageSkeleton />
-  if (schools.length < 2)
+  if (candSchools.length < 2)
     return (
       <div className="mx-auto max-w-md px-5 py-16 text-center">
         <p className="text-gray-500">{t('비교하려면 학교를 2개 이상 골라야 해요.', 'Pick at least 2 schools to compare.')}</p>
@@ -281,8 +300,48 @@ export default function ComparePage({ profile, userId = null }: ComparePageProps
           <ViewAsToggle value={viewAs} onChange={setViewAs} />
         </div>
 
+        {/* 비교할 학교 고르기 — 눌러서 넣고 빼기, 이름으로 찾아 더하기 */}
+        <section data-compare-picker className="mt-3 rounded-2xl border-2 border-gray-200 bg-white px-4 py-3.5">
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 className="text-[15px] font-bold text-gray-900">{t('비교할 학교 고르기', 'Choose schools to compare')}</h2>
+            <span data-sel-count className={`shrink-0 text-xs font-semibold tabular-nums ${full ? 'text-amber-700' : 'text-gray-500'}`}>{sel.length}/{MAX_COMPARE}</span>
+          </div>
+          <p className="mt-0.5 text-xs leading-relaxed text-gray-500">{t(`학교를 눌러 넣거나 빼세요. 그래프가 한눈에 들어오도록 한 번에 ${MAX_COMPARE}곳까지 볼 수 있어요.`, `Tap a school to add or remove it. Up to ${MAX_COMPARE} at a time so the charts stay readable.`)}</p>
+          <div className="mt-2.5 flex flex-wrap gap-1.5">
+            {candSchools.map((s) => {
+              const n = sel.indexOf(s.id)
+              const on = n >= 0
+              return (
+                <button key={s.id} data-pick={s.id} onClick={() => toggle(s.id)} aria-pressed={on} disabled={!on && full} className={`inline-flex max-w-full items-center gap-1.5 rounded-full border-2 py-1 pl-1 pr-2.5 text-[12.5px] font-medium ${on ? 'border-blue-600 bg-blue-50 text-blue-900' : full ? 'border-gray-200 bg-white text-gray-300' : 'border-gray-200 bg-white text-gray-600 active:bg-gray-50'}`}>
+                  <span className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10.5px] font-bold ${on ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-400'}`}>{on ? n + 1 : <Plus size={12} strokeWidth={2.5} />}</span>
+                  <SchoolLogo schoolId={s.id} name={s.name} size={18} />
+                  <span className="truncate">{t(s.name_ko ?? s.name, s.name).replace(/\s*\(.*?\)\s*/g, '')}</span>
+                  {on && <Check size={13} strokeWidth={2.5} className="shrink-0" />}
+                </button>
+              )
+            })}
+          </div>
+          {full && candSchools.length > MAX_COMPARE && <p className="mt-2 text-[11.5px] font-medium text-amber-700">{t('6곳이 다 찼어요. 다른 학교를 보려면 먼저 하나를 눌러서 빼세요.', 'All 6 slots are used. Tap one to remove it before adding another.')}</p>}
+          <label className="mt-3 flex items-center gap-2 rounded-xl border-2 border-gray-200 bg-white px-3 py-2">
+            <Search size={15} className="shrink-0 text-gray-400" />
+            <input data-pick-search value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('다른 학교 이름으로 찾아 더하기', 'Search to add another school')} className="min-w-0 flex-1 bg-transparent text-[13px] text-gray-900 outline-none placeholder:text-gray-400" />
+          </label>
+          {found.length > 0 && (
+            <div className="mt-1.5 flex flex-col overflow-hidden rounded-xl border-2 border-gray-200">
+              {found.map((s) => (
+                <button key={s.id} data-pick-add={s.id} onClick={() => addSchool(s.id)} className="flex items-center gap-2 border-b border-gray-100 bg-white px-3 py-2 text-left text-[13px] text-gray-800 last:border-b-0 active:bg-gray-50">
+                  <SchoolLogo schoolId={s.id} name={s.name} size={20} />
+                  <span className="min-w-0 flex-1 truncate">{t(s.name_ko ?? s.name, s.name)}</span>
+                  <Plus size={15} className="shrink-0 text-blue-600" />
+                </button>
+              ))}
+            </div>
+          )}
+          {q.trim().length >= 2 && found.length === 0 && <p className="mt-1.5 text-xs text-gray-400">{t('찾는 학교가 없어요.', 'No matching school.')}</p>}
+        </section>
+
         <div className="mt-3">
-          <CompareCharts schools={schools} profile={profile} userId={userId} viewAs={viewAs} />
+          {schools.length >= 2 ? <CompareCharts schools={schools} profile={profile} userId={userId} viewAs={viewAs} /> : <p data-pick-more className="rounded-2xl border-2 border-dashed border-gray-300 bg-white px-4 py-6 text-center text-sm text-gray-500">{t('학교를 2곳 이상 고르면 그래프가 나와요.', 'Pick at least 2 schools to see the charts.')}</p>}
         </div>
 
         <button data-table-toggle onClick={() => setShowTable((v) => !v)} aria-expanded={showTable} className="mt-4 flex w-full items-center justify-between rounded-xl border-2 border-gray-200 bg-white px-4 py-3 text-left text-sm font-semibold text-gray-900 active:bg-gray-50">
@@ -297,8 +356,8 @@ export default function ComparePage({ profile, userId = null }: ComparePageProps
                 <th className="sticky left-0 z-10 min-w-24 border-b border-gray-200 bg-gray-50 px-3 py-3 text-left text-xs font-medium text-gray-400">
                   {t('항목', 'Item')}
                 </th>
-                {schools.map((s, i) => (
-                  <th key={s.id} className="min-w-36 border-b border-gray-200 px-3 py-3 text-left align-top" style={{ borderTop: `3px solid ${COMPARE_COLORS[i % COMPARE_COLORS.length]}` }}>
+                {schools.map((s) => (
+                  <th key={s.id} className="min-w-36 border-b border-gray-200 px-3 py-3 text-left align-top">
                     <button onClick={() => navigate(`/schools/${slugify(s.name)}`)} className="text-left">
                       <SchoolLogo schoolId={s.id} name={s.name} size={28} />
                       <span className="mt-1 block font-semibold leading-snug text-gray-900">{s.name}</span>

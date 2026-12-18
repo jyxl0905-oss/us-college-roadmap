@@ -8,46 +8,81 @@ import type { School } from '../lib/types'
 import SchoolLogo from './SchoolLogo'
 import { t } from '../i18n'
 
-// 학교 비교용 작은 미국 지도 — 비교하는 학교만 번호·로고로 표시 (주 경계: us-atlas, 좌표: College Scorecard 공식 위경도)
+// 학교 비교용 작은 미국 지도 — 비교하는 학교만 표시 (주 경계: us-atlas, 좌표: College Scorecard 공식 위경도).
+// 작은 점 = 학교의 실제 위치. 로고가 서로 겹치면 로고만 옆으로 빼고 실제 위치와 선으로 이음.
+// 학교가 한 지역에 모여 있으면 그 지역을 확대해서 보여 줌.
 const W = 975
 const H = 610
+const PIN = '#334155'
 const coords = coordsData as unknown as Record<string, [number, number]>
 const project = geoAlbersUsa().scale(1300).translate([W / 2, H / 2])
 type Geom = { type: string; coordinates: number[][][] | number[][][][] }
 const ring = (r: number[][]) => 'M' + r.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join('L') + 'Z'
 const path = (g: Geom) => (g.type === 'Polygon' ? (g.coordinates as number[][][]).map(ring).join('') : g.type === 'MultiPolygon' ? (g.coordinates as number[][][][]).map((p) => p.map(ring).join('')).join('') : '')
+const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v))
 
-export default function CompareMap({ schools, colors }: { schools: School[]; colors: string[] }) {
+export default function CompareMap({ schools }: { schools: School[] }) {
   const states = useMemo(() => {
     const topo = statesTopo as unknown as Topology<{ states: GeometryCollection }>
     const fc = feature(topo, topo.objects.states) as unknown as { features: { geometry: Geom; id: string }[] }
     return fc.features.map((f) => ({ id: f.id, d: path(f.geometry) }))
   }, [])
-  const pts = schools.map((s, i) => {
+  const raw = schools.map((s, i) => {
     const c = coords[String(s.id)]
     const p = c ? project([c[1], c[0]]) : null
     return p ? { s, i, x: p[0], y: p[1] } : null
   }).filter((p): p is { s: School; i: number; x: number; y: number } => p !== null)
-  // 같은 도시의 학교끼리 겹치지 않게 살짝 벌림
-  const placed: { x: number; y: number }[] = []
-  const R = 27
-  for (const p of pts) {
-    let tries = 0
-    while (placed.some((q) => Math.hypot(q.x - p.x, q.y - p.y) < R * 1.7) && tries < 12) { p.x += R * 1.1; p.y += tries % 2 ? R * 0.9 : -R * 0.9; tries++ }
-    placed.push({ x: p.x, y: p.y })
+  if (raw.length === 0) return null
+
+  // 보이는 범위 — 학교들이 모여 있으면 확대(최대 약 2.3배), 흩어져 있으면 미국 전체
+  const xs = raw.map((p) => p.x), ys = raw.map((p) => p.y)
+  const PAD = 95
+  const bw = Math.max(...xs) - Math.min(...xs) + PAD * 2, bh = Math.max(...ys) - Math.min(...ys) + PAD * 2
+  const vw = Math.min(W, Math.max(420, bw, (bh * W) / H))
+  const vh = (vw * H) / W
+  const vx = clamp((Math.max(...xs) + Math.min(...xs)) / 2 - vw / 2, 0, W - vw)
+  const vy = clamp((Math.max(...ys) + Math.min(...ys)) / 2 - vh / 2, 0, H - vh)
+  const k = vw / W // 확대해도 화면에서 같은 크기로 보이게
+  const R = 26 * k
+
+  // 로고 자리 — 겹치는 로고끼리 서로 반대쪽으로 조금씩 밀어냄(실제 위치의 방향은 그대로 남음). 실제 위치는 작은 점으로 따로 찍음
+  const pos = raw.map((p) => ({ x: p.x, y: p.y }))
+  const D = R * 2.15
+  for (let it = 0; it < 60; it++) {
+    let moved = false
+    for (let a = 0; a < pos.length; a++) for (let b = a + 1; b < pos.length; b++) {
+      let dx = pos[b].x - pos[a].x, dy = pos[b].y - pos[a].y
+      let d = Math.hypot(dx, dy)
+      if (d >= D) continue
+      if (d < 0.01) { dx = 1; dy = 0.3 * (b - a); d = Math.hypot(dx, dy) } // 같은 자리면 옆으로
+      const push = (D - d) / 2 + 0.5
+      pos[a].x -= (dx / d) * push; pos[a].y -= (dy / d) * push
+      pos[b].x += (dx / d) * push; pos[b].y += (dy / d) * push
+      moved = true
+    }
+    for (const q of pos) { q.x = clamp(q.x, vx + R * 1.2, vx + vw - R * 1.5); q.y = clamp(q.y, vy + R * 1.2, vy + vh - R * 1.5) }
+    if (!moved) break
   }
+  const pins = raw.map((p, n) => ({ ...p, lx: pos[n].x, ly: pos[n].y, moved: Math.hypot(pos[n].x - p.x, pos[n].y - p.y) > R * 0.5 }))
+  const zoomed = vw < W * 0.8
   return (
-    <svg data-compare-map viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={t('비교하는 학교의 위치', 'Where the compared schools are')}>
-      {states.map((p) => <path key={p.id} d={p.d} className="map-state" />)}
-      {pts.map(({ s, i, x, y }) => (
-        <g key={s.id}>
-          <circle cx={x} cy={y} r={R} fill="#fff" stroke={colors[i % colors.length]} strokeWidth={6} />
-          <text x={x} y={y + 9} textAnchor="middle" fontSize={26} fontWeight={700} fill={colors[i % colors.length]}>{i + 1}</text>
-          <foreignObject x={x - 18} y={y - 18} width={36} height={36}><SchoolLogo schoolId={s.id} name={s.name} size={36} /></foreignObject>
-          <circle cx={x + 22} cy={y + 20} r={13} fill={colors[i % colors.length]} stroke="#fff" strokeWidth={2.5} />
-          <text x={x + 22} y={y + 26} textAnchor="middle" fontSize={17} fontWeight={700} fill="#fff">{i + 1}</text>
-        </g>
-      ))}
-    </svg>
+    <figure data-compare-map data-zoomed={zoomed ? '1' : '0'}>
+      <svg viewBox={`${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`} className="w-full rounded-xl" role="img" aria-label={t('비교하는 학교의 위치', 'Where the compared schools are')}>
+        {states.map((p) => <path key={p.id} d={p.d} className="map-state" />)}
+        {pins.filter((p) => p.moved).map((p) => <line key={p.s.id} x1={p.x} y1={p.y} x2={p.lx} y2={p.ly} stroke={PIN} strokeWidth={1.6 * k} />)}
+        {pins.map((p) => <circle key={p.s.id} data-true-pos={p.s.id} cx={p.x} cy={p.y} r={5 * k} fill={PIN} stroke="#fff" strokeWidth={1.5 * k} />)}
+        {pins.map(({ s, i, lx, ly }) => (
+          <g key={s.id} data-pin={s.id}>
+            <title>{t(s.name_ko ?? s.name, s.name)}</title>
+            <circle cx={lx} cy={ly} r={R} fill="#fff" stroke={PIN} strokeWidth={3.5 * k} />
+            <text x={lx} y={ly + 9 * k} textAnchor="middle" fontSize={26 * k} fontWeight={700} fill={PIN}>{i + 1}</text>
+            <foreignObject x={lx - 17 * k} y={ly - 17 * k} width={34 * k} height={34 * k}><SchoolLogo schoolId={s.id} name={s.name} size={34 * k} /></foreignObject>
+            <circle cx={lx + 21 * k} cy={ly + 19 * k} r={12.5 * k} fill={PIN} stroke="#fff" strokeWidth={2.5 * k} />
+            <text x={lx + 21 * k} y={ly + 25 * k} textAnchor="middle" fontSize={17 * k} fontWeight={700} fill="#fff">{i + 1}</text>
+          </g>
+        ))}
+      </svg>
+      <figcaption className="mt-1 text-[11px] text-gray-500">{zoomed ? t('학교가 모여 있는 지역만 확대했어요. 작은 점이 실제 위치예요.', 'Zoomed in to where these schools are. The small dot is the exact location.') : t('작은 점이 실제 위치예요. 로고가 겹치면 옆으로 빼고 선으로 이었어요.', 'The small dot is the exact location; overlapping logos are moved aside and linked by a line.')}</figcaption>
+    </figure>
   )
 }

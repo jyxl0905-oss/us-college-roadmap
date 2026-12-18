@@ -126,7 +126,7 @@ export default function TargetsPage({ userId, profile }: { userId: string; profi
               </button>
               {schools.length >= 2 && (
                 <button
-                  onClick={() => navigate(`/compare?ids=${schools.slice(0, 6).map((s) => s.id).join(',')}`)}
+                  onClick={() => navigate(`/compare?ids=${schools.map((s) => s.id).join(',')}`)}
                   className="inline-flex items-center gap-1 rounded-full border-2 border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 active:bg-gray-50"
                 >
                   <Scale size={13} strokeWidth={2} />{t('비교하기', 'Compare')}
