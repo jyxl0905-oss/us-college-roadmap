@@ -30,6 +30,7 @@ const GRADES = [9, 10, 11, 12]
 // F5 학업 — 프로필의 GPA·수학·AP 수강 편집 + 학년별 수강 과목 목록 (참고 표시, 점수 반영은 v2)
 export default function EducationTab({ userId, profile, onProfileChange }: EducationTabProps) {
   const [courses, setCourses] = useState<Course[] | null>(null)
+  const [courseHelp, setCourseHelp] = useState<'next' | 'trend' | 'reqs'>('next') // 수업 고르기 도움: 한 번에 하나만 보여 줌
   const [newCourse, setNewCourse] = useState<{ grade: number; name: string; level: CourseLevel }>({
     grade: Math.min(12, Math.max(9, profileGrade(profile))), name: '', level: 'regular',
   })
@@ -209,11 +210,18 @@ export default function EducationTab({ userId, profile, onProfileChange }: Educa
       </div>
       <p className="mt-0.5 text-xs text-gray-400">{t('학년별로 적어두면 12학년에 성적표 확인·리거 점검이 쉬워요.', 'Listing courses by grade makes transcript and rigor checks easy in 12th grade.')}{profile.grad_year != null && myGrade < 12 && <> {t('앞으로 들을 과목(AP 포함)도 그 학년을 골라 미리 적을 수 있어요.', 'You can also add courses you plan to take (APs included) by choosing that grade.')}</>}</p>
 
-      {/* 다음 학년 수강 추천 — 과목 단계표·전공 핵심 과목 기준, 최대 2개 */}
-      {courses && (() => {
+      {/* 수업 고르기 도움 — 다음 학년 추천 / 난이도 추이 / 목표 학교 요건을 한 자리에서 하나씩 (예전엔 상자 세 개가 따로 쌓여 있었음) */}
+      {courses && courses.length > 0 && (
+        <div data-course-help className="mt-3 grid grid-cols-3 gap-1 rounded-xl bg-gray-200/70 p-1" role="tablist">
+          {([['next', t('다음 학년 추천', 'Next year')], ['trend', t('난이도 추이', 'Rigor trend')], ['reqs', t('목표 학교 요건', 'School reqs')]] as ['next' | 'trend' | 'reqs', string][]).map(([k, label]) => (
+            <button key={k} role="tab" aria-selected={courseHelp === k} data-course-help-tab={k} onClick={() => setCourseHelp(k)} className={`rounded-lg px-1.5 py-1.5 text-[12.5px] font-semibold ${courseHelp === k ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600'}`}>{label}</button>
+          ))}
+        </div>
+      )}
+      {courses && (courses.length === 0 || courseHelp === 'next') && (() => {
         const recs = recommendCourses(courses, myGrade, profile.major_primary)
         return (
-          <div className="mt-3 rounded-xl border-2 border-amber-200 bg-amber-50/60 px-4 py-3.5">
+          <div className="mt-2 rounded-xl border-2 border-amber-200 bg-amber-50/60 px-4 py-3.5">
             <p className="flex items-center gap-1.5 text-sm font-semibold text-gray-900"><Compass size={15} strokeWidth={2} />{t(`${Math.min(12, myGrade + 1)}학년 수강 추천`, `Suggestions for grade ${Math.min(12, myGrade + 1)}`)}</p>
             {courses.some((c) => c.grade === myGrade) && (() => {
               const pos = coursePosition(courses, myGrade, (sb, g) => gradeGuide[sb][g as 9 | 10 | 11 | 12])
@@ -254,8 +262,8 @@ export default function EducationTab({ userId, profile, onProfileChange }: Educa
           </div>
         )
       })()}
-      {courses && courses.length > 0 && <div className="mt-3"><RigorTrendBox courses={courses} grade={myGrade} /></div>}
-      {courses && courses.length > 0 && <div className="mt-3"><TargetReqsCheck courses={courses} grade={currentGrade(profile, courses)} profile={profile} /></div>}
+      {courses && courses.length > 0 && courseHelp === 'trend' && <div className="mt-2"><RigorTrendBox courses={courses} grade={myGrade} /></div>}
+      {courses && courses.length > 0 && courseHelp === 'reqs' && <div className="mt-2"><TargetReqsCheck courses={courses} grade={currentGrade(profile, courses)} profile={profile} /></div>}
 
 
       <div className="mt-3 rounded-xl border-2 border-gray-200 bg-white px-4 py-3">
