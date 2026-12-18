@@ -40,7 +40,8 @@ export default function CommitsCard() {
   const [err, setErr] = useState(false)
   const [open, setOpen] = useState<string | null>(null)
   const [days, setDays] = useState(3)
-  useEffect(() => { load().then(setD).catch(() => setErr(true)) }, [])
+  const run = () => { setErr(false); load().then(setD).catch(() => setErr(true)) }
+  useEffect(run, [])
 
   const today = kstDay(new Date().toISOString())
   const byDay = new Map<string, Commit[]>()
@@ -62,7 +63,7 @@ export default function CommitsCard() {
         </div>
         <a href={`https://github.com/${REPO}/commits/main`} target="_blank" rel="noreferrer" className="shrink-0 text-xs font-medium text-blue-600 underline">전체 보기 ↗</a>
       </div>
-      {err ? <p className="mt-3 text-sm text-gray-400">기록을 불러오지 못했어요. 잠시 뒤 다시 열어 보세요.</p> : !d ? <p className="mt-3 text-sm text-gray-400">불러오는 중…</p> : (
+      {err ? <p className="mt-3 text-sm text-gray-500">기록을 불러오지 못했어요. <button onClick={run} className="font-semibold text-blue-600 underline">다시 불러오기</button></p> : !d ? <p className="mt-3 text-sm text-gray-400">불러오는 중…</p> : (
         <>
           <div className="mt-3 grid grid-cols-3 gap-2">
             {[
