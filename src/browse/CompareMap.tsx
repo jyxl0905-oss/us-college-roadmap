@@ -21,7 +21,7 @@ const ring = (r: number[][]) => 'M' + r.map((p) => `${p[0].toFixed(1)},${p[1].to
 const path = (g: Geom) => (g.type === 'Polygon' ? (g.coordinates as number[][][]).map(ring).join('') : g.type === 'MultiPolygon' ? (g.coordinates as number[][][][]).map((p) => p.map(ring).join('')).join('') : '')
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v))
 
-export default function CompareMap({ schools }: { schools: School[] }) {
+export default function CompareMap({ schools, hot = null, onHot }: { schools: School[]; hot?: number | null; onHot?: (id: number | null) => void }) {
   const states = useMemo(() => {
     const topo = statesTopo as unknown as Topology<{ states: GeometryCollection }>
     const fc = feature(topo, topo.objects.states) as unknown as { features: { geometry: Geom; id: string }[] }
@@ -72,15 +72,27 @@ export default function CompareMap({ schools }: { schools: School[] }) {
         {pins.filter((p) => p.moved).map((p) => <line key={p.s.id} x1={p.x} y1={p.y} x2={p.lx} y2={p.ly} stroke={PIN} strokeWidth={1.6 * k} />)}
         {pins.map((p) => <circle key={p.s.id} data-true-pos={p.s.id} cx={p.x} cy={p.y} r={5 * k} fill={PIN} stroke="#fff" strokeWidth={1.5 * k} />)}
         {pins.map(({ s, i, lx, ly }) => (
-          <g key={s.id} data-pin={s.id}>
-            <title>{t(s.name_ko ?? s.name, s.name)}</title>
-            <circle cx={lx} cy={ly} r={R} fill="#fff" stroke={PIN} strokeWidth={3.5 * k} />
+          <g key={s.id} data-pin={s.id} className="cursor-pointer transition-opacity duration-150" opacity={hot != null && hot !== s.id ? 0.45 : 1}
+            onPointerEnter={(e) => { if (e.pointerType === 'mouse') onHot?.(s.id) }} onPointerLeave={() => onHot?.(null)}>
+            <circle cx={lx} cy={ly} r={R} fill="#fff" stroke={hot === s.id ? '#3b5bfd' : PIN} strokeWidth={(hot === s.id ? 5 : 3.5) * k} />
             <text x={lx} y={ly + 9 * k} textAnchor="middle" fontSize={26 * k} fontWeight={700} fill={PIN}>{i + 1}</text>
             <foreignObject x={lx - 17 * k} y={ly - 17 * k} width={34 * k} height={34 * k}><SchoolLogo schoolId={s.id} name={s.name} size={34 * k} /></foreignObject>
             <circle cx={lx + 21 * k} cy={ly + 19 * k} r={12.5 * k} fill={PIN} stroke="#fff" strokeWidth={2.5 * k} />
             <text x={lx + 21 * k} y={ly + 25 * k} textAnchor="middle" fontSize={17 * k} fontWeight={700} fill="#fff">{i + 1}</text>
           </g>
         ))}
+        {pins.filter((p) => p.s.id === hot).map(({ s, lx, ly }) => {
+          const name = t(s.name_ko ?? s.name, s.name), place = [s.city, s.state].filter(Boolean).join(', ')
+          const w = Math.max(name.length * (/[가-힣]/.test(name) ? 21 : 12), place.length * 11) * k + 30 * k, h = (place ? 64 : 42) * k
+          const bx = clamp(lx - w / 2, vx + 4 * k, vx + vw - w - 4 * k), by = ly - R - h - 8 * k < vy ? ly + R + 8 * k : ly - R - h - 8 * k
+          return (
+            <g key={s.id} data-pin-tip pointerEvents="none">
+              <rect x={bx} y={by} width={w} height={h} rx={12 * k} fill="#0f172a" />
+              <text x={bx + 15 * k} y={by + 27 * k} fontSize={21 * k} fontWeight={700} fill="#fff">{name}</text>
+              {place && <text x={bx + 15 * k} y={by + 51 * k} fontSize={18 * k} fill="#cbd5e1">{place}</text>}
+            </g>
+          )
+        })}
       </svg>
       <figcaption className="mt-1 text-[11px] text-gray-500">{zoomed ? t('학교가 모여 있는 지역만 확대했어요. 작은 점이 실제 위치예요.', 'Zoomed in to where these schools are. The small dot is the exact location.') : t('작은 점이 실제 위치예요. 로고가 겹치면 옆으로 빼고 선으로 이었어요.', 'The small dot is the exact location; overlapping logos are moved aside and linked by a line.')}</figcaption>
     </figure>

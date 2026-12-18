@@ -30,6 +30,9 @@ export default function GradePosition({ userId, profile, className = '' }: { use
   const [fromRecord, setFromRecord] = useState({ gpa: false, sat: false })
   const [more, setMore] = useState<Record<Group, boolean>>({ within: false, below: false, above: false })
   const [adding, setAdding] = useState<number | null>(null)
+  // 접기 — 고른 상태를 이 브라우저에 기억
+  const [open, setOpen] = useState(() => { try { return localStorage.getItem('grade_pos_open') !== '0' } catch { return true } })
+  const toggle = () => setOpen((v) => { try { localStorage.setItem('grade_pos_open', v ? '0' : '1') } catch { /* 저장 못 해도 접기는 됨 */ } return !v })
   const demo = isDemoUser(userId)
 
   useEffect(() => {
@@ -122,7 +125,12 @@ export default function GradePosition({ userId, profile, className = '' }: { use
   const box = 'mt-1 w-full rounded-lg border-2 border-gray-200 bg-white px-3 py-2 text-base font-semibold tabular-nums text-gray-900 focus:border-blue-600 focus:outline-none'
   return (
     <div data-grade-position className={`rounded-2xl border-2 border-gray-200 bg-white px-4 py-4 ${className}`}>
-      <p className="flex items-center gap-1.5 font-semibold text-gray-900"><BarChart3 size={17} strokeWidth={2} className="text-blue-600" />{t('성적으로만 본 내 위치', 'Where my numbers sit')}</p>
+      <button data-grade-toggle onClick={toggle} aria-expanded={open} className="flex w-full items-center gap-1.5 text-left font-semibold text-gray-900">
+        <BarChart3 size={17} strokeWidth={2} className="shrink-0 text-blue-600" /><span className="min-w-0 flex-1">{t('성적으로만 본 내 위치', 'Where my numbers sit')}</span>
+        <span className="inline-flex shrink-0 items-center gap-0.5 text-xs font-medium text-gray-500">{open ? t('접기', 'Hide') : t('펼치기', 'Show')}<ChevronDown size={16} className={`transition-transform ${open ? 'rotate-180' : ''}`} /></span>
+      </button>
+      {!open && <p data-grade-collapsed className="mt-1 text-xs leading-relaxed text-gray-500">{mode === null || total === 0 ? t('GPA와 SAT 숫자만으로 보는 학교 목록이에요.', 'A school list from GPA and SAT only.') : mode === 'sat' ? t(`SAT ${sat}점 — 범위 위 ${groups.above.length}곳 · 범위 안 ${groups.within.length}곳 · 범위 아래 ${groups.below.length}곳`, `SAT ${sat} — above at ${groups.above.length}, within at ${groups.within.length}, below at ${groups.below.length}`) : t(`UW GPA ${gpa} — 평균 이상 ${groups.above.length}곳 · 평균 아래 ${groups.below.length}곳`, `UW GPA ${gpa} — at or above at ${groups.above.length}, below at ${groups.below.length}`)}</p>}
+      {open && <>
       <p className="mt-1 text-sm leading-relaxed text-gray-600">{t('GPA와 SAT 숫자만으로 대충 보는 목록이에요. AI를 쓰지 않고, 학교가 공개한 숫자와 비교만 해요.', 'A rough list from GPA and SAT only. No AI — just a comparison with numbers the schools publish.')}</p>
 
       <div className="mt-3 grid grid-cols-2 gap-2">
@@ -181,6 +189,7 @@ export default function GradePosition({ userId, profile, className = '' }: { use
       <p className="mt-3 text-[11px] leading-relaxed text-gray-400">
         {t('숫자의 위치만 보여 주는 참고용 목록이에요. 합격 가능성을 뜻하지 않아요 — 합격률이 낮은 학교는 점수가 범위 안이어도 떨어지는 지원자가 훨씬 많고, 학교는 과목 난이도·활동·에세이·추천서를 함께 봐요. SAT 범위는 등록한 신입생의 중간 50%(Common Data Set), 평균 GPA는 학교가 발표한 값이에요. 숫자를 공개하지 않은 학교, 시험을 안 보는 학교, 미술·디자인 전문학교는 빠져 있어요.', 'A reference list showing only where your numbers sit. It says nothing about admission chances — at low-admit-rate schools far more applicants are denied than admitted even within the range, and schools also weigh course rigor, activities, essays and recommendations. SAT ranges are the middle 50% of enrolled first-years (Common Data Set); average GPAs are as published by each school. Schools that publish no numbers, test-free schools and art & design schools are left out.')}
       </p>
+      </>}
     </div>
   )
 }

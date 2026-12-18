@@ -71,10 +71,12 @@ const Mark = ({ s, i, size = 26, num = false }: { s: School; i: number; size?: n
 const Name = ({ s, i, num = false }: { s: School; i: number; num?: boolean }) => <span className="flex min-w-0 items-center gap-2"><Mark s={s} i={i} num={num} /><span className="line-clamp-2 break-keep text-[12.5px] font-medium leading-tight text-gray-800">{short(s)}</span></span>
 const Source = ({ children }: { children: React.ReactNode }) => <p className="mt-2.5 text-[11px] leading-relaxed text-gray-400">{children}</p>
 
+// 마우스를 올린 학교를 모든 그래프에서 함께 강조 (나머지는 옅게). 터치 화면에서는 켜지지 않음
+type RowAttrs = { className: string; onPointerEnter: (e: React.PointerEvent) => void; onPointerLeave: () => void; 'data-hot'?: '1' }
 // 가로 막대 한 줄 (값이 없으면 '미공개')
-function BarRow({ s, i, value, max, label, color }: { s: School; i: number; value: number | null; max: number; label: string; color?: string }) {
+function BarRow({ s, i, value, max, label, color, row }: { s: School; i: number; value: number | null; max: number; label: string; color?: string; row: (id: number, base: string) => RowAttrs }) {
   return (
-    <div className="grid grid-cols-[minmax(0,7.5rem)_1fr_auto] items-center gap-2">
+    <div {...row(s.id, 'grid grid-cols-[minmax(0,7.5rem)_1fr_auto] items-center gap-2')}>
       <Name s={s} i={i} />
       <div className="h-3 overflow-hidden rounded-full bg-gray-100">{value != null && <div className="h-full rounded-full" style={{ width: `${Math.max(2, (value / max) * 100)}%`, background: color ?? INK }} />}</div>
       <span className={`w-16 text-right text-[12px] tabular-nums ${value != null ? 'font-semibold text-gray-900' : 'text-gray-400'}`}>{value != null ? label : t('미공개', 'n/a')}</span>
@@ -94,6 +96,10 @@ export default function CompareCharts({ schools, profile, userId, viewAs }: { sc
   const majorKeys = Object.keys(RANKINGS)
   const myMajorKey = [profile?.major_primary, majorParent(profile?.major_primary ?? null)].find((k): k is string => !!k && !!RANKINGS[k]) ?? null
   const [showAllMajors, setShowAllMajors] = useState(false)
+  const [hot, setHot] = useState<number | null>(null)
+  const hotOn = (id: number) => ({ onPointerEnter: (e: React.PointerEvent) => { if (e.pointerType === 'mouse') setHot(id) }, onPointerLeave: () => setHot(null) })
+  const dim = (id: number) => (hot == null ? '' : hot === id ? '' : 'opacity-45')
+  const row = (id: number, base: string): RowAttrs => ({ ...hotOn(id), ...(hot === id ? { 'data-hot': '1' as const } : {}), className: `${base} -mx-1.5 rounded-lg px-1.5 py-1 transition-[opacity,background-color,box-shadow] duration-150 ${hot == null ? '' : hot === id ? 'bg-blue-50 ring-1 ring-blue-200' : 'opacity-45'}` })
 
   const rateOf = (s: School) => (intl ? s.intl_accept_rate ?? s.overall_accept_rate ?? null : s.overall_accept_rate ?? null)
   const hasSat = (s: School) => s.test_policy !== 'test-free' && s.sat_mid50_low != null && s.sat_mid50_high != null
@@ -181,7 +187,7 @@ export default function CompareCharts({ schools, profile, userId, viewAs }: { sc
       {glance.length >= 2 && (
         <section data-chart="glance" className="grid grid-cols-2 gap-2">
           {glance.map((g) => (
-            <div key={g.k} className="min-w-0 rounded-2xl border-2 border-gray-200 bg-white px-3 py-2.5">
+            <div key={g.k} {...hotOn(g.s.id)} className={`min-w-0 rounded-2xl border-2 bg-white px-3 py-2.5 transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-0.5 hover:shadow-md ${hot === g.s.id ? 'border-blue-300' : 'border-gray-200'}`}>
               <p className="text-[11px] font-medium leading-tight text-gray-500">{g.label}</p>
               <p className="mt-1 text-[19px] font-bold leading-none tabular-nums text-gray-900">{g.value}</p>
               <p className="mt-1.5 flex min-w-0 items-center gap-1.5"><Mark s={g.s} i={g.i} size={18} /><span className="truncate text-[12px] font-medium text-gray-700">{short(g.s)}</span></p>
@@ -194,7 +200,7 @@ export default function CompareCharts({ schools, profile, userId, viewAs }: { sc
       <Box id="sat" icon={BarChart3} title={t('SAT 범위와 내 점수', 'SAT ranges and your score')} hint={t('막대는 합격생 가운데 50%의 점수 범위예요(학교 공식 발표).', 'Each bar is the middle 50% of admitted students (official school data).')}>
         <div className="flex flex-col gap-2.5">
           {order((s) => (hasSat(s) ? mid(s) : null)).map(({ s, i }) => (
-            <div key={s.id} className="grid grid-cols-[minmax(0,7.5rem)_1fr] items-center gap-2">
+            <div key={s.id} {...row(s.id, 'grid grid-cols-[minmax(0,7.5rem)_1fr] items-center gap-2')}>
               <Name s={s} i={i} />
               {hasSat(s) ? (
                 <div>
@@ -221,7 +227,7 @@ export default function CompareCharts({ schools, profile, userId, viewAs }: { sc
             {order((s) => gpaOf(s)).map(({ s, i }) => {
               const g = gpaOf(s)
               return (
-                <div key={s.id} className="grid grid-cols-[minmax(0,7.5rem)_1fr_auto] items-center gap-2">
+                <div key={s.id} {...row(s.id, 'grid grid-cols-[minmax(0,7.5rem)_1fr_auto] items-center gap-2')}>
                   <Name s={s} i={i} />
                   {g != null ? (
                     <div className="relative h-4">
@@ -259,7 +265,7 @@ export default function CompareCharts({ schools, profile, userId, viewAs }: { sc
             ))}
             <text x={(L + W - R) / 2} y={H - 4} textAnchor="middle" fontSize={8.5} className="text-gray-500" fill="currentColor">{t('SAT 중간 50%의 가운데 값', 'Midpoint of SAT middle 50%')}</text>
             <text x={4} y={11} fontSize={8.5} className="text-gray-500" fill="currentColor">↑ {intl ? t('합격률(국제학생 우선)', 'Admit rate (intl. where known)') : t('합격률', 'Admit rate')}</text>
-            {cloud.map((s) => <circle key={s.id} cx={px(mid(s))} cy={py(rateOf(s)!)} r={2.2} className="text-gray-400" fill="currentColor" fillOpacity={0.35} />)}
+            {cloud.map((s) => <circle key={s.id} cx={px(mid(s))} cy={py(rateOf(s)!)} r={2.2} className="text-gray-400 transition-[fill-opacity] hover:[fill-opacity:1]" fill="currentColor" fillOpacity={0.35}><title>{`${short(s)} · SAT ${s.sat_mid50_low}–${s.sat_mid50_high} · ${rateOf(s)}%`}</title></circle>)}
             {mine.sat != null && (
               <g className="text-gray-900">
                 <line data-my-sat-scatter x1={px(mine.sat)} x2={px(mine.sat)} y1={T} y2={H - B} stroke="currentColor" strokeWidth={1.2} strokeDasharray="4 3" />
@@ -267,7 +273,7 @@ export default function CompareCharts({ schools, profile, userId, viewAs }: { sc
               </g>
             )}
             {points.map(({ s, i }) => (
-              <g key={s.id}>
+              <g key={s.id} data-point={s.id} {...hotOn(s.id)} className={`cursor-pointer transition-opacity duration-150 ${dim(s.id)}`}>
                 <circle cx={px(mid(s))} cy={py(rateOf(s)!)} r={11} fill="#fff" stroke={PIN} strokeWidth={2.5} />
                 <text x={px(mid(s))} y={py(rateOf(s)!) + 3} textAnchor="middle" fontSize={9} fontWeight={700} fill={PIN}>{i + 1}</text>
                 <foreignObject x={px(mid(s)) - 7} y={py(rateOf(s)!) - 7} width={14} height={14}><SchoolLogo schoolId={s.id} name={s.name} size={14} /></foreignObject>
@@ -275,10 +281,24 @@ export default function CompareCharts({ schools, profile, userId, viewAs }: { sc
                 <text x={px(mid(s)) + 9} y={py(rateOf(s)!) + 10.5} textAnchor="middle" fontSize={6.5} fontWeight={700} fill="#fff">{i + 1}</text>
               </g>
             ))}
+            {points.filter(({ s }) => s.id === hot).map(({ s }) => {
+              const x = px(mid(s)), y = py(rateOf(s)!)
+              const l1 = short(s), l2 = `SAT ${s.sat_mid50_low}–${s.sat_mid50_high} · ${t('합격률', 'Admit')} ${rateOf(s)}%`
+              const w = Math.max(l1.length * (/[가-힣]/.test(l1) ? 9.5 : 5.4), l2.length * 4.6) + 14
+              const bx = Math.max(L, Math.min(W - R - w, x - w / 2)), by = y - 46 < T - 20 ? y + 16 : y - 46
+              return (
+                <g key={s.id} data-point-tip pointerEvents="none">
+                  <circle cx={x} cy={y} r={13.5} fill="none" stroke={INK} strokeWidth={2} />
+                  <rect x={bx} y={by} width={w} height={30} rx={6} fill="#0f172a" />
+                  <text x={bx + 7} y={by + 12.5} fontSize={9.5} fontWeight={700} fill="#fff">{l1}</text>
+                  <text x={bx + 7} y={by + 24} fontSize={8.5} fill="#cbd5e1">{l2}</text>
+                </g>
+              )
+            })}
           </svg>
           <div className="mt-2 flex flex-col gap-1.5">
             {schools.map((s, i) => { const on = hasSat(s) && rateOf(s) != null; return (
-              <p key={s.id} className="flex items-center gap-2 text-[12px] text-gray-700"><Mark s={s} i={i} size={18} num /><span className="min-w-0 truncate">{short(s)}</span>{rateOf(s) != null && <span className="shrink-0 font-semibold tabular-nums text-gray-900">{rateOf(s)}%</span>}{!on && <span className="shrink-0 text-[11px] text-gray-400">{t('SAT 범위가 없어 점 없음', 'no SAT range, no dot')}</span>}</p>
+              <p key={s.id} {...row(s.id, 'flex items-center gap-2 text-[12px] text-gray-700')}><Mark s={s} i={i} size={18} num /><span className="min-w-0 truncate">{short(s)}</span>{rateOf(s) != null && <span className="shrink-0 font-semibold tabular-nums text-gray-900">{rateOf(s)}%</span>}{!on && <span className="shrink-0 text-[11px] text-gray-400">{t('SAT 범위가 없어 점 없음', 'no SAT range, no dot')}</span>}</p>
             ) })}
           </div>
           <Source>{t('학교의 위치만 보여 주는 그림이에요 — 합격 가능성을 뜻하지 않아요. 출처: 각 대학 Common Data Set.', 'This only shows where schools sit — it says nothing about your chances. Source: each college’s Common Data Set.')}</Source>
@@ -289,7 +309,7 @@ export default function CompareCharts({ schools, profile, userId, viewAs }: { sc
       <Box id="tuition" icon={Banknote} title={intl ? t('1년 학비 (수업료)', 'Yearly tuition') : t('1년 학비 (수업료) — 주 거주자와 타주', 'Yearly tuition — in-state vs. out-of-state')} hint={intl ? t('기숙사·식비를 뺀 수업료예요. 높은 순서로 놓았어요. 주립대는 다른 주·국제학생이 내는 학비예요.', 'Tuition only, without housing or food, highest first. Public universities show the nonresident rate.') : t('기숙사·식비를 뺀 수업료예요. 주립대는 그 주에 사는 학생과 다른 주 학생의 학비가 달라서, 두 점 사이가 멀수록 차이가 커요.', 'Tuition only, without housing or food. At public universities the two dots are the resident and nonresident rates; the wider the gap, the bigger the difference.')}>
         {intl ? (
           <div className="flex flex-col gap-2">
-            {order((s, i) => tuitionOne(s, i)).map(({ s, i, v }) => <BarRow key={s.id} s={s} i={i} value={v} max={maxTuition} label={v != null ? `${usd(v)}${costs[i]?.tuition == null ? '*' : ''}` : ''} />)}
+            {order((s, i) => tuitionOne(s, i)).map(({ s, i, v }) => <BarRow key={s.id} row={row} s={s} i={i} value={v} max={maxTuition} label={v != null ? `${usd(v)}${costs[i]?.tuition == null ? '*' : ''}` : ''} />)}
             {schools.some((s, i) => costs[i]?.tuition == null && tuitionOne(s, i) != null) && <p className="text-[11px] text-gray-500">{t('* 학교 공식 비용표가 없어 미 교육부 자료의 타주 학비를 썼어요.', '* No official cost sheet on file; this is the out-of-state tuition from the U.S. Dept. of Education.')}</p>}
           </div>
         ) : !us ? <p className="text-sm text-gray-400">{t('불러오는 중…', 'Loading…')}</p> : (
@@ -305,7 +325,7 @@ export default function CompareCharts({ schools, profile, userId, viewAs }: { sc
               const mineOut = !!u?.public && myState != null && myState !== u.state
               const tx = (v: number) => Math.max(0, Math.min(100, (v / maxTuition) * 100))
               return (
-                <div key={s.id} className="grid grid-cols-[minmax(0,7.5rem)_1fr] items-center gap-2">
+                <div key={s.id} {...row(s.id, 'grid grid-cols-[minmax(0,7.5rem)_1fr] items-center gap-2')}>
                   <Name s={s} i={i} />
                   {tin == null ? <p className="text-[12px] text-gray-400">{t('미공개', 'Not disclosed')}</p> : (
                     <div>
@@ -345,7 +365,7 @@ export default function CompareCharts({ schools, profile, userId, viewAs }: { sc
               const c = costs[i]
               const tf = (c?.tuition ?? 0) + (c?.fees ?? 0)
               return (
-                <div key={s.id} className="grid grid-cols-[minmax(0,7.5rem)_1fr_auto] items-center gap-2">
+                <div key={s.id} {...row(s.id, 'grid grid-cols-[minmax(0,7.5rem)_1fr_auto] items-center gap-2')}>
                   <Name s={s} i={i} />
                   <div className="flex h-3 gap-0.5">
                     {c?.total != null ? (<>
@@ -363,7 +383,7 @@ export default function CompareCharts({ schools, profile, userId, viewAs }: { sc
             {order((s) => usOf(s)?.net_price ?? usOf(s)?.coa ?? null).map(({ s, i }) => {
               const u = usOf(s)
               return (
-                <div key={s.id} className="grid grid-cols-[minmax(0,7.5rem)_1fr] items-center gap-2">
+                <div key={s.id} {...row(s.id, 'grid grid-cols-[minmax(0,7.5rem)_1fr] items-center gap-2')}>
                   <Name s={s} i={i} />
                   {u?.coa != null ? (
                     <div>
@@ -387,7 +407,7 @@ export default function CompareCharts({ schools, profile, userId, viewAs }: { sc
       {us && schools.some((s) => usOf(s)) && (
         <Box id="outcomes" icon={GraduationCap} title={t('졸업률·졸업 후 소득·빚', 'Graduation, earnings and debt')} hint={t('학교 전체 학생 평균이에요(전공별이 아니에요). 높은 순서로 놓았어요.', 'Whole-school averages, not by major. Highest first.')}>
           <p className="text-xs font-semibold text-gray-500">{t('6년 안에 졸업한 비율', 'Graduated within 6 years')}</p>
-          <div className="mt-1.5 flex flex-col gap-1.5">{order((s) => usOf(s)?.grad_rate ?? null).map(({ s, i, v }) => <BarRow key={s.id} s={s} i={i} value={v} max={100} label={`${v}%`} />)}</div>
+          <div className="mt-1.5 flex flex-col gap-1.5">{order((s) => usOf(s)?.grad_rate ?? null).map(({ s, i, v }) => <BarRow key={s.id} row={row} s={s} i={i} value={v} max={100} label={`${v}%`} />)}</div>
           <p className="mt-4 text-xs font-semibold text-gray-500">{t('졸업 후 소득과 졸업할 때 빚', 'Earnings after college vs. debt at graduation')}</p>
           <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-gray-600">
             <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded-full" style={{ background: INK }} />{t('입학 10년 뒤 중간 소득 (1년)', 'Median earnings 10 yrs after entry (per year)')}</span>
@@ -398,7 +418,7 @@ export default function CompareCharts({ schools, profile, userId, viewAs }: { sc
               const e = usOf(s)?.earnings_10yr ?? null, d = usOf(s)?.median_debt ?? null
               const ex = (v: number) => Math.max(0, Math.min(100, (v / Math.max(maxEarn, maxDebt)) * 100))
               return (
-                <div key={s.id} className="grid grid-cols-[minmax(0,7.5rem)_1fr] items-center gap-2">
+                <div key={s.id} {...row(s.id, 'grid grid-cols-[minmax(0,7.5rem)_1fr] items-center gap-2')}>
                   <Name s={s} i={i} />
                   {e == null && d == null ? <p className="text-[12px] text-gray-400">{t('미공개', 'Not disclosed')}</p> : (
                     <div>
@@ -441,7 +461,7 @@ export default function CompareCharts({ schools, profile, userId, viewAs }: { sc
                       const here = listed.filter((h) => Math.min(h.rank!, cols) === c + 1)
                       return (
                         <div key={c} className="flex flex-col items-center gap-1">
-                          <div className="flex min-h-6 flex-col items-center justify-end gap-1">{here.map((h) => <Mark key={h.s.id} s={h.s} i={h.i} size={24} num />)}</div>
+                          <div className="flex min-h-6 flex-col items-center justify-end gap-1">{here.map((h) => <span key={h.s.id} {...hotOn(h.s.id)} title={`${short(h.s)} · ${t(`${h.rank}위`, `#${h.rank}`)}`} className={`inline-flex rounded-md transition-[opacity,transform] duration-150 hover:scale-110 ${dim(h.s.id)} ${hot === h.s.id ? 'ring-2 ring-blue-400' : ''}`}><Mark s={h.s} i={h.i} size={24} num /></span>)}</div>
                           <div className={`h-1.5 w-full rounded-full ${here.length > 0 ? 'bg-gray-400' : 'bg-gray-200'}`} />
                           <span className={`text-[10px] tabular-nums ${here.length > 0 ? 'font-bold text-gray-900' : 'text-gray-400'}`}>{c + 1 === cols && items.some((x) => x.rank > cols) ? `${cols}+` : c + 1}</span>
                         </div>
@@ -465,7 +485,7 @@ export default function CompareCharts({ schools, profile, userId, viewAs }: { sc
                 const mine = directAdmitParent(profile?.major_primary ?? null)
                 const hit = mine != null && list.includes(mine)
                 return (
-                  <div key={s.id} className="grid grid-cols-[minmax(0,7.5rem)_1fr] items-center gap-2">
+                  <div key={s.id} {...row(s.id, 'grid grid-cols-[minmax(0,7.5rem)_1fr] items-center gap-2')}>
                     <Name s={s} i={i} />
                     {hit ? <span className="w-fit rounded-full bg-amber-100 px-2 py-0.5 text-[11.5px] font-semibold text-amber-800">{t('내 전공은 정해서 지원해요', 'Your major is direct admit')}</span>
                       : list.length > 0 ? <span className="w-fit rounded-full bg-gray-100 px-2 py-0.5 text-[11.5px] font-medium text-gray-700">{mine ? t(`내 전공은 아니에요 · 다른 전공 ${list.length}개는 정해서 지원`, `Not your major · ${list.length} other majors are direct admit`) : t(`${list.length}개 전공은 정해서 지원해요`, `${list.length} majors are direct admit`)}</span>
@@ -482,7 +502,7 @@ export default function CompareCharts({ schools, profile, userId, viewAs }: { sc
 
       {/* 7) 위치 */}
       <Box id="location" icon={MapPin} title={t('위치', 'Location')} hint={t('학교가 어디에 있는지 지도에서 한눈에 보세요.', 'See where each school is on the map.')}>
-        <Suspense fallback={<div className="h-40 animate-pulse rounded-xl bg-gray-100" />}><CompareMap schools={schools} /></Suspense>
+        <Suspense fallback={<div className="h-40 animate-pulse rounded-xl bg-gray-100" />}><CompareMap schools={schools} hot={hot} onHot={setHot} /></Suspense>
         <div className="mt-2 flex flex-col gap-2">
           {schools.map((s, i) => {
             const st = s.state ?? usOf(s)?.state ?? null
@@ -490,7 +510,7 @@ export default function CompareCharts({ schools, profile, userId, viewAs }: { sc
             const reg = schoolRegion(s)
             const u = usOf(s)
             return (
-              <div key={s.id} className="grid grid-cols-[minmax(0,7.5rem)_1fr] items-center gap-2">
+              <div key={s.id} {...row(s.id, 'grid grid-cols-[minmax(0,7.5rem)_1fr] items-center gap-2')}>
                 <Name s={s} i={i} num />
                 <p className="text-[12.5px] leading-snug text-gray-700">
                   <span className="font-semibold text-gray-900">{[s.city, stName].filter(Boolean).join(', ') || t('위치 정보 없음', 'No location data')}</span>
