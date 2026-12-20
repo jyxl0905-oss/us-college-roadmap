@@ -23,7 +23,7 @@ function CaseCard({ c }: { c: AdmitCase }) {
       <ul data-case-schools className={`mt-3 grid gap-1 ${results.length === 1 ? 'grid-cols-1' : results.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}>
         {results.map((r) => (
           <li key={`${r.school_id}-${r.round ?? ''}`}>
-            <SchoolTile id={r.school_id} size={52} badge={`${r.round ? `${r.round} ` : ''}${resultLabel(r.result)}`} tone={resultTone[r.result]} note={r.enrolled ? t('진학', 'Enrolled') : undefined} onClick={() => toSchool(r.school_id)} label={aboutSchool(r.school_id)} />
+            <SchoolTile id={r.school_id} size={52} badge={`${r.round ? `${r.round} ` : ''}${resultLabel(r.result)}`} tone={resultTone[r.result]} note={r.enrolled ? t('진학', 'Enrolled') : undefined} onClick={() => toSchool(r.school_id)} label={aboutSchool(r.school_id)} showRank={!only} />
           </li>
         ))}
       </ul>

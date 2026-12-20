@@ -3,6 +3,7 @@ import { LockKeyhole } from 'lucide-react'
 import { t } from '../i18n'
 import { goBack, navigate, slugify } from '../lib/router'
 import EmailStep from '../auth/EmailStep'
+import SchoolLogo from '../browse/SchoolLogo'
 import { PageSkeleton } from '../ui/Skeleton'
 import { nthLabel } from './nth'
 import { useCases, type KE } from './admitCases'
@@ -70,14 +71,14 @@ export default function CaseProfilePage({ id, loggedIn }: { id: number; loggedIn
             <ul data-case-schools className={`mt-3 grid gap-1 ${results.length === 1 ? 'grid-cols-1' : results.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}>
               {results.map((r) => (
                 <li key={`${r.school_id}-${r.round ?? ''}`}>
-                  <SchoolTile id={r.school_id} size={52} badge={`${r.round ? `${r.round} ` : ''}${resultLabel(r.result)}`} tone={resultTone[r.result]} note={r.enrolled ? t('진학', 'Enrolled') : undefined} onClick={() => navigate(`/schools/${slugify(idx.get(r.school_id)?.name ?? '')}`)} label={t(`${schoolName(r.school_id)} 학교 정보 보기`, `About ${schoolName(r.school_id)}`)} />
+                  <SchoolTile id={r.school_id} size={52} badge={`${r.round ? `${r.round} ` : ''}${resultLabel(r.result)}`} tone={resultTone[r.result]} note={r.enrolled ? t('진학', 'Enrolled') : undefined} onClick={() => navigate(`/schools/${slugify(idx.get(r.school_id)?.name ?? '')}`)} label={t(`${schoolName(r.school_id)} 학교 정보 보기`, `About ${schoolName(r.school_id)}`)} showRank />
                 </li>
               ))}
             </ul>
             {results.filter((r) => r.result === 'accepted' && hasRanks(r)).map((r) => (
               <div key={r.school_id} data-case-rank-of={r.school_id}>
-                {results.length > 1 && <p className="mt-3 text-xs font-semibold text-gray-700">{schoolName(r.school_id)}</p>}
-                <div className={results.length > 1 ? '-mt-1.5' : ''}><Ranks r={r} /></div>
+                {results.length > 1 && <p className="mt-4 flex items-center gap-2 border-t border-gray-100 pt-3 text-sm font-bold text-gray-900"><SchoolLogo schoolId={r.school_id} name={schoolName(r.school_id)} size={22} />{schoolName(r.school_id)}</p>}
+                <div className={results.length > 1 ? '-mt-1' : ''}><Ranks r={r} /></div>
               </div>
             ))}
           </section>
