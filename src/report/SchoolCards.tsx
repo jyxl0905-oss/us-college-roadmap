@@ -1,7 +1,7 @@
 import { directAdmitParent } from '../data/majors'
 import RankTag from '../browse/RankTag'
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { Palette, AlertTriangle, Calculator, MapPin } from 'lucide-react'
+import { Palette, AlertTriangle, Calculator, ChevronDown, MapPin } from 'lucide-react'
 import { regionLabels, schoolRegion } from '../browse/region'
 import { US_STATES } from '../data/usStates'
 import { navigate } from '../lib/router'
@@ -28,17 +28,13 @@ interface SchoolCardsProps {
 }
 
 // 목표 학교 카드 (모바일 우선이라 테이블 대신 카드 목록)
-// '이 학교가 보는 것' — 폰에서는 세 줄만 보이고 '더 보기'로 펼침 (카드가 너무 길어지지 않게). 넓은 화면·인쇄에서는 전부 보임
-function ValueNote({ text }: { text: string }) {
-  const [open, setOpen] = useState(false)
+// '이 학교가 보는 것' — 폰에서는 카드의 '자세히 보기'를 눌러야 보임 (카드가 길어지지 않게)
+function ValueNote({ text, open }: { text: string; open: boolean }) {
   return (
-    <div data-value-note className="mt-2">
-      <p className={`text-xs leading-relaxed text-gray-500 ${open ? '' : 'line-clamp-3 md:line-clamp-none print:line-clamp-none'}`}>
-        <span className="font-medium text-gray-600">{t('이 학교가 보는 것:', 'What this school looks for:')}</span>{' '}
-        {text}
-      </p>
-      {text.length > 90 && <button onClick={() => setOpen((v) => !v)} aria-expanded={open} className="no-print mt-0.5 py-1 text-xs font-semibold text-blue-600 md:hidden">{open ? t('접기', 'Show less') : t('더 보기', 'Show more')}</button>}
-    </div>
+    <p data-value-note className={`phone-detail mt-2 text-xs leading-relaxed text-gray-500 ${open ? 'is-open' : ''}`}>
+      <span className="font-medium text-gray-600">{t('이 학교가 보는 것:', 'What this school looks for:')}</span>{' '}
+      {text}
+    </p>
   )
 }
 
@@ -50,6 +46,9 @@ export default function SchoolCards({ schools, satBand, majorPrimary, aidStatus 
   // 학교마다 다른 GPA 계산 방식 (공식 페이지에 적힌 것만) + 학업 탭에 적은 과목
   const [policy, setPolicy] = useState<Map<number, SchoolPolicy> | null>(null)
   const [courses, setCourses] = useState<Course[] | null>(null)
+  // 폰: 카드는 핵심(이름·GPA·SAT·칩)만 보이고, '자세히 보기'를 누른 카드만 나머지를 펼침. 넓은 화면·인쇄는 늘 전부
+  const [openIds, setOpenIds] = useState<Set<number>>(new Set())
+  const toggle = (id: number) => setOpenIds((prev) => { const n = new Set(prev); if (n.has(id)) n.delete(id); else n.add(id); return n })
   useEffect(() => {
     if (!policyFor) return
     let off = false
@@ -90,13 +89,15 @@ export default function SchoolCards({ schools, satBand, majorPrimary, aidStatus 
         {anyGpa && <span className="inline-flex items-center gap-1.5"><span className="h-3 w-1.5 rounded-full bg-blue-300" />{t('학교 신입생 평균 GPA', 'School’s average GPA')}</span>}
         {anyBonus && <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded-full border-[3px] border-blue-600 bg-white" />{t('그 학교 방식 + AP·IB 가산점', 'This school’s way + AP/IB bonus')}</span>}
         <span className="inline-flex items-center gap-1.5"><span className="h-2 w-4 rounded-full bg-blue-200" />{anyRange ? t('합격자 가운데 50% (SAT, UC는 GPA도)', 'Middle 50% (SAT; GPA too for UC)') : t('합격자 가운데 50%의 SAT', 'Middle 50% SAT')}</span>
-        {anyRuleGpa && <span data-card-rule-note className="basis-full">{t('“이 학교의 GPA 계산” 옆 내 GPA는 학업 탭에 적은 과목으로 계산한 참고 값이에요. 실제로는 학교가 성적표를 보고 다시 계산해요.', 'The GPA next to “How this school reads GPA” is an estimate from the courses in your Education tab. The school recalculates from your transcript.')}</span>}
+        {anyRuleGpa && <span data-card-rule-note className="hidden basis-full md:block">{t('“이 학교의 GPA 계산” 옆 내 GPA는 학업 탭에 적은 과목으로 계산한 참고 값이에요. 실제로는 학교가 성적표를 보고 다시 계산해요.', 'The GPA next to “How this school reads GPA” is an estimate from the courses in your Education tab. The school recalculates from your transcript.')}</span>}
       </p>
     )}
     <div className={twoColumn ? "flex flex-col gap-3 md:grid md:grid-cols-2 md:items-start" : "flex flex-col gap-3"}>
       {schools.map((s) => {
         const g4 = gpa4(s)
         const pr = rule(s)
+        const open = openIds.has(s.id)
+        const det = `phone-detail ${open ? 'is-open' : ''}`
         // '평균 이상/아래'는 그 학교 방식으로 계산한 내 GPA로 견줌 (방식이 공개된 학교만, 아니면 UW). 가산점을 주는 학교는 가산점을 뺀 값으로 — 학교 평균이 가산점 없는 숫자라서
         const ar = pr?.range ?? null // UC: 같은 방식으로 발표한 합격자 범위가 있으면 가산점 포함 값을 그 범위와 견줌
         const byRule = pr?.plain != null
@@ -130,7 +131,7 @@ export default function SchoolCards({ schools, satBand, majorPrimary, aidStatus 
             </div>
 
             {(place || reg) && (
-              <div data-card-location className="mt-2.5 flex items-center gap-2.5">
+              <div data-card-location className={`${det} mt-2.5 flex items-center gap-2.5`}>
                 <Suspense fallback={<span className="h-10 w-16 shrink-0" />}><MiniUsMap schoolId={s.id} label={t(`${place || s.name} 위치`, `Location of ${s.name}`)} className="h-10 w-16 shrink-0" /></Suspense>
                 <p className="min-w-0 text-xs leading-snug text-gray-500">
                   <MapPin size={12} strokeWidth={2} className="-mt-0.5 mr-0.5 inline text-gray-400" />
@@ -164,7 +165,7 @@ export default function SchoolCards({ schools, satBand, majorPrimary, aidStatus 
                     <span className="-mr-2">{gHi.toFixed(1)}</span>
                   </div>
                 </div>
-                <p data-card-gpa-admit-note className="mt-0.5 text-[11px] leading-snug text-gray-400">
+                <p data-card-gpa-admit-note className={`${det} mt-0.5 text-[11px] leading-snug text-gray-400`}>
                   {t('UC가 합격자 GPA를 내는 방식(10–11학년 A-G 과목, AP·IB 가산점 포함)과 같은 방식으로 견줬어요. 합격 가능성을 뜻하지는 않아요.', 'Compared the way UC reports admit GPA (grades 10–11, A-G courses, AP/IB bonus included). This is not a prediction of admission.')}{' '}
                   <a href={ar.source_url} target="_blank" rel="noreferrer" className="no-print whitespace-nowrap underline">{t('UC 공식 자료', 'UC official data')}</a>
                 </p>
@@ -200,7 +201,7 @@ export default function SchoolCards({ schools, satBand, majorPrimary, aidStatus 
                     </div>
                   </div>
                 )}
-                {g4 != null && pr?.mine != null && pr.bonus && <p data-card-gpa-bonus-note className="mt-0.5 text-[11px] leading-snug text-gray-400">{t(`○ 는 AP·IB 가산점이 들어간 값이에요. 학교 평균은 가산점이 없는 숫자라, 평균과 견줄 때는 가산점을 뺀 값(${pr.plain!.toFixed(2)})을 썼어요.`, `○ includes AP/IB bonus points. The school average has none, so the comparison uses ${pr.plain!.toFixed(2)} (before bonus).`)}</p>}
+                {g4 != null && pr?.mine != null && pr.bonus && <p data-card-gpa-bonus-note className={`${det} mt-0.5 text-[11px] leading-snug text-gray-400`}>{t(`○ 는 AP·IB 가산점이 들어간 값이에요. 학교 평균은 가산점이 없는 숫자라, 평균과 견줄 때는 가산점을 뺀 값(${pr.plain!.toFixed(2)})을 썼어요.`, `○ includes AP/IB bonus points. The school average has none, so the comparison uses ${pr.plain!.toFixed(2)} (before bonus).`)}</p>}
                 {s.avg_gpa_scale === 'weighted' && mine && <p className="mt-0.5 text-[11px] text-gray-400">{t('가중치를 넣은 평균이라 내 UW GPA와 바로 견줄 수 없어요.', 'This is a weighted average, so it can’t be compared with your UW GPA.')}</p>}
                 {g4 != null && mine?.loaded && myGpa == null && (
                   <button onClick={() => navigate('/app/education')} className="mt-0.5 text-xs text-blue-600 underline">{t('내 원서에 과목 성적을 적으면 내 자리가 표시돼요 →', 'Add your grades in My App to see where you sit →')}</button>
@@ -208,7 +209,7 @@ export default function SchoolCards({ schools, satBand, majorPrimary, aidStatus 
               </div>
             )}
             {pr && (
-              <p data-card-gpa-rule className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 rounded-lg bg-gray-50 px-2.5 py-1.5 text-xs leading-snug text-gray-600">
+              <p data-card-gpa-rule className={`${det} mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 rounded-lg bg-gray-50 px-2.5 py-1.5 text-xs leading-snug text-gray-600`}>
                 <Calculator size={13} strokeWidth={2} className="shrink-0 text-gray-500" />
                 <span className="shrink-0 font-medium text-gray-500">{t('이 학교의 GPA 계산', 'How this school reads GPA')}</span>
                 <span className="min-w-0 font-semibold text-gray-800">{pr.label}</span>
@@ -275,6 +276,9 @@ export default function SchoolCards({ schools, satBand, majorPrimary, aidStatus 
                   {s.need_blind_intl ? t('Need-blind (국제학생)', 'Need-blind (intl.)') : t('Need-aware (국제학생)', 'Need-aware (intl.)')}
                 </span>
               )}
+              {directAdmitWarning && !open && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-1 text-amber-900 md:hidden print:hidden"><AlertTriangle size={12} strokeWidth={2} />{t('내 전공은 직접 지원', 'Direct admit for my major')}</span>
+              )}
               {s.demonstrated_interest && (
                 <span className="rounded-full bg-purple-100 px-2 py-1 text-purple-700">
                   {t('관심 표현(Demonstrated Interest) 반영', 'Considers demonstrated interest')}
@@ -283,18 +287,21 @@ export default function SchoolCards({ schools, satBand, majorPrimary, aidStatus 
             </div>
 
             {directAdmitWarning && (
-              <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">
+              <p className={`${det} mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900`}>
                 <AlertTriangle size={13} strokeWidth={2} className="mr-1 inline -mt-0.5" />{t('이 학교는 내 전공을', 'This school admits your major by')}{' '}
                 <strong>{t('입학 시 직접 지원(direct admit)', 'direct admit')}</strong>
                 {t('으로 뽑아요. 전공별 경쟁률이 따로 있으니 전략이 필요해요.', ' — each major has its own competition, so plan strategically.')}
               </p>
             )}
 
-            {aidStatus !== null && <div className="mt-2"><AidBlock school={s} status={aidStatus} compact /></div>}
-            {aidStatus === 'domestic' && <div className="mt-1 empty:hidden"><DomAidLine schoolId={s.id} /></div>}
+            {aidStatus !== null && <div className={`${det} mt-2`}><AidBlock school={s} status={aidStatus} compact /></div>}
+            {aidStatus === 'domestic' && <div className={`${det} mt-1 empty:hidden`}><DomAidLine schoolId={s.id} /></div>}
             {s.what_they_value && s.what_they_value !== 'PLACEHOLDER' && (
-              <ValueNote text={s.what_they_value} />
+              <ValueNote text={s.what_they_value} open={open} />
             )}
+            <button data-card-more onClick={() => toggle(s.id)} aria-expanded={open} className="no-print mt-2.5 flex w-full items-center justify-center gap-1 rounded-xl bg-gray-50 py-2.5 text-[13px] font-semibold text-gray-700 active:bg-gray-100 md:hidden">
+              {open ? t('접기', 'Show less') : t('자세히 보기', 'More details')}<ChevronDown size={15} strokeWidth={2.2} className={open ? 'rotate-180' : ''} />
+            </button>
           </div>
         )
       })}

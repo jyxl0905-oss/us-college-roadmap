@@ -98,6 +98,9 @@ export default function AppHome({ userId, profile, onProfileChange }: AppHomePro
 
   return (
     <AppShell tab="home" title={t('내 원서', 'My application')}>
+      {/* 폰: 메뉴 목록이 맨 위(order), 안내·설정은 그 아래. 넓은 화면은 예전 순서 그대로 */}
+      <div className="flex flex-col">
+      <div className="order-2 md:order-1">
       {/* 원서 준비도·성적 요약은 홈 화면 한 곳에서만 보여 줌 (겹침 정리) */}
       <button data-app-home-link onClick={() => navigate(isDemoUser(userId) ? '/demo' : '/')} className="mt-4 flex w-full items-center justify-between rounded-xl border-2 border-blue-100 bg-blue-50 px-4 py-3 text-left text-sm font-semibold text-blue-800 active:bg-blue-100">
         <span>{t('원서 준비도와 지금 성적은 홈에서 한눈에 봐요', 'See your readiness and current scores on Home')}</span>
@@ -120,10 +123,40 @@ export default function AppHome({ userId, profile, onProfileChange }: AppHomePro
         <span className="text-[11px] text-gray-400">{t('부모님이면 화면 문구가 "자녀" 기준으로 바뀌어요', 'Parents see wording about “your child”')}</span>
       </div>
 
+      </div>
+      <div className="order-1 md:order-2">
       {!rec ? (
         <PageSkeleton compact />
       ) : (
-        <div className="mt-5 flex flex-col gap-2.5">
+        <>
+        {/* 폰: 한 묶음 목록 — 한 화면에 전부 보이게 낮은 줄로 */}
+        <div data-app-list className="mt-4 overflow-hidden rounded-2xl border-2 border-gray-200 bg-white md:hidden">
+          {sections.map((s, i) => (
+            <button key={s.path} onClick={() => navigate(s.path)} className={`flex w-full items-center gap-3 px-3.5 py-3 text-left active:bg-gray-50 ${i > 0 ? 'border-t border-gray-100' : ''}`}>
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700"><s.Icon size={20} strokeWidth={1.9} /></span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[15px] font-semibold text-gray-900">{s.title}</span>
+                <span className="block truncate text-[13px] text-gray-500">{s.sub}</span>
+              </span>
+              <span className="shrink-0 text-xs font-semibold tabular-nums text-gray-400">{Math.round(s.pct * 100)}%</span>
+              <span className="shrink-0 text-gray-300">›</span>
+            </button>
+          ))}
+          {[
+            { path: '/app/recommenders', Icon: TAB_ICONS.recommenders, title: t('추천서', 'Recommendations'), sub: t('누구에게 부탁할지 · 학교별 장수', 'Who to ask · letters per school') },
+            { path: '/app/interest', Icon: TAB_ICONS.interest, title: t('관심 표현', 'Demonstrated interest'), sub: t('학교가 보는지 · 내가 한 것 기록', 'Which schools track it · log what you did') },
+          ].map((s) => (
+            <button key={s.path} onClick={() => navigate(s.path)} className="flex w-full items-center gap-3 border-t border-gray-100 px-3.5 py-3 text-left active:bg-gray-50">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700"><s.Icon size={20} strokeWidth={1.9} /></span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[15px] font-semibold text-gray-900">{s.title}</span>
+                <span className="block truncate text-[13px] text-gray-500">{s.sub}</span>
+              </span>
+              <span className="shrink-0 text-gray-300">›</span>
+            </button>
+          ))}
+        </div>
+        <div className="mt-5 hidden flex-col gap-2.5 md:flex">
           {sections.map((s) => (
             <button
               key={s.path}
@@ -143,7 +176,10 @@ export default function AppHome({ userId, profile, onProfileChange }: AppHomePro
             </button>
           ))}
         </div>
+        </>
       )}
+      </div>
+      <div className="order-3">
 
       {/* 작성 가이드 */}
       <div className="mt-6 rounded-xl border-2 border-gray-200 bg-white px-4 py-3.5">
@@ -168,6 +204,8 @@ export default function AppHome({ userId, profile, onProfileChange }: AppHomePro
             ))}
           </ol>
         )}
+      </div>
+      </div>
       </div>
     </AppShell>
   )

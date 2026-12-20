@@ -1,7 +1,8 @@
 import { navigate, goBack, inDemo } from '../lib/router'
 import { t } from '../i18n'
 import { useEffect, useRef, useState } from 'react'
-import { ClipboardList, LayoutDashboard, CalendarRange, Activity, PencilLine, BookOpen, Target, PenSquare, UserCheck, Heart, GraduationCap, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ClipboardList, LayoutDashboard, CalendarRange, Activity, PencilLine, BookOpen, Target, PenSquare, UserCheck, Heart, GraduationCap, ChevronLeft, ChevronRight, LayoutGrid } from 'lucide-react'
+import BottomSheet from '../ui/BottomSheet'
 
 export type AppTab = 'home' | 'plans' | 'activities' | 'testing' | 'education' | 'targets' | 'colleges' | 'writing' | 'recommenders' | 'interest'
 
@@ -35,6 +36,7 @@ export default function AppShell({ tab, title, children, onBack, headerExtra, wi
   // 탭 줄: 좁은 화면에서는 옆으로 밀어 보고(양 끝 화살표로도 이동), 넓은 화면에서는 두 줄로 접어 전부 보여줌
   const navRef = useRef<HTMLElement>(null)
   const [edge, setEdge] = useState({ left: false, right: false })
+  const [menu, setMenu] = useState(false) // 폰: 메뉴 시트
   useEffect(() => {
     const el = navRef.current
     if (!el) return
@@ -60,12 +62,33 @@ export default function AppShell({ tab, title, children, onBack, headerExtra, wi
           <div className="min-w-0 flex-1">
             <h1 className="truncate text-xl font-bold text-gray-900">{title}</h1>
           </div>
-          <span className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-medium text-amber-800">
+          <span className="hidden shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-medium text-amber-800 md:inline">
             {t('가상 원서 · 실제 제출 아님', 'Practice app · not a real submission')}
           </span>
+          {/* 폰: 옆으로 미는 탭 줄 대신 '메뉴' 버튼 하나 — 누르면 아래에서 9개 메뉴가 한눈에 올라옴 */}
+          {tab !== 'home' && (
+            <button data-app-menu-btn onClick={() => setMenu(true)} className="inline-flex shrink-0 items-center gap-1.5 rounded-full border-2 border-gray-200 bg-white px-3 py-2 text-sm font-semibold text-gray-700 active:bg-gray-50 md:hidden">
+              <LayoutGrid size={15} strokeWidth={2} />{t('메뉴', 'Menu')}
+            </button>
+          )}
         </div>
+        <p className="mt-1 pl-11 text-[11px] font-medium text-amber-700 md:hidden">{t('가상 원서 · 실제 제출 아님', 'Practice app · not a real submission')}</p>
+        <BottomSheet open={menu} onClose={() => setMenu(false)} title={t('내 원서 메뉴', 'My App sections')}>
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            {appTabs.map((it) => {
+              const Icon = TAB_ICONS[it.key]
+              const on = tab === it.key
+              return (
+                <button key={it.key} data-app-menu-item={it.key} onClick={() => { setMenu(false); if (!on) navigate(it.path) }} aria-current={on ? 'page' : undefined}
+                  className={`flex flex-col items-center gap-1.5 rounded-2xl px-2 py-3.5 text-[13px] font-semibold ${on ? 'bg-gray-900 text-white' : 'bg-gray-50 text-gray-700 active:bg-gray-100'}`}>
+                  <Icon size={22} strokeWidth={1.8} />{it.label}
+                </button>
+              )
+            })}
+          </div>
+        </BottomSheet>
         {/* 내 원서 세부 탭 — 전체 하단 탭 바와 겹치지 않도록 제목 아래 가로 탭으로 (2026-09 리디자인) */}
-        <div className="relative -mx-5 mt-4">
+        <div className="relative -mx-5 mt-4 hidden md:block">
         {edge.left && <button data-tabs-arrow="left" onClick={() => slide(-1)} aria-label={t('앞쪽 메뉴 보기', 'Show earlier sections')} className={`${arrow} left-1`}><ChevronLeft size={18} strokeWidth={2.5} /></button>}
         {edge.right && <button data-tabs-arrow="right" onClick={() => slide(1)} aria-label={t('뒤쪽 메뉴 더 보기', 'Show more sections')} className={`${arrow} right-1`}><ChevronRight size={18} strokeWidth={2.5} /></button>}
         <nav ref={navRef} className="relative flex gap-1.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none] md:flex-wrap md:overflow-visible" aria-label={t('내 원서 메뉴', 'My App sections')}>

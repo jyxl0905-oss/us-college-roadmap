@@ -109,16 +109,31 @@ export default function Dashboard({ userId, profile, onOpenGuide, demo = false }
         {/* 맨 위 줄: 원서 준비도 · 목표 학교 · (넓은 화면) 내 원서 — 같은 높이의 낮은 칸 세 개. 아래 줄(본문 | 바로 가기)도 같은 세로 칸 나눔을 써서 세로선이 맞음. 폰에서는 위아래로(내 원서는 아래 탭 줄) */}
         <div ref={topRow} data-dash-top style={rowH != null ? ({ '--row-h': `${rowH}px` } as CSSProperties) : undefined} className={`mt-4 grid gap-4 ${demo ? 'lg:grid-cols-2' : COLS} ${rowH != null ? 'lg:items-start lg:[&>*]:min-h-[var(--row-h)]' : ''}`}>
           {!graduated && (readiness ? <ReadinessCard r={readiness} intro={!demo} compact onToggle={onExpand('ready')} /> : <div className="min-h-48 animate-pulse rounded-2xl bg-gray-100" />)}
+          {/* 폰·태블릿: 오른쪽 '바로 가기' 칸이 없으므로, 자주 가는 네 곳을 엄지로 누르기 좋은 한 줄로 */}
+          {!demo && (
+            <div data-dash-quick className="grid grid-cols-4 gap-2 lg:hidden">
+              {([
+                ['/reports/current', CircleCheck, t('체크리스트', 'Checklist'), !graduated && r.totalCount > 0 ? `${r.doneCount}/${r.totalCount}` : null],
+                ['/deadlines', CalendarDays, t('마감 캘린더', 'Deadlines'), null],
+                [`/major/${profile.major_primary ?? 'undecided'}`, Compass, t('전공 가이드', 'Major guide'), null],
+                ['/guide/ai', Bot, t('AI 자료', 'AI kit'), null],
+              ] as [string, typeof Bot, string, string | null][]).map(([path, Icon, label, badge]) => (
+                <button key={path} onClick={() => navigate(path)} className="relative flex flex-col items-center gap-1.5 rounded-2xl border-2 border-gray-200 bg-white px-1 py-3 text-xs font-semibold text-gray-700 active:bg-gray-50">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-700"><Icon size={19} strokeWidth={1.9} /></span>
+                  <span className="text-center leading-tight">{label}</span>
+                  {badge && <span className="absolute right-1.5 top-1.5 rounded-full bg-gray-900 px-1.5 py-0.5 text-[10px] font-semibold leading-none tabular-nums text-white">{badge}</span>}
+                </button>
+              ))}
+            </div>
+          )}
           <TargetSchoolRows schools={schools} profile={profile} mySat={mySat} satExact={best?.total != null} rounds={rounds} onToggle={onExpand('targets')} className={`min-w-0 ${graduated ? 'lg:col-span-2' : ''}`} />
           {!demo && <div data-dash-app className="hidden lg:flex lg:flex-col lg:gap-3"><CaseListCard /><QuickAppPanel userId={userId} todo={graduated ? null : readiness} className="flex-1" compact /></div>}
         </div>
-        {/* 폰·태블릿: 내 원서 칸이 없으므로 맨 위 줄 바로 아래에 */}
-        {!demo && <CaseListCard className="mt-4 lg:hidden" />}
-
       {/* 아래쪽: 왼쪽에 본문, 오른쪽에 바로 가기 칸. 본문 첫 칸의 위 여백은 없애서 오른쪽 칸과 윗선을 맞춤 */}
       <div className={`mt-5 lg:grid lg:items-start ${demo ? 'lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-8' : `${COLS} lg:gap-4`}`}>
       <div className={`min-w-0 [&>*:first-child]:mt-0 ${demo ? '' : 'lg:col-span-2'}`}>
-        {!demo && <AiKitNotice className="mt-4" />}
+        {/* 폰에서는 성적·리포트 아래로 내림 (첫 화면은 준비도·바로 가기·목표 학교) */}
+        {!demo && <div className="hidden lg:block"><AiKitNotice className="mt-4" /></div>}
         {!demo && <InstallPrompt />}
 
         {/* 11학년 봄~12학년 '꼭 체크' 마일스톤 */}
@@ -190,6 +205,10 @@ export default function Dashboard({ userId, profile, onOpenGuide, demo = false }
         </section>
 
         {demo && <DemoCta className="mt-6" />}
+
+        {/* 폰·태블릿: 합격 사례·AI 자료 안내는 내 기록 아래에 */}
+        {!demo && <CaseListCard className="mt-6 lg:hidden" />}
+        {!demo && <div className="lg:hidden"><AiKitNotice className="mt-4" /></div>}
 
         {/* 푸터 */}
         <div className="mt-8 border-t border-gray-200 pt-4 text-center text-xs text-gray-400">
