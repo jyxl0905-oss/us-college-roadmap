@@ -18,6 +18,7 @@ import { PLANS, OUTCOMES, REA_RULES, SOURCES, type PlanKey } from './applyPlansC
 import WhatIfTab from './WhatIfTab'
 import PlanBuilderTab from './PlanBuilderTab'
 import CommonAppTab from './CommonAppTab'
+import UcAppTab from './UcAppTab'
 
 // 지원 방식(ED·ED2·EA·REA·RD·롤링) 가이드 + 내 목표 학교의 지원 방식 + ED 학교 고민 비교
 // 제도 설명은 Common App·College Board·각 대학 공식 페이지 기준(applyPlansContent.ts), 학교별 지원 방식은 학교 데이터(공식 입학처 확인분)
@@ -42,7 +43,7 @@ const edRate = (s: School) => (s.ed_applied && s.ed_admitted && s.ed_applied >= 
 
 interface Point { ok: boolean; ko: string; en: string }
 // '내 학교' 탭과 1년 일정표는 뺌 — 같은 내용이 내 원서 → 지원 표와 마감 캘린더에 있음
-const TABS = ['plans', 'timeline', 'whatif', 'ed', 'rank', 'commonapp'] as const
+const TABS = ['plans', 'timeline', 'whatif', 'ed', 'rank', 'commonapp', 'uc'] as const
 type Tab = (typeof TABS)[number]
 
 // 규칙 기반 "맞는 점·고려할 점" — 공식 수치와 내 프로필만 사용
@@ -152,6 +153,7 @@ export default function ApplyPlansPage({ profile }: { profile: ProfileRow | null
                 ['ed', t('ED 고민', 'ED choice')],
                 ['rank', t('지원 계획', 'My plan')],
                 ['commonapp', t('Common App 팁', 'Common App')],
+                ['uc', t('UC 원서', 'UC app')],
               ] as [Tab, string][]).map(([k, label]) => (
                 <button key={k} role="tab" aria-selected={tab === k} data-tab={k} onClick={() => setTab(k)} className={`flex-1 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[12.5px] font-semibold ${tab === k ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600'}`}>
                   {label}
@@ -350,6 +352,7 @@ export default function ApplyPlansPage({ profile }: { profile: ProfileRow | null
         {tab === 'whatif' && <WhatIfTab />}
         {tab === 'rank' && <PlanBuilderTab profile={profile} schools={schools} />}
         {tab === 'commonapp' && <CommonAppTab />}
+        {tab === 'uc' && <UcAppTab loggedIn={!!profile} />}
 
         <h2 className="mt-8 text-sm font-bold text-gray-900">{t('출처', 'Sources')}</h2>
         <ul className="mt-1.5 flex flex-col gap-1 text-[12px]">

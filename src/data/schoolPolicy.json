@@ -1,0 +1,2978 @@
+{
+ "verified_at": "2026-12-20",
+ "schools": [
+  {
+   "id": 1,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "최소 GPA나 석차 기준이 없고, 성적은 지원자의 고등학교 상황 안에서만 본다고 밝혔어요. 가중치를 주지 않거나 석차를 내지 않는 학교 학생도 똑같이 봐요.",
+    "summary_en": "Princeton says it has no minimum GPA or class rank and looks at these numbers only in the context of your own school. Students from schools that do not weight grades or rank get equal consideration.",
+    "source_url": "https://admission.princeton.edu/faqs"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://admission.princeton.edu/apply/application-checklist"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "questbridge"
+    ],
+    "source_url": "https://admission.princeton.edu/apply/application-checklist"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 2,
+    "extra_allowed": null,
+    "rule_ko": "주요 과목(영어·외국어·인문·사회·자연과학·수학) 선생님 2명. AP·IB·A-Level 같은 높은 단계 수업 선생님이면 더 좋아요. 추가 추천서는 낼 수 있지만, 나를 잘 아는 사람일 때만 도움이 된다고 해요.",
+    "rule_en": "Two teachers from core academic subjects (English, languages, humanities, social sciences, natural sciences, math), ideally from higher-level courses such as AP, IB or A-Level. The School Report and the Counselor Recommendation are separate items. Extra letters are possible but the page gives no number and says they help only if the writer knows you well.",
+    "source_url": "https://admission.princeton.edu/apply/application-checklist"
+   },
+   "other": {
+    "summary_ko": "학교에서 쓴 채점된 글(graded written paper) 한 편을 내야 해요. 영어나 역사 수업 글을 권해요.",
+    "summary_en": "Princeton requires a graded written paper from school, preferably from English or history. A mid-year school report is also sent by the counselor when mid-year grades are ready.",
+    "source_url": "https://admission.princeton.edu/apply/application-checklist"
+   }
+  },
+  {
+   "id": 3,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://college.harvard.edu/admissions/apply/application-requirements"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "questbridge"
+    ],
+    "source_url": "https://college.harvard.edu/admissions/apply/application-requirements"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 2,
+    "extra_allowed": null,
+    "rule_ko": "서로 다른 과목 선생님 2명. 카운슬러가 보내는 학교 보고서에 추천서가 들어 있어요. 추가 추천서는 원서를 낸 뒤 보낼 수 있어요(장수는 밝히지 않음).",
+    "rule_en": "Two teachers in different academic subjects who know you well. The counselor's Secondary School Report includes a recommendation letter. Extra letters may be sent after you submit the application; the page gives no number.",
+    "source_url": "https://college.harvard.edu/admissions/apply/application-requirements"
+   },
+   "other": null
+  },
+  {
+   "id": 5,
+   "gpa": {
+    "recalculates": "no",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "입학사정관이 GPA의 가중치를 빼거나 다시 매기지 않는다고 분명히 밝혔어요. 고등학교가 제공하는 수업 안에서 성적표를 사람이 직접 읽고, 숫자를 공식에 넣지 않아요.",
+    "summary_en": "Yale says its admissions officers do not unweight or reweight GPAs. A person reads your transcript in the context of what your school offers; numbers are never put into a formula.",
+    "source_url": "https://admissions.yale.edu/what-yale-looks-for"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://admissions.yale.edu/requirements"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "coalition",
+     "questbridge"
+    ],
+    "source_url": "https://admissions.yale.edu/requirements"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 2,
+    "extra_allowed": null,
+    "rule_ko": "최근에 가르친 주요 과목(외국어·수학·과학·사회, 컴퓨터 과학 같은 관련 선택 과목 포함) 선생님 2명. 공연·미술·리더십 선생님의 글은 필수 2장으로 인정되지 않고, 추가 추천서로만 낼 수 있어요.",
+    "rule_en": "Two teachers who taught you recently in core academic subjects (languages, math, sciences, social studies; related electives such as computer science also count). Letters from performing arts, studio art or leadership teachers do not meet the requirement but may be sent as supplemental letters. If your school has no college counselor, a school administrator may write instead.",
+    "source_url": "https://admissions.yale.edu/requirements"
+   },
+   "other": {
+    "summary_ko": "대부분의 합격생은 필수 서류만 낸다고 학교가 안내해요.",
+    "summary_en": "Seniors must also send a Mid-Year Report with official grades from the first marking period of senior year. Yale notes that most successful applicants send only the required materials.",
+    "source_url": "https://admissions.yale.edu/requirements"
+   }
+  },
+  {
+   "id": 4,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": "학교가 9~12학년 공식 성적표를 보내야 해요(지원자가 보낸 성적표는 받지 않음). 여기에 더해 Common App의 Courses & Grades 칸도 직접 채워 달라고 해요. 못 채워도 불이익은 없다고 해요.",
+    "summary_en": "A school official must send an official transcript for grades 9-12 (Stanford does not accept transcripts from applicants), and Stanford also asks you to fill in the Common App Courses & Grades section as a helper for reading it.",
+    "source_url": "https://admission.stanford.edu/apply/first-year/forms.html"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "questbridge"
+    ],
+    "source_url": "https://admission.stanford.edu/apply/first-year/index.html"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 2,
+    "extra_allowed": 1,
+    "rule_ko": "11·12학년 때 가르친 주요 과목(영어·수학·과학 등) 선생님 2명을 권해요. 10학년 선생님은 Honors·AP·IB 같은 높은 단계 수업이었다면 괜찮아요. 나를 잘 아는 다른 사람 1명이 추가로 쓸 수 있어요.",
+    "rule_en": "Two academic classroom teachers, recommended from grade 11 or 12 in core subjects such as English, math or science. A grade 10 teacher is fine if the course was advanced (Honors, AP, IB). One more person who knows you well may write as an 'Other Recommender'.",
+    "source_url": "https://admission.stanford.edu/apply/first-year/forms.html"
+   },
+   "other": null
+  },
+  {
+   "id": 11,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.admissions.caltech.edu/apply/first-year-applicants/application-requirements"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "questbridge"
+    ],
+    "source_url": "https://www.admissions.caltech.edu/apply/first-year-applicants/application-requirements"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 2,
+    "extra_allowed": null,
+    "rule_ko": "STEM 선생님 1명(수학은 미적분 이상 권장, 물리·화학·생물) + 인문·사회 선생님 1명(영어·역사·정치·경제). 둘 다 마지막 2년 안에 가르친 분이어야 해요. 코치·멘토·고용주의 추가 추천서도 받아요.",
+    "rule_en": "One letter from a STEM teacher (math - calculus or beyond preferred - physics, chemistry or biology) and one from a humanities or social science teacher (English, history, government or economics), both from your last two years of high school. The counselor's School Report is required and the counselor may add a letter. An extra letter from a coach, mentor or employer is welcome; no number is given.",
+    "source_url": "https://www.admissions.caltech.edu/apply/first-year-applicants/letters-of-recommendation"
+   },
+   "other": {
+    "summary_ko": "연구 논문을 내면, 그 연구를 설명해 줄 수 있는 사람의 추천서가 한 장 더 필요해요.",
+    "summary_en": "A Mid-Year Report is due once first-term senior grades are available. If you submit a research paper, Caltech requires one more recommendation from someone who can describe that research.",
+    "source_url": "https://www.admissions.caltech.edu/apply/first-year-applicants/application-requirements"
+   }
+  },
+  {
+   "id": 10,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://admissions.upenn.edu/how-to-apply/first-year-applicants/application-requirements"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "coalition",
+     "questbridge"
+    ],
+    "source_url": "https://admissions.upenn.edu/how-to-apply/first-year-applicants/application-requirements"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 1,
+    "extra_allowed": 1,
+    "rule_ko": "필수는 2장: 카운슬러 1장 + 주요 과목(수학·과학·역사·영어·외국어) 선생님 1장. 다른 선생님이나 나를 잘 아는 사람의 추천서 1장을 더 낼 수 있어요.",
+    "rule_en": "Two required letters: one from your school counselor and one from a teacher in a core subject (math, science, history, English or foreign language). One optional letter may come from another teacher or a supporter in your community.",
+    "source_url": "https://admissions.upenn.edu/how-to-apply/first-year-applicants/application-requirements"
+   },
+   "other": null
+  },
+  {
+   "id": 7,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://admissions.duke.edu/apply/"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "questbridge"
+    ],
+    "source_url": "https://admissions.duke.edu/apply/"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 2,
+    "extra_allowed": 1,
+    "rule_ko": "주요 과목(영어·수학·사회·과학·외국어) 선생님 2명, 마지막 2년 안에 가르친 분을 권해요. 공대(Pratt) 지원자는 1장 이상을 수학이나 과학 선생님에게 받아야 해요. 고용주·멘토 등의 개인 추천서 1장을 더 낼 수 있어요.",
+    "rule_en": "Two teachers from major academic courses (English, math, social studies, sciences, world languages), preferably from your last two years. Engineering (Pratt) applicants should have at least one from a math or science teacher. One optional Personal Recommendation from an employer, mentor or someone who knows you well is allowed.",
+    "source_url": "https://admissions.duke.edu/apply/"
+   },
+   "other": {
+    "summary_ko": "이력서, 연구 초록, 영상·음원 파일은 받지 않아요.",
+    "summary_en": "Early Decision applicants must send first-quarter grades or a progress report, and all applicants must send midyear grades. Duke does not accept resumes, research abstracts or media files.",
+    "source_url": "https://admissions.duke.edu/apply/"
+   }
+  },
+  {
+   "id": 6,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "성적표를 지원자의 고등학교 상황 안에서 보고, 4년 전체 기록을 본다고 밝혔어요. GPA를 다시 계산하는 공식은 공개하지 않았어요.",
+    "summary_en": "UChicago says it reads your transcript in the context of your own high school and looks at your record across all four years. It publishes no GPA recalculation formula.",
+    "source_url": "https://collegeadmissions.uchicago.edu/apply/application/required-materials/"
+   },
+   "grades": {
+    "method": "either",
+    "system": null,
+    "summary_ko": "카운슬러가 공식 성적표를 보내도 되고, 내가 UChicago 계정에 직접 올려도 돼요. 공식 성적표는 합격해서 등록할 때만 필요해요.",
+    "summary_en": "Your counselor can send an official transcript, or you can upload a copy yourself through your UChicago Account; an official transcript is required only if you are admitted and enroll.",
+    "source_url": "https://collegeadmissions.uchicago.edu/apply/application/required-materials/"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "coalition"
+    ],
+    "source_url": "https://collegeadmissions.uchicago.edu/apply/application/required-materials/"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 2,
+    "extra_allowed": 1,
+    "rule_ko": "읽기·쓰기·토론이 많은 과목(수학·사회·역사·과학·영어·외국어 등) 선생님 2명. 다른 선생님·고용주·멘토 등의 추가 추천서 1장을 낼 수 있어요. 카운슬러가 없으면 선생님이나 학교 관리자가 학교 보고서를 보낼 수 있어요.",
+    "rule_en": "Two teachers who taught you an academic subject (math, social studies, history, science, English or literature, foreign language, or other courses with a lot of reading, writing or discussion). One extra letter from another teacher, employer, role model, youth leader or friend is allowed. If you have no counselor, a teacher or school administrator may send the Secondary School Report.",
+    "source_url": "https://collegeadmissions.uchicago.edu/apply/application/required-materials/"
+   },
+   "other": null
+  },
+  {
+   "id": 8,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://apply.jhu.edu/how-to-apply/application-deadlines-requirements/"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "coalition",
+     "questbridge"
+    ],
+    "source_url": "https://apply.jhu.edu/how-to-apply/application-deadlines-requirements/"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 2,
+    "extra_allowed": null,
+    "rule_ko": "서로 다른 과목 선생님 2명. 추가 추천서는 지원자 포털에 올릴 수 있어요(장수는 밝히지 않음).",
+    "rule_en": "Two teacher evaluations from teachers of two different academic subjects. Additional recommendations can be uploaded in the applicant portal as 'Additional Materials'; no number is given.",
+    "source_url": "https://apply.jhu.edu/how-to-apply/application-deadlines-requirements/"
+   },
+   "other": null
+  },
+  {
+   "id": 9,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": null,
+   "platforms": {
+    "list": [
+     "common_app",
+     "coalition",
+     "questbridge"
+    ],
+    "source_url": "https://admissions.northwestern.edu/apply/requirements.html"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 1,
+    "extra_allowed": null,
+    "rule_ko": "모두 2장: 카운슬러 1장 + 선생님 1장(11·12학년 주요 과목 선생님을 권함). 새로운 내용을 더해 주는 추가 추천서는 받아요.",
+    "rule_en": "Two letters in total: one from your high school counselor and one from a teacher, most likely a core-subject teacher from your junior or senior year. Supplemental letters are accepted if they add new information; no number is given.",
+    "source_url": "https://admissions.northwestern.edu/apply/requirements.html"
+   },
+   "other": null
+  },
+  {
+   "id": 12,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://admissions.cornell.edu/how-to-apply/first-year-applicants"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "questbridge"
+    ],
+    "source_url": "https://admissions.cornell.edu/how-to-apply/first-year-applicants"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 2,
+    "extra_allowed": null,
+    "rule_ko": "선생님 2명 + 카운슬러(또는 교장) 1명. 어떤 과목 선생님이어야 하는지는 정해 두지 않았어요.",
+    "rule_en": "Two teacher recommendations plus a letter from your school counselor, college counselor, principal or headmaster. The page states no rule about which subjects the teachers must teach.",
+    "source_url": "https://admissions.cornell.edu/how-to-apply/first-year-applicants"
+   },
+   "other": {
+    "summary_ko": "코넬 안의 단과대·프로그램에 따라 포트폴리오 같은 요건이 더 붙어요.",
+    "summary_en": "Mid-year grades from grade 12 are required when available, and Early Decision applicants are encouraged to send grades from their first grading period. Some Cornell colleges and programs add their own requirements such as a portfolio.",
+    "source_url": "https://admissions.cornell.edu/how-to-apply/first-year-applicants"
+   }
+  },
+  {
+   "id": 20,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": null,
+    "system": null,
+    "summary_ko": "지원할 때 성적을 어떻게 내야 하는지는 페이지에 적혀 있지 않아요. 합격 후에는 공식 최종 성적표가 필요해요.",
+    "summary_en": "The checklist lists 'High School Courses and Grades' and a Secondary School Counselor Evaluation but does not say how grades must be sent; an official final transcript is required after you are admitted.",
+    "source_url": "https://www.cmu.edu/admission/admission/undergraduate-admission-requirements"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://www.cmu.edu/admission/admission/undergraduate-admission-requirements"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 1,
+    "extra_allowed": 1,
+    "rule_ko": "모두 2장: 카운슬러 1장 + 학업 능력과 인성을 말해 줄 선생님 1장. 세 번째 추천서를 내도 받지만 심사에는 2장만 봐요.",
+    "rule_en": "Two letters: one from your high school counselor and one from a teacher who can speak to your academic abilities and character. A third letter is accepted, but the committees consider only two.",
+    "source_url": "https://www.cmu.edu/admission/admission/admission-consideration"
+   },
+   "other": {
+    "summary_ko": "이력서·작품·포트폴리오·녹음·웹사이트 같은 추가 자료는 받지 않아요(예술 전공은 따로 포트폴리오·오디션이 있음).",
+    "summary_en": "Carnegie Mellon does not accept extra submissions such as resumes, artwork, portfolios, recordings or websites (arts programs have their own portfolio or audition). Mid-year grade updates may be self-reported or sent by your counselor, and updates from applicants stop being accepted in mid-January.",
+    "source_url": "https://www.cmu.edu/admission/admission/undergraduate-admission-requirements"
+   }
+  },
+  {
+   "id": 13,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "최소 성적 기준이나 커트라인이 없고 공식을 쓰지 않는다고 밝혔어요. 학교마다 수업과 성적 분포가 다르다는 점을 감안해 고등학교 상황 안에서 성적을 봐요.",
+    "summary_en": "Brown says it has no minimum grade average or cutoff and does not use formulas. It reviews your grades in the context of your school, knowing that courses and grade distributions differ from school to school.",
+    "source_url": "https://admission.brown.edu/ask/admission-process"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://admission.brown.edu/first-year/application-checklist"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "questbridge"
+    ],
+    "source_url": "https://admission.brown.edu/first-year/application-checklist"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 2,
+    "extra_allowed": 1,
+    "rule_ko": "주요 과목(과학·사회·수학·외국어·영어) 선생님 2명. 이학사(Sc.B.)나 PLME(의대 연계) 지원자는 1장 이상을 수학·과학 선생님에게 받아야 해요. 추가 추천서 1장을 Common App으로 요청할 수 있어요.",
+    "rule_en": "Two teachers of major academic subjects (science, social studies, math, a world language or English). Applicants for a Bachelor of Science degree or the PLME medical program should have at least one from a math or science teacher. One optional extra recommendation can be requested through the Common App.",
+    "source_url": "https://admission.brown.edu/first-year/application-checklist"
+   },
+   "other": null
+  },
+  {
+   "id": 17,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://admission.rice.edu/apply/first-year-domestic-applicants"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "questbridge"
+    ],
+    "source_url": "https://admission.rice.edu/apply/first-year-domestic-applicants"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 2,
+    "extra_allowed": null,
+    "rule_ko": "주요 과목 선생님 2명. 한 명은 지원하려는 분야와 관련된 과목이면 좋고, 한 학년 내내 가르친 분을 권해요. 고용주·코치·멘토 등의 추가 추천서도 낼 수 있어요.",
+    "rule_en": "Two teachers of core academic subjects, ideally one related to your intended area of study, and preferably teachers who taught you for a full course. A supplemental recommendation from an employer, supervisor, coach, mentor or another teacher is allowed; no number is given.",
+    "source_url": "https://admission.rice.edu/apply/first-year-domestic-applicants"
+   },
+   "other": {
+    "summary_ko": "모든 지원자가 “The Box”라는 사진 한 장을 올려요. 평가에는 쓰지 않아요.",
+    "summary_en": "Rice asks every applicant to upload one image called 'The Box'; it is not used for evaluation. Regular Decision applicants must send mid-year grade 12 grades when available, and Early Decision applicants are encouraged to send first marking period grades.",
+    "source_url": "https://admission.rice.edu/apply/first-year-domestic-applicants"
+   }
+  },
+  {
+   "id": 19,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "고등학교가 제공하는 교육과정 안에서 성적을 평가한다고 밝혔어요. GPA를 다시 계산하는 공식은 공개하지 않았어요.",
+    "summary_en": "Vanderbilt says it evaluates your high school grades in the context of the curriculum your school offers. It publishes no GPA recalculation formula.",
+    "source_url": "https://admissions.vanderbilt.edu/apply/expert-advice/"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://admissions.vanderbilt.edu/apply/first-year-process/"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "coalition",
+     "questbridge"
+    ],
+    "source_url": "https://admissions.vanderbilt.edu/apply/first-year-process/"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 2,
+    "extra_allowed": null,
+    "rule_ko": "모두 3장: 카운슬러 1장 + 선생님 2장(11·12학년 때 가르친 분을 권함). 그냥 장수만 늘리는 추가 추천서는 권하지 않아요.",
+    "rule_en": "Three letters: one from your assigned school counselor and two from teachers who taught you in an academic area, preferably in junior or senior year. Vanderbilt advises against adding extra letters just for the sake of it.",
+    "source_url": "https://admissions.vanderbilt.edu/apply/expert-advice/"
+   },
+   "other": null
+  },
+  {
+   "id": 23,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://admissions.washu.edu/how-to-apply/first-year-international-applicants/"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "coalition"
+    ],
+    "source_url": "https://admissions.washu.edu/how-to-apply/first-year-international-applicants/"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 1,
+    "extra_allowed": null,
+    "rule_ko": "카운슬러 추천서 1장 + 선생님 평가서 1장. 어떤 과목 선생님인지는 정해 두지 않았어요. Signature Scholar 프로그램 지원자는 세 번째 추천서를 낼 수 있어요.",
+    "rule_en": "A counselor recommendation and one teacher evaluation; the page does not say which subject the teacher must teach. Applicants to the Signature Scholar Programs may add an optional third letter.",
+    "source_url": "https://admissions.washu.edu/how-to-apply/first-year-international-applicants/"
+   },
+   "other": null
+  },
+  {
+   "id": 22,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://admissions.nd.edu/apply/application-overview/"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "coalition",
+     "questbridge"
+    ],
+    "source_url": "https://admissions.nd.edu/apply/application-overview/"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 1,
+    "extra_allowed": null,
+    "rule_ko": "모두 2장. 한 장은 나를 잘 아는 주요 과목 선생님에게 꼭 받아야 해요. 다른 한 장은 카운슬러를 강하게 권하고, 어려우면 다른 선생님·지도 선생님·멘토가 써도 돼요.",
+    "rule_en": "Two letters of evaluation in total. One must be from a high school teacher of a core academic subject who knows you well. Notre Dame highly recommends that the second come from your school counselor; if that is not possible, another teacher, advisor or mentor may write it.",
+    "source_url": "https://admissions.nd.edu/apply/evaluation-criteria/",
+    "short_ko": "2장 (선생님 1 + 카운슬러 권장)",
+    "short_en": "2 letters (1 teacher + counselor advised)"
+   },
+   "other": null
+  },
+  {
+   "id": 24,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://apply.emory.edu/apply/faqs"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "questbridge"
+    ],
+    "source_url": "https://apply.emory.edu/apply/how-to-apply"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 2,
+    "extra_allowed": null,
+    "rule_ko": "10·11·12학년 때 가르친 주요 과목(영어·수학·과학·사회·외국어, 실기 중심 예술 수업 포함) 선생님 2명. 카운슬러는 학교 보고서를 보내요.",
+    "rule_en": "Two teacher evaluations from academic teachers (English, math, science, social studies, world languages, or a skill-based arts class) who taught you in grade 10, 11 or 12. Your counselor sends the secondary school report.",
+    "source_url": "https://apply.emory.edu/apply/first-year"
+   },
+   "other": {
+    "summary_ko": "Common App 원서 하나로 Emory College, Oxford College 중 한 곳 또는 두 곳 모두에 지원할 수 있어요.",
+    "summary_en": "One Common App application can be sent to Emory College, Oxford College, or both. A mid-year report from your counselor is needed for Early Decision II and Regular Decision.",
+    "source_url": "https://apply.emory.edu/apply/how-to-apply"
+   }
+  },
+  {
+   "id": 25,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://uadmissions.georgetown.edu/apply/first-year-applicants/application-requirements-and-forms/"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://uadmissions.georgetown.edu/apply/first-year-applicants/application-requirements-and-forms/"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 1,
+    "extra_allowed": 1,
+    "rule_ko": "카운슬러 1장 + 선생님 1장이 필수이고, 두 번째 선생님 추천서는 선택이에요. 마지막 2년 안에 주요 과목을 가르친 선생님을 권해요. 경영은 수학·사회, 과학·보건·수학 계열은 과학·수학, 어학 계열은 외국어 선생님을 권해요.",
+    "rule_en": "One counselor letter and one teacher letter are required; a second teacher letter is optional. The teacher should have taught you a core academic subject, preferably in your last two years. Business applicants should have a math or social studies teacher; science, health or math programs a science or math teacher; language programs a world language teacher.",
+    "source_url": "https://uadmissions.georgetown.edu/apply/first-year-applicants/application-requirements-and-forms/"
+   },
+   "other": {
+    "summary_ko": "2027년 가을 입학 지원자부터 조지타운 자체 원서와 Common App 둘 중 하나로 지원할 수 있어요. 하나만 내야 하고 어느 쪽도 유리하지 않다고 해요. Common App 개인 에세이는 필수가 아니고, 조지타운 자체 에세이를 써요.",
+    "summary_en": "Georgetown now takes either its own Georgetown Application or the Common App (new for students applying for fall 2027). Use only one; Georgetown says neither gives an advantage. It does not require the Common App personal statement and uses its own essays instead.",
+    "source_url": "https://uadmissions.georgetown.edu/faq/faq-common-application/"
+   }
+  },
+  {
+   "id": 28,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://admission.usc.edu/apply/first-year-students/"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://admission.usc.edu/apply/first-year-students/"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "필수는 1장뿐이고, 카운슬러나 우리 학교 선생님 중 누가 써도 돼요. 일부 전공은 추천서를 더 요구해요.",
+    "rule_en": "Only one letter is required, and it can come from either your school counselor or a teacher at your school. Some programs may require additional letters.",
+    "source_url": "https://admission.usc.edu/apply/first-year-students/",
+    "any_required": 1
+   },
+   "other": {
+    "summary_ko": "일부 전공은 포트폴리오·이력서·글 샘플·오디션이 따로 필요해요.",
+    "summary_en": "USC asks you to send fall (mid-year) grades when they are available, using the Common App Mid-Year Report or the applicant portal. Some majors also need a portfolio, resume, writing sample or audition.",
+    "source_url": "https://admission.usc.edu/apply/first-year-students/"
+   }
+  },
+  {
+   "id": 36,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.bc.edu/bc-web/admission/apply.html"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "questbridge"
+    ],
+    "source_url": "https://www.bc.edu/bc-web/admission/apply.html"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 2,
+    "extra_allowed": null,
+    "rule_ko": "선생님 평가서 2장. 5개 주요 과목(영어·사회·과학·수학·외국어) 선생님을 권해요. 카운슬러는 학교 보고서와 카운슬러 추천 양식을 보내요.",
+    "rule_en": "Two teacher evaluations are required; BC recommends teachers from the five main academic subjects (English, social studies, science, math, foreign language). Your counselor sends the School Report and Counselor Recommendation form.",
+    "source_url": "https://www.bc.edu/bc-web/admission/apply.html"
+   },
+   "other": null
+  },
+  {
+   "id": 37,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://admissions.tufts.edu/apply/applying-to-tufts/checklist-and-deadlines/"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "coalition",
+     "questbridge"
+    ],
+    "source_url": "https://admissions.tufts.edu/apply/applying-to-tufts/checklist-and-deadlines/"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 1,
+    "extra_allowed": null,
+    "rule_ko": "주요 과목(영어·수학·과학·역사·사회·외국어) 선생님 1장. 미술(BFA) 지원자는 미술 선생님이 대신 써도 돼요.",
+    "rule_en": "One teacher recommendation from a core academic teacher (English, math, natural or physical science, history or social science, or world language). BFA applicants may use a visual art teacher instead.",
+    "source_url": "https://admissions.tufts.edu/apply/applying-to-tufts/checklist-and-deadlines/"
+   },
+   "other": null
+  },
+  {
+   "id": 42,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.bu.edu/admissions/apply/first-year/"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "questbridge"
+    ],
+    "source_url": "https://www.bu.edu/admissions/apply/first-year/"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 1,
+    "extra_allowed": null,
+    "rule_ko": "카운슬러가 학교 보고서와 카운슬러 추천 양식을, 선생님 1명이 선생님 평가서를 보내요.",
+    "rule_en": "Your counselor sends the School Report and Counselor Recommendation forms, and one teacher sends the Teacher Evaluation form.",
+    "source_url": "https://www.bu.edu/admissions/apply/first-year/"
+   },
+   "other": null
+  },
+  {
+   "id": 55,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://prod.wp.cdn.aws.wfu.edu/sites/203/2026/09/2027-Undergraduate-Admissions-Application-Wake-Forest-University.pdf"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "coalition",
+     "own"
+    ],
+    "source_url": "https://prod.wp.cdn.aws.wfu.edu/sites/203/2026/09/2027-Undergraduate-Admissions-Application-Wake-Forest-University.pdf"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "카운슬러가 쓰는 학교 보고서가 필수이고, 여기에 추천서 1장이 필요해요. 나를 잘 아는 선생님이나 카운슬러를 권해요. 추가 추천서도 보충 자료로 받아요.",
+    "rule_en": "The Secondary School Report from your counselor is required, plus one letter of recommendation, preferably from a teacher or counselor who knows you well. Extra letters are accepted as supplemental material.",
+    "source_url": "https://prod.wp.cdn.aws.wfu.edu/sites/203/2026/09/2027-Undergraduate-Admissions-Application-Wake-Forest-University.pdf",
+    "any_required": 1
+   },
+   "other": {
+    "summary_ko": "Common App이나 Coalition 원서를 권하지만, 온라인으로 지원하기 어려운 학생을 위한 자체 원서 양식도 있어요.",
+    "summary_en": "Wake Forest encourages the Common App or Coalition application, but it also has its own application form for students who cannot apply online. The mid-year report is listed as optional.",
+    "source_url": "https://prod.wp.cdn.aws.wfu.edu/sites/203/2026/09/2027-Undergraduate-Admissions-Application-Wake-Forest-University.pdf"
+   }
+  },
+  {
+   "id": 47,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://admissions.northeastern.edu/application-information/required-materials/"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "coalition"
+    ],
+    "source_url": "https://admissions.northeastern.edu/application-information/required-materials/"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 1,
+    "extra_allowed": 2,
+    "rule_ko": "선생님 1장 + 카운슬러 1장이 필수예요. 다른 시각을 보여 줄 수 있다면 1~2장을 더 낼 수 있지만, 전부 읽지 못할 수도 있다고 해요.",
+    "rule_en": "One teacher recommendation and one counselor recommendation are required. You may add one or two more if the writer offers a different viewpoint, but Northeastern says it may not be able to consider all of them.",
+    "source_url": "https://admissions.northeastern.edu/application-information/required-materials/"
+   },
+   "other": {
+    "summary_ko": "지원자·가족·외부 컨설턴트가 보낸 성적표는 받지 않아요(국제학생 안내 기준).",
+    "summary_en": "Your school should send a Mid-Year Report if you are deferred to Regular Decision. Transcripts sent by you, your family or an outside consultant are not accepted (stated for international applicants).",
+    "source_url": "https://admissions.northeastern.edu/application-information/required-materials/"
+   }
+  },
+  {
+   "id": 58,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.villanova.edu/university/undergraduate-admission/applying-to-villanova/first-year-applicants.html"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "coalition"
+    ],
+    "source_url": "https://www.villanova.edu/university/undergraduate-admission/applying-to-villanova/first-year-applicants.html"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 1,
+    "extra_allowed": 0,
+    "rule_ko": "선생님 1장이 필수이고 카운슬러 추천서는 선택이에요. 그 밖의 추천서는 원서에 넣지 않는다고 해요. 학교가 보내는 학교 보고서는 필수예요.",
+    "rule_en": "One teacher letter is required and a counselor (or college-access advisor) letter is optional. Villanova says any other letters will not be added to your application. The Secondary School Report from your school is still required.",
+    "source_url": "https://www.villanova.edu/university/undergraduate-admission/applying-to-villanova/first-year-applicants.html"
+   },
+   "other": null
+  },
+  {
+   "id": 46,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www2.lehigh.edu/admissions/admissions-requirements"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "coalition"
+    ],
+    "source_url": "https://www2.lehigh.edu/admissions/admissions-requirements"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 1,
+    "extra_allowed": null,
+    "rule_ko": "학교 보고서에 카운슬러 추천이 들어 있고, 선생님 추천서 1장이 필수예요.",
+    "rule_en": "The School Report includes the counselor recommendation, and one teacher recommendation is required.",
+    "source_url": "https://www2.lehigh.edu/admissions/admissions-requirements"
+   },
+   "other": null
+  },
+  {
+   "id": 51,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://case.edu/admission/apply/first-year-applicants"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "coalition"
+    ],
+    "source_url": "https://case.edu/admission/apply/first-year-applicants"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 2,
+    "extra_allowed": null,
+    "rule_ko": "카운슬러 추천서(학교 보고서와 함께) + 선생님 추천서 2장. 추가 추천서는 지원자 포털의 양식으로 낼 수 있어요.",
+    "rule_en": "A counselor recommendation with the School Report and two teacher recommendations are required. Additional letters can be shared through a form on the applicant portal.",
+    "source_url": "https://case.edu/admission/apply/first-year-applicants"
+   },
+   "other": null
+  },
+  {
+   "id": 50,
+   "gpa": {
+    "recalculates": "yes",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "합격생 통계에 평균 GPA를 “다시 계산한(recalculated)” 값이라고 적어 두었어요. 어떻게 계산하는지는 밝히지 않았어요.",
+    "summary_en": "Rochester's class profile reports its average high school GPA as 'recalculated', so it works out its own GPA figure. The page does not explain how.",
+    "source_url": "https://admissions.rochester.edu/campus-life/university-facts/"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://admissions.rochester.edu/applying/first-year-students/"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "coalition"
+    ],
+    "source_url": "https://admissions.rochester.edu/applying/first-year-students/"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 1,
+    "extra_allowed": 2,
+    "rule_ko": "카운슬러가 학교 보고서와 추천서를 보내요. 선생님 추천서는 1장이 필수이고 3장까지 낼 수 있어요(과목 제한 없음).",
+    "rule_en": "Your counselor sends the School Report Form and a recommendation. One teacher recommendation is required and you may send up to three, from teachers in any academic area.",
+    "source_url": "https://admissions.rochester.edu/applying/first-year-students/"
+   },
+   "other": {
+    "summary_ko": "가족이나 친구가 쓰는 추천서도 선택으로 받아요. Eastman 음대에만 지원하면 Eastman 자체 원서를 써요.",
+    "summary_en": "Rochester also accepts an optional recommendation from a family member or peer, and asks for a mid-year grade report after your first semester of 12th grade. Students applying only to the Eastman School of Music use Eastman's own application instead.",
+    "source_url": "https://admissions.rochester.edu/applying/first-year-students/"
+   }
+  },
+  {
+   "id": 61,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "9학년부터 11학년까지의 누적 GPA를 보고, 12학년 첫 학기 성적도 볼 수 있다고 밝혔어요. 다시 계산하는지는 밝히지 않았어요.",
+    "summary_en": "Santa Clara says it looks at your cumulative GPA from the first year of high school through junior year, and may also include first-term senior grades. It does not say whether it recalculates the GPA.",
+    "source_url": "https://www.scu.edu/bulletin/undergraduate/chapter-7-admission-of-undergraduate-students/index.html"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.scu.edu/admission/undergraduate/first-year-students/"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://www.scu.edu/admission/undergraduate/first-year-students/"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 1,
+    "extra_allowed": null,
+    "rule_ko": "주요 과목 선생님 평가서 1장이 필수예요. 카운슬러가 보내는 학교 보고서는 필수지만, 카운슬러 추천서는 선택이에요.",
+    "rule_en": "One academic teacher evaluation is required. The School Report from your counselor is required, but the counselor's letter of recommendation is optional.",
+    "source_url": "https://www.scu.edu/admission/undergraduate/first-year-students/"
+   },
+   "other": null
+  },
+  {
+   "id": 104,
+   "gpa": {
+    "recalculates": "yes",
+    "years": null,
+    "courses": null,
+    "weighting": "unweighted",
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "모든 지원자의 GPA를 가중치 없는 4.0 만점으로 바꿔서 본다고 밝혔어요. 수업 난이도는 따로 봐요. 어떤 과목을 넣는지, +/−를 어떻게 치는지는 밝히지 않았어요.",
+    "summary_en": "Miami converts every applicant's GPA to an unweighted 4.0 scale and looks at how hard your courses were separately. It says it reviews grades 9 to 11, and senior-year coursework is also considered.",
+    "source_url": "https://admissions.miami.edu/undergraduate/about/FAQs/admission-process/index.html"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://admissions.miami.edu/undergraduate/application-process/admission-requirements/freshman/index.html"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://admissions.miami.edu/undergraduate/application-process/admission-requirements/freshman/index.html"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "카운슬러의 학교 보고서가 필수이고, 여기에 카운슬러나 선생님 중 한 명의 추천서 1장이 필요해요. 1장만 보내기를 권해요.",
+    "rule_en": "The School Report from your counselor is required, plus one letter of recommendation from either a counselor or a teacher. Miami encourages you to send only one letter.",
+    "source_url": "https://admissions.miami.edu/undergraduate/application-process/admission-requirements/freshman/index.html",
+    "any_required": 1
+   },
+   "other": {
+    "summary_ko": "내가 직접 번역한 성적표는 비공식으로 보고 쓰지 않아요.",
+    "summary_en": "Transcripts that you translate yourself are treated as unofficial and cannot be used.",
+    "source_url": "https://admissions.miami.edu/undergraduate/application-process/admission-requirements/freshman/index.html"
+   }
+  },
+  {
+   "id": 106,
+   "gpa": {
+    "recalculates": "yes",
+    "years": null,
+    "courses": "core",
+    "weighting": "unweighted",
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "합격생의 성적을 “다시 계산한, 가중치 없는 GPA”로 소개하고, 영어·수학·과학·사회·외국어 과목 기준이라고 밝혔어요. 자세한 계산법은 공개하지 않았어요.",
+    "summary_en": "Tulane describes its admitted students using a recalculated, unweighted GPA in core subjects: English, math, science, social studies and foreign language. The page does not explain the method further.",
+    "source_url": "https://admission.tulane.edu/apply/getting-into-tulane"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://admission.tulane.edu/apply/instructions/"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://admission.tulane.edu/apply"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "카운슬러 추천서(학교 보고서)만 필수예요. 선생님 추천서는 필수가 아니지만, 보내면 읽어요.",
+    "rule_en": "Only the counselor recommendation (Secondary School Report) is required. Teacher letters are not required, but Tulane will read additional recommendations you send.",
+    "source_url": "https://admission.tulane.edu/apply/instructions/",
+    "short_ko": "카운슬러 1장 (선생님은 선택)",
+    "short_en": "Counselor only (teacher optional)"
+   },
+   "other": null
+  },
+  {
+   "id": 118,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.stevens.edu/admissions/undergraduate-admissions/first-year-students"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "coalition"
+    ],
+    "source_url": "https://www.stevens.edu/admissions/undergraduate-admissions/first-year-students"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "추천서 2장이 필요해요. 선생님이나 카운슬러에게 받는 것을 권하고, 쓴 사람의 학교에서 직접 보내야 해요.",
+    "rule_en": "Two letters of recommendation are required in total; Stevens prefers them from a teacher or school counselor. Letters must be sent by the writers' school, not by you.",
+    "source_url": "https://www.stevens.edu/admissions/undergraduate-admissions/first-year-students",
+    "any_required": 2
+   },
+   "other": {
+    "summary_ko": "지원자가 직접 낸 성적표와 추천서는 공식 서류로 인정하지 않아요.",
+    "summary_en": "Stevens does not accept transcripts or recommendation letters submitted by students as official.",
+    "source_url": "https://www.stevens.edu/admissions/undergraduate-admissions/first-year-students"
+   }
+  },
+  {
+   "id": 21,
+   "gpa": {
+    "recalculates": "yes",
+    "years": "9-11",
+    "courses": "all",
+    "weighting": "unweighted",
+    "plus_minus": "ignored",
+    "calc": null,
+    "summary_ko": "모든 지원자의 GPA를 가중치 없는 4.0 만점으로 다시 계산해요. 9~11학년의 모든 수업이 들어가고, A+·A·A−는 모두 4.0으로 쳐요. 어려운 수업을 얼마나 들었는지는 따로 봐요.",
+    "summary_en": "Michigan recalculates every applicant's GPA on an unweighted 4.0 scale using all classes from 9th to 11th grade. A+, A and A- all count as 4.0.",
+    "source_url": "https://teamdynamix.umich.edu/TDClient/154/Portal/KB/ArticleDet?ID=7470"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": "학교가 학교 보고서와 함께 공식 성적표를 보내요. Common App에 내가 적은 GPA는 미시간이 다시 계산한 값으로 바뀌어요.",
+    "summary_en": "Your school sends an official transcript together with the School Report; the GPA you type into the Common App is replaced by Michigan's own recalculated GPA.",
+    "source_url": "https://teamdynamix.umich.edu/TDClient/154/Portal/KB/Article/7570/Materials-Needed-to-Complete-a-First-year-Application"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://teamdynamix.umich.edu/TDClient/154/Portal/KB/Article/7570/Materials-Needed-to-Complete-a-First-year-Application"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 1,
+    "extra_allowed": 0,
+    "rule_ko": "선생님 평가서 1장(주요 과목 선생님을 권함) + 카운슬러나 교장이 보내는 학교 보고서. 미시간이 따로 요청하지 않으면 추가 추천서는 보내지 마세요.",
+    "rule_en": "One Teacher Evaluation (a core academic teacher is encouraged; never a relative) plus the School Report from your counselor or principal. Do not send extra letters unless Michigan asks.",
+    "source_url": "https://teamdynamix.umich.edu/TDClient/154/Portal/KB/Article/7452/First-year-Recommendations"
+   },
+   "other": null
+  },
+  {
+   "id": 26,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://admissions.unc.edu/apply/types-of-applications/first-year/"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://admissions.unc.edu/apply/types-of-applications/first-year/"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 1,
+    "extra_allowed": null,
+    "rule_ko": "주요 과목(영어·수학·과학·사회·외국어) 선생님 1장 + 학교가 보내는 공식 학교 보고서.",
+    "rule_en": "One letter from a teacher who taught you in a core academic subject (English, math, science, social science or world language), plus the official school report from your school.",
+    "source_url": "https://admissions.unc.edu/apply/types-of-applications/first-year/"
+   },
+   "other": {
+    "summary_ko": "고등학교 때 대학 수업을 들었다면 그 과목과 성적을 UNC 추가 질문 칸에 직접 적어야 해요(지원 때 대학 성적표는 필요 없음).",
+    "summary_en": "If you took college courses for credit, you must list the specific courses and grades in the UNC supplement (official college transcripts are not needed when applying).",
+    "source_url": "https://admissions.unc.edu/apply/types-of-applications/first-year/"
+   }
+  },
+  {
+   "id": 32,
+   "gpa": {
+    "recalculates": "no",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "고등학교 성적표에 적힌 GPA를 그대로 써요. 학교가 GPA를 주지 않거나 고등학교를 여러 곳 다닌 경우에만 주요 과목으로 다시 계산하고, 그때는 AP·IB·대학 연계·A-Level 수업에 0.5점을 더해요.",
+    "summary_en": "Georgia Tech uses the GPA printed on your transcript (a 100-point and weighted GPA if your school gives one). It only recalculates a weighted 4.0 GPA from core courses if your school gives no GPA or you attended more than one high school.",
+    "source_url": "https://admission.gatech.edu/first-year/academic-preparation"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": "카운슬러가 Common App 등으로 성적표를 보내요. 지원 후 포털에 비공식 성적표를 직접 올려도 되고, 공식 최종 성적표는 등록할 때만 필요해요.",
+    "summary_en": "Your counselor sends the transcript through the Common App or another service; you may also upload an unofficial transcript in the admission portal after applying, and the official final transcript is required only if you enroll.",
+    "source_url": "https://admission.gatech.edu/first-year/academic-preparation"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://admission.gatech.edu/first-year"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": 3,
+    "rule_ko": "추천서는 모두 선택이에요. 최대 3장까지: 카운슬러 1장 + 주요 과목 선생님 2장. 그 밖의 사람이 쓴 추천서는 받지 않아요.",
+    "rule_en": "All recommendations are optional. Georgia Tech accepts at most three: one from your counselor and up to two from teachers of core academic subjects. Letters from other community members are not accepted.",
+    "source_url": "https://admission.gatech.edu/first-year/recommendations",
+    "short_ko": "모두 선택 (최대 3장)",
+    "short_en": "All optional (up to 3)"
+   },
+   "other": null
+  },
+  {
+   "id": 30,
+   "gpa": {
+    "recalculates": "yes",
+    "years": null,
+    "courses": "core",
+    "weighting": "weighted",
+    "plus_minus": null,
+    "calc": {
+     "honors": 0.5,
+     "ap": 1.0,
+     "cap_semesters": null,
+     "cap_g10_semesters": null,
+     "min_letter": null
+    },
+    "summary_ko": "주요 과목만으로 4.0 만점 가중 GPA를 직접 계산해요. AP·IB·AICE·주요 과목 대학 연계 수업은 +1.0, Honors·pre-AP·pre-IB는 +0.5를 더해요(Honors에서 A면 4.5). 어느 학년까지 넣는지, +/−를 어떻게 치는지는 밝히지 않았어요.",
+    "summary_en": "UF calculates its own weighted GPA on a 4.0 scale from core academic courses, adding extra points for advanced courses.",
+    "source_url": "https://admissions.ufl.edu/apply/freshman/our-decision-process"
+   },
+   "grades": {
+    "method": "self_report",
+    "system": "STARS",
+    "summary_ko": "Common App을 낸 뒤 STARS(예전 SSAR)에 과목과 성적을 직접 입력해요. 미국 밖 학교이고 미국식 성적 체계가 아니면 STARS 대신 성적표와 과목별 학력 평가서(credential evaluation)를 내요.",
+    "summary_en": "After submitting the Common App you enter your courses and grades yourself in STARS (the new name for the SSAR) through the Gator Portal. If your school is outside the U.S. and does not use the standard U.S. grading system you do not complete STARS; you send transcripts with a course-by-course credential evaluation instead.",
+    "source_url": "https://admissions.ufl.edu/apply/freshman/stars"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://admissions.ufl.edu/apply/freshman/"
+   },
+   "recs": {
+    "counselor": "not_accepted",
+    "teacher_required": 0,
+    "extra_allowed": 0,
+    "rule_ko": "추천서를 전혀 받지 않아요. Common App에서 카운슬러·선생님을 UF에 지정하지 마세요.",
+    "rule_en": "UF does not accept any letters of recommendation, so do not assign your counselor or teachers to UF in the Common App.",
+    "source_url": "https://admissions.ufl.edu/english-common-app-guide"
+   },
+   "other": {
+    "summary_ko": "미국 밖에서 학교를 다녔다면 4년치 성적표와 과목별 학력 평가서가 필요해서, 마감보다 훨씬 일찍 준비하라고 안내해요.",
+    "summary_en": "Applicants with schooling outside the U.S. need at least four years of transcripts plus a course-by-course credential evaluation, so UF tells them to apply well ahead of the deadline.",
+    "source_url": "https://admissions.ufl.edu/apply/freshman/international"
+   }
+  },
+  {
+   "id": 31,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": "9~11학년 과목과 석차가 적힌 성적표를 보내요. Common App, 학교 성적표 서비스, 지원 후 MyStatus 업로드 중 하나로 내요(이메일은 안 됨).",
+    "summary_en": "Send a high school transcript showing all 9th-11th grade courses and your class rank; it can come through the Common App, your school's transcript service, or an upload in MyStatus after you apply (not by email).",
+    "source_url": "https://admissions.utexas.edu/apply/application-materials/transcript-info/"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "applytexas"
+    ],
+    "source_url": "https://admissions.utexas.edu/apply/freshman/"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": 2,
+    "rule_ko": "추천서는 선택이에요. 2장까지 낼 수 있고, 학교 밖 사람이 쓴 추천서를 권해요(선생님도 괜찮음).",
+    "rule_en": "Letters are optional. You may send up to two, and UT encourages letters from people outside your high school (teachers are also fine).",
+    "source_url": "https://admissions.utexas.edu/apply/freshman/",
+    "short_ko": "선택 (최대 2장)",
+    "short_en": "Optional (up to 2)"
+   },
+   "other": {
+    "summary_ko": "텍사스 고등학교에서 상위 5% 안에 든 텍사스 학생은 자동 합격이에요. 모든 성적표에 석차가 있어야 하고, 석차를 내지 않는 학교는 학교의 방침 설명서·학교 소개서·성적 분포 자료를 함께 내요.",
+    "summary_en": "Class rank drives admission for Texas students: those in the top 5% of their Texas high school class are admitted automatically (Summer/Fall 2027 entry). Every transcript must show class rank; if your school does not rank, include a school statement of its policy, the school profile and a GPA or grade distribution report.",
+    "source_url": "https://admissions.utexas.edu/apply/review-decision-process/"
+   }
+  },
+  {
+   "id": 38,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "self_report",
+    "system": null,
+    "summary_ko": "Common App을 낸 뒤 이메일로 오는 링크에서 모든 과목과 성적을 성적표 그대로 직접 입력해요. 지원할 때 공식 성적표는 보내지 마세요. 등록할 때만 필요해요.",
+    "summary_en": "After you submit the Common App, Illinois emails you a link to self-report all your courses and grades exactly as they appear on your transcript; do not send an official transcript when applying - it is needed only if you enroll.",
+    "source_url": "https://www.admissions.illinois.edu/apply/freshman/process"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://admissions.illinois.edu/first-year-apply-faq/"
+   },
+   "recs": {
+    "counselor": "not_accepted",
+    "teacher_required": 0,
+    "extra_allowed": 0,
+    "rule_ko": "추천서를 받지 않아요. 심사에서 보지 않는 항목에 카운슬러·선생님 추천서가 들어 있어요.",
+    "rule_en": "Illinois does not accept letters of recommendation, and its review policy lists counselor or teacher recommendations among the things it does not consider.",
+    "source_url": "https://admissions.illinois.edu/first-year-apply-faq/"
+   },
+   "other": {
+    "summary_ko": "석차는 필요 없어요. 학기(또는 분기)마다의 성적을 전부 적어야 하고, 12학년 수업이 바뀌면 나중에 myIllini에서 따로 알려요.",
+    "summary_en": "Class rank is not required. Every semester, trimester or quarter grade must be listed, and senior-year schedule changes are reported later through a Course Change Form in myIllini.",
+    "source_url": "https://admissions.illinois.edu/first-year-apply-faq/"
+   }
+  },
+  {
+   "id": 39,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "either",
+    "system": "Common App",
+    "summary_ko": "Common App에서는 원서 안에 과목·성적을 직접 적거나 학교가 공식 성적표를 보내요. 위스콘신 자체 원서에서는 비공식 성적표를 올리거나 공식 성적표를 보내요. 공식 성적표는 등록 전에 필요해요.",
+    "summary_en": "On the Common App you either self-report your coursework inside the application or have your school send an official transcript; on the Universities of Wisconsin Application you upload an unofficial transcript or have an official one sent. Official transcripts are required before you enroll.",
+    "source_url": "https://admissions.wisc.edu/required-materials/"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "own"
+    ],
+    "source_url": "https://admissions.wisc.edu/required-materials/"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 1,
+    "extra_allowed": 1,
+    "rule_ko": "학업을 말해 줄 수 있는 사람(선생님·카운슬러 등)의 추천서 1장이 필수예요. 고용주·코치·멘토 등 다른 사람의 추천서를 1장 더 낼 수 있어요.",
+    "rule_en": "One letter is required from someone who can speak to your academics - a teacher, school counselor or faculty member. You may add one more letter from another source such as an employer, coach or mentor.",
+    "source_url": "https://admissions.wisc.edu/required-materials/",
+    "any_required": 1
+   },
+   "other": null
+  },
+  {
+   "id": 41,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://undergrad.osu.edu/apply/freshmen-columbus/apply-step-by-step"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://undergrad.osu.edu/apply/freshmen-columbus/apply-step-by-step"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": 2,
+    "rule_ko": "필수가 아니에요. 카운슬러가 선생님·카운슬러 추천서를 2장까지 보낼 수 있어요.",
+    "rule_en": "Not required. Your counselor may send up to two letters (from a teacher or counselor) electronically.",
+    "source_url": "https://undergrad.osu.edu/apply/freshmen-columbus/apply-step-by-step",
+    "short_ko": "선택 (최대 2장)",
+    "short_en": "Optional (up to 2)"
+   },
+   "other": null
+  },
+  {
+   "id": 43,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "self_report",
+    "system": "STARS",
+    "summary_ko": "지원 후 1주 안에 STARS(예전 SRAR)에 9~11학년 모든 과목·최종 성적과 12학년 수강 과목을 직접 입력해요. 국제 학교 체계 학생도 직접 입력하고, 공식 서류는 합격 후 등록할 때만 내요.",
+    "summary_en": "Within one week of applying, current high school seniors enter all courses and final grades from grades 9-11 plus their 12th-grade courses in the STARS record (the new name for the SRAR). Students in international school systems self-report too; official documents are required only when an admitted student enrolls.",
+    "source_url": "https://admissions.rutgers.edu/apply/first-year-applicants"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "own"
+    ],
+    "source_url": "https://admissions.rutgers.edu/apply"
+   },
+   "recs": {
+    "counselor": "not_accepted",
+    "teacher_required": 0,
+    "extra_allowed": 0,
+    "rule_ko": "추천서를 심사에 쓰지 않아요. 국제학생에게는 보내지 말라고 안내해요.",
+    "rule_en": "Rutgers does not use letters of recommendation; international applicants are told not to send them.",
+    "source_url": "https://admissions.rutgers.edu/apply/first-year-applicants"
+   },
+   "other": null
+  },
+  {
+   "id": 44,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://admissions.umd.edu/apply/freshman-applicants"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "own"
+    ],
+    "source_url": "https://admissions.umd.edu/apply/freshman-applicants"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 1,
+    "extra_allowed": null,
+    "rule_ko": "2장이 필수예요: 카운슬러 1장 + 선생님 1장. 쓴 사람이 직접 보내야 하고, 원하면 추가 추천서도 낼 수 있어요.",
+    "rule_en": "Two letters are required: one from your school counselor and one from a teacher, sent directly by the recommender. Additional letters may be sent if you wish.",
+    "source_url": "https://admissions.umd.edu/apply/freshman-applicants"
+   },
+   "other": null
+  },
+  {
+   "id": 45,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "self_report",
+    "system": "STARS",
+    "summary_ko": "Common App을 낸 뒤 모든 지원자(국제학생 포함)가 STARS에 과목과 성적을 직접 입력해요. 학교가 요청하지 않으면 성적표를 보내지 마세요. 다만 미국식이 아닌 자국 교육과정 학교에 다니면 9학년부터의 비공식 성적표도 함께 올려요.",
+    "summary_en": "After submitting the Common App, every first-year applicant (U.S. and international) enters their courses and grades in STARS. Do not send transcripts unless the UW asks; applicants from schools outside the U.S. on a national curriculum also upload an unofficial transcript for grade 9 onward.",
+    "source_url": "https://admit.washington.edu/apply/first-year/how-to-apply/"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://admit.washington.edu/apply/first-year/how-to-apply/"
+   },
+   "recs": {
+    "counselor": "not_accepted",
+    "teacher_required": 0,
+    "extra_allowed": 0,
+    "rule_ko": "추천서나 그 밖의 추가 자료를 보내지 마세요.",
+    "rule_en": "Do not send letters of recommendation or any other extra materials.",
+    "source_url": "https://admit.washington.edu/apply/first-year/how-to-apply/"
+   },
+   "other": {
+    "summary_ko": "AP·IB·Cambridge·고교 내 대학 수업을 똑같이 보고, 어느 한 종류에 점수를 더 주지 않는다고 밝혔어요.",
+    "summary_en": "The UW says AP, IB, Cambridge and college-in-the-high-school courses are viewed equally, and it does not weight one type of advanced course over another.",
+    "source_url": "https://admit.washington.edu/apply/first-year/holistic-review/"
+   }
+  },
+  {
+   "id": 49,
+   "gpa": {
+    "recalculates": "yes",
+    "years": null,
+    "courses": "core",
+    "weighting": "weighted",
+    "plus_minus": null,
+    "calc": {
+     "honors": 0.0,
+     "ap": 1.0,
+     "cap_semesters": null,
+     "cap_g10_semesters": null,
+     "min_letter": null
+    },
+    "summary_ko": "모든 지원자의 GPA를 4.0 만점으로 다시 계산해요. 5개 주요 과목(영어·수학·과학·사회·외국어)만 넣고, AP·IB 성적에는 한 등급만큼(1점)을 더해요(학교가 이미 가중치를 준 경우는 제외). Honors나 대학 연계 수업에는 더하지 않아요.",
+    "summary_en": "UGA recalculates every applicant's GPA on a 4.0 scale using only the five core academic areas (English, math, science, social science, foreign language), with extra weight for AP and IB grades.",
+    "source_url": "https://admissions.uga.edu/apply/first-year-applicants/first-year-criteria/"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": "Common App에 최종 성적을 성적표 그대로 직접 적고(가중·비가중이 둘 다 있으면 비가중), 학교도 공식 성적표를 보내야 해요. 미국식 성적 체계가 아닌 학교 학생은 직접 적는 칸을 건너뛰어요.",
+    "summary_en": "You self-report your final grades in the Common App (exactly as on your transcript, unweighted if both are shown) and your school must also send an official transcript. Students at schools without a standard U.S. grading scale skip the self-reported grades section.",
+    "source_url": "https://admissions.uga.edu/apply/first-year-applicants/first-year-criteria/self-reported-grades/"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://admissions.uga.edu/apply/first-year-applicants/first-year-criteria/self-reported-grades/"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "카운슬러의 학교 보고서가 필수예요. 추천서는 선택이지만 한 장을 강하게 권해요(예: 가장 어려운 수업의 선생님).",
+    "rule_en": "The counselor's secondary school report is required. A letter of recommendation is optional but UGA highly recommends one, for example from a teacher in your most challenging class.",
+    "source_url": "https://admissions.uga.edu/apply/first-year-applicants/first-year-criteria/",
+    "short_ko": "학교 보고서 + 추천서 1장 권장",
+    "short_en": "School report + 1 letter advised"
+   },
+   "other": {
+    "summary_ko": "직접 적을 때는 성적표에 이미 나온 최종 성적만 적어요. 진행 중인 성적이나 중학교 수업은 적지 않아요.",
+    "summary_en": "When you self-report, enter only final letter grades that are already on your transcript - no in-progress grades and no middle school courses.",
+    "source_url": "https://admissions.uga.edu/apply/first-year-applicants/first-year-criteria/self-reported-grades/"
+   }
+  },
+  {
+   "id": 54,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "self_report",
+    "system": "STARS",
+    "summary_ko": "미국 고등학교만 다녔다면 STARS에 9~11학년 과목·성적과 12학년 예정 과목을 직접 입력해요. 미국 밖 고등학교를 다닌 적이 있으면 STARS나 성적표 사본 중 하나를 내면 돼요. 지원 때는 성적표를 심사하지 않아요.",
+    "summary_en": "Applicants who attended only U.S. high schools must submit a STARS record with all courses and grades from years 9-11 plus planned 12th-grade courses. If you attended high school outside the U.S. at any point, you may submit either a STARS record or copies of your transcripts. Transcripts are not reviewed at application time.",
+    "source_url": "https://www.vt.edu/admissions/undergraduate/apply/freshman-requirements.html"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://www.vt.edu/admissions/undergraduate/apply/freshman-checklist.html"
+   },
+   "recs": {
+    "counselor": "not_accepted",
+    "teacher_required": 0,
+    "extra_allowed": 0,
+    "rule_ko": "추천서를 요구하지도 않고, 보내도 심사에 쓰지 않아요. 특별한 사정이 있을 때 카운슬러가 사정 설명 편지를 보낼 수는 있어요.",
+    "rule_en": "Letters of recommendation are not required or requested and will not be considered even if sent. A counselor may email a 'letter of circumstance' about special situations, but not a recommendation.",
+    "source_url": "https://www.vt.edu/admissions/undergraduate/apply/freshman-requirements.html"
+   },
+   "other": {
+    "summary_ko": "버지니아 공대 자체 단답형 질문(Ut Prosim Profile)이 있고, 심사에 들어가요.",
+    "summary_en": "Virginia Tech asks its own short-answer questions (the Ut Prosim Profile), which are part of the personal review of your application.",
+    "source_url": "https://www.vt.edu/admissions/undergraduate/apply/freshman-requirements.html"
+   }
+  },
+  {
+   "id": 56,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.wm.edu/admission/undergraduateadmission/how-to-apply/first-year-applicants/application-checklist/high-school-transcript/index.php"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://www.wm.edu/admission/undergraduateadmission/how-to-apply/first-year-applicants/application-checklist/"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 0,
+    "extra_allowed": 3,
+    "rule_ko": "지금 다니는 학교 카운슬러의 추천서만 필수예요. 선택 추천서를 1~3장 더 낼 수 있고, 주요 과목 선생님을 권해요.",
+    "rule_en": "Only the letter from your current school counselor is required. You may add one to three optional letters; W&M strongly prefers these from core subject teachers.",
+    "source_url": "https://www.wm.edu/admission/undergraduateadmission/how-to-apply/first-year-applicants/application-checklist/letters-recommendation/",
+    "short_ko": "카운슬러 1장 (+선택 1~3장)",
+    "short_en": "Counselor (+1–3 optional)"
+   },
+   "other": null
+  },
+  {
+   "id": 48,
+   "gpa": {
+    "recalculates": "no",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "GPA 숫자 자체는 심사에 쓰지 않는다고 밝혔어요. 과목과 성적을 직접 봐요. 가중치 없는 4.0 GPA로 바꾸는 것은 심사가 끝난 뒤 합격생 통계를 낼 때뿐이에요.",
+    "summary_en": "Purdue says GPA itself is not a factor in its review - it looks at your courses and grades directly. It converts grades to an unweighted 4.00 GPA only afterwards, for its published class statistics.",
+    "source_url": "https://admissions.purdue.edu/become-student/class-profile/"
+   },
+   "grades": {
+    "method": "self_report",
+    "system": "Common App",
+    "summary_ko": "Common App에 고등학교 과목과 성적을 직접 적어요.",
+    "summary_en": "You self-report your high school courses and grades on the Common App (the class profile says grades may also be provided on a high school transcript).",
+    "source_url": "https://admissions.purdue.edu/become-student/guide/"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://admissions.purdue.edu/become-student/guide/"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "추천서는 필수가 아니에요. 보내면 심사에 포함돼요.",
+    "rule_en": "Letters of recommendation are not required, but if you send one it is included in your review.",
+    "source_url": "https://admissions.purdue.edu/support-your-student/counselors/need-to-know/",
+    "short_ko": "선택",
+    "short_en": "Optional"
+   },
+   "other": null
+  },
+  {
+   "id": 60,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "self_report",
+    "system": "STARS",
+    "summary_ko": "모든 지원자가 MyPennState에서 STARS(예전 SRAR)에 성적을 성적표 그대로 입력해요. 성적표로 대신할 수 없어요. 다른 성적 체계를 쓰는 학교라면 그 체계를 골라 바꾸지 않고 그대로 적어요.",
+    "summary_en": "Every applicant fills in the STARS record (the new name for the SRAR) in MyPennState with grades exactly as they appear on the transcript - a transcript is not accepted in its place. If your school uses another grading system, choose that system and do not convert your grades.",
+    "source_url": "https://www.psu.edu/resources/faq/stars"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "own"
+    ],
+    "source_url": "https://www.psu.edu/resources/first-year-students/steps-to-apply"
+   },
+   "recs": {
+    "counselor": "not_accepted",
+    "teacher_required": 0,
+    "extra_allowed": 0,
+    "rule_ko": "추천서를 요구하지 않고 심사에도 쓰지 않아요. 일부 프로그램만 따로 요구해요.",
+    "rule_en": "Penn State does not require letters of recommendation and does not use them in its review; only a few specific programs ask for them.",
+    "source_url": "https://www.psu.edu/resources/first-year-students/steps-to-apply"
+   },
+   "other": {
+    "summary_ko": "학교가 가중·비가중 GPA를 둘 다 주면 STARS에는 가중 GPA를 적어요.",
+    "summary_en": "If your school gives both a weighted and an unweighted GPA, report the weighted one in STARS. Common App applicants still complete STARS in MyPennState and should not create a separate MyPennState account.",
+    "source_url": "https://www.psu.edu/resources/faq/stars"
+   }
+  },
+  {
+   "id": 52,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "self_report",
+    "system": "STARS",
+    "summary_ko": "미국식 학교의 지원자는 STARS에 9~12학년 모든 과목·성적을 성적표 그대로, 가중치를 더하지 않고 입력해요. 미국식 교육과정이 아닌 학교 학생은 공식 성적 기록과 학력 평가서를 내요.",
+    "summary_en": "All first-year applicants at U.S.-style schools enter every course and grade from grades 9-12 in the STARS record, exactly as on the transcript and without adding any weighting. Applicants whose school did not follow a U.S.-style curriculum send official or certified school records with a credential evaluation instead. Official transcripts are needed after graduation if you enroll.",
+    "source_url": "https://admissions.fsu.edu/first-year/stars"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://admissions.fsu.edu/first-year/apply"
+   },
+   "recs": {
+    "counselor": "not_accepted",
+    "teacher_required": 0,
+    "extra_allowed": 0,
+    "rule_ko": "추천서를 요구하지 않고 심사에도 쓰지 않아요.",
+    "rule_en": "Letters of recommendation are not required and are not used in the decision.",
+    "source_url": "https://admissions.fsu.edu/first-year/apply"
+   },
+   "other": {
+    "summary_ko": "Early Decision 지원자는 Common App으로만 지원할 수 있어요. 그 밖에는 FSU 자체 원서와 Common App 중에서 골라요.",
+    "summary_en": "Early Decision applicants must apply through the Common App; other applicants choose either the FSU application or the Common App. FSU does not accept self-reported test scores from the Common App.",
+    "source_url": "https://admissions.fsu.edu/first-year/apply"
+   }
+  },
+  {
+   "id": 62,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.stonybrook.edu/undergraduate-admissions/first-year/"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "own",
+     "coalition"
+    ],
+    "source_url": "https://www.stonybrook.edu/undergraduate-admissions/first-year/"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 1,
+    "extra_allowed": null,
+    "rule_ko": "추천서 1장이 필수예요. 선생님·카운슬러·코치·지역사회 사람 누구든 되지만 가족은 안 돼요. Honors 프로그램 지원자는 선생님 추천서 2장을 내요.",
+    "rule_en": "One letter is required; it may come from a teacher, counselor, coach, clergy member or community member (not a family member). Honors program applicants send two teacher letters.",
+    "source_url": "https://www.stonybrook.edu/undergraduate-admissions/first-year/",
+    "any_required": 1
+   },
+   "other": null
+  },
+  {
+   "id": 108,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "self_report",
+    "system": "STARS",
+    "summary_ko": "미국 내 지원자는 STARS(예전 SRAR)에 9~12학년 과목을 성적표와 똑같이 입력해요. 국제학생은 STARS를 하지 않고 국제학생 절차를 따라요.",
+    "summary_en": "U.S. first-year applicants fill in the STARS record (formerly SRAR) to match their transcript exactly, with 9th-12th grade courses and senior courses marked 'In Progress'; international students are exempt and follow the international process. The official transcript is required after graduation if you enroll.",
+    "source_url": "https://admissions.pitt.edu/stars/"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://admissions.pitt.edu/first-year-student/"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "추천서를 적극적으로 받지 않는다고 해요. 그보다 이력서(활동 목록)와 개인 에세이를 보고 싶다고 밝혔어요.",
+    "rule_en": "Pitt says it is not actively seeking letters of recommendation; it would rather see a resume or activities list and a personal statement.",
+    "source_url": "https://admissions.pitt.edu/faq/do-you-accept-additional-essays-recommendation-letters-portfolios-or-resumes/",
+    "short_ko": "선택 (권하지 않음)",
+    "short_en": "Optional (not sought)"
+   },
+   "other": {
+    "summary_ko": "장학금 심사를 받으려면 개인 에세이를 꼭 내야 해요.",
+    "summary_en": "The personal statement is required if you want to be considered for scholarships.",
+    "source_url": "https://admissions.pitt.edu/first-year-student/"
+   }
+  },
+  {
+   "id": 16,
+   "gpa": {
+    "recalculates": "yes",
+    "years": "10-11",
+    "courses": "a-g",
+    "weighting": "both",
+    "plus_minus": "ignored",
+    "calc": {
+     "honors": 0.0,
+     "ap": 1.0,
+     "cap_semesters": 8,
+     "cap_g10_semesters": 4,
+     "min_letter": "C"
+    },
+    "summary_ko": "UC가 내가 입력한 성적으로 GPA를 직접 계산해요. 9학년 뒤 여름부터 11학년 뒤 여름까지(사실상 10·11학년) 들은 A-G 과목만 넣고, +/−는 구분하지 않아요(A=4, B=3, C=2, D=1). AP·IB 등은 C 이상이면 학기당 1점을 더하되 최대 8학기, 그중 10학년은 4학기까지예요. 캘리포니아 거주자가 아닌 지원자는 최소 GPA를 따질 때 AP·IB 수업만 가산돼요. 버클리는 가중·비가중 UC GPA를 둘 다 봐요.",
+    "summary_en": "UC works out its own GPA from the grades you enter. It counts only A-G courses from the summer after 9th grade to the summer after 11th grade (in practice 10th and 11th grade), and a plus or minus does not change the points (A=4, B=3, C=2, D=1). AP, IB and similar courses passed with a C or better add one point per semester, up to 8 semesters and no more than 4 from 10th grade. For applicants who are not California residents, only AP and IB courses get the extra point when the minimum GPA is checked. Berkeley looks at both the weighted and the unweighted UC GPA.",
+    "source_url": "https://admissions.berkeley.edu/apply-to-berkeley/first-year-applicants-uc-berkeley/"
+   },
+   "grades": {
+    "method": "self_report",
+    "system": "UC application",
+    "summary_ko": "UC 원서에 과목과 성적을 직접 입력해요. 지원할 때는 성적표를 보내지 않고, 합격 후 등록할 캠퍼스 한 곳에만 공식 최종 성적표를 보내요.",
+    "summary_en": "You type your own courses and grades into the UC application; do not send transcripts when you apply — the official final transcript goes only to the campus you choose, after you are admitted.",
+    "source_url": "https://admission.universityofcalifornia.edu/apply-now.html"
+   },
+   "platforms": {
+    "list": [
+     "uc"
+    ],
+    "source_url": "https://admission.universityofcalifornia.edu/apply-now.html"
+   },
+   "recs": {
+    "counselor": "not_accepted",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "지원할 때는 추천서를 요구하지도 읽지도 않아요. 캠퍼스가 나중에 추가 심사로 따로 요청할 수 있으니 이메일을 확인하세요.",
+    "rule_en": "UC does not require or read letters of recommendation at the time of application. A campus may ask for them later as part of a supplemental review, so check your email.",
+    "source_url": "https://admission.universityofcalifornia.edu/apply-now.html"
+   },
+   "other": {
+    "summary_ko": "요청하지 않은 포트폴리오, 12학년 성적, 그 밖의 추가 자료는 받지 않아요.",
+    "summary_en": "Berkeley says it cannot accept portfolios, senior-year grades or other extra materials unless it asks for them.",
+    "source_url": "https://admissions.berkeley.edu/application-faqs/"
+   }
+  },
+  {
+   "id": 18,
+   "gpa": {
+    "recalculates": "yes",
+    "years": "10-11",
+    "courses": "a-g",
+    "weighting": "weighted",
+    "plus_minus": "ignored",
+    "calc": {
+     "honors": 0.0,
+     "ap": 1.0,
+     "cap_semesters": 8,
+     "cap_g10_semesters": 4,
+     "min_letter": "C"
+    },
+    "summary_ko": "UC가 내가 입력한 성적으로 GPA를 직접 계산해요. 9학년 뒤 여름부터 11학년 뒤 여름까지(사실상 10·11학년) 들은 A-G 과목만 넣고, +/−는 구분하지 않아요(A=4, B=3, C=2, D=1). AP·IB 등은 C 이상이면 학기당 1점을 더하되 최대 8학기, 그중 10학년은 4학기까지예요. 캘리포니아 거주자가 아닌 지원자는 최소 GPA를 따질 때 AP·IB 수업만 가산돼요.",
+    "summary_en": "UC works out its own GPA from the grades you enter. It counts only A-G courses from the summer after 9th grade to the summer after 11th grade (in practice 10th and 11th grade), and a plus or minus does not change the points (A=4, B=3, C=2, D=1). AP, IB and similar courses passed with a C or better add one point per semester, up to 8 semesters and no more than 4 from 10th grade. For applicants who are not California residents, only AP and IB courses get the extra point when the minimum GPA is checked.",
+    "source_url": "https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html"
+   },
+   "grades": {
+    "method": "self_report",
+    "system": "UC application",
+    "summary_ko": "UC 원서에 과목과 성적을 직접 입력해요. 지원할 때는 성적표를 보내지 않고, 합격 후 등록할 캠퍼스 한 곳에만 공식 최종 성적표를 보내요.",
+    "summary_en": "You type your own courses and grades into the UC application; do not send transcripts when you apply — the official final transcript goes only to the campus you choose, after you are admitted.",
+    "source_url": "https://admission.universityofcalifornia.edu/apply-now.html"
+   },
+   "platforms": {
+    "list": [
+     "uc"
+    ],
+    "source_url": "https://admission.universityofcalifornia.edu/apply-now.html"
+   },
+   "recs": {
+    "counselor": "not_accepted",
+    "teacher_required": 0,
+    "extra_allowed": 0,
+    "rule_ko": "UCLA는 추천서를 요구하지도 받지도 않아요. 일부 전문 단과대만 자체 추가 원서에서 요청할 수 있어요.",
+    "rule_en": "UCLA does not require or accept recommendation letters. Only some professional schools may ask for one as part of their own supplemental application.",
+    "source_url": "https://admission.ucla.edu/apply/first-year/first-year-requirements"
+   },
+   "other": {
+    "summary_ko": "예술·건축, 음악, 간호, 연극·영화·TV 단과대 전공은 추가 원서(일부는 포트폴리오·오디션)가 필요하고, 1지망 전공으로 적어야 해요.",
+    "summary_en": "Majors in UCLA's School of the Arts and Architecture, School of Music, School of Nursing and School of Theater, Film and Television need a separate supplemental application (some with a portfolio or audition), and must be listed as your first-choice major.",
+    "source_url": "https://admission.ucla.edu/apply/first-year"
+   }
+  },
+  {
+   "id": 29,
+   "gpa": {
+    "recalculates": "yes",
+    "years": "10-11",
+    "courses": "a-g",
+    "weighting": "weighted",
+    "plus_minus": "ignored",
+    "calc": {
+     "honors": 0.0,
+     "ap": 1.0,
+     "cap_semesters": 8,
+     "cap_g10_semesters": 4,
+     "min_letter": "C"
+    },
+    "summary_ko": "UC가 내가 입력한 성적으로 GPA를 직접 계산해요. 9학년 뒤 여름부터 11학년 뒤 여름까지(사실상 10·11학년) 들은 A-G 과목만 넣고, +/−는 구분하지 않아요(A=4, B=3, C=2, D=1). AP·IB 등은 C 이상이면 학기당 1점을 더하되 최대 8학기, 그중 10학년은 4학기까지예요. 캘리포니아 거주자가 아닌 지원자는 최소 GPA를 따질 때 AP·IB 수업만 가산돼요.",
+    "summary_en": "UC works out its own GPA from the grades you enter. It counts only A-G courses from the summer after 9th grade to the summer after 11th grade (in practice 10th and 11th grade), and a plus or minus does not change the points (A=4, B=3, C=2, D=1). AP, IB and similar courses passed with a C or better add one point per semester, up to 8 semesters and no more than 4 from 10th grade. For applicants who are not California residents, only AP and IB courses get the extra point when the minimum GPA is checked.",
+    "source_url": "https://admissions.ucsd.edu/first-year/application-requirements.html"
+   },
+   "grades": {
+    "method": "self_report",
+    "system": "UC application",
+    "summary_ko": "UC 원서에 과목과 성적을 직접 입력해요. 지원할 때는 성적표를 보내지 않고, 합격 후 등록할 캠퍼스 한 곳에만 공식 최종 성적표를 보내요.",
+    "summary_en": "You type your own courses and grades into the UC application; do not send transcripts when you apply — the official final transcript goes only to the campus you choose, after you are admitted.",
+    "source_url": "https://admission.universityofcalifornia.edu/apply-now.html"
+   },
+   "platforms": {
+    "list": [
+     "uc"
+    ],
+    "source_url": "https://admission.universityofcalifornia.edu/apply-now.html"
+   },
+   "recs": {
+    "counselor": "not_accepted",
+    "teacher_required": 0,
+    "extra_allowed": 0,
+    "rule_ko": "지원할 때는 추천서를 요구하지도 읽지도 않아요. 캠퍼스가 나중에 추가 심사로 따로 요청할 수 있으니 이메일을 확인하세요.",
+    "rule_en": "UC does not require or read letters of recommendation at the time of application. A campus may ask for them later as part of a supplemental review, so check your email.",
+    "source_url": "https://admission.universityofcalifornia.edu/apply-now.html"
+   },
+   "other": {
+    "summary_ko": "음악, 연극·무용, 시각예술 지원자는 포트폴리오나 오디션 영상을 선택으로 낼 수 있어요. 1지망이 정원 제한 전공이면 정원 제한이 없는 전공을 2지망으로 적으라고 강하게 권해요.",
+    "summary_en": "Applicants to Music, Theatre & Dance or Visual Arts may add an optional portfolio or audition video. UC San Diego also strongly recommends listing a non-selective alternate major if your first choice is a selective (limited-space) major.",
+    "source_url": "https://admissions.ucsd.edu/first-year/application-requirements.html"
+   }
+  },
+  {
+   "id": 34,
+   "gpa": {
+    "recalculates": "yes",
+    "years": "10-11",
+    "courses": "a-g",
+    "weighting": "weighted",
+    "plus_minus": "ignored",
+    "calc": {
+     "honors": 0.0,
+     "ap": 1.0,
+     "cap_semesters": 8,
+     "cap_g10_semesters": 4,
+     "min_letter": "C"
+    },
+    "summary_ko": "UC가 내가 입력한 성적으로 GPA를 직접 계산해요. 9학년 뒤 여름부터 11학년 뒤 여름까지(사실상 10·11학년) 들은 A-G 과목만 넣고, +/−는 구분하지 않아요(A=4, B=3, C=2, D=1). AP·IB 등은 C 이상이면 학기당 1점을 더하되 최대 8학기, 그중 10학년은 4학기까지예요. 캘리포니아 거주자가 아닌 지원자는 최소 GPA를 따질 때 AP·IB 수업만 가산돼요.",
+    "summary_en": "UC works out its own GPA from the grades you enter. It counts only A-G courses from the summer after 9th grade to the summer after 11th grade (in practice 10th and 11th grade), and a plus or minus does not change the points (A=4, B=3, C=2, D=1). AP, IB and similar courses passed with a C or better add one point per semester, up to 8 semesters and no more than 4 from 10th grade. For applicants who are not California residents, only AP and IB courses get the extra point when the minimum GPA is checked.",
+    "source_url": "https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html"
+   },
+   "grades": {
+    "method": "self_report",
+    "system": "UC application",
+    "summary_ko": "UC 원서에 과목과 성적을 직접 입력해요. 지원할 때는 성적표를 보내지 않고, 합격 후 등록할 캠퍼스 한 곳에만 공식 최종 성적표를 보내요.",
+    "summary_en": "You type your own courses and grades into the UC application; do not send transcripts when you apply — the official final transcript goes only to the campus you choose, after you are admitted.",
+    "source_url": "https://admission.universityofcalifornia.edu/apply-now.html"
+   },
+   "platforms": {
+    "list": [
+     "uc"
+    ],
+    "source_url": "https://admission.universityofcalifornia.edu/apply-now.html"
+   },
+   "recs": {
+    "counselor": "not_accepted",
+    "teacher_required": 0,
+    "extra_allowed": 0,
+    "rule_ko": "추천서, 상장 사본, 성적표, 작품을 원서와 함께 보내지 말라고 안내해요.",
+    "rule_en": "UC Davis tells first-year applicants not to include recommendation letters, copies of awards, transcripts or work samples with the application.",
+    "source_url": "https://www.ucdavis.edu/admissions/undergraduate/first-year/application-tips"
+   },
+   "other": null
+  },
+  {
+   "id": 35,
+   "gpa": {
+    "recalculates": "yes",
+    "years": "10-11",
+    "courses": "a-g",
+    "weighting": "weighted",
+    "plus_minus": "ignored",
+    "calc": {
+     "honors": 0.0,
+     "ap": 1.0,
+     "cap_semesters": 8,
+     "cap_g10_semesters": 4,
+     "min_letter": "C"
+    },
+    "summary_ko": "UC가 내가 입력한 성적으로 GPA를 직접 계산해요. 9학년 뒤 여름부터 11학년 뒤 여름까지(사실상 10·11학년) 들은 A-G 과목만 넣고, +/−는 구분하지 않아요(A=4, B=3, C=2, D=1). AP·IB 등은 C 이상이면 학기당 1점을 더하되 최대 8학기, 그중 10학년은 4학기까지예요. 캘리포니아 거주자가 아닌 지원자는 최소 GPA를 따질 때 AP·IB 수업만 가산돼요.",
+    "summary_en": "UC works out its own GPA from the grades you enter. It counts only A-G courses from the summer after 9th grade to the summer after 11th grade (in practice 10th and 11th grade), and a plus or minus does not change the points (A=4, B=3, C=2, D=1). AP, IB and similar courses passed with a C or better add one point per semester, up to 8 semesters and no more than 4 from 10th grade. For applicants who are not California residents, only AP and IB courses get the extra point when the minimum GPA is checked.",
+    "source_url": "https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html"
+   },
+   "grades": {
+    "method": "self_report",
+    "system": "UC application",
+    "summary_ko": "UC 원서에 과목과 성적을 직접 입력해요. 지원할 때는 성적표를 보내지 않고, 합격 후 등록할 캠퍼스 한 곳에만 공식 최종 성적표를 보내요.",
+    "summary_en": "You type your own courses and grades into the UC application; do not send transcripts when you apply — the official final transcript goes only to the campus you choose, after you are admitted.",
+    "source_url": "https://admission.universityofcalifornia.edu/apply-now.html"
+   },
+   "platforms": {
+    "list": [
+     "uc"
+    ],
+    "source_url": "https://admission.universityofcalifornia.edu/apply-now.html"
+   },
+   "recs": {
+    "counselor": "not_accepted",
+    "teacher_required": 0,
+    "extra_allowed": 0,
+    "rule_ko": "지원할 때는 추천서를 요구하지도 읽지도 않아요. 캠퍼스가 나중에 추가 심사로 따로 요청할 수 있으니 이메일을 확인하세요.",
+    "rule_en": "UC does not require or read letters of recommendation at the time of application. A campus may ask for them later as part of a supplemental review, so check your email.",
+    "source_url": "https://admission.universityofcalifornia.edu/apply-now.html"
+   },
+   "other": null
+  },
+  {
+   "id": 40,
+   "gpa": {
+    "recalculates": "yes",
+    "years": "10-11",
+    "courses": "a-g",
+    "weighting": "weighted",
+    "plus_minus": "ignored",
+    "calc": {
+     "honors": 0.0,
+     "ap": 1.0,
+     "cap_semesters": 8,
+     "cap_g10_semesters": 4,
+     "min_letter": "C"
+    },
+    "summary_ko": "UC가 내가 입력한 성적으로 GPA를 직접 계산해요. 9학년 뒤 여름부터 11학년 뒤 여름까지(사실상 10·11학년) 들은 A-G 과목만 넣고, +/−는 구분하지 않아요(A=4, B=3, C=2, D=1). AP·IB 등은 C 이상이면 학기당 1점을 더하되 최대 8학기, 그중 10학년은 4학기까지예요. 캘리포니아 거주자가 아닌 지원자는 최소 GPA를 따질 때 AP·IB 수업만 가산돼요.",
+    "summary_en": "UC works out its own GPA from the grades you enter. It counts only A-G courses from the summer after 9th grade to the summer after 11th grade (in practice 10th and 11th grade), and a plus or minus does not change the points (A=4, B=3, C=2, D=1). AP, IB and similar courses passed with a C or better add one point per semester, up to 8 semesters and no more than 4 from 10th grade. For applicants who are not California residents, only AP and IB courses get the extra point when the minimum GPA is checked.",
+    "source_url": "https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html"
+   },
+   "grades": {
+    "method": "self_report",
+    "system": "UC application",
+    "summary_ko": "UC 원서에 과목과 성적을 직접 입력해요. 지원할 때는 성적표를 보내지 않고, 합격 후 등록할 캠퍼스 한 곳에만 공식 최종 성적표를 보내요.",
+    "summary_en": "You type your own courses and grades into the UC application; do not send transcripts when you apply — the official final transcript goes only to the campus you choose, after you are admitted.",
+    "source_url": "https://admission.universityofcalifornia.edu/apply-now.html"
+   },
+   "platforms": {
+    "list": [
+     "uc"
+    ],
+    "source_url": "https://admission.universityofcalifornia.edu/apply-now.html"
+   },
+   "recs": {
+    "counselor": "not_accepted",
+    "teacher_required": 0,
+    "extra_allowed": 0,
+    "rule_ko": "요청하지 않은 성적표·추천서·추가 자료는 심사하지 않아요.",
+    "rule_en": "UC Santa Barbara does not review transcripts, recommendation letters or extra material that it did not ask for. Only College of Creative Studies applicants complete a separate supplemental application.",
+    "source_url": "https://admissions.sa.ucsb.edu/faq"
+   },
+   "other": {
+    "summary_ko": "College of Creative Studies 전공은 추가 원서가 필요하고, 무용(B.A./B.F.A.)·음악(B.M.)은 오디션이 있어요. 관심 표현(demonstrated interest)은 보지 않는다고 밝혔어요.",
+    "summary_en": "Applicants to a College of Creative Studies major must also submit a supplemental application, and Dance B.A./B.F.A. and Music B.M. applicants must complete an audition. UCSB also says it does not look at demonstrated interest.",
+    "source_url": "https://admissions.sa.ucsb.edu/faq"
+   }
+  },
+  {
+   "id": 57,
+   "gpa": {
+    "recalculates": "yes",
+    "years": "10-11",
+    "courses": "a-g",
+    "weighting": "weighted",
+    "plus_minus": "ignored",
+    "calc": {
+     "honors": 0.0,
+     "ap": 1.0,
+     "cap_semesters": 8,
+     "cap_g10_semesters": 4,
+     "min_letter": "C"
+    },
+    "summary_ko": "UC가 내가 입력한 성적으로 GPA를 직접 계산해요. 9학년 뒤 여름부터 11학년 뒤 여름까지(사실상 10·11학년) 들은 A-G 과목만 넣고, +/−는 구분하지 않아요(A=4, B=3, C=2, D=1). AP·IB 등은 C 이상이면 학기당 1점을 더하되 최대 8학기, 그중 10학년은 4학기까지예요. 캘리포니아 거주자가 아닌 지원자는 최소 GPA를 따질 때 AP·IB 수업만 가산돼요.",
+    "summary_en": "UC works out its own GPA from the grades you enter. It counts only A-G courses from the summer after 9th grade to the summer after 11th grade (in practice 10th and 11th grade), and a plus or minus does not change the points (A=4, B=3, C=2, D=1). AP, IB and similar courses passed with a C or better add one point per semester, up to 8 semesters and no more than 4 from 10th grade. For applicants who are not California residents, only AP and IB courses get the extra point when the minimum GPA is checked.",
+    "source_url": "https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html"
+   },
+   "grades": {
+    "method": "self_report",
+    "system": "UC application",
+    "summary_ko": "UC 원서에 과목과 성적을 직접 입력해요. 지원할 때는 성적표를 보내지 않고, 합격 후 등록할 캠퍼스 한 곳에만 공식 최종 성적표를 보내요.",
+    "summary_en": "You type your own courses and grades into the UC application; do not send transcripts when you apply — the official final transcript goes only to the campus you choose, after you are admitted.",
+    "source_url": "https://admission.universityofcalifornia.edu/apply-now.html"
+   },
+   "platforms": {
+    "list": [
+     "uc"
+    ],
+    "source_url": "https://admission.universityofcalifornia.edu/apply-now.html"
+   },
+   "recs": {
+    "counselor": "not_accepted",
+    "teacher_required": 0,
+    "extra_allowed": 0,
+    "rule_ko": "지원할 때는 추천서를 요구하지도 읽지도 않아요. 캠퍼스가 나중에 추가 심사로 따로 요청할 수 있으니 이메일을 확인하세요.",
+    "rule_en": "UC does not require or read letters of recommendation at the time of application. A campus may ask for them later as part of a supplemental review, so check your email.",
+    "source_url": "https://admission.universityofcalifornia.edu/apply-now.html"
+   },
+   "other": null
+  },
+  {
+   "id": 114,
+   "gpa": {
+    "recalculates": "yes",
+    "years": "10-11",
+    "courses": "a-g",
+    "weighting": "weighted",
+    "plus_minus": "ignored",
+    "calc": {
+     "honors": 0.0,
+     "ap": 1.0,
+     "cap_semesters": 8,
+     "cap_g10_semesters": 4,
+     "min_letter": "C"
+    },
+    "summary_ko": "UC가 내가 입력한 성적으로 GPA를 직접 계산해요. 9학년 뒤 여름부터 11학년 뒤 여름까지(사실상 10·11학년) 들은 A-G 과목만 넣고, +/−는 구분하지 않아요(A=4, B=3, C=2, D=1). AP·IB 등은 C 이상이면 학기당 1점을 더하되 최대 8학기, 그중 10학년은 4학기까지예요. 캘리포니아 거주자가 아닌 지원자는 최소 GPA를 따질 때 AP·IB 수업만 가산돼요.",
+    "summary_en": "UC works out its own GPA from the grades you enter. It counts only A-G courses from the summer after 9th grade to the summer after 11th grade (in practice 10th and 11th grade), and a plus or minus does not change the points (A=4, B=3, C=2, D=1). AP, IB and similar courses passed with a C or better add one point per semester, up to 8 semesters and no more than 4 from 10th grade. For applicants who are not California residents, only AP and IB courses get the extra point when the minimum GPA is checked.",
+    "source_url": "https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html"
+   },
+   "grades": {
+    "method": "self_report",
+    "system": "UC application",
+    "summary_ko": "UC 원서에 과목과 성적을 직접 입력해요. 지원할 때는 성적표를 보내지 않고, 합격 후 등록할 캠퍼스 한 곳에만 공식 최종 성적표를 보내요.",
+    "summary_en": "You type your own courses and grades into the UC application; do not send transcripts when you apply — the official final transcript goes only to the campus you choose, after you are admitted.",
+    "source_url": "https://admission.universityofcalifornia.edu/apply-now.html"
+   },
+   "platforms": {
+    "list": [
+     "uc"
+    ],
+    "source_url": "https://admission.universityofcalifornia.edu/apply-now.html"
+   },
+   "recs": {
+    "counselor": "not_accepted",
+    "teacher_required": 0,
+    "extra_allowed": 0,
+    "rule_ko": "지원할 때는 추천서를 요구하지도 읽지도 않아요. 캠퍼스가 나중에 추가 심사로 따로 요청할 수 있으니 이메일을 확인하세요.",
+    "rule_en": "UC does not require or read letters of recommendation at the time of application. A campus may ask for them later as part of a supplemental review, so check your email.",
+    "source_url": "https://admission.universityofcalifornia.edu/apply-now.html"
+   },
+   "other": null
+  },
+  {
+   "id": 129,
+   "gpa": {
+    "recalculates": "yes",
+    "years": "10-11",
+    "courses": "a-g",
+    "weighting": "weighted",
+    "plus_minus": "ignored",
+    "calc": {
+     "honors": 0.0,
+     "ap": 1.0,
+     "cap_semesters": 8,
+     "cap_g10_semesters": 4,
+     "min_letter": "C"
+    },
+    "summary_ko": "UC가 내가 입력한 성적으로 GPA를 직접 계산해요. 9학년 뒤 여름부터 11학년 뒤 여름까지(사실상 10·11학년) 들은 A-G 과목만 넣고, +/−는 구분하지 않아요(A=4, B=3, C=2, D=1). AP·IB 등은 C 이상이면 학기당 1점을 더하되 최대 8학기, 그중 10학년은 4학기까지예요. 캘리포니아 거주자가 아닌 지원자는 최소 GPA를 따질 때 AP·IB 수업만 가산돼요.",
+    "summary_en": "UC works out its own GPA from the grades you enter. It counts only A-G courses from the summer after 9th grade to the summer after 11th grade (in practice 10th and 11th grade), and a plus or minus does not change the points (A=4, B=3, C=2, D=1). AP, IB and similar courses passed with a C or better add one point per semester, up to 8 semesters and no more than 4 from 10th grade. For applicants who are not California residents, only AP and IB courses get the extra point when the minimum GPA is checked.",
+    "source_url": "https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html"
+   },
+   "grades": {
+    "method": "self_report",
+    "system": "UC application",
+    "summary_ko": "UC 원서에 과목과 성적을 직접 입력해요. 지원할 때는 성적표를 보내지 않고, 합격 후 등록할 캠퍼스 한 곳에만 공식 최종 성적표를 보내요.",
+    "summary_en": "You type your own courses and grades into the UC application; do not send transcripts when you apply — the official final transcript goes only to the campus you choose, after you are admitted.",
+    "source_url": "https://admission.universityofcalifornia.edu/apply-now.html"
+   },
+   "platforms": {
+    "list": [
+     "uc"
+    ],
+    "source_url": "https://admission.universityofcalifornia.edu/apply-now.html"
+   },
+   "recs": {
+    "counselor": "not_accepted",
+    "teacher_required": 0,
+    "extra_allowed": 0,
+    "rule_ko": "지원자가 직접 보낸 서류는 받지 않아요. 신입생 지원에는 추가 서류나 인터뷰가 없다고 해요.",
+    "rule_en": "UC Santa Cruz says its admissions office will not accept supporting documents sent directly by applicants during the application process, and first-year applicants need no extra documents or interviews.",
+    "source_url": "https://admissions.ucsc.edu/posts/international-student-timeline"
+   },
+   "other": null
+  },
+  {
+   "id": 180,
+   "gpa": {
+    "recalculates": "yes",
+    "years": "10-11",
+    "courses": "a-g",
+    "weighting": "weighted",
+    "plus_minus": "ignored",
+    "calc": null,
+    "summary_ko": "9학년 이후(지원 시점에는 보통 10·11학년)에 들은 A-G 과목으로 GPA를 직접 계산하고, 여기에 수학·영어 GPA를 합쳐 “CSULB Index”를 만들어요. Honors·AP·IB는 C 이상 8개까지 가산돼요.",
+    "summary_en": "Long Beach calculates its own GPA from approved A-G courses taken after 9th grade (normally 10th and 11th grade when you apply), then combines it with your math and English GPAs into a 'CSULB Index'.",
+    "source_url": "https://www.csulb.edu/admissions/first-time-first-year-student-csulb-index"
+   },
+   "grades": {
+    "method": "self_report",
+    "system": "Cal State Apply",
+    "summary_ko": "Cal State Apply에 직접 입력한 과목과 성적으로 심사해요. 학교가 요청하지 않으면 졸업 전에 고등학교 성적표를 보내지 마세요.",
+    "summary_en": "Long Beach decides from the courses and grades you self-report in Cal State Apply; do not send a high school transcript before you graduate unless the university asks for it.",
+    "source_url": "https://www.csulb.edu/admissions/first-time-first-year-student-application-process"
+   },
+   "platforms": {
+    "list": [
+     "csu"
+    ],
+    "source_url": "https://www.csulb.edu/admissions/first-time-first-year-student-application-process"
+   },
+   "recs": {
+    "counselor": "not_accepted",
+    "teacher_required": 0,
+    "extra_allowed": 0,
+    "rule_ko": "추천서와 에세이(개인 진술서)는 심사에 쓰지 않는다고 밝혔어요.",
+    "rule_en": "Long Beach says recommendation letters and personal statements or essays are not considered in its admission process.",
+    "source_url": "https://www.csulb.edu/admissions/first-time-first-year-student-application-process"
+   },
+   "other": {
+    "summary_ko": "지원자를 자체 지수로 줄 세워요: (A-G GPA × 200) + (수학 GPA × 500) + (영어 GPA × 500). STEM 전공은 수학·과학 GPA로 만든 다른 지수를 써요.",
+    "summary_en": "Long Beach ranks applicants with its own index: (A-G GPA x 200) + (500 x math GPA) + (500 x English GPA); STEM majors use a separate index built on math and science GPAs.",
+    "source_url": "https://www.csulb.edu/admissions/first-time-first-year-student-csulb-index"
+   }
+  },
+  {
+   "id": 183,
+   "gpa": {
+    "recalculates": "yes",
+    "years": "10-11",
+    "courses": "a-g",
+    "weighting": "weighted",
+    "plus_minus": "ignored",
+    "calc": null,
+    "summary_ko": "CSU가 GPA를 직접 계산해요. 9학년 이후에 들은 A-G 과목만 넣고(지원 시점에는 9학년 뒤 여름~11학년), +/−는 구분하지 않아요(C−도 C). 승인된 Honors·AP·일부 IB·대학 수업은 학기당 1점을 더하되 최대 8학기까지예요.",
+    "summary_en": "CSU works out its own GPA from A-G (college-prep) courses taken after 9th grade — when you apply, that means the summer after 9th grade through 11th grade. A plus or minus does not change the points (a C- counts as a C).",
+    "source_url": "https://admission.universityofcalifornia.edu/counselors/_files/documents/csu-uc-comparison-matrix.pdf"
+   },
+   "grades": {
+    "method": "self_report",
+    "system": "Cal State Apply",
+    "summary_ko": "Cal State Apply에 직접 입력한 내용으로 먼저 심사하고, 성적표는 합격한 뒤에 받아요. 제출한 뒤에는 고칠 수 없어요.",
+    "summary_en": "San Diego State first decides from the information you self-report in Cal State Apply and does not need transcripts until after you are admitted; corrections are not accepted after you submit.",
+    "source_url": "https://admissions.sdsu.edu/first-years"
+   },
+   "platforms": {
+    "list": [
+     "csu"
+    ],
+    "source_url": "https://admissions.sdsu.edu/first-years"
+   },
+   "recs": null,
+   "other": {
+    "summary_ko": "무용, 음악, 뮤지컬, TV·영화 제작, 연극 연기 지원자는 오디션이나 포트폴리오 심사도 통과해야 해요. 전공과 관련 깊은 과목의 성적과 수강 개수도 봐요.",
+    "summary_en": "Dance, Music, Musical Theatre, Television/Film/New Media-Production and Theatre Arts-Performance applicants must also pass an audition or portfolio review. SDSU also looks at your grades and number of courses in subjects most related to your major.",
+    "source_url": "https://admissions.sdsu.edu/first-years"
+   }
+  },
+  {
+   "id": 184,
+   "gpa": {
+    "recalculates": "yes",
+    "years": null,
+    "courses": "a-g",
+    "weighting": "weighted",
+    "plus_minus": "ignored",
+    "calc": null,
+    "summary_ko": "10·11·12학년 A-G 과목으로 GPA를 직접 계산해서, 성적표의 GPA와 다를 수 있어요.",
+    "summary_en": "San Jose State calculates your GPA from your 10th, 11th and 12th grade A-G courses, so it can differ from the GPA on your transcript.",
+    "source_url": "https://www.sjsu.edu/admissions/freshman/admissions-requirements/csu-eligibility-requirements/index.php"
+   },
+   "grades": {
+    "method": "self_report",
+    "system": "Cal State Apply",
+    "summary_ko": "지원할 때 Cal State Apply에 직접 입력한 A-G GPA로 지원자 순위를 매겨요.",
+    "summary_en": "San Jose State ranks applicants using the A-G GPA self-reported in Cal State Apply at the time of application; final transcripts must show your graduation date.",
+    "source_url": "https://www.sjsu.edu/admissions/freshman/admissions-requirements/csu-eligibility-requirements/index.php"
+   },
+   "platforms": {
+    "list": [
+     "csu"
+    ],
+    "source_url": "https://www.sjsu.edu/admissions/freshman/want-to-apply/apply-to-sjsu/index.php"
+   },
+   "recs": null,
+   "other": {
+    "summary_ko": "전공별로 A-G GPA 순서대로 뽑고, 최소 GPA(캘리포니아 2.50, 그 밖 3.00)에 못 미치면 심사하지 않아요.",
+    "summary_en": "San Jose State ranks applicants within each major by A-G GPA, and applicants below the minimum GPA (2.50 California, 3.00 nonresident) are not considered.",
+    "source_url": "https://www.sjsu.edu/admissions/freshman/admissions-requirements/csu-eligibility-requirements/index.php"
+   }
+  },
+  {
+   "id": 190,
+   "gpa": {
+    "recalculates": "yes",
+    "years": "10-11",
+    "courses": "a-g",
+    "weighting": "weighted",
+    "plus_minus": "ignored",
+    "calc": null,
+    "summary_ko": "CSU가 GPA를 직접 계산해요. 9학년 이후에 들은 A-G 과목만 넣고(지원 시점에는 9학년 뒤 여름~11학년), +/−는 구분하지 않아요(C−도 C). 승인된 Honors·AP·일부 IB·대학 수업은 학기당 1점을 더하되 최대 8학기까지예요.",
+    "summary_en": "CSU works out its own GPA from A-G (college-prep) courses taken after 9th grade — when you apply, that means the summer after 9th grade through 11th grade. A plus or minus does not change the points (a C- counts as a C).",
+    "source_url": "https://admission.universityofcalifornia.edu/counselors/_files/documents/csu-uc-comparison-matrix.pdf"
+   },
+   "grades": {
+    "method": "self_report",
+    "system": "Cal State Apply",
+    "summary_ko": "직접 입력한 과목과 성적으로 심사할 수 있고, 공식 성적표가 필요하면 이메일로 알려 줘요. 미국 밖에서 공부한 지원자는 지원 후 2주쯤 안에 공식 성적표를 보내라고 안내해요.",
+    "summary_en": "Cal State LA may decide from the courses and grades you self-report; it emails you if official transcripts are needed — but applicants studying outside the U.S. are told to send official transcripts within about two weeks of applying.",
+    "source_url": "https://www.calstatela.edu/admissions/international-freshman-application-and-admission"
+   },
+   "platforms": {
+    "list": [
+     "csu"
+    ],
+    "source_url": "https://www.calstatela.edu/admissions/international-freshman-application-and-admission"
+   },
+   "recs": null,
+   "other": {
+    "summary_ko": "미국 밖 고등학교 졸업생에게는 A-G GPA 대신, 마지막 3년 학업 과목의 GPA 3.00(4.00 만점)을 요구해요.",
+    "summary_en": "For graduates of a high school outside the U.S., Cal State LA asks for a 3.00 GPA (4.00 scale) in academic courses from the last three years of high school instead of the A-G GPA.",
+    "source_url": "https://www.calstatela.edu/admissions/international-freshman-application-and-admission"
+   }
+  },
+  {
+   "id": 198,
+   "gpa": {
+    "recalculates": "yes",
+    "years": "10-11",
+    "courses": "a-g",
+    "weighting": "weighted",
+    "plus_minus": "ignored",
+    "calc": null,
+    "summary_ko": "CSU가 GPA를 직접 계산해요. 9학년 이후에 들은 A-G 과목만 넣고(지원 시점에는 9학년 뒤 여름~11학년), +/−는 구분하지 않아요(C−도 C). 승인된 Honors·AP·일부 IB·대학 수업은 학기당 1점을 더하되 최대 8학기까지예요.",
+    "summary_en": "CSU works out its own GPA from A-G (college-prep) courses taken after 9th grade — when you apply, that means the summer after 9th grade through 11th grade. A plus or minus does not change the points (a C- counts as a C).",
+    "source_url": "https://admission.universityofcalifornia.edu/counselors/_files/documents/csu-uc-comparison-matrix.pdf"
+   },
+   "grades": {
+    "method": "self_report",
+    "system": "Cal State Apply",
+    "summary_ko": "Cal State Apply에 과목과 성적을 직접 입력하고, 학교는 그 내용으로 먼저 심사해요. 성적표는 학교가 요청할 때에만 보내요.",
+    "summary_en": "You enter your own high school courses and grades in Cal State Apply; if a campus needs transcripts it tells you after you submit.",
+    "source_url": "https://help.liaisonedu.com/Cal_State_Apply_Applicant_Help_Center/Starting_Your_Cal_State_Apply_Application/1_Getting_Started_with_Your_Cal_State_Application/00_Cal_State_Apply_Quick_Start_Guide"
+   },
+   "platforms": {
+    "list": [
+     "csu"
+    ],
+    "source_url": "https://admissions.fullerton.edu/prospective-students/first-year.html"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 239,
+   "gpa": {
+    "recalculates": "yes",
+    "years": "10-11",
+    "courses": "a-g",
+    "weighting": "weighted",
+    "plus_minus": "ignored",
+    "calc": null,
+    "summary_ko": "9학년 이후에 마친 모든 A-G 과목으로 GPA를 계산해요(원서에서는 9학년 뒤 여름~11학년). UC 승인 Honors·AP·IB·대학 수업은 C− 이상이면 1점을 더하고 최대 8학기, 10학년 Honors는 2점까지예요.",
+    "summary_en": "Fresno State calculates the GPA on all A-G courses completed after 9th grade; on the application this covers the summer after 9th grade through 11th grade.",
+    "source_url": "https://studentaffairs.fresnostate.edu/are/futurestudent/freshmen/requirements.html"
+   },
+   "grades": {
+    "method": "self_report",
+    "system": "Cal State Apply",
+    "summary_ko": "Cal State Apply에 직접 입력한 내용으로 심사하고, 나중에 공식 최종 성적표와 맞춰 봐요.",
+    "summary_en": "Fresno State uses the information you self-report in Cal State Apply, then checks it against your final official transcript.",
+    "source_url": "https://studentaffairs.fresnostate.edu/are/futurestudent/freshmen/requirements.html"
+   },
+   "platforms": {
+    "list": [
+     "csu"
+    ],
+    "source_url": "https://studentaffairs.fresnostate.edu/are/futurestudent/freshmen/index.html"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 317,
+   "gpa": {
+    "recalculates": "yes",
+    "years": "10-11",
+    "courses": "a-g",
+    "weighting": "weighted",
+    "plus_minus": "ignored",
+    "calc": null,
+    "summary_ko": "9학년 이후 A-G 과목 성적으로 입학 GPA를 계산해요. 마지막 3년의 Honors·AP·IB는 1점을 더해요(A=5, B=4, C=3). 최대 8학기, 합쳐서 8점까지예요.",
+    "summary_en": "Cal Poly Pomona calculates the admission GPA from grades in A-G courses taken after 9th grade, with extra points for honors, AP and IB courses.",
+    "source_url": "https://www.cpp.edu/admissions/freshmen/requirements.shtml"
+   },
+   "grades": {
+    "method": "self_report",
+    "system": "Cal State Apply",
+    "summary_ko": "Cal State Apply에 직접 입력한 내용으로 조건부 합격을 주고, 고등학교 최종 성적표와 맞춰 봐요.",
+    "summary_en": "Cal Poly Pomona admits students provisionally from the information self-reported in Cal State Apply and checks it against the final high school transcript.",
+    "source_url": "https://www.cpp.edu/admissions/freshmen/freshman-faq.shtml"
+   },
+   "platforms": {
+    "list": [
+     "csu"
+    ],
+    "source_url": "https://www.cpp.edu/admissions/freshmen/requirements.shtml"
+   },
+   "recs": null,
+   "other": {
+    "summary_ko": "미국 밖에서 공부했다면 Cal State Apply를 낸 뒤 외국 성적표를 보내라고 하고, 학교가 직접 미국식 GPA로 바꿔요. 수학 GPA와 일 경험 같은 자기 보고 항목도 심사에 써요.",
+    "summary_en": "If you studied outside the U.S., Cal Poly Pomona asks you to send your foreign transcripts after you submit Cal State Apply and converts your grades to a U.S. GPA itself. Its review also uses your math GPA and self-reported experiences such as work or being first in your family to attend college.",
+    "source_url": "https://www.cpp.edu/admissions/freshmen/requirements.shtml"
+   }
+  },
+  {
+   "id": 318,
+   "gpa": {
+    "recalculates": "yes",
+    "years": "10-11",
+    "courses": "a-g",
+    "weighting": "weighted",
+    "plus_minus": "ignored",
+    "calc": null,
+    "summary_ko": "CSU가 GPA를 직접 계산해요. 9학년 이후에 들은 A-G 과목만 넣고(지원 시점에는 9학년 뒤 여름~11학년), +/−는 구분하지 않아요(C−도 C). 승인된 Honors·AP·일부 IB·대학 수업은 학기당 1점을 더하되 최대 8학기까지예요.",
+    "summary_en": "CSU works out its own GPA from A-G (college-prep) courses taken after 9th grade — when you apply, that means the summer after 9th grade through 11th grade. A plus or minus does not change the points (a C- counts as a C).",
+    "source_url": "https://admission.universityofcalifornia.edu/counselors/_files/documents/csu-uc-comparison-matrix.pdf"
+   },
+   "grades": {
+    "method": "self_report",
+    "system": "Cal State Apply",
+    "summary_ko": "Cal State Apply에 성적표 그대로 직접 입력한 성적으로 먼저 심사해요. 요청받지 않으면 합격 전에 고등학교 성적표를 보내지 마세요.",
+    "summary_en": "Chico State first decides from the grades you self-report in Cal State Apply (entered as they appear on your transcript) and asks you not to send a high school transcript before you are admitted unless requested.",
+    "source_url": "https://www.csuchico.edu/admissions/first-time/how-to-apply.shtml"
+   },
+   "platforms": {
+    "list": [
+     "csu"
+    ],
+    "source_url": "https://www.csuchico.edu/admissions/first-time/how-to-apply.shtml"
+   },
+   "recs": null,
+   "other": {
+    "summary_ko": "에세이, SAT, ACT가 필요 없어요. 뮤지컬(BFA) 지원자만 Cal State Apply를 낸 뒤 오디션 자료를 보내요.",
+    "summary_en": "No essay, SAT or ACT is required. Only Musical Theatre BFA applicants must also send audition materials shortly after submitting Cal State Apply.",
+    "source_url": "https://www.csuchico.edu/admissions/first-time/how-to-apply.shtml"
+   }
+  },
+  {
+   "id": 319,
+   "gpa": {
+    "recalculates": "yes",
+    "years": "10-11",
+    "courses": "a-g",
+    "weighting": "weighted",
+    "plus_minus": "ignored",
+    "calc": null,
+    "summary_ko": "CSU가 GPA를 직접 계산해요. 9학년 이후에 들은 A-G 과목만 넣고(지원 시점에는 9학년 뒤 여름~11학년), +/−는 구분하지 않아요(C−도 C). 승인된 Honors·AP·일부 IB·대학 수업은 학기당 1점을 더하되 최대 8학기까지예요.",
+    "summary_en": "CSU works out its own GPA from A-G (college-prep) courses taken after 9th grade — when you apply, that means the summer after 9th grade through 11th grade. A plus or minus does not change the points (a C- counts as a C).",
+    "source_url": "https://admission.universityofcalifornia.edu/counselors/_files/documents/csu-uc-comparison-matrix.pdf"
+   },
+   "grades": {
+    "method": "self_report",
+    "system": "Cal State Apply",
+    "summary_ko": "Cal State Apply에 과목과 성적을 직접 입력하고, 학교는 그 내용으로 먼저 심사해요. 성적표는 학교가 요청할 때에만 보내요.",
+    "summary_en": "You enter your own high school courses and grades in Cal State Apply; if a campus needs transcripts it tells you after you submit.",
+    "source_url": "https://help.liaisonedu.com/Cal_State_Apply_Applicant_Help_Center/Starting_Your_Cal_State_Apply_Application/1_Getting_Started_with_Your_Cal_State_Application/00_Cal_State_Apply_Quick_Start_Guide"
+   },
+   "platforms": {
+    "list": [
+     "csu"
+    ],
+    "source_url": "https://www.csun.edu/admissions-records/apply-first-time-freshman"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 320,
+   "gpa": {
+    "recalculates": "yes",
+    "years": "10-11",
+    "courses": "a-g",
+    "weighting": "weighted",
+    "plus_minus": "ignored",
+    "calc": null,
+    "summary_ko": "9학년 이후에 들은 승인된 A-G 과목으로 입학 GPA를 계산해요(9학년 뒤 여름 학기 포함). 9학년 과목은 과목 요건은 채워 주지만 GPA에는 안 들어가요.",
+    "summary_en": "San Marcos calculates the admission GPA from approved A-G courses taken after 9th grade (summer sessions after 9th grade count); 9th-grade courses can meet subject requirements but are not in the GPA.",
+    "source_url": "https://www.csusm.edu/admissions/how-to-apply/freshman/index.html"
+   },
+   "grades": {
+    "method": "self_report",
+    "system": "Cal State Apply",
+    "summary_ko": "Cal State Apply에 과목과 성적을 직접 입력하고, 학교는 그 내용으로 먼저 심사해요. 성적표는 학교가 요청할 때에만 보내요.",
+    "summary_en": "You enter your own high school courses and grades in Cal State Apply; if a campus needs transcripts it tells you after you submit.",
+    "source_url": "https://help.liaisonedu.com/Cal_State_Apply_Applicant_Help_Center/Starting_Your_Cal_State_Apply_Application/1_Getting_Started_with_Your_Cal_State_Application/00_Cal_State_Apply_Quick_Start_Guide"
+   },
+   "platforms": {
+    "list": [
+     "csu"
+    ],
+    "source_url": "https://help.liaisonedu.com/Cal_State_Apply_Applicant_Help_Center/Starting_Your_Cal_State_Apply_Application/1_Getting_Started_with_Your_Cal_State_Application/00_Cal_State_Apply_Quick_Start_Guide"
+   },
+   "recs": null,
+   "other": null
+  }
+ ],
+ "uc_guide": [
+  {
+   "topic_ko": "원서",
+   "topic_en": "Application",
+   "ca_ko": "원서 하나를 여러 학교에 보내고, 학교마다 추가 질문이 있어요.",
+   "ca_en": "One application sent to many schools, each with its own extra questions.",
+   "uc_ko": "UC 원서 하나로 9개 캠퍼스에 지원해요. 원하는 캠퍼스를 고르고, 캠퍼스는 서로의 결과를 모른 채 따로 심사해요. 한 학기에 원서는 하나만 낼 수 있어요.",
+   "uc_en": "One UC application covers all nine campuses. You pick the campuses, and each reviews you on its own without knowing the others’ decisions. Only one application per term.",
+   "source_url": "https://admission.universityofcalifornia.edu/counselors/preparing-freshman-students/comprehensive-review.html"
+  },
+  {
+   "topic_ko": "내는 시기",
+   "topic_en": "When to submit",
+   "ca_ko": "학교와 전형(ED·EA·RD)마다 마감이 달라요.",
+   "ca_en": "Deadlines differ by school and plan (ED, EA, RD).",
+   "uc_ko": "8월 초에 열리고, 가을 학기 지원은 10월 초부터 11월 말까지만 제출할 수 있어요. 모든 캠퍼스가 같은 기간이에요.",
+   "uc_en": "Opens at the start of August; for fall entry you submit from the start of October to the end of November. The same period covers every campus.",
+   "source_url": "https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-first-year/"
+  },
+  {
+   "topic_ko": "원서비",
+   "topic_en": "Fee",
+   "ca_ko": "학교마다 한 번씩 내요.",
+   "ca_en": "One fee per school.",
+   "uc_ko": "고른 캠퍼스마다 따로 내요. 2027년 가을 지원 기준 캠퍼스당 $80, 국제학생은 $95예요.",
+   "uc_en": "A fee for each campus you choose: for the fall 2027 application, $80 per campus, or $95 for international applicants.",
+   "source_url": "https://admission.universityofcalifornia.edu/apply-now.html"
+  },
+  {
+   "topic_ko": "에세이",
+   "topic_en": "Essays",
+   "ca_ko": "개인 에세이 1편(최대 650단어)에 학교별 추가 에세이가 붙어요.",
+   "ca_en": "One personal essay (up to 650 words) plus school supplements.",
+   "uc_ko": "긴 에세이 대신 짧은 질문(Personal Insight Questions) 8개 중 4개를 골라 각각 350단어 안으로 답해요. 어느 질문을 골라도 똑같이 봐요.",
+   "uc_en": "Instead of one long essay you answer 4 of 8 Personal Insight Questions, up to 350 words each. All questions are treated equally.",
+   "source_url": "https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-first-year/personal-insight-questions.html"
+  },
+  {
+   "topic_ko": "활동·수상",
+   "topic_en": "Activities & awards",
+   "ca_ko": "활동 10개와 수상 5개를 따로 적어요.",
+   "ca_en": "10 activities and 5 honors, listed separately.",
+   "uc_ko": "활동과 수상을 합쳐 최대 20개까지 적고, 6가지 분류(수상, 교육 준비 프로그램, 교외 활동, 그 밖의 수업, 봉사, 일 경험) 중 하나를 골라요. 설명은 350자까지예요.",
+   "uc_en": "Up to 20 activities and awards together, each placed in one of six categories (award, educational preparation program, extracurricular, other coursework, volunteering, work). Descriptions up to 350 characters.",
+   "source_url": "https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-first-year/filling-out-the-application.html"
+  },
+  {
+   "topic_ko": "추천서",
+   "topic_en": "Recommendations",
+   "ca_ko": "보통 카운슬러와 선생님 1~2명이 써요(학교마다 다름).",
+   "ca_en": "Usually a counselor and one or two teachers (varies by school).",
+   "uc_ko": "지원할 때는 추천서를 요구하지도 읽지도 않아요. 캠퍼스가 나중에 추가 심사로 따로 요청할 때만 보내요.",
+   "uc_en": "UC does not require or read letters at application. A campus may ask for them later as part of a supplemental review.",
+   "source_url": "https://admission.universityofcalifornia.edu/apply-now.html"
+  },
+  {
+   "topic_ko": "SAT·ACT",
+   "topic_en": "SAT / ACT",
+   "ca_ko": "학교마다 달라요(필수, 선택, 안 봄).",
+   "ca_en": "Varies by school (required, optional, not considered).",
+   "uc_ko": "합격과 장학금 심사에 SAT·ACT를 보지 않아요. 점수를 내면 최소 자격을 채우는 다른 방법이나 입학 후 반 배정에만 쓰일 수 있어요.",
+   "uc_en": "UC does not look at SAT or ACT scores for admission or scholarships. Scores may only be used as another way to meet minimum eligibility or for course placement.",
+   "source_url": "https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-first-year/filling-out-the-application.html"
+  },
+  {
+   "topic_ko": "성적 내는 법",
+   "topic_en": "How grades are sent",
+   "ca_ko": "학교(카운슬러)가 성적표를 보내요.",
+   "ca_en": "Your school (counselor) sends the transcript.",
+   "uc_ko": "모든 학교·과목·성적을 성적표 그대로 내가 직접 입력해요. 지원할 때는 성적표를 보내지 않고, 합격 후 등록할 캠퍼스 한 곳에만 최종 성적표를 보내요.",
+   "uc_en": "You enter every school, course and grade yourself, exactly as on your transcript. No transcript is sent when you apply; the final one goes only to the campus you will attend.",
+   "source_url": "https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-first-year/filling-out-the-application.html"
+  },
+  {
+   "topic_ko": "GPA 계산",
+   "topic_en": "GPA",
+   "ca_ko": "대부분 계산법을 공개하지 않고 성적표를 그대로 봐요(학교마다 다름).",
+   "ca_en": "Most publish no formula and read the transcript as is (varies by school).",
+   "uc_ko": "성적표의 GPA를 쓰지 않고 UC가 직접 계산해요. 9학년 뒤 여름부터 11학년 뒤 여름까지(사실상 10·11학년) 들은 A-G 과목만 넣어요. 9·12학년 성적은 GPA에 안 들어가지만 원서에는 적어요.",
+   "uc_en": "UC ignores the GPA on your transcript and calculates its own, from A-G courses taken between the summer after 9th grade and the summer after 11th grade (in practice 10th–11th). 9th and 12th grade grades are not in the GPA but are still entered.",
+   "source_url": "https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html"
+  },
+  {
+   "topic_ko": "A, A−, A+",
+   "topic_en": "Plus / minus",
+   "ca_ko": "학교마다 달라요. 대부분 밝히지 않았어요.",
+   "ca_en": "Varies; most schools do not say.",
+   "uc_ko": "+와 −를 구분하지 않아요. A−도 A와 같은 4점, B+도 B와 같은 3점이에요(A=4, B=3, C=2, D=1).",
+   "uc_en": "Pluses and minuses are ignored: an A- counts as an A (4) and a B+ as a B (3). A=4, B=3, C=2, D=1.",
+   "source_url": "https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html"
+  },
+  {
+   "topic_ko": "AP·IB 가산점",
+   "topic_en": "Extra points",
+   "ca_ko": "학교마다 달라요. 대부분 밝히지 않았어요.",
+   "ca_en": "Varies; most schools do not say.",
+   "uc_ko": "AP·IB·대학 수업 등에서 C 이상을 받으면 학기당 1점을 더해요. 다만 최대 8학기까지, 그중 10학년은 4학기까지만이에요. 캘리포니아 거주자가 아닌 지원자는 최소 GPA를 따질 때 AP·IB만 가산되고, 학교가 붙인 “Honors”는 가산되지 않아요(캠퍼스 심사에서는 참고될 수 있음).",
+   "uc_en": "One extra point per semester of AP, IB or college-level courses passed with a C or better — at most 8 semesters, no more than 4 from 10th grade. For applicants who are not California residents, only AP and IB count when the minimum GPA is checked; school-labelled “honors” does not (campuses may still consider it in their review).",
+   "source_url": "https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html"
+  },
+  {
+   "topic_ko": "최소 GPA",
+   "topic_en": "Minimum GPA",
+   "ca_ko": "대부분 최소 기준이 없어요.",
+   "ca_en": "Most have no minimum.",
+   "uc_ko": "UC 방식 GPA로 캘리포니아 거주자는 3.0, 그 밖의 지원자(국제학생 포함)는 3.4가 넘어야 지원 자격이 돼요.",
+   "uc_en": "On the UC GPA, California residents need at least 3.0; nonresidents, including international applicants, need at least 3.4.",
+   "source_url": "https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html"
+  },
+  {
+   "topic_ko": "과목 요건",
+   "topic_en": "Course requirements",
+   "ca_ko": "학교마다 권장 과목이 있어요.",
+   "ca_en": "Each school has recommended courses.",
+   "uc_ko": "1년짜리 A-G(대학 준비) 과목 15개를 C 이상으로 마쳐야 하고, 그중 11개는 12학년 전에 끝내야 해요. 캘리포니아 밖 학교는 승인 목록 없이 같은 과목 구성을 따라요.",
+   "uc_en": "15 year-long A-G (college-prep) courses with a C or better, 11 of them before your last year. Schools outside California follow the same pattern without a pre-approved list.",
+   "source_url": "https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/subject-requirement-a-g.html"
+  },
+  {
+   "topic_ko": "인터뷰·추가 자료",
+   "topic_en": "Interviews & extras",
+   "ca_ko": "학교에 따라 인터뷰와 추가 자료가 있어요.",
+   "ca_en": "Some schools offer interviews and accept extras.",
+   "uc_ko": "인터뷰가 없어요. 요청하지 않은 추가 자료도 받지 않아요. 일부 예술·전문 전공만 추가 원서나 포트폴리오·오디션이 있어요.",
+   "uc_en": "No interviews, and unrequested extras are not accepted. Only some arts and professional majors need a supplemental application, portfolio or audition.",
+   "source_url": "https://admission.universityofcalifornia.edu/counselors/_files/documents/2026-counselor-conference-ada-pdfs/cc-411-on-first-year-admissions_ada.pdf"
+  },
+  {
+   "topic_ko": "제출한 뒤",
+   "topic_en": "After submitting",
+   "ca_ko": "학교 포털에서 일부 내용을 추가로 낼 수 있어요.",
+   "ca_en": "Some updates can be sent through school portals.",
+   "uc_ko": "제출하면 에세이 답변과 활동·수상 내용을 고칠 수 없어요.",
+   "uc_en": "Once submitted, your Personal Insight answers and activities & awards cannot be changed.",
+   "source_url": "https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-first-year/after-you-apply/"
+  }
+ ],
+ "csu_guide": [
+  {
+   "topic_ko": "원서",
+   "topic_en": "Application",
+   "ca_ko": "",
+   "ca_en": "",
+   "uc_ko": "CSU는 자체 원서인 Cal State Apply를 써요. Common App이나 UC 원서로는 지원할 수 없어요.",
+   "uc_en": "CSU uses its own application, Cal State Apply — not the Common App or the UC application.",
+   "source_url": "https://admissions.sdsu.edu/first-years"
+  },
+  {
+   "topic_ko": "내는 시기",
+   "topic_en": "When to submit",
+   "ca_ko": "",
+   "ca_en": "",
+   "uc_ko": "8월 초에 열리고, 가을 학기 지원은 10월 초부터 낼 수 있어요. 풀러턴 같은 캠퍼스는 11월 말에 마감하고, 더 늦게까지 받는 캠퍼스도 있어요.",
+   "uc_en": "Opens in early August; fall applications can be submitted from the start of October. Campuses such as Fullerton close at the end of November, and some accept applications later.",
+   "source_url": "https://admissions.fullerton.edu/prospective-students/first-year.html"
+  },
+  {
+   "topic_ko": "에세이·추천서",
+   "topic_en": "Essays & letters",
+   "ca_ko": "",
+   "ca_en": "",
+   "uc_ko": "캠퍼스 안내를 보면 에세이와 추천서를 쓰지 않아요. 예를 들어 롱비치는 추천서와 에세이를 심사에 쓰지 않는다고 밝혔고, 치코는 에세이가 필요 없다고 안내해요.",
+   "uc_en": "Campus pages show essays and letters are not used: Long Beach says letters and essays are not considered, and Chico says no essay is required.",
+   "source_url": "https://www.csulb.edu/admissions/first-time-first-year-student-application-process"
+  },
+  {
+   "topic_ko": "성적 내는 법",
+   "topic_en": "How grades are sent",
+   "ca_ko": "",
+   "ca_en": "",
+   "uc_ko": "Cal State Apply에 과목과 성적을 직접 입력하고, 캠퍼스는 그 내용으로 먼저 심사해요. 성적표는 캠퍼스가 요청할 때(보통 합격 후)에만 보내요.",
+   "uc_en": "You enter your courses and grades yourself in Cal State Apply, and campuses decide first from that. Transcripts are sent only when a campus asks, usually after admission.",
+   "source_url": "https://admissions.sdsu.edu/first-years"
+  },
+  {
+   "topic_ko": "GPA 계산",
+   "topic_en": "GPA",
+   "ca_ko": "",
+   "ca_en": "",
+   "uc_ko": "CSU가 직접 계산해요. 9학년 뒤 여름부터 11학년 뒤 여름까지 들은 A-G 과목만 넣고, +/−는 구분하지 않아요(C−도 C). 승인된 Honors·AP·일부 IB·대학 수업은 C 이상이면 학기당 1점을 더하되 최대 8학기까지예요.",
+   "uc_en": "CSU calculates its own GPA from A-G courses between the summer after 9th grade and the summer after 11th grade; pluses and minuses are ignored (a C- is a C). Approved honors, AP, some IB and college courses passed with a C or better add one point per semester, up to 8.",
+   "source_url": "https://admission.universityofcalifornia.edu/counselors/_files/documents/csu-uc-comparison-matrix.pdf"
+  },
+  {
+   "topic_ko": "최소 GPA",
+   "topic_en": "Minimum GPA",
+   "ca_ko": "",
+   "ca_en": "",
+   "uc_ko": "A-G GPA로 캘리포니아 거주자·캘리포니아 고교 졸업생은 2.5 이상, 그 밖의 지원자는 3.0 이상이 필요해요.",
+   "uc_en": "On the A-G GPA, California residents and graduates of California high schools need 2.5 or higher; others need 3.0 or higher.",
+   "source_url": "https://admissions.sdsu.edu/first-years"
+  },
+  {
+   "topic_ko": "SAT·ACT",
+   "topic_en": "SAT / ACT",
+   "ca_ko": "",
+   "ca_en": "",
+   "uc_ko": "합격과 CSU 장학금 심사에 SAT·ACT를 쓰지 않아요.",
+   "uc_en": "CSU does not use SAT or ACT scores for admission or CSU scholarships.",
+   "source_url": "https://admission.universityofcalifornia.edu/counselors/_files/documents/csu-uc-comparison-matrix.pdf"
+  },
+  {
+   "topic_ko": "미국 밖 고등학교",
+   "topic_en": "High schools outside the U.S.",
+   "ca_ko": "",
+   "ca_en": "",
+   "uc_ko": "캠퍼스마다 따로 안내해요. 예를 들어 Cal Poly Pomona는 원서를 낸 뒤 외국 성적표를 보내라고 하고 학교가 직접 미국식 GPA로 바꿔요. 지원할 캠퍼스의 국제학생 안내를 꼭 확인하세요.",
+   "uc_en": "Each campus gives its own instructions. Cal Poly Pomona, for example, asks for foreign transcripts after you submit and converts the grades itself. Check the international page of each campus.",
+   "source_url": "https://www.cpp.edu/admissions/freshmen/requirements.shtml"
+  }
+ ]
+}

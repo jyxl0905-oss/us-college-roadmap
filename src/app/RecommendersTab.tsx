@@ -10,6 +10,7 @@ import type { School } from '../lib/types'
 import { PageSkeleton } from '../ui/Skeleton'
 import { insertRow, updateRow, deleteRow } from './appData'
 import { DEMO_USER_ID } from '../demo/demoProfile'
+import RecRulesBox from './RecRulesBox'
 
 // 추천서 관리 — 누구에게 부탁했는지·진행 상태·자료 전달·감사 인사·어느 학교에 보낼지 기록 (실제 제출은 Common App에서 추천인이 직접)
 export type RecRole = 'counselor' | 'teacher' | 'other'
@@ -116,6 +117,8 @@ export default function RecommendersTab({ userId, profile }: { userId: string; p
           {t(`마감이 2주 안으로 다가온 추천서가 있어요: ${soon.map((r) => r.name).join(', ')}`, `Due within 2 weeks: ${soon.map((r) => r.name).join(', ')}`)}
         </p>
       )}
+
+      <RecRulesBox schools={schools} />
 
       {/* 편집 가이드 */}
       <div className="mt-3 rounded-xl border-2 border-gray-200 bg-white px-4 py-3">

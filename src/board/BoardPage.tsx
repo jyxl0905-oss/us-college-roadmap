@@ -13,6 +13,8 @@ import { timingSortKey } from '../deadlines/DeadlinesPage'
 import SchoolLogo from '../browse/SchoolLogo'
 import AppShell from '../app/AppShell'
 import BoardTable from './BoardTable'
+import PolicyTable from './PolicyTable'
+import PolicyBlock from '../browse/PolicyBlock'
 import AppFeeCalculator from '../report/AppFeeCalculator'
 import { prepItems, loadPrepCtx, PREP_PREFIX, type PrepCtx, type PrepItem } from '../report/PrepChecklist'
 import { t, localizeRows } from '../i18n'
@@ -387,6 +389,9 @@ export default function BoardPage({ userId, profile }: BoardPageProps) {
           {/* 내 원서 연동 */}
           {recordBlock}
 
+          {/* 이 학교만의 규칙 — GPA 보는 법·성적 내는 법·원서·추천서 */}
+          <div className="mt-4"><PolicyBlock schoolId={open.id} courses={records?.courses ?? null} compact /></div>
+
           {/* 상태 */}
           <div className="mt-4 rounded-xl border-2 border-gray-200 bg-white px-4 py-4">
             <p className="font-semibold text-gray-900">{t('진행 상태', 'Status')}</p>
@@ -513,6 +518,8 @@ export default function BoardPage({ userId, profile }: BoardPageProps) {
 
       <BoardTable userId={userId} demo={demo} profile={profile} schools={byTiming(schools)} essays={records?.essays ?? []} appFor={appFor} completion={completion}
           onPatch={(id, patch) => void upsertApp(id, patch)} onOpen={setOpenId} />
+
+      <PolicyTable schools={byTiming(schools)} courses={records?.courses ?? null} onOpen={setOpenId} />
 
       <button data-board-plan-link onClick={() => navigate('/guide/apply?tab=rank')} className="mt-3 text-xs font-semibold text-blue-600 underline">{t('어느 학교를 ED·EA로 쓸지 고민되면 → 순위별 지원 계획에서 정하고 이 표에 옮기기', 'Not sure which school gets ED/EA? → Plan by priority, then copy it here')}</button>
 

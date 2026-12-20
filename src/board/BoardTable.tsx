@@ -159,8 +159,8 @@ export default function BoardTable({ userId, demo, profile, schools, essays, app
         </ul>
       </details>
       <p className="mt-2 text-[11px] leading-relaxed text-gray-500">
-        {t('마감은 대략의 시기만 보여 줘요 — 정확한 날짜는 꼭 학교 공식 페이지에서 확인하세요. 시험·인터뷰·원서비는 각 대학 공식 자료이고, 분류·에세이·추천인·할 일은 내가 직접 정하고 적어 둔 기록이에요(툴은 합격 가능성을 계산하지 않아요). 추천서를 몇 장 내야 하는지는 학교마다 달라서 Common App의 학교별 요구 사항에서 확인해야 해요.',
-          'Deadlines show the rough timing only — always confirm exact dates on the school’s official page. Tests, interview and fees come from each college’s official materials; labels, essays, recommenders and to-dos are your own (the tool does not estimate admission chances). How many recommendations a college needs varies — check its Common App requirements.')}
+        {t('마감은 대략의 시기만 보여 줘요 — 정확한 날짜는 꼭 학교 공식 페이지에서 확인하세요. 시험·인터뷰·원서비는 각 대학 공식 자료이고, 분류·에세이·추천인·할 일은 내가 직접 정하고 적어 둔 기록이에요(툴은 합격 가능성을 계산하지 않아요). 추천서를 몇 장 내야 하는지, GPA를 어떻게 보는지는 바로 아래 “학교마다 다른 점”에서 볼 수 있어요.',
+          'Deadlines show the rough timing only — always confirm exact dates on the school’s official page. Tests, interview and fees come from each college’s official materials; labels, essays, recommenders and to-dos are your own (the tool does not estimate admission chances). How many recommendations each college takes, and how it reads GPA, is in “How each school differs” just below.')}
       </p>
     </div>
   )

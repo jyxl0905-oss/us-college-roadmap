@@ -20,6 +20,7 @@ import ApCreditBlock from './ApCreditBlock'
 import UsStudentBlock from './UsStudentBlock'
 import RequirementsBlock from './RequirementsBlock'
 import InterviewBlock from './InterviewBlock'
+import PolicyBlock from './PolicyBlock'
 import FactorsBlock from './FactorsBlock'
 import { setPrefillSchoolIds } from './prefill'
 import FitPicker from './FitPicker'
@@ -323,6 +324,9 @@ export default function SchoolDetailPage({ slug, userId, profile, onProfileChang
             <EnglishBlock schoolId={s.id} inUs={!!profile?.school_in_us} />
           </div>
         )}
+        <div className="mt-3 empty:hidden">
+          <PolicyBlock schoolId={s.id} />
+        </div>
         <div className="mt-3 empty:hidden">
           <RequirementsBlock schoolId={s.id} userId={userId} profile={profile} />
         </div>
