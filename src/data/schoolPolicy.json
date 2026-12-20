@@ -2065,7 +2065,14 @@
     },
     "summary_ko": "UC가 내가 입력한 성적으로 GPA를 직접 계산해요. 9학년 뒤 여름부터 11학년 뒤 여름까지(사실상 10·11학년) 들은 A-G 과목만 넣고, +/−는 구분하지 않아요(A=4, B=3, C=2, D=1). AP·IB 등은 C 이상이면 학기당 1점을 더하되 최대 8학기, 그중 10학년은 4학기까지예요. 캘리포니아 거주자가 아닌 지원자는 최소 GPA를 따질 때 AP·IB 수업만 가산돼요. 버클리는 가중·비가중 UC GPA를 둘 다 봐요.",
     "summary_en": "UC works out its own GPA from the grades you enter. It counts only A-G courses from the summer after 9th grade to the summer after 11th grade (in practice 10th and 11th grade), and a plus or minus does not change the points (A=4, B=3, C=2, D=1). AP, IB and similar courses passed with a C or better add one point per semester, up to 8 semesters and no more than 4 from 10th grade. For applicants who are not California residents, only AP and IB courses get the extra point when the minimum GPA is checked. Berkeley looks at both the weighted and the unweighted UC GPA.",
-    "source_url": "https://admissions.berkeley.edu/apply-to-berkeley/first-year-applicants-uc-berkeley/"
+    "source_url": "https://admissions.berkeley.edu/apply-to-berkeley/first-year-applicants-uc-berkeley/",
+    "admit_range": {
+     "low": 4.16,
+     "high": 4.28,
+     "term_ko": "2026년 가을 합격자",
+     "term_en": "fall 2026 admits",
+     "source_url": "https://admission.universityofcalifornia.edu/campuses-majors/berkeley/first-year-admit-data.html"
+    }
    },
    "grades": {
     "method": "self_report",
@@ -2111,7 +2118,14 @@
     },
     "summary_ko": "UC가 내가 입력한 성적으로 GPA를 직접 계산해요. 9학년 뒤 여름부터 11학년 뒤 여름까지(사실상 10·11학년) 들은 A-G 과목만 넣고, +/−는 구분하지 않아요(A=4, B=3, C=2, D=1). AP·IB 등은 C 이상이면 학기당 1점을 더하되 최대 8학기, 그중 10학년은 4학기까지예요. 캘리포니아 거주자가 아닌 지원자는 최소 GPA를 따질 때 AP·IB 수업만 가산돼요.",
     "summary_en": "UC works out its own GPA from the grades you enter. It counts only A-G courses from the summer after 9th grade to the summer after 11th grade (in practice 10th and 11th grade), and a plus or minus does not change the points (A=4, B=3, C=2, D=1). AP, IB and similar courses passed with a C or better add one point per semester, up to 8 semesters and no more than 4 from 10th grade. For applicants who are not California residents, only AP and IB courses get the extra point when the minimum GPA is checked.",
-    "source_url": "https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html"
+    "source_url": "https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html",
+    "admit_range": {
+     "low": 4.2,
+     "high": 4.3,
+     "term_ko": "2026년 가을 합격자",
+     "term_en": "fall 2026 admits",
+     "source_url": "https://admission.universityofcalifornia.edu/campuses-majors/ucla/first-year-admit-data.html"
+    }
    },
    "grades": {
     "method": "self_report",
@@ -2157,7 +2171,14 @@
     },
     "summary_ko": "UC가 내가 입력한 성적으로 GPA를 직접 계산해요. 9학년 뒤 여름부터 11학년 뒤 여름까지(사실상 10·11학년) 들은 A-G 과목만 넣고, +/−는 구분하지 않아요(A=4, B=3, C=2, D=1). AP·IB 등은 C 이상이면 학기당 1점을 더하되 최대 8학기, 그중 10학년은 4학기까지예요. 캘리포니아 거주자가 아닌 지원자는 최소 GPA를 따질 때 AP·IB 수업만 가산돼요.",
     "summary_en": "UC works out its own GPA from the grades you enter. It counts only A-G courses from the summer after 9th grade to the summer after 11th grade (in practice 10th and 11th grade), and a plus or minus does not change the points (A=4, B=3, C=2, D=1). AP, IB and similar courses passed with a C or better add one point per semester, up to 8 semesters and no more than 4 from 10th grade. For applicants who are not California residents, only AP and IB courses get the extra point when the minimum GPA is checked.",
-    "source_url": "https://admissions.ucsd.edu/first-year/application-requirements.html"
+    "source_url": "https://admissions.ucsd.edu/first-year/application-requirements.html",
+    "admit_range": {
+     "low": 4.12,
+     "high": 4.28,
+     "term_ko": "2026년 가을 합격자",
+     "term_en": "fall 2026 admits",
+     "source_url": "https://admission.universityofcalifornia.edu/campuses-majors/san-diego/first-year-admit-data.html"
+    }
    },
    "grades": {
     "method": "self_report",
@@ -2203,7 +2224,14 @@
     },
     "summary_ko": "UC가 내가 입력한 성적으로 GPA를 직접 계산해요. 9학년 뒤 여름부터 11학년 뒤 여름까지(사실상 10·11학년) 들은 A-G 과목만 넣고, +/−는 구분하지 않아요(A=4, B=3, C=2, D=1). AP·IB 등은 C 이상이면 학기당 1점을 더하되 최대 8학기, 그중 10학년은 4학기까지예요. 캘리포니아 거주자가 아닌 지원자는 최소 GPA를 따질 때 AP·IB 수업만 가산돼요.",
     "summary_en": "UC works out its own GPA from the grades you enter. It counts only A-G courses from the summer after 9th grade to the summer after 11th grade (in practice 10th and 11th grade), and a plus or minus does not change the points (A=4, B=3, C=2, D=1). AP, IB and similar courses passed with a C or better add one point per semester, up to 8 semesters and no more than 4 from 10th grade. For applicants who are not California residents, only AP and IB courses get the extra point when the minimum GPA is checked.",
-    "source_url": "https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html"
+    "source_url": "https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html",
+    "admit_range": {
+     "low": 4.0,
+     "high": 4.25,
+     "term_ko": "2026년 가을 합격자",
+     "term_en": "fall 2026 admits",
+     "source_url": "https://admission.universityofcalifornia.edu/campuses-majors/davis/first-year-admit-data.html"
+    }
    },
    "grades": {
     "method": "self_report",
@@ -2245,7 +2273,14 @@
     },
     "summary_ko": "UC가 내가 입력한 성적으로 GPA를 직접 계산해요. 9학년 뒤 여름부터 11학년 뒤 여름까지(사실상 10·11학년) 들은 A-G 과목만 넣고, +/−는 구분하지 않아요(A=4, B=3, C=2, D=1). AP·IB 등은 C 이상이면 학기당 1점을 더하되 최대 8학기, 그중 10학년은 4학기까지예요. 캘리포니아 거주자가 아닌 지원자는 최소 GPA를 따질 때 AP·IB 수업만 가산돼요.",
     "summary_en": "UC works out its own GPA from the grades you enter. It counts only A-G courses from the summer after 9th grade to the summer after 11th grade (in practice 10th and 11th grade), and a plus or minus does not change the points (A=4, B=3, C=2, D=1). AP, IB and similar courses passed with a C or better add one point per semester, up to 8 semesters and no more than 4 from 10th grade. For applicants who are not California residents, only AP and IB courses get the extra point when the minimum GPA is checked.",
-    "source_url": "https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html"
+    "source_url": "https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html",
+    "admit_range": {
+     "low": 4.06,
+     "high": 4.27,
+     "term_ko": "2026년 가을 합격자",
+     "term_en": "fall 2026 admits",
+     "source_url": "https://admission.universityofcalifornia.edu/campuses-majors/irvine/first-year-admit-data.html"
+    }
    },
    "grades": {
     "method": "self_report",
@@ -2287,7 +2322,14 @@
     },
     "summary_ko": "UC가 내가 입력한 성적으로 GPA를 직접 계산해요. 9학년 뒤 여름부터 11학년 뒤 여름까지(사실상 10·11학년) 들은 A-G 과목만 넣고, +/−는 구분하지 않아요(A=4, B=3, C=2, D=1). AP·IB 등은 C 이상이면 학기당 1점을 더하되 최대 8학기, 그중 10학년은 4학기까지예요. 캘리포니아 거주자가 아닌 지원자는 최소 GPA를 따질 때 AP·IB 수업만 가산돼요.",
     "summary_en": "UC works out its own GPA from the grades you enter. It counts only A-G courses from the summer after 9th grade to the summer after 11th grade (in practice 10th and 11th grade), and a plus or minus does not change the points (A=4, B=3, C=2, D=1). AP, IB and similar courses passed with a C or better add one point per semester, up to 8 semesters and no more than 4 from 10th grade. For applicants who are not California residents, only AP and IB courses get the extra point when the minimum GPA is checked.",
-    "source_url": "https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html"
+    "source_url": "https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html",
+    "admit_range": {
+     "low": 4.05,
+     "high": 4.27,
+     "term_ko": "2026년 가을 합격자",
+     "term_en": "fall 2026 admits",
+     "source_url": "https://admission.universityofcalifornia.edu/campuses-majors/santa-barbara/first-year-admit-data.html"
+    }
    },
    "grades": {
     "method": "self_report",
@@ -2333,7 +2375,14 @@
     },
     "summary_ko": "UC가 내가 입력한 성적으로 GPA를 직접 계산해요. 9학년 뒤 여름부터 11학년 뒤 여름까지(사실상 10·11학년) 들은 A-G 과목만 넣고, +/−는 구분하지 않아요(A=4, B=3, C=2, D=1). AP·IB 등은 C 이상이면 학기당 1점을 더하되 최대 8학기, 그중 10학년은 4학기까지예요. 캘리포니아 거주자가 아닌 지원자는 최소 GPA를 따질 때 AP·IB 수업만 가산돼요.",
     "summary_en": "UC works out its own GPA from the grades you enter. It counts only A-G courses from the summer after 9th grade to the summer after 11th grade (in practice 10th and 11th grade), and a plus or minus does not change the points (A=4, B=3, C=2, D=1). AP, IB and similar courses passed with a C or better add one point per semester, up to 8 semesters and no more than 4 from 10th grade. For applicants who are not California residents, only AP and IB courses get the extra point when the minimum GPA is checked.",
-    "source_url": "https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html"
+    "source_url": "https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html",
+    "admit_range": {
+     "low": 3.57,
+     "high": 4.16,
+     "term_ko": "2026년 가을 합격자",
+     "term_en": "fall 2026 admits",
+     "source_url": "https://admission.universityofcalifornia.edu/campuses-majors/merced/first-year-admit-data.html"
+    }
    },
    "grades": {
     "method": "self_report",
@@ -2375,7 +2424,14 @@
     },
     "summary_ko": "UC가 내가 입력한 성적으로 GPA를 직접 계산해요. 9학년 뒤 여름부터 11학년 뒤 여름까지(사실상 10·11학년) 들은 A-G 과목만 넣고, +/−는 구분하지 않아요(A=4, B=3, C=2, D=1). AP·IB 등은 C 이상이면 학기당 1점을 더하되 최대 8학기, 그중 10학년은 4학기까지예요. 캘리포니아 거주자가 아닌 지원자는 최소 GPA를 따질 때 AP·IB 수업만 가산돼요.",
     "summary_en": "UC works out its own GPA from the grades you enter. It counts only A-G courses from the summer after 9th grade to the summer after 11th grade (in practice 10th and 11th grade), and a plus or minus does not change the points (A=4, B=3, C=2, D=1). AP, IB and similar courses passed with a C or better add one point per semester, up to 8 semesters and no more than 4 from 10th grade. For applicants who are not California residents, only AP and IB courses get the extra point when the minimum GPA is checked.",
-    "source_url": "https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html"
+    "source_url": "https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html",
+    "admit_range": {
+     "low": 3.66,
+     "high": 4.17,
+     "term_ko": "2026년 가을 합격자",
+     "term_en": "fall 2026 admits",
+     "source_url": "https://admission.universityofcalifornia.edu/campuses-majors/riverside/first-year-admit-data.html"
+    }
    },
    "grades": {
     "method": "self_report",
@@ -2417,7 +2473,14 @@
     },
     "summary_ko": "UC가 내가 입력한 성적으로 GPA를 직접 계산해요. 9학년 뒤 여름부터 11학년 뒤 여름까지(사실상 10·11학년) 들은 A-G 과목만 넣고, +/−는 구분하지 않아요(A=4, B=3, C=2, D=1). AP·IB 등은 C 이상이면 학기당 1점을 더하되 최대 8학기, 그중 10학년은 4학기까지예요. 캘리포니아 거주자가 아닌 지원자는 최소 GPA를 따질 때 AP·IB 수업만 가산돼요.",
     "summary_en": "UC works out its own GPA from the grades you enter. It counts only A-G courses from the summer after 9th grade to the summer after 11th grade (in practice 10th and 11th grade), and a plus or minus does not change the points (A=4, B=3, C=2, D=1). AP, IB and similar courses passed with a C or better add one point per semester, up to 8 semesters and no more than 4 from 10th grade. For applicants who are not California residents, only AP and IB courses get the extra point when the minimum GPA is checked.",
-    "source_url": "https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html"
+    "source_url": "https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html",
+    "admit_range": {
+     "low": 3.79,
+     "high": 4.2,
+     "term_ko": "2026년 가을 합격자",
+     "term_en": "fall 2026 admits",
+     "source_url": "https://admission.universityofcalifornia.edu/campuses-majors/santa-cruz/first-year-admit-data.html"
+    }
    },
    "grades": {
     "method": "self_report",

@@ -14,6 +14,8 @@ export interface GpaRule {
   // 숫자로 분명히 공개된 학교만: Honors·AP/IB 가산점과 상한(학기 수). 없으면 "내 GPA 다시 계산"을 하지 않음
   calc: { honors: number; ap: number; cap_semesters: number | null; cap_g10_semesters: number | null; min_letter: string | null } | null
   short_ko?: string; short_en?: string // 칩에 쓸 한 줄을 직접 정한 경우 (다시 계산 여부와 상관없는 공식 설명)
+  // 학교가 같은 계산 방식으로 발표한 합격자 GPA 범위(가운데 50%). 지금은 UC 9곳 — UC 공식 합격자 자료가 '10–11학년 A-G 과목, 우등 과목 8개까지'로 계산한다고 밝힘
+  admit_range?: { low: number; high: number; term_ko: string; term_en: string; source_url: string }
   summary_ko: string | null; summary_en: string | null
   source_url: string | null
 }
