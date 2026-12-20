@@ -73,7 +73,7 @@ const AdminDemo = import.meta.env.DEV
     })
   : () => null
 import LandingPage from './landing/LandingPage'
-import CaseNotice from './cases/CaseNotice'
+import CaseListCard from './cases/CaseListCard'
 import MainHome from './home/MainHome'
 import ReportGate from './report/ReportGate'
 import { readPrefillSchoolIds, clearPrefill } from './browse/prefill'
@@ -950,7 +950,7 @@ function AppRoutes() {
           </p>
         )}
         <EmailStep />
-        <CaseNotice always className="mt-6" />
+        <CaseListCard landing className="mt-6" />
       </Screen>
     )
   }

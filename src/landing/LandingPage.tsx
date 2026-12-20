@@ -10,7 +10,7 @@ import apData from '../data/ap.json'
 import { Check, Eye, ShieldCheck, FileText, Landmark, Compass, Share2, Target } from 'lucide-react'
 import { GradePeek, Facts, PainAndFaq, StickyCta, WhyFree } from './LandingSections'
 import AiKitNotice from '../guide/AiKitNotice'
-import CaseNotice from '../cases/CaseNotice'
+import CaseListCard from '../cases/CaseListCard'
 import WhatsInside from './WhatsInside'
 const HeroPreview = lazy(() => import('./HeroPreview'))
 
@@ -75,9 +75,10 @@ export default function LandingPage({ onEmailLogin }: { onEmailLogin: () => void
           {t('로그인 없이 전체 체험하기', 'Try it all — no login')}
         </button>
       </div>
-      <p className="mt-2 text-center text-xs text-gray-500">{t('예시 학생(11학년·CS 지망)의 대시보드와 내 원서 전체를 로그인 없이 둘러볼 수 있어요.', 'Browse a sample student’s full dashboard and application workspace (grade 11, CS) without signing in.')}</p>
-      <p className="mt-1 text-center text-[11px] text-gray-400">{t('시작하면 ', 'By continuing you agree to the ')}<button onClick={() => navigate('/terms')} className="underline">{t('이용약관', 'Terms')}</button>{t('과 ', ' and ')}<button onClick={() => navigate('/privacy')} className="underline">{t('개인정보처리방침', 'Privacy Policy')}</button>{t('에 동의한 것으로 봐요.', '.')}</p>
-      <p className="mt-1 text-center text-xs text-gray-500">{t('학부모님도 쓸 수 있어요 — 설정에서 "부모"로 바꾸면 자녀의 성적·과목을 기록하고 자녀의 위치를 볼 수 있어요.', 'Parents welcome — switch to “Parent” in Settings to track your child’s grades and courses and see where they stand.')}</p>
+      {/* 버튼 아래 안내는 짧게: 폰에서는 두 줄만 (체험 설명은 버튼 글씨로 충분) */}
+      <p className="mt-2.5 hidden text-center text-xs text-gray-500 sm:block">{t('체험은 예시 학생(11학년·CS 지망)의 화면이에요. 로그인 없이 다 둘러볼 수 있어요.', 'The demo is a sample student’s workspace (grade 11, CS). Browse it all without signing in.')}</p>
+      <p className="mt-2.5 text-center text-xs text-gray-500 sm:mt-1">{t('학부모님도 쓸 수 있어요. 설정에서 "부모"로 바꾸면 돼요.', 'Parents welcome — switch to “Parent” in Settings.')}</p>
+      <p className="mt-1 text-center text-xs text-gray-400">{t('시작하면 ', 'By continuing you agree to the ')}<button onClick={() => navigate('/terms')} className="underline">{t('이용약관', 'Terms')}</button>{t('과 ', ' and ')}<button onClick={() => navigate('/privacy')} className="underline">{t('개인정보처리방침', 'Privacy Policy')}</button>{t('에 동의한 것으로 봐요.', '.')}</p>
       {error && <p className="mt-2 text-center text-sm text-red-600">{error}</p>}
     </>
   )
@@ -93,8 +94,8 @@ export default function LandingPage({ onEmailLogin }: { onEmailLogin: () => void
   ]
 
   return (
-    <div className="min-h-dvh bg-gray-50">
-      <div className="mx-auto max-w-md px-5 pb-12 pt-8 md:max-w-6xl md:px-10 md:pt-14">
+    <div className="min-h-dvh break-keep bg-gray-50 [overflow-wrap:anywhere]">
+      <div className="mx-auto max-w-md px-5 pb-24 pt-8 md:max-w-6xl md:px-10 md:pb-12 md:pt-14">
         {/* 1. 히어로 — 좌: 메시지·버튼 / 우: 대시보드 미리보기 */}
         <div className="md:grid md:grid-cols-[1.05fr_1fr] md:items-center md:gap-14 xl:grid-cols-[0.78fr_1fr] xl:gap-10">
           <div>
@@ -113,10 +114,10 @@ export default function LandingPage({ onEmailLogin }: { onEmailLogin: () => void
               {t('내 원서가 얼마나 준비됐는지 %로 보고, 지금 먼저 할 일부터 하나씩. 성적·활동·수상을 적어 두면 12학년엔 옮겨 적기만 하면 돼요.', 'See how complete your application is and what to do next. Log grades, activities and honors now, and in senior year you just copy them over.')}
             </p>
             <div id="hero-cta" className="mt-6 md:mt-8">{cta}</div>
-            <CaseNotice always className="mt-4" />
+            <CaseListCard landing className="mt-5" />
             <p className="mt-4 flex items-start gap-1.5 text-[13px] leading-relaxed text-gray-500">
               <ShieldCheck size={16} strokeWidth={1.9} className="mt-px shrink-0" />
-              {t('대학 데이터는 Common Data Set·College Board·각 대학 입학처 공식 자료만 사용해요. 컨설팅은 비싸고 합격을 보장하지 않아요 — 필요한 건 정보와 기록이에요.', 'College data comes only from Common Data Sets, the College Board and official admissions pages. Consulting is expensive and guarantees nothing — what you need is information and a record.')}
+              {t('대학 데이터는 Common Data Set, College Board, 각 대학 입학처의 공식 자료만 써요.', 'College data comes only from Common Data Sets, the College Board and official admissions pages.')}
             </p>
           </div>
 
@@ -135,17 +136,17 @@ export default function LandingPage({ onEmailLogin }: { onEmailLogin: () => void
         </div>
 
         {/* 새 섹션 01·02 — 내 학년 맛보기 + 알고 계셨나요 (2026-09) */}
-        <div className="mt-16 md:mt-24"><GradePeek onStart={() => void googleLogin()} /></div>
-        <div className="mt-16 md:mt-24"><Facts /></div>
-        <div className="mt-16 md:mt-24"><WhyFree /></div>
+        <div className="mt-12 md:mt-24"><GradePeek onStart={() => void googleLogin()} /></div>
+        <div className="mt-12 md:mt-24"><Facts /></div>
+        <div className="mt-12 md:mt-24"><WhyFree /></div>
 
         {/* 3. 핵심 기능 3개 */}
-        <div className="mt-16 grid grid-cols-1 gap-4 md:mt-24 md:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-3 md:mt-24 md:gap-4 md:grid-cols-3">
           <div id="feature-app" className="rounded-2xl border-2 border-gray-200 bg-white p-5">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600"><FileText size={20} strokeWidth={1.9} /></span>
             <p className="mt-3.5 font-bold text-gray-900">{t('내 원서 (가상 Common App)', 'My App (a practice Common App)')}</p>
             <p className="mt-1 text-sm leading-relaxed text-gray-500">{t("실제 원서 형식 그대로 미리 기록해 두세요 — '9학년 때 뭐 했더라?'를 막아드려요.", "Log everything in the real application's format — no more \"what did I even do in 9th grade?\"")}</p>
-            <div className="mt-3 rounded-xl bg-gray-50 p-3 text-left">
+            <div className="mt-3 hidden rounded-xl bg-gray-50 p-3 text-left md:block">
               <p className="text-[11px] text-gray-400">{t('활동 (Activities) · 예시', 'Activities · example')}</p>
               <p className="mt-1 text-sm font-semibold text-gray-800">{t('부회장 — 학교 로봇공학 동아리', 'Vice president — school robotics club')}</p>
               <p className="text-xs text-gray-500">{t('10·11학년 · 주 4시간 · 지역 대회 준비', 'Grades 10–11 · 4 hrs/wk · regional competition prep')}</p>
@@ -156,7 +157,7 @@ export default function LandingPage({ onEmailLogin }: { onEmailLogin: () => void
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600"><Target size={20} strokeWidth={1.9} /></span>
             <p className="mt-3.5 font-bold text-gray-900">{t('목표 학교 한눈에', 'Your target schools at a glance')}</p>
             <p className="mt-1 text-sm leading-relaxed text-gray-500">{t('학교를 담으면 합격률, 마감, 재정지원과 함께 내 SAT가 합격자 점수 범위의 어디쯤인지 보여 줘요.', 'Add schools to see admit rates, deadlines and aid, plus where your SAT falls in the admitted range.')}</p>
-            <button onClick={() => navigate('/demo/targets')} className="mt-3 block w-full rounded-xl bg-gray-50 px-4 pb-3 pt-3 text-left">
+            <button onClick={() => navigate('/demo/targets')} className="mt-3 hidden w-full rounded-xl bg-gray-50 px-4 pb-3 pt-3 text-left md:block">
               <span className="block text-[11px] text-gray-500">{t('합격자 SAT 중간 50% · 예시 그림', 'Middle 50% SAT of admits · illustration')}</span>
               <span className="relative mt-7 block h-2 rounded-full bg-gray-200">
                 <span className="absolute inset-y-0 left-1/4 right-1/4 rounded-full bg-blue-300" />
@@ -171,7 +172,7 @@ export default function LandingPage({ onEmailLogin }: { onEmailLogin: () => void
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600"><Landmark size={20} strokeWidth={1.9} /></span>
             <p className="mt-3.5 font-bold text-gray-900">{t(`대학 ${schools.length}곳 공식 데이터`, `Official data on ${schools.length} colleges`)}</p>
             <p className="mt-1 text-sm leading-relaxed text-gray-500">{t('합격률·SAT·ED·마감·장학금을 공식 출처로만 정리하고, 비교·지도로 볼 수 있어요.', 'Acceptance rates, SAT, ED, deadlines and aid — official sources only, with compare and map views.')}</p>
-            <div className="mt-3 rounded-xl bg-gray-50">
+            <div className="mt-3 hidden rounded-xl bg-gray-50 md:block">
               {preview.map((s, i) => (
                 <button key={s.id} onClick={() => navigate('/schools')} className={`flex w-full items-center gap-2.5 px-3 py-2 text-left ${i > 0 ? 'border-t border-gray-100' : ''}`}>
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white">
@@ -185,15 +186,15 @@ export default function LandingPage({ onEmailLogin }: { onEmailLogin: () => void
           </div>
         </div>
 
-        <div className="mt-16 md:mt-24"><WhatsInside onStart={() => void googleLogin()} /></div>
+        <div className="mt-12 md:mt-24"><WhatsInside onStart={() => void googleLogin()} /></div>
 
         {/* 새 섹션 03·04 — 이런 고민이라면 + 자주 묻는 질문 */}
         <AiKitNotice className="mt-10 md:mx-auto md:max-w-2xl" />
 
-        <div className="mt-16 md:mt-24"><PainAndFaq /></div>
+        <div className="mt-12 md:mt-24"><PainAndFaq /></div>
 
         {/* 4. 전공·가이드 바로가기 + 공유 */}
-        <div className="mt-16 grid grid-cols-1 md:mt-24 gap-4 md:grid-cols-2">
+        <div className="mt-12 grid grid-cols-1 gap-3 md:mt-24 md:gap-4 md:grid-cols-2">
           <div className="rounded-2xl border-2 border-gray-200 bg-white p-5">
             <p className="flex items-center gap-2 font-bold text-gray-900"><Compass size={18} strokeWidth={1.9} className="text-blue-600" />{t('전공·과목 가이드', 'Major & course guides')}</p>
             <p className="mt-1 text-sm leading-relaxed text-gray-500">{t('전공별 추천 AP·4년 로드맵·직업 전망(미 노동통계국), 학년별 수업 난이도와 AP 과목 가이드까지.', 'Per-major APs, 4-year roadmaps and career outlooks (BLS), plus course-rigor and AP guides.')}</p>
@@ -211,7 +212,7 @@ export default function LandingPage({ onEmailLogin }: { onEmailLogin: () => void
             </div>
           </div>
           <div className="rounded-2xl border-2 border-gray-200 bg-white p-5">
-            <p className="font-bold text-gray-900">{t('혼자 미국 대입을 준비하는 학생들을 위한 툴이에요', 'Built for students preparing on their own')}</p>
+            <p className="font-bold text-gray-900">{t('혼자 준비하는 학생을 위한 툴이에요', 'Built for students preparing on their own')}</p>
             <p className="mt-1 text-sm leading-relaxed text-gray-500">{t('주변에 필요한 학생이 있다면 이 페이지를 공유해 주세요.', 'If you know a student who needs this, please share this page.')}</p>
             <button onClick={() => void share()} className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-gray-800 active:bg-gray-50">
               {shared ? <Check size={14} strokeWidth={2.4} /> : <Share2 size={14} strokeWidth={2} />}
@@ -221,11 +222,11 @@ export default function LandingPage({ onEmailLogin }: { onEmailLogin: () => void
         </div>
 
         {/* 5. 마지막 CTA — 남색 블록 */}
-        <div id="final-cta" className="mt-16 rounded-3xl bg-gray-900 px-6 py-12 text-center text-white md:mt-24 md:py-16">
+        <div id="final-cta" className="mt-12 rounded-3xl bg-gray-900 px-6 py-10 text-center text-white md:mt-24 md:py-16">
           <p className="text-[26px] font-bold leading-tight tracking-[-0.035em] md:text-[38px]">
             {t('4년의 입시,', 'Four years of admissions,')} <span className="font-light text-blue-200/80">{t('이번 시즌부터.', 'starting this season.')}</span>
           </p>
-          <p className="mt-3 text-sm text-blue-100/70 md:text-base">{t('두 가지만 고르면 바로 시작할 수 있어요. 전부 무료예요.', 'Answer two quick questions to start. It’s all free.')}</p>
+          <p className="mt-3 text-sm text-blue-100/70 md:text-base">{t('두 가지만 고르면 바로 시작해요. 전부 무료예요.', 'Answer two quick questions to start. It’s all free.')}</p>
           <div className="mx-auto mt-7 flex max-w-md flex-col gap-2.5 sm:flex-row">
             <button onClick={() => void googleLogin()} className="flex flex-1 items-center justify-center gap-2.5 rounded-full bg-white px-5 py-3.5 text-[15px] font-bold text-gray-900 active:bg-gray-100">
               <GoogleIcon />

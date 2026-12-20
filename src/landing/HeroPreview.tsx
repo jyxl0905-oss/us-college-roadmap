@@ -143,7 +143,7 @@ export default function HeroPreview() {
       <dl className="mx-5 mt-2 grid grid-cols-4 border-y border-gray-100 py-3.5 md:mx-6">
         {stats.map(([k, v], i) => (
           <div key={k} className={i > 0 ? 'border-l border-gray-100 pl-3 md:pl-4' : ''}>
-            <dt className="text-[11px] text-gray-500">{k}</dt>
+            <dt className="text-xs text-gray-500">{k}</dt>
             <dd className="text-lg font-extrabold tabular-nums tracking-tight text-gray-900 md:text-xl">{v}</dd>
           </div>
         ))}

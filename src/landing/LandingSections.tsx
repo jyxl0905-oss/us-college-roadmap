@@ -18,7 +18,7 @@ const SEASON_KO: Record<Season, [string, string]> = { fall: ['가을', 'fall'], 
 // 섹션 머리 — 번호 + 자간 넓은 작은 제목
 export function Eyebrow({ n, children }: { n: string; children: ReactNode }) {
   return (
-    <p className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-gray-400">
+    <p className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">
       <span className="text-blue-600">{n}</span>
       <span className="h-px w-6 bg-gray-300" />
       {children}
@@ -75,7 +75,7 @@ export function GradePeek({ onStart }: { onStart: () => void }) {
 
         <div className="mt-7 md:mt-0">
           <div className="rounded-2xl bg-blue-600 px-5 py-5 text-white">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-blue-200">{t(`AO가 지금 보는 것 · ${grade}학년`, `What AOs look at · grade ${grade}`)}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.1em] text-blue-200">{t(`AO가 지금 보는 것 · ${grade}학년`, `What AOs look at · grade ${grade}`)}</p>
             <div className="mt-2.5 space-y-2">
               {aoLines(grade).map((line) => <p key={line} className="text-[14px] leading-relaxed">{line}</p>)}
             </div>
@@ -137,7 +137,7 @@ export function Facts() {
           >
             <span className="text-[38px] font-light leading-none tracking-[-0.04em] text-gray-900 md:text-[46px]">{f.big}</span>
             <span className="mt-3 text-[13px] leading-snug text-gray-600">{f.cap}</span>
-            <span className="mt-2 inline-flex items-center gap-0.5 text-[11px] tracking-wide text-gray-400 group-hover:text-blue-600">{f.src}<ArrowUpRight size={11} /></span>
+            <span className="mt-2 inline-flex items-center gap-0.5 text-xs text-gray-500 group-hover:text-blue-600">{f.src}<ArrowUpRight size={11} /></span>
           </button>
         ))}
       </div>
@@ -162,7 +162,8 @@ export function PainAndFaq() {
   ]
   return (
     <section className="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-14">
-      <div>
+      {/* 폰에서는 아래 '전공·과목 가이드' 바로가기와 겹쳐서 숨김 */}
+      <div className="hidden md:block">
         <Eyebrow n="03">{t('이런 고민이라면', 'If this sounds familiar')}</Eyebrow>
         <div className="mt-5 border-t border-gray-200">
           {pains.map(([q, a, go]) => (
@@ -177,7 +178,7 @@ export function PainAndFaq() {
         </div>
       </div>
       <div>
-        <Eyebrow n="04">{t('자주 묻는 질문', 'FAQ')}</Eyebrow>
+        <span className="md:hidden"><Eyebrow n="03">{t('자주 묻는 질문', 'FAQ')}</Eyebrow></span><span className="hidden md:block"><Eyebrow n="04">{t('자주 묻는 질문', 'FAQ')}</Eyebrow></span>
         <div className="mt-5 border-t border-gray-200">
           {faqs.map(([q, a]) => (
             <details key={q} className="group border-b border-gray-100">
@@ -222,8 +223,8 @@ export function StickyCta({ anchorId, endId, onStart, googleIcon }: { anchorId: 
             <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white">{googleIcon}</span>
             {t('Google로 무료 시작', 'Start free with Google')}
           </button>
-          <button tabIndex={show ? 0 : -1} onClick={() => navigate('/demo')} aria-label={t('예시 보기', 'See a sample')} className="flex items-center justify-center rounded-xl border border-gray-200 bg-white px-3.5 text-gray-700 active:bg-gray-50">
-            <Eye size={18} strokeWidth={1.9} />
+          <button tabIndex={show ? 0 : -1} onClick={() => navigate('/demo')} className="flex items-center justify-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3.5 text-sm font-semibold text-gray-800 active:bg-gray-50">
+            <Eye size={17} strokeWidth={1.9} />{t('체험', 'Demo')}
           </button>
         </div>
       </div>
@@ -251,7 +252,7 @@ export function WhyFree() {
           ].map(([n, l, c]) => (
             <div key={l}>
               <p className={`text-[18px] font-extrabold tabular-nums tracking-tight sm:text-[24px] md:text-[34px] ${c}`}>{n}</p>
-              <p className="text-[11px] text-gray-400 md:text-xs">{l}</p>
+              <p className="text-xs text-gray-400">{l}</p>
             </div>
           ))}
         </div>
@@ -259,7 +260,7 @@ export function WhyFree() {
           {t('좋은 입시 정보가 가정 형편에 따라 갈리지 않도록 — 컨설팅을 받기 어려운 학생도 같은 공식 자료로 준비할 수 있게 모든 기능을 무료로 만들었어요.', 'So good admissions information doesn’t depend on what a family can pay — every feature is free, so students who can’t afford consulting prepare with the same official information.')}
         </p>
         <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-blue-200 group-hover:underline">{t('서비스 소개 자세히 보기', 'Read more about us')} <ArrowRight size={15} /></span>
-        <p className="mt-3 text-[10.5px] text-gray-500">{t('IECA 2022 회원 평균 · CNBC 2024 (뉴욕 Command Education)', 'IECA 2022 member average · CNBC 2024 (Command Education, NYC)')}</p>
+        <p className="mt-3 text-[11px] text-gray-400">{t('IECA 2022 회원 평균 · CNBC 2024 (뉴욕 Command Education)', 'IECA 2022 member average · CNBC 2024 (Command Education, NYC)')}</p>
       </button>
     </section>
   )
