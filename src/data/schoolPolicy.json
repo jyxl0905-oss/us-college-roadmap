@@ -7221,6 +7221,5176 @@
     "any_required": 1
    },
    "other": null
+  },
+  {
+   "id": 197,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.cuny.edu/admissions/undergraduate/apply/"
+   },
+   "platforms": null,
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "일반 전형에서는 추천서가 선택이에요. CUNY Application을 낸 뒤에 추천서 요청을 추가할 수 있어요.",
+    "rule_en": "Letters of recommendation are optional for general admission programs. You can add recommendation requests after you submit the CUNY Application.",
+    "source_url": "https://www.cuny.edu/admissions/undergraduate/apply/application-review/",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": {
+    "summary_ko": "CUNY Application 하나로 CUNY 대학 6곳까지 지원할 수 있어요. 성적표도 CUNY에 한 번만 보내면 돼요.",
+    "summary_en": "One CUNY Application lets you apply to up to 6 CUNY colleges, and you send just one set of transcripts to CUNY.",
+    "source_url": "https://www.cuny.edu/admissions/undergraduate/apply/"
+   }
+  },
+  {
+   "id": 199,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "either",
+    "system": "STARS",
+    "summary_ko": "STARS나 원서 안에서 과목과 성적을 직접 입력할 수 있어요. 수업을 시작하기 전에는 최종 공식 성적표를 꼭 내야 해요.",
+    "summary_en": "You may self-report your courses and grades through STARS or in your application. A final official high school transcript is required before you start classes.",
+    "source_url": "https://www.duq.edu/academics/university-catalogs/2026-2027-catalog/undergraduate/about-duquesne/admissions.php"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app",
+     "coalition"
+    ],
+    "source_url": "https://www.duq.edu/academics/university-catalogs/2026-2027-catalog/undergraduate/about-duquesne/admissions.php"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "대부분의 전공에서 추천서는 선택이에요. 낸다면 선생님이나 카운슬러가 써야 해요. 보건 계열 지원자는 학업을 아는 분의 추천서를 1장 이상 내도록 강하게 권해요.",
+    "rule_en": "Recommendations are optional for most programs. If you send one, it must be written by a teacher or school counselor. Health professions applicants are strongly encouraged to send at least one from an academic source.",
+    "source_url": "https://www.duq.edu/academics/university-catalogs/2026-2027-catalog/undergraduate/about-duquesne/admissions.php",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": null
+  },
+  {
+   "id": 200,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "K-State의 입학 기준은 고등학교 누적 GPA를 가중치가 있든 없든 인정해요.",
+    "summary_en": "K-State's admission standard counts your cumulative high school GPA either weighted or unweighted.",
+    "source_url": "https://www.k-state.edu/admissions/undergrad/manhattan/apply/incoming-freshmen/requirements.html",
+    "short_ko": "가중·비가중 GPA 모두 인정",
+    "short_en": "Weighted or unweighted GPA accepted"
+   },
+   "grades": null,
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.k-state.edu/admissions/undergrad/manhattan/apply/incoming-freshmen/"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 201,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "either",
+    "system": "STARS",
+    "summary_ko": "STARS에 과목과 성적을 직접 입력하거나(필수는 아니지만 적극 권장), 카운슬러가 성적표를 보내면 돼요. 등록할 때는 최종 공식 성적표가 필요해요.",
+    "summary_en": "You can enter your courses and grades yourself in STARS (not required, but highly recommended), or your counselor can send your transcript. A final official transcript is required to enroll.",
+    "source_url": "https://www.montclair.edu/admissions-aid/how-apply-montclair-state-university/how-apply-montclairs-undergraduate-programs"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.montclair.edu/admissions-aid/how-apply-montclair-state-university/how-apply-montclairs-undergraduate-programs"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "대부분의 전공에서 추천서는 필수가 아니지만 강하게 권해요. 학교는 카운슬러 추천서를 안내하고 있어요. Dance·Musical Theatre·Theatre 전공은 2장을 내야 하고, Nursing 지원자는 추가 추천서가 필요해요.",
+    "rule_en": "For most majors a recommendation letter is not required but strongly encouraged; the page asks for one from your counselor. Dance, Musical Theatre and Theatre majors must send two letters, and Nursing applicants need extra recommendations.",
+    "source_url": "https://www.montclair.edu/admissions-aid/how-apply-montclair-state-university/how-apply-montclairs-undergraduate-programs",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": null
+  },
+  {
+   "id": 202,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://admissions.oregonstate.edu/admission-requirements"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://admissions.oregonstate.edu/apply-choose-application"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "추천서는 필수가 아니에요. 보내면 심사 때 읽을 수 있어요.",
+    "rule_en": "Letters of recommendation are not required. If you send any, they may be read as part of the review.",
+    "source_url": "https://admissions.oregonstate.edu/admission-requirements",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": null
+  },
+  {
+   "id": 203,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.qu.edu/admissions/undergraduate/apply/"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "coalition",
+     "own"
+    ],
+    "source_url": "https://www.qu.edu/admissions/undergraduate/apply/"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "추천서 1장이 필수예요. 선생님이나 카운슬러, 또는 내 성실함과 노력을 잘 아는 다른 분이 써도 돼요.",
+    "rule_en": "One letter of recommendation is required. It can come from a teacher, a counselor, or someone else who can speak about your dedication and work ethic.",
+    "source_url": "https://www.qu.edu/admissions/undergraduate/faq/",
+    "any_required": 1,
+    "short_ko": "추천서 1장",
+    "short_en": "1 letter"
+   },
+   "other": null
+  },
+  {
+   "id": 204,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.shu.edu/undergraduate-admissions/application-checklist.html"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.shu.edu/undergraduate-admissions/application-checklist.html"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 1,
+    "extra_allowed": null,
+    "rule_ko": "추천서 2장이 필수예요. 카운슬러 1장, 선생님 1장이에요. 더 보내도 되지만 심사 결과에는 영향을 주지 않는다고 해요.",
+    "rule_en": "Two letters are required: one from your counselor and one from a teacher. You may send more, but they will not affect your application standing.",
+    "source_url": "https://www.shu.edu/undergraduate-admissions/frequently-asked-questions.html"
+   },
+   "other": {
+    "summary_ko": "Seton Hall은 관심 표현(캠퍼스 방문, 오픈 하우스 참석, 학교 이메일 읽기)이 원서 심사에서 중요한 부분이라고 밝혔어요.",
+    "summary_en": "Seton Hall says showing interest (visiting campus, attending an open house, reading its emails) is an important part of the application review.",
+    "source_url": "https://www.shu.edu/undergraduate-admissions/application-checklist.html"
+   }
+  },
+  {
+   "id": 205,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://admissions.ua.edu/freshman/requirements/"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://admissions.ua.edu/freshman/"
+   },
+   "recs": {
+    "counselor": null,
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "지원할 때 추천서는 필요 없어요.",
+    "rule_en": "No letters of recommendation are required to apply.",
+    "source_url": "https://admissions.ua.edu/freshman/",
+    "short_ko": "필수 추천서 없음",
+    "short_en": "No required letters"
+   },
+   "other": {
+    "summary_ko": "지원할 때 에세이를 쓰지 않아도 돼요.",
+    "summary_en": "You do not need to write an essay to apply.",
+    "source_url": "https://admissions.ua.edu/freshman/"
+   }
+  },
+  {
+   "id": 206,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": "지원할 때는 비공식 성적표를 직접 올려도 돼요. 수업 시작 전에는 학교가 보낸 공식 성적표가 필요해요.",
+    "summary_en": "You can upload an unofficial transcript yourself when you apply. An official transcript sent by your school is required before classes start.",
+    "source_url": "https://www.stthomas.edu/admissions/undergraduate/first-year/application-process/"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.stthomas.edu/admissions/undergraduate/first-year/application-process/"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "필수가 아니에요. 선생님이나 나를 잘 아는 다른 분의 추천서를 1~2장 내는 것을 권해요.",
+    "rule_en": "Not required. St. Thomas suggests sending one or two letters from teachers or other people who can help it get to know you.",
+    "source_url": "https://www.stthomas.edu/admissions/undergraduate/first-year/application-process/",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": {
+    "summary_ko": "에세이는 필수가 아니지만 내는 것을 권해요(최대 650단어).",
+    "summary_en": "An essay is not required, but St. Thomas recommends sending one (650 words at most).",
+    "source_url": "https://www.stthomas.edu/admissions/undergraduate/first-year/application-process/"
+   }
+  },
+  {
+   "id": 207,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "고등학교 성적표에 가중치 있는 GPA가 나와 있으면 VCU는 그 GPA를 써요.",
+    "summary_en": "VCU uses the weighted GPA if your high school transcript shows one.",
+    "source_url": "https://admissions.vcu.edu/apply-to-vcu/undergraduate/guaranteed-university-admission/",
+    "short_ko": "성적표의 가중 GPA 사용",
+    "short_en": "Uses transcript weighted GPA"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://admissions.vcu.edu/apply-to-vcu/undergraduate/first-year/first-year-requirements/"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://admissions.vcu.edu/apply-to-vcu/undergraduate/first-year/first-year-requirements/"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "필수는 아니지만 모든 지원자에게 추천서 1장 이상을 권해요. Common App에 추천인 정보를 넣으면 그분에게 요청 이메일이 가요.",
+    "rule_en": "Not required, but VCU prefers at least one recommendation from every applicant. You enter your recommender's details in the Common App and they get an email request.",
+    "source_url": "https://admissions.vcu.edu/apply-to-vcu/undergraduate/first-year/first-year-requirements/",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": null
+  },
+  {
+   "id": 208,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": "비공식 성적표와 공식 성적표 모두 받아요. Bradley 지원 포털에 직접 올리면 돼요.",
+    "summary_en": "Bradley accepts an unofficial or an official high school transcript, and you can upload it yourself in your Bradley application portal.",
+    "source_url": "https://www.bradley.edu/admissions/first-year/"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.bradley.edu/college-faq/"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 209,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.butler.edu/admission-aid/first-year/applying-as-a-first-year-student/"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://www.butler.edu/admission-aid/first-year/applying-as-a-first-year-student/"
+   },
+   "recs": {
+    "counselor": null,
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "카운슬러가 학교 보고서(School Report)를 작성해 성적표와 함께 보내야 해요. 추천서는 선택이에요. 보통 선생님이 쓰지만 카운슬러, 코치, 고용주, 멘토가 써도 돼요.",
+    "rule_en": "Your high school counselor should complete the School Report, which goes with your transcript. Letters of recommendation are optional; they are often from teachers but can also come from your counselor, a coach, an employer or a mentor.",
+    "source_url": "https://www.butler.edu/admission-aid/first-year/applying-as-a-first-year-student/",
+    "short_ko": "추천서는 선택 (필수 아님)",
+    "short_en": "Letters optional"
+   },
+   "other": null
+  },
+  {
+   "id": 210,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://admissions.colostate.edu/apply/freshmen/"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://admissions.colostate.edu/apply/freshmen/"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "추천서는 필요 없어요. Common App으로 보내면 참고할 수는 있지만 큰 비중을 두지 않는다고 해요.",
+    "rule_en": "No letter of recommendation is required. If you send one through the Common App, it may be considered but is not given much weight.",
+    "source_url": "https://admissions.colostate.edu/apply/freshmen/",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": null
+  },
+  {
+   "id": 211,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.depaul.edu/admission/undergraduate-admission/for-school-counselors"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://www.depaul.edu/admission/international-admission/freshman"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "카운슬러 추천서가 필수예요. 선생님 추천서는 필수 항목에 없어요.",
+    "rule_en": "A counselor recommendation is required. Teacher letters are not on the list of required items.",
+    "source_url": "https://www.depaul.edu/admission/undergraduate-admission/for-school-counselors",
+    "short_ko": "카운슬러 1장 (선생님 추천서는 필수 아님)",
+    "short_en": "Counselor only (teacher letter not required)"
+   },
+   "other": {
+    "summary_ko": "에세이는 필수가 아니라 권장 사항이에요.",
+    "summary_en": "The personal essay is recommended, not required.",
+    "source_url": "https://www.depaul.edu/admission/undergraduate-admission/for-school-counselors"
+   }
+  },
+  {
+   "id": 212,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.monmouth.edu/admission/undergraduate/how-to-apply/"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.monmouth.edu/admission/undergraduate/how-to-apply/"
+   },
+   "recs": {
+    "counselor": null,
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "추천서 1장이 필수예요.",
+    "rule_en": "One letter of recommendation is required.",
+    "source_url": "https://www.monmouth.edu/apply-now/",
+    "any_required": 1,
+    "short_ko": "추천서 1장",
+    "short_en": "1 letter"
+   },
+   "other": null
+  },
+  {
+   "id": 213,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "self_report",
+    "system": null,
+    "summary_ko": "원서를 작성하면서 과목과 성적을 직접 입력해요. 비공식 성적표를 보고 옮겨 적으면 돼요.",
+    "summary_en": "You self-report your academic record while filling in the application, using an unofficial transcript to copy your information from.",
+    "source_url": "https://admissions.unl.edu/apply/admission-requirements/first-year/"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "own"
+    ],
+    "source_url": "https://admissions.unl.edu/apply/admission-requirements/first-year/"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 214,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://admissions.charlotte.edu/apply/first-year-students/application-requirements/"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://admissions.charlotte.edu/apply/first-year-students/application-requirements/"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "추천서는 선택이에요. 원하면 참고 자료로 낼 수 있어요.",
+    "rule_en": "Recommendation letters are optional. You may send them as supporting material if you wish.",
+    "source_url": "https://admissions.charlotte.edu/apply/first-year-students/application-requirements/",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": null
+  },
+  {
+   "id": 215,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.cuny.edu/admissions/undergraduate/apply/"
+   },
+   "platforms": null,
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "일반 전형에서는 추천서가 선택이에요. CUNY Application을 낸 뒤에 추천서 요청을 추가할 수 있어요.",
+    "rule_en": "Letters of recommendation are optional for general admission programs. You can add recommendation requests after you submit the CUNY Application.",
+    "source_url": "https://www.cuny.edu/admissions/undergraduate/apply/application-review/",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": {
+    "summary_ko": "Hunter는 신입생 지원자에게 에세이를 꼭 받아요. CUNY Application 하나로 CUNY 대학 6곳까지 지원할 수 있어요.",
+    "summary_en": "Hunter requires an essay from freshman applicants. One CUNY Application lets you apply to up to 6 CUNY colleges.",
+    "source_url": "https://www.cuny.edu/admissions/undergraduate/apply/"
+   }
+  },
+  {
+   "id": 216,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.seattleu.edu/admissions-aid/undergraduate-admissions/first-year-admissions/how-to-apply/"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://www.seattleu.edu/admissions-aid/undergraduate-admissions/first-year-admissions/how-to-apply/"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 1,
+    "extra_allowed": null,
+    "rule_ko": "선생님 추천서 1장과 카운슬러 추천서(학교 보고서) 1장이 필수예요.",
+    "rule_en": "One teacher recommendation and one counselor recommendation (the secondary school report) are required.",
+    "source_url": "https://www.seattleu.edu/admissions-aid/undergraduate-admissions/first-year-admissions/how-to-apply/"
+   },
+   "other": null
+  },
+  {
+   "id": 217,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "either",
+    "system": null,
+    "summary_ko": "공식 성적표, 비공식 성적표, 또는 성적을 직접 입력하는 방식(학교 안내에는 SRAR로 나와요) 중 하나를 내면 돼요.",
+    "summary_en": "You can send an official high school transcript, an unofficial one, or a self-reported record (the page calls it an SRAR submission).",
+    "source_url": "https://www.admissions.uc.edu/information/high-school/hs-faq.html"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://www.admissions.uc.edu/information/high-school/fymc-information.html"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "추천서는 선택이에요.",
+    "rule_en": "A letter of recommendation is optional.",
+    "source_url": "https://www.admissions.uc.edu/information/high-school/fymc-information.html",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": {
+    "summary_ko": "University of Cincinnati는 캠퍼스가 여러 곳이에요. Common App에서 다닐 캠퍼스 하나만 고르고, 여러 캠퍼스에 원서를 따로 내지 마세요.",
+    "summary_en": "The University of Cincinnati has several campuses. On the Common App, choose the one campus you plan to attend and do not send applications for more than one.",
+    "source_url": "https://www.admissions.uc.edu/information/high-school/fymc-information.html"
+   }
+  },
+  {
+   "id": 218,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://louisville.edu/admissions/apply/first-time-freshman-applicants/freshman-application-checklist"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://louisville.edu/admissions/apply/first-time-freshman-applicants/freshman-application-checklist"
+   },
+   "recs": {
+    "counselor": null,
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "최소 기준을 충족하면 추천서는 필요 없어요. 시험 점수 없이 지원하면 입학 담당자가 추천서, 이력서, 에세이 같은 추가 자료를 요청할 수 있어요.",
+    "rule_en": "No letters of recommendation are required if you meet the minimum standards. If you apply without test scores, an admissions counselor may ask for extra materials such as letters of recommendation, a resume or a personal essay.",
+    "source_url": "https://louisville.edu/admissions/apply/program-specific-admissions-criteria",
+    "short_ko": "필수 추천서 없음",
+    "short_en": "No required letters"
+   },
+   "other": null
+  },
+  {
+   "id": 220,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "Utah는 가중치 없는 누적 GPA를 특히 눈여겨보는 요소 중 하나로 꼽고, 최소 GPA 기준은 없다고 밝혔어요. 미국 밖 학교의 성적은 Utah 직원이 미국식 4.0 GPA로 환산해요.",
+    "summary_en": "Utah lists cumulative unweighted GPA among the factors it emphasizes and says there is no minimum GPA. For school records from outside the U.S., its staff convert your grades to a U.S. 4.0 GPA equivalent.",
+    "source_url": "https://admissions.utah.edu/apply/freshman-students/undergraduate-admissions-standards/",
+    "short_ko": "가중치 없는 누적 GPA를 봄 (해외 성적은 학교가 환산)",
+    "short_en": "Unweighted cumulative GPA (converts non-U.S. records)"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": "미국 밖 학교는 심사 때 비공식 성적표를 내도 돼요. 공식 성적표는 수업이 시작되기 전에 내야 해요. 미국 안 학교는 처음부터 공식 성적표를 보내야 해요.",
+    "summary_en": "Schools outside the U.S. may send an unofficial transcript for the admission decision; official copies are needed before classes start. Schools in the U.S. must send an official transcript.",
+    "source_url": "https://admissions.utah.edu/information-resources/international-application-documents/"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "own"
+    ],
+    "source_url": "https://admissions.utah.edu/apply/freshman-students/"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "추천서는 필수가 아니에요. 내고 싶으면 Common App으로 올릴 수 있어요.",
+    "rule_en": "Letters of recommendation are optional. You can upload them through the Common App.",
+    "source_url": "https://admissions.utah.edu/information-resources/faqs/",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": {
+    "summary_ko": "외부 기관의 성적 평가서(credential evaluation)는 성적표 대신으로 받지 않아요. 성적표 자체를 보내야 하고, 학교가 영어로 발급하지 않으면 공인 번역본이 필요해요.",
+    "summary_en": "Utah does not accept a credential evaluation from an outside agency in place of your transcript. Send the transcript itself; if your school does not issue it in English, it needs a certified translation.",
+    "source_url": "https://admissions.utah.edu/information-resources/faqs/"
+   }
+  },
+  {
+   "id": 221,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": "국제학생은 심사용으로 RaiderConnect에 비공식 성적표를 올릴 수 있어요. 공식 서류는 첫 학기가 시작되기 전에 내야 해요.",
+    "summary_en": "International applicants may upload an unofficial transcript in RaiderConnect for the admission review. Official documents are needed before the first semester starts.",
+    "source_url": "https://www.depts.ttu.edu/admissions/international/apply/"
+   },
+   "platforms": {
+    "list": [
+     "applytexas",
+     "common_app"
+    ],
+    "source_url": "https://www.depts.ttu.edu/admissions/apply/status/first_freshmen/"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": 3,
+    "rule_ko": "추천서는 필수가 아니에요. 자동 합격(assured admission) 기준에 못 미치면 추천서를 3장까지 낼 수 있어요.",
+    "rule_en": "Letters of recommendation are optional. If you do not meet the assured admission requirements, you can send up to 3.",
+    "source_url": "https://www.depts.ttu.edu/admissions/apply/status/first_freshmen/",
+    "short_ko": "선택 (최대 3장)",
+    "short_en": "Optional (up to 3)"
+   },
+   "other": {
+    "summary_ko": "성적표에 석차(class rank)가 없으면, Texas 주 법에 따라 Texas Tech이 석차를 정해서 매겨요.",
+    "summary_en": "If your transcript does not show a class rank, Texas Tech assigns one to you under a Texas state law.",
+    "source_url": "https://www.depts.ttu.edu/admissions/apply/status/first_freshmen/"
+   }
+  },
+  {
+   "id": 223,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://wayne.edu/admissions/first-year/application-process"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://wayne.edu/admissions/first-year/application-process"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "추천서는 필수가 아니에요. 시험 점수 없이 지원할 때는 학업 관련 추천인이 쓰는 추천서 양식을 더 낼 수 있어요.",
+    "rule_en": "No recommendation is required. If you apply without test scores, you may add a recommendation form from an academic reference.",
+    "source_url": "https://wayne.edu/admissions/first-year/application-process",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": null
+  },
+  {
+   "id": 224,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.adelphi.edu/admissions/first-year/apply/"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://www.adelphi.edu/admissions/first-year/apply/"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "추천서는 필수가 아니에요. 카운슬러, 선생님, 학교 관리자에게 받은 추천서를 1장 이상 낼 수 있어요. 봉사활동 담당자 같은 다른 분의 추천서도 봐 줘요.",
+    "rule_en": "Letters of recommendation are optional. You may send one or more from a school counselor, teacher or school administrator. Letters from others, such as a volunteer coordinator, are also considered.",
+    "source_url": "https://www.adelphi.edu/admissions/first-year/apply/",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": null
+  },
+  {
+   "id": 226,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.hofstra.edu/admission/international/how-apply/"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "own"
+    ],
+    "source_url": "https://www.hofstra.edu/admission/faq.html"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "카운슬러 추천서 1장이 필수예요.",
+    "rule_en": "One letter of recommendation from your counselor is required.",
+    "source_url": "https://www.hofstra.edu/admission/international/how-apply/"
+   },
+   "other": null
+  },
+  {
+   "id": 228,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.rowan.edu/admissions/how-to-apply/first-year-students/"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app",
+     "coalition"
+    ],
+    "source_url": "https://www.rowan.edu/admissions/how-to-apply/first-year-students/"
+   },
+   "recs": {
+    "counselor": null,
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "추천서 2장을 내라고 안내해요. 그중 적어도 1장은 선생님이나 카운슬러가 써야 해요.",
+    "rule_en": "Rowan asks for two letters of recommendation. At least one should come from a teacher or school counselor.",
+    "source_url": "https://www.rowan.edu/admissions/how-to-apply/first-year-students/",
+    "short_ko": "추천서 2장 권장",
+    "short_en": "2 letters suggested"
+   },
+   "other": {
+    "summary_ko": "국제학생으로 지원할 때 외국 성적 평가서(Foreign Credential Evaluation Report)는 선택이에요. 성적표가 영어가 아니면 공인 영어 번역본이 필요해요.",
+    "summary_en": "If you apply as an international student, a foreign credential evaluation report is optional. A transcript that is not in English needs a certified English translation.",
+    "source_url": "https://www.rowan.edu/admissions/how-to-apply/international-students/international-undergraduate-students/"
+   }
+  },
+  {
+   "id": 229,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "합격에 필요한 최소 GPA 기준이 없다고 밝혔어요. 학업 성취는 주로 고등학교 성적표로 판단해요.",
+    "summary_en": "Samford says it has no minimum GPA for admission. Your high school transcript is the main way it judges your academic record.",
+    "source_url": "https://www.samford.edu/admission/undergraduate/apply-options",
+    "short_ko": "최소 GPA 기준 없음",
+    "short_en": "No minimum GPA"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.samford.edu/admission/apply"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.samford.edu/admission/apply"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "고등학교 카운슬러나 선생님이 쓴 학업 추천서 1장을 내도록 권해요. 국제학생 체크리스트에도 학업 추천서가 들어 있어요.",
+    "rule_en": "Samford encourages one academic letter of recommendation from a school counselor or teacher at your high school. The checklist for international applicants also lists an academic recommendation.",
+    "source_url": "https://www.samford.edu/admission/apply",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": null
+  },
+  {
+   "id": 230,
+   "gpa": {
+    "recalculates": "yes",
+    "years": null,
+    "courses": null,
+    "weighting": "weighted",
+    "plus_minus": null,
+    "calc": {
+     "honors": 0,
+     "ap": 1.0,
+     "cap_semesters": null,
+     "cap_g10_semesters": null,
+     "min_letter": null
+    },
+    "summary_ko": "GPA를 4.00 만점으로 보고, AP·IB와 성적표에 분명히 표시된 dual enrollment 수업에만 1점을 더해요. 학교가 Honors나 pre-AP 수업에 가중치를 줬다면 GPA를 다시 계산할 수 있어요.",
+    "summary_en": "Arkansas evaluates your GPA on a 4.00 scale and adds one extra grade point only for AP, IB and clearly marked dual enrollment courses. If your school adds weight for Honors or pre-AP courses, your GPA may be recalculated.",
+    "source_url": "https://admissions.uark.edu/apply/new-freshman.php"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://admissions.uark.edu/apply/new-freshman.php"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://admissions.uark.edu/apply/new-freshman.php"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 232,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://admissions.ecu.edu/apply/freshmen/"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://admissions.ecu.edu/apply/freshmen/"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 233,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "either",
+    "system": "STARS",
+    "summary_ko": "Common App으로 지원한 뒤 LSU 입학 포털의 STARS에 성적을 직접 입력하거나, 카운슬러가 성적표를 보내도 돼요. 성적은 성적표에 적힌 그대로 입력해야 해요.",
+    "summary_en": "After you apply with the Common App, you can type your grades into STARS in the LSU admissions portal, or have your counselor send your transcript instead. Enter the grades exactly as they appear on your transcript.",
+    "source_url": "https://www.lsu.edu/admissions/apply/freshman.php"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://www.lsu.edu/admissions/apply/freshman.php"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 234,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "석차, 수강 과목의 수준, GPA를 함께 보고, 특히 11학년 성적을 눈여겨봐요. 성적이 올랐는지 떨어졌는지도 고려해요.",
+    "summary_en": "Ohio looks at class rank, strength of curriculum and GPA, and pays particular attention to your junior-year performance, including whether your grades went up or down.",
+    "source_url": "https://www.ohio.edu/admissions/about-ohio/frequently-asked-questions",
+    "short_ko": "11학년 성적을 특히 눈여겨봄",
+    "short_en": "Junior-year grades get particular attention"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": "국제학생은 심사용으로 비공식 성적 서류를 내도 돼요. 공식 서류는 수업 첫날 전에 내야 해요.",
+    "summary_en": "International applicants may send unofficial academic documents for the admission decision. Official documents are needed before the first day of classes.",
+    "source_url": "https://www.ohio.edu/admissions/international/apply"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "own"
+    ],
+    "source_url": "https://www.ohio.edu/admissions/freshman/apply"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "추천서는 필수가 아니에요. 요구하지 않지만, 추가 자료로 낼 수 있어요.",
+    "rule_en": "Letters of recommendation are optional. Ohio does not require them, but you can send them as extra material.",
+    "source_url": "https://www.ohio.edu/admissions/freshman/apply",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": null
+  },
+  {
+   "id": 235,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.sacredheart.edu/admissions--aid/undergraduate-admissions/freshman-admission/freshman-application-checklist/"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "own"
+    ],
+    "source_url": "https://www.sacredheart.edu/admissions--aid/international-admissions/undergraduate-international-admissions/application-instructions/"
+   },
+   "recs": {
+    "counselor": null,
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "추천서 1장이 필수예요. 가족이 아닌 사람이 써야 해요.",
+    "rule_en": "One letter of recommendation is required. It must come from someone who is not a family member.",
+    "source_url": "https://www.sacredheart.edu/admissions--aid/undergraduate-admissions/freshman-admission/freshman-application-checklist/",
+    "any_required": 1,
+    "short_ko": "추천서 1장",
+    "short_en": "1 letter"
+   },
+   "other": null
+  },
+  {
+   "id": 236,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.umb.edu/admissions/first-year-students/apply/"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.umb.edu/admissions/first-year-students/apply/"
+   },
+   "recs": {
+    "counselor": null,
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "학교 카운슬러나 선생님이 쓴 추천서를 내야 해요.",
+    "rule_en": "A recommendation letter from a school counselor or a teacher at your school is required.",
+    "source_url": "https://www.umb.edu/admissions/first-year-students/apply/",
+    "any_required": 1
+   },
+   "other": null
+  },
+  {
+   "id": 237,
+   "gpa": {
+    "recalculates": "yes",
+    "years": null,
+    "courses": "core",
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "UST 입학처가 GPA를 4.0 만점으로 직접 계산해요. 성적표의 영어·수학·과학·사회와 (들었다면) 외국어 성적을 써요.",
+    "summary_en": "UST Admissions calculates your GPA itself on a 4.0 scale. It uses the English, Math, Science, Social Studies and (if you took one) Foreign Language grades on your transcript.",
+    "source_url": "https://stthom.edu/admissions-opportunities/"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": "지원할 때 비공식 고등학교 성적표를 직접 올려요. 공식 성적표는 합격 여부가 나온 뒤에 내요.",
+    "summary_en": "You upload an unofficial high school transcript yourself when you apply. An official transcript is needed once a decision has been made.",
+    "source_url": "https://stthom.edu/admissions-opportunities/"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app",
+     "applytexas"
+    ],
+    "source_url": "https://stthom.edu/admissions-opportunities/"
+   },
+   "recs": null,
+   "other": {
+    "summary_ko": "성적표가 미국 밖에서 발급됐다면 영어로 번역하고, 승인된 성적 평가 기관(credential evaluation service)의 평가를 받아야 해요.",
+    "summary_en": "If your transcript was issued outside the U.S., it must be translated into English and evaluated by an approved credential evaluation service.",
+    "source_url": "https://stthom.edu/admissions-opportunities/"
+   }
+  },
+  {
+   "id": 238,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.belmont.edu/admissions/first-year/apply.html"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app",
+     "coalition"
+    ],
+    "source_url": "https://www.belmont.edu/admissions/first-year/apply.html"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "카운슬러가 School Counselor Recommendation(Common App으로 지원하면 학교 보고서 양식)을 보내야 해요. 학교에 카운슬러가 없으면 선생님이나 학교 관리자가 대신 작성할 수 있어요.",
+    "rule_en": "Your school counselor must send the School Counselor Recommendation (the School Report Form if you use the Common App). If your school has no counselor, a teacher or administrator may complete it.",
+    "source_url": "https://www.belmont.edu/admissions/first-year/apply.html"
+   },
+   "other": {
+    "summary_ko": "미국 밖 학교에 다니고 성적표가 미국식 성적 체계가 아니라면, NACES 소속 평가 기관에서 과목별 평가서(GPA 포함)를 받아 그 기관이 Belmont로 직접 보내야 해요.",
+    "summary_en": "If you attend a school outside the U.S. and your transcript is not already on a U.S. grading scale, Belmont requires a course-by-course evaluation with a GPA from a NACES-member company, sent straight to Belmont.",
+    "source_url": "https://www.belmont.edu/admissions/international/apply.html"
+   }
+  },
+  {
+   "id": 240,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.admissions.msstate.edu/apply/admission-process/freshman-admissions"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.admissions.msstate.edu/hailstate-at8"
+   },
+   "recs": null,
+   "other": {
+    "summary_ko": "미국 밖 학교의 성적 서류는 NACES 소속 평가 기관에서 과목별 평가와 GPA 계산을 받아 내는 것을 권해요.",
+    "summary_en": "If your school records are from outside the U.S., Mississippi State recommends sending them through a NACES-member agency for a course-by-course evaluation with a GPA calculation.",
+    "source_url": "https://www.admissions.msstate.edu/apply/admission-process/international"
+   }
+  },
+  {
+   "id": 242,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://admissions.uncg.edu/admissions/first-year-admissions/requirements-for-first-years/"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://admissions.uncg.edu/admissions/first-year-admissions/requirements-for-first-years/"
+   },
+   "recs": null,
+   "other": {
+    "summary_ko": "미국 학교 성적표가 아니면 공식 성적표와 함께 과목별 학력 평가 보고서(course-by-course evaluation)를 내야 해요. IB Diploma 과정이거나 GCSE/IGCSE 성적이 있으면 내지 않아도 돼요.",
+    "summary_en": "If your transcript is not from a U.S. school, UNCG requires a course-by-course evaluation report as well as the official transcript. You do not need it if you have the IB Diploma or are on the IB track, or have GCSE/IGCSE results.",
+    "source_url": "https://admissions.uncg.edu/admissions/international-admissions/international-requirements/"
+   }
+  },
+  {
+   "id": 243,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "성적표를 받으면 모든 지원자의 GPA를 같은 4.0 만점 기준으로 맞춰요. 합격 보장 기준에는 가중치 없는 GPA를 써요.",
+    "summary_en": "UNT puts every applicant's GPA on the same 4.0 scale once it has your transcript. Its guaranteed-admission GPA rules use the unweighted GPA.",
+    "source_url": "https://www.unt.edu/admissions/freshman/admission-requirements.html",
+    "short_ko": "4.0 만점으로 맞춰서 봄",
+    "short_en": "Standardized to a 4.0 scale"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.unt.edu/admissions/freshman/how-to-apply.html"
+   },
+   "platforms": {
+    "list": [
+     "applytexas",
+     "common_app"
+    ],
+    "source_url": "https://www.unt.edu/admissions/freshman/how-to-apply.html"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 244,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.xavier.edu/undergraduate-admission/admission-process/index"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "own"
+    ],
+    "source_url": "https://www.xavier.edu/undergraduate-admission/admission-process/index"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": null,
+    "extra_allowed": 1,
+    "rule_ko": "추천서 1장이 필수예요. 카운슬러, 선생님, 코치 등 누가 써도 되고, 카운슬러가 Common App 학교 보고서도 함께 보내요. 추천서는 2장 이하를 권하고, 국제학생은 3장까지 낼 수 있어요.",
+    "rule_en": "One recommendation is required. It can come from a school counselor, teacher, coach or another professional, and your counselor also sends the Common App School Report. Xavier suggests no more than two letters; international applicants may send up to three.",
+    "source_url": "https://www.xavier.edu/undergraduate-admission/admission-process/index",
+    "any_required": 1,
+    "short_ko": "추천서 1장",
+    "short_en": "1 letter"
+   },
+   "other": {
+    "summary_ko": "국제학생은 지원할 때 비공식 고등학교 성적표를 내도 돼요. 최종 공식 성적표는 등록 전에 내야 해요.",
+    "summary_en": "International applicants may send unofficial high school transcripts when applying. Final official transcripts are needed before you enroll.",
+    "source_url": "https://www.xavier.edu/international-admission/applications-and-requirements/freshman"
+   }
+  },
+  {
+   "id": 245,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "both",
+    "system": null,
+    "summary_ko": "지원서에 내 GPA를 직접 입력해요. SAT나 ACT 점수를 내지 않으면 고등학교 성적표도 함께 내야 하는데, 지원할 때는 비공식 성적표도 받아요.",
+    "summary_en": "You type your own GPA into the application. If you do not send SAT or ACT scores, you must also add a high school transcript; an unofficial copy is accepted when you apply.",
+    "source_url": "https://illinoisstate.edu/admissions/freshman-requirements/"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://illinoisstate.edu/apply/"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 246,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "누적 GPA를 보고, 성적표에 적힌 GPA 중 가장 높은 것을 써요.",
+    "summary_en": "IU Indianapolis looks at your cumulative GPA and uses the highest GPA shown on your transcript.",
+    "source_url": "https://indianapolis.iu.edu/admissions/apply/send-transcript-gpa-optional.html",
+    "short_ko": "성적표에서 가장 높은 GPA 사용",
+    "short_en": "Uses highest GPA on transcript"
+   },
+   "grades": {
+    "method": "self_report",
+    "system": null,
+    "summary_ko": "지원할 때 내 GPA를 직접 입력하면 돼요. 등록하면 최종 고등학교 성적표와 맞는지 확인하고, Honors College 같은 프로그램은 성적표를 먼저 요청할 수 있어요.",
+    "summary_en": "You can apply by typing in your own GPA. If you enroll, IU Indianapolis checks it against your final high school transcript; a transcript may be asked for earlier for programs such as the Honors College.",
+    "source_url": "https://indianapolis.iu.edu/admissions/apply/send-transcript-gpa-optional.html"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://indianapolis.iu.edu/admissions/apply/steps-to-apply.html"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 247,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.nyit.edu/admissions/first-year/"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "own"
+    ],
+    "source_url": "https://www.nyit.edu/admissions/first-year/"
+   },
+   "recs": {
+    "counselor": null,
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "추천서는 최소 1장이 필수이고, 학교는 2장을 내라고 안내해요. 나와 내 학업을 잘 아는 분에게 받으면 돼요. 일부 전공은 더 요구해요.",
+    "rule_en": "At least one letter of recommendation is required, and New York Tech asks for two. The letters should come from people who know you and your school work. Some programs need more.",
+    "source_url": "https://catalog.nyit.edu/general_information/admissions_undergraduate",
+    "any_required": 1,
+    "short_ko": "추천서 1장 이상 (2장 권장)",
+    "short_en": "At least 1 letter (2 suggested)"
+   },
+   "other": {
+    "summary_ko": "시험 점수 없이 지원하면 수업에서 채점받은 글 한 편을 내라고 요청할 수 있어요.",
+    "summary_en": "If you apply without test scores, New York Tech may ask you for a graded essay from any class.",
+    "source_url": "https://www.nyit.edu/admissions/first-year/"
+   }
+  },
+  {
+   "id": 248,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.ncat.edu/admissions/undergraduate/how-to-apply.php"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "own"
+    ],
+    "source_url": "https://www.ncat.edu/admissions/undergraduate/how-to-apply.php"
+   },
+   "recs": {
+    "counselor": "not_accepted",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "추천서는 필요 없고, 보내도 심사에서 읽지 않아요. 에세이도 마찬가지예요.",
+    "rule_en": "Recommendation letters are not required and are not read. Personal essays are not read either.",
+    "source_url": "https://www.ncat.edu/admissions/undergraduate/how-to-apply.php"
+   },
+   "other": {
+    "summary_ko": "에세이는 심사에서 읽지 않아요. 대신 지원서의 활동 칸을 꼭 채워야 하고, 성적표에 12학년 수강 과목이 나와 있어야 해요.",
+    "summary_en": "NC A&T does not read essays. First-year applicants must fill in the activities section, and the transcript should show your senior-year course schedule.",
+    "source_url": "https://www.ncat.edu/admissions/undergraduate/how-to-apply.php"
+   }
+  },
+  {
+   "id": 249,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "주요 과목(영어·수학·사회·과학)만으로 낸 가중치 있는 GPA를 보고, 3.0 이상을 요구해요. Honors·AP·IB 수업에는 가중치를 줘요.",
+    "summary_en": "Nevada looks at a weighted GPA in academic core courses only (English, math, social sciences and natural sciences) and asks for at least 3.0. Honors, AP and IB classes get extra weight.",
+    "source_url": "https://www.unr.edu/admissions/freshman/requirements",
+    "short_ko": "주요 과목의 가중 GPA를 봄",
+    "short_en": "Weighted GPA in core courses"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.unr.edu/admissions/freshman/requirements"
+   },
+   "platforms": null,
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 250,
+   "gpa": {
+    "recalculates": "no",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "GPA를 다시 계산하지 않아요. 성적표에 적힌 GPA를 우리 학교의 성적 기준에 비춰서 봐요. 그래서 학교가 성적표에 GPA를 꼭 적어 줘야 해요.",
+    "summary_en": "UNCW does not recalculate your GPA. It reads the GPA on your transcript against your own school's grading scale, so your school must put a GPA on the transcript.",
+    "source_url": "https://uncw.edu/admissions/undergraduate/first-year/requirements/criteria"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://uncw.edu/admissions/undergraduate/first-year/requirements/criteria"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://www.uncw.edu/admissions/undergraduate/apply/"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "추천서는 필수가 아니지만 내는 것을 권해요. 낸다면 주요 과목(영어·외국어·수학·과학·사회) 선생님이나 카운슬러의 추천서를 선호해요.",
+    "rule_en": "A recommendation is encouraged but not required. If you send one, UNCW prefers it from a teacher of a core academic subject (English, foreign language, math, science or social studies) or your school counselor.",
+    "source_url": "https://uncw.edu/admissions/undergraduate/first-year/requirements/criteria",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": {
+    "summary_ko": "학교가 평소 GPA를 내지 않더라도 성적표에 GPA가 적혀 있어야 심사를 받을 수 있어요. 석차는 졸업반이 50명 이상일 때만 봐요.",
+    "summary_en": "Your high school must show a GPA on your transcript, even if it does not normally give one. Class rank is used only if your graduating class has 50 or more students.",
+    "source_url": "https://uncw.edu/admissions/undergraduate/first-year/requirements/criteria"
+   }
+  },
+  {
+   "id": 252,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "either",
+    "system": "STARS",
+    "summary_ko": "미국 고등학교에 다니는 지원자는 공식 성적표 대신 STARS에 과목과 성적을 직접 입력할 수 있어요. 국제학생이나 미국 밖에서 고등학교를 마치는 학생은 STARS를 쓸 수 없고 공식 성적표를 보내야 해요.",
+    "summary_en": "If you are still in a U.S. high school, you can enter your courses and grades in STARS instead of sending an official transcript. International applicants and students finishing high school outside the U.S. cannot use STARS and must send official transcripts.",
+    "source_url": "https://future.utsa.edu/freshman/stars/"
+   },
+   "platforms": {
+    "list": [
+     "applytexas",
+     "common_app"
+    ],
+    "source_url": "https://future.utsa.edu/freshman/admissions/"
+   },
+   "recs": {
+    "counselor": null,
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "추천서는 필수가 아니에요. 다만 지원서가 종합 심사로 넘어가는 경우에는 추천서 2장을 내라고 강하게 권해요.",
+    "rule_en": "Letters are not required. If your application goes to holistic review, UTSA strongly encourages two letters of recommendation.",
+    "source_url": "https://future.utsa.edu/freshman/admissions/",
+    "short_ko": "필수 추천서 없음",
+    "short_en": "No required letters"
+   },
+   "other": {
+    "summary_ko": "석차가 필요해요. 성적표에 석차가 없으면 입학처가 직접 석차를 정해요.",
+    "summary_en": "UTSA requires a class rank. If your transcript does not show one, the admissions office assigns a rank itself.",
+    "source_url": "https://future.utsa.edu/freshman/admissions/"
+   }
+  },
+  {
+   "id": 253,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "either",
+    "system": null,
+    "summary_ko": "지원서에 고등학교 GPA를 직접 입력하면 결과를 더 빨리 받을 수 있어요. 그 뒤에 공식 성적표를 보내야 하고, 졸업 후 최종 성적표도 내야 해요.",
+    "summary_en": "You can type your high school GPA into the application to get a faster decision. UND then asks for an official transcript later, and a final one after you graduate.",
+    "source_url": "https://und.edu/admissions/freshmen/apply.html"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://und.edu/admissions/freshmen/apply.html"
+   },
+   "recs": null,
+   "other": {
+    "summary_ko": "항공(Aviation) 전공은 Common App으로 지원할 수 없어요. 이 전공은 UND 자체 지원서로 지원해야 해요.",
+    "summary_en": "Aviation degrees are not available on the Common App. For those programs you must use UND's own application.",
+    "source_url": "https://und.edu/admissions/freshmen/apply.html"
+   }
+  },
+  {
+   "id": 254,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.wcupa.edu/_admissions/SCH_ADM/firstYear.aspx"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://www.wcupa.edu/_admissions/SCH_ADM/guidancecounselors.aspx"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 256,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "최소 GPA나 석차 기준이 없어요. 성적표가 지원서에서 가장 중요하다고 밝혔어요.",
+    "summary_en": "Florida Tech sets no minimum GPA or class rank. It says the transcript is the most important part of your application.",
+    "source_url": "https://www.fit.edu/admission/applying/first-year/",
+    "short_ko": "최소 GPA 기준 없음",
+    "short_en": "No minimum GPA"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.fit.edu/admission/applying/first-year/"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "own"
+    ],
+    "source_url": "https://www.fit.edu/admission/applying/first-year/"
+   },
+   "recs": {
+    "counselor": null,
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "추천서는 필수가 아니지만 강하게 권해요. 선생님, 멘토, 코치 중 한 분에게 받으면 돼요.",
+    "rule_en": "A letter of recommendation from a teacher, mentor or coach is highly recommended but not required.",
+    "source_url": "https://www.fit.edu/admission/applying/first-year/",
+    "short_ko": "필수 추천서 없음",
+    "short_en": "No required letters"
+   },
+   "other": null
+  },
+  {
+   "id": 257,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.kent.edu/admissions/first-year-student-requirements"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.kent.edu/admissions/first-year-student-requirements"
+   },
+   "recs": null,
+   "other": {
+    "summary_ko": "국제학생은 지원할 때 공식 서류를 스캔해서 보내도 돼요. 최종 공식 성적표와 졸업장은 입학한 뒤 직접 가져가 확인받아요.",
+    "summary_en": "International applicants can send scanned copies of their official school records when applying. The final official transcript and diploma are checked in person after you arrive.",
+    "source_url": "https://www.kent.edu/admissions/international-first-year-student-requirements"
+   }
+  },
+  {
+   "id": 258,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "UNLV의 입학 기준 중 하나는 주요 과목 13단위(영어 4, 수학 3, 사회 3, 자연과학 3)의 GPA 3.0이에요. 이 기준 대신 시험 점수 같은 다른 기준으로도 지원할 수 있어요.",
+    "summary_en": "One of UNLV's admission routes is a 3.0 GPA in 13 core units: 4 of English, 3 of math, 3 of social science and 3 of natural science. Other routes, such as test scores, can be used instead.",
+    "source_url": "https://www.unlv.edu/admissions/undergraduate/first-year",
+    "short_ko": "주요 과목 13단위의 GPA를 봄",
+    "short_en": "GPA in 13 core units"
+   },
+   "grades": {
+    "method": "either",
+    "system": null,
+    "summary_ko": "UNLV 지원서에 고등학교 과목과 성적을 직접 입력할 수 있어요. 입력하지 않았다면 공식 고등학교 성적표를 보내야 해요.",
+    "summary_en": "You can enter your high school classes and grades yourself in the UNLV application. If you do not, you must send your official high school transcript.",
+    "source_url": "https://www.unlv.edu/admissions/undergraduate/first-year"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "own"
+    ],
+    "source_url": "https://www.unlv.edu/admissions/undergraduate/first-year"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 259,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "either",
+    "system": null,
+    "summary_ko": "지원서에 내 GPA를 직접 입력하거나 고등학교 성적표를 보내면 돼요. 최종 공식 성적표가 도착할 때까지는 조건부 합격이에요.",
+    "summary_en": "You can type in your own GPA on the application or send a high school transcript. Admission stays provisional until UNM receives your final official transcript.",
+    "source_url": "https://admissions.unm.edu/information/"
+   },
+   "platforms": null,
+   "recs": {
+    "counselor": null,
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "추천서는 필요 없어요. 에세이와 포트폴리오도 내지 않아도 돼요.",
+    "rule_en": "Recommendations are not needed for admission. Essays and portfolios are not needed either.",
+    "source_url": "https://admissions.unm.edu/future-students/freshmen/index.html",
+    "short_ko": "필수 추천서 없음",
+    "short_en": "No required letters"
+   },
+   "other": null
+  },
+  {
+   "id": 260,
+   "gpa": {
+    "recalculates": "yes",
+    "years": null,
+    "courses": "core",
+    "weighting": "weighted",
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "UNF는 입학에 필요한 주요 과목(영어, 수학, 자연과학, 사회, 외국어, 학업 선택 과목)으로 GPA를 다시 계산해요. 성적이 C 이상이면 Honors 수업에 0.5점, AP·IB·AICE·dual enrollment 수업에 1점을 더해요.",
+    "summary_en": "UNF recalculates your GPA from the core courses it requires for entry (English, math, natural science, social science, foreign language and academic electives). Grades of C or higher get +0.5 in Honors and +1 in AP, IB, AICE or dual enrollment classes.",
+    "source_url": "https://www.unf.edu/admissions/freshman.html"
+   },
+   "grades": {
+    "method": null,
+    "system": null,
+    "summary_ko": "미국 지원자는 STARS에 성적을 직접 입력해 원서와 연결해야 해요(Common App으로 내도 마찬가지). 국제학생으로 지원하면 STARS를 쓸 수 없고, UNF 국제 입학처 안내에 따라 성적표를 내요.",
+    "summary_en": "U.S. applicants must enter their grades in STARS and link it to the application, even when applying with the Common App. If you apply as an international student you cannot use STARS; UNF's International Admissions page explains how to send your transcript.",
+    "source_url": "https://www.unf.edu/admissions/freshman.html"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.unf.edu/admissions/freshman.html"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 262,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://undergrad.nova.edu/admissions/freshman.html"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://undergrad.nova.edu/admissions/freshman.html"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 263,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.pace.edu/admission-and-aid/undergraduate-admission/how-apply"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app",
+     "coalition"
+    ],
+    "source_url": "https://www.pace.edu/admission-and-aid/undergraduate-admission/how-apply"
+   },
+   "recs": {
+    "counselor": null,
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "추천서 2장이 필요해요. 나를 잘 아는 선생님이나 카운슬러 누구에게 받아도 돼요.",
+    "rule_en": "Two letters of recommendation are required. They can come from a teacher or a counselor who knows you well.",
+    "source_url": "https://www.pace.edu/admission-and-aid/undergraduate-admission/how-apply",
+    "any_required": 2
+   },
+   "other": null
+  },
+  {
+   "id": 264,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.sdstate.edu/admissions/freshmen"
+   },
+   "platforms": null,
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 265,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.utrgv.edu/admissions/freshman/index.htm"
+   },
+   "platforms": null,
+   "recs": null,
+   "other": {
+    "summary_ko": "미국 밖 고등학교를 다녔다면, UTRGV가 인정하는 성적 평가 기관 중 한 곳에 성적표를 보내 평가를 받아야 해요.",
+    "summary_en": "If you went to high school outside the U.S., you must send your transcript to one of the evaluation companies UTRGV approves.",
+    "source_url": "https://www.utrgv.edu/admissions/freshman/index.htm"
+   }
+  },
+  {
+   "id": 266,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "Wyoming의 입학 기준은 가중치 없는 4.0 만점 누적 GPA를 써요.",
+    "summary_en": "Wyoming's admission rules use your cumulative unweighted GPA on a 4.0 scale.",
+    "source_url": "https://www.uwyo.edu/admissions/apply.html",
+    "short_ko": "가중치 없는 누적 GPA를 씀",
+    "short_en": "Uses unweighted cumulative GPA"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.uwyo.edu/admissions/freshman/index.html"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.uwyo.edu/admissions/freshman/index.html"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 267,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://aurora.edu/admission/undergraduate/index.html"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://aurora.edu/admission/undergraduate/index.html"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 268,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": "지원할 때는 지원자 포털에 비공식 성적표를 직접 올려도 심사를 받을 수 있어요. 최종 공식 성적표는 입학 전에 학교가 보내야 해요.",
+    "summary_en": "You can upload an unofficial transcript in your applicant portal to get an admission decision. Your school must send the final official transcript before you enroll.",
+    "source_url": "https://www.cmich.edu/undergraduate/counselors"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.cmich.edu/undergraduate/counselors"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 269,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.suffolk.edu/undergraduate-admission/information-for/freshman"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "own"
+    ],
+    "source_url": "https://www.suffolk.edu/undergraduate-admission/information-for/freshman"
+   },
+   "recs": {
+    "counselor": null,
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "추천서 1장이 필수 지원 서류에 들어 있어요.",
+    "rule_en": "One letter of recommendation is part of the required application materials.",
+    "source_url": "https://www.suffolk.edu/undergraduate-admission/information-for/freshman",
+    "any_required": 1,
+    "short_ko": "추천서 1장",
+    "short_en": "1 letter"
+   },
+   "other": null
+  },
+  {
+   "id": 270,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.utep.edu/admissions/first-time-in-college/index.html"
+   },
+   "platforms": null,
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 271,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://umaine.edu/admissions/apply/apply-info/"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "own"
+    ],
+    "source_url": "https://umaine.edu/admissions/apply/apply-info/"
+   },
+   "recs": {
+    "counselor": null,
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "신입생 지원자는 학교 추천서 1장이 필요해요.",
+    "rule_en": "First-year applicants need one school recommendation.",
+    "source_url": "https://umaine.edu/admissions/apply/apply-info/",
+    "any_required": 1,
+    "short_ko": "학교 추천서 1장",
+    "short_en": "1 school recommendation"
+   },
+   "other": null
+  },
+  {
+   "id": 272,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.bgsu.edu/admissions/apply-now/freshmen/application-instructions.html"
+   },
+   "platforms": null,
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 273,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://calbaptist.edu/admissions-aid/undergraduate/how-to-apply/application-requirements/"
+   },
+   "platforms": null,
+   "recs": {
+    "counselor": null,
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "추천서는 입학 심사에 필요하지 않아요.",
+    "rule_en": "Letters of recommendation are not required for admission.",
+    "source_url": "https://calbaptist.edu/admissions-aid/undergraduate/how-to-apply/application-requirements/",
+    "short_ko": "필수 추천서 없음",
+    "short_en": "No required letters"
+   },
+   "other": null
+  },
+  {
+   "id": 274,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.harding.edu/admissions/apply-undergrad/"
+   },
+   "platforms": null,
+   "recs": {
+    "counselor": null,
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "지원서를 낼 때 추천인 한 명을 꼭 적어야 해요.",
+    "rule_en": "You must list a reference when you submit your application.",
+    "source_url": "https://www.harding.edu/admissions/apply-undergrad/",
+    "any_required": 1,
+    "short_ko": "추천인 1명 기재",
+    "short_en": "1 reference listed"
+   },
+   "other": null
+  },
+  {
+   "id": 275,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "NAU는 자체 core GPA를 써요. 필수 주요 과목 14개(영어·수학·실험 과학·사회·예술 또는 직업기술)만으로 가중치 없는 4.0 만점 GPA를 계산해요.",
+    "summary_en": "NAU uses its own core GPA: an unweighted GPA on a 4.0 scale made only from the 14 required core courses (English, math, lab science, social science, and fine arts or career and technical education).",
+    "source_url": "https://in.nau.edu/admissions/frequently-asked-questions/plan-ahead/",
+    "short_ko": "주요 과목 14개의 가중치 없는 GPA",
+    "short_en": "Unweighted GPA in 14 core courses"
+   },
+   "grades": {
+    "method": "self_report",
+    "system": null,
+    "summary_ko": "NAU 지원서에 비공식 성적표를 보면서 성적을 직접 입력해요. 공식 성적표는 합격하고 입학을 수락한 뒤에 보내요.",
+    "summary_en": "You enter your grades yourself on the NAU application, using your unofficial transcript. Official transcripts are sent only after you are admitted and accept the offer.",
+    "source_url": "https://in.nau.edu/admissions/freshman-students/"
+   },
+   "platforms": null,
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 276,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": "지원 단계에서는 비공식 성적표만 내도 돼요. 공식 성적표는 등록하는 학생만 내면 돼요.",
+    "summary_en": "An unofficial transcript is enough to complete your application. Official transcripts are required if you enroll.",
+    "source_url": "https://www.newhaven.edu/admissions/undergraduate/the-application-process/first-year-student-application-process/index.php"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "own"
+    ],
+    "source_url": "https://www.newhaven.edu/admissions/undergraduate/the-application-process/first-year-student-application-process/index.php"
+   },
+   "recs": {
+    "counselor": null,
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "추천서는 선택 사항이에요.",
+    "rule_en": "A letter of recommendation is optional.",
+    "source_url": "https://www.newhaven.edu/admissions/undergraduate/the-application-process/first-year-student-application-process/index.php",
+    "short_ko": "필수 추천서 없음",
+    "short_en": "No required letters"
+   },
+   "other": null
+  },
+  {
+   "id": 277,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://wmich.edu/admissions/assured-admission"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://wmich.edu/admissions/first-year-apply/criteria"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 278,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "정해진 최소 GPA 기준은 따로 없다고 밝혔어요.",
+    "summary_en": "Biola says there is no single cutoff GPA.",
+    "source_url": "https://www.biola.edu/admissions/undergrad/first-time",
+    "short_ko": "정해진 GPA 커트라인 없음",
+    "short_en": "No single GPA cutoff"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": "지원할 때는 비공식 성적표를 올려도 돼요. 합격한 뒤에는 공식 성적표를 내야 해요.",
+    "summary_en": "You can upload an unofficial transcript when you apply. An official transcript is required once you are admitted.",
+    "source_url": "https://www.biola.edu/admissions/undergrad/first-time"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.biola.edu/admissions/undergrad/first-time"
+   },
+   "recs": null,
+   "other": {
+    "summary_ko": "Biola는 기독교 신앙이 있는 학생만 받아요. 지원서에 자신의 신앙에 대해 쓰는 Biola 자체 에세이가 있어요.",
+    "summary_en": "Biola admits only students who are Christian believers. The application has Biola's own essays about your faith.",
+    "source_url": "https://www.biola.edu/admissions/undergrad/first-time"
+   }
+  },
+  {
+   "id": 279,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": "카운슬러가 공식 성적표를 보내거나, 본인이 비공식 사본을 직접 올려도 돼요. 성적표에는 석차가 있거나, 학교가 석차를 매기지 않는다는 설명이 있어야 해요.",
+    "summary_en": "Your counselor can send the official transcript, or you can upload an unofficial copy yourself. It must show your class rank or include a statement that your school does not rank.",
+    "source_url": "https://www.admissions.txst.edu/future-students/freshman/how-to-apply.html"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app",
+     "applytexas"
+    ],
+    "source_url": "https://www.admissions.txst.edu/future-students/freshman/how-to-apply.html"
+   },
+   "recs": {
+    "counselor": null,
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "추천서는 필수가 아니에요. 보내고 싶다면 추천서에 지원자의 법적 이름 전체, 생년월일, 집 주소가 들어가야 해요.",
+    "rule_en": "A letter of recommendation is not required. If you choose to send one, it must include your full legal name, date of birth and home address.",
+    "source_url": "https://www.admissions.txst.edu/contact/faq.html",
+    "short_ko": "필수 추천서 없음",
+    "short_en": "No required letters"
+   },
+   "other": {
+    "summary_ko": "학교가 석차를 매기지 않으면 Texas State가 직접 석차를 정해요. 수업 난이도, 성적, 학교 소개 자료를 보고 정해요.",
+    "summary_en": "If your school does not rank students, Texas State assigns you a class rank itself, based on how hard your courses were, your grades and your school's profile.",
+    "source_url": "https://www.admissions.txst.edu/future-students/freshman/admission-requirements.html"
+   }
+  },
+  {
+   "id": 280,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.hartford.edu/admission/undergraduate/first-year/default.aspx"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.hartford.edu/admission/undergraduate/first-year/default.aspx"
+   },
+   "recs": {
+    "counselor": null,
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "신입생 지원 페이지에는 추천서가 선택이라고 적혀 있어요. 그런데 카운슬러용 안내 페이지에는 선생님이나 카운슬러 추천서 1장이 필요하다고 적혀 있어요. 지원 전에 학교에 확인하세요.",
+    "rule_en": "The first-year page says a letter of recommendation is optional, but Hartford's page for school counselors lists one letter from a teacher or counselor as required. Check with the university before you apply.",
+    "source_url": "https://www.hartford.edu/admission/undergraduate/first-year/default.aspx",
+    "short_ko": "선택 또는 1장 (안내가 서로 달라요)",
+    "short_en": "Optional or 1 (pages differ)"
+   },
+   "other": null
+  },
+  {
+   "id": 281,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": "입학 심사에는 공식 성적표와 비공식 성적표 중 어느 것을 내도 돼요.",
+    "summary_en": "You can send either an official or an unofficial transcript for the admission decision.",
+    "source_url": "https://uindy.edu/registrar/academic-catalogs/c2026-2027/admission"
+   },
+   "platforms": null,
+   "recs": {
+    "counselor": null,
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "추천서는 필수가 아니에요. 보내면 심사에 포함돼요.",
+    "rule_en": "Letters of recommendation are not required. If you send them, they are considered.",
+    "source_url": "https://uindy.edu/registrar/academic-catalogs/c2026-2027/admission",
+    "short_ko": "필수 추천서 없음",
+    "short_en": "No required letters"
+   },
+   "other": null
+  },
+  {
+   "id": 282,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "either",
+    "system": null,
+    "summary_ko": "지원서에 GPA를 직접 입력하면 결과를 더 빨리 받을 수 있어요. 합격하면 최종 고등학교 성적표를 보내 확인받아야 해요.",
+    "summary_en": "You may enter your GPA yourself on the application to get a faster decision. If you are admitted, you must send a final high school transcript to confirm it.",
+    "source_url": "https://www.memphis.edu/admissions/basics/freshmen.php"
+   },
+   "platforms": null,
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 283,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": "처음 심사 때는 공식 성적표나 비공식 성적표 어느 쪽이든 낼 수 있어요. 졸업한 뒤에는 공식 최종 성적표를 내야 해요.",
+    "summary_en": "You can send an official or unofficial high school transcript for the first review. The official final transcript is needed after you graduate.",
+    "source_url": "https://uwm.edu/undergrad-admission/apply/new-freshman/"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://uwm.edu/undergrad-admission/apply/new-freshman/"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "추천서는 필수가 아니에요. 보내면 심사에 포함돼요.",
+    "rule_en": "Letters of recommendation are not required. If you send them, they are considered.",
+    "source_url": "https://uwm.edu/undergrad-admission/apply/new-freshman/",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": null
+  },
+  {
+   "id": 284,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.usu.edu/admissions/apply/"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.usu.edu/admissions/deferment/index"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 285,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": null,
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.wichita.edu/admissions/undergraduate/index.php"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 286,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "Boise State는 가중치 없는 누적 GPA로 심사해요. 학교 GPA에 가중치가 들어갔는지 분명하지 않거나 고등학교를 두 곳 이상 다녔다면, 대학이 가중치 없는 4.0 만점으로 직접 계산하고 +/− 성적도 반영해요.",
+    "summary_en": "Boise State uses your cumulative unweighted GPA. If your school's weighting is unclear, or you have transcripts from two or more high schools, it calculates the GPA itself on an unweighted 4.0 scale, and plus/minus grades count.",
+    "source_url": "https://www.boisestate.edu/admissions/apply/nonresident/",
+    "short_ko": "가중치 없는 GPA 사용 (필요하면 학교가 계산)",
+    "short_en": "Uses unweighted GPA (calculates it if needed)"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": "학교가 공식 성적표를 보내요. 국제학생은 먼저 비공식 성적표를 내도 되고, 공식 성적표는 두 번째 학기 수강 신청 전까지 내면 돼요.",
+    "summary_en": "Your school sends an official transcript. International students may send an unofficial transcript first; the official one is needed before registering for the second semester.",
+    "source_url": "https://www.boisestate.edu/global-international/apply/ia-international-first-year-admission/"
+   },
+   "platforms": null,
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": 2,
+    "rule_ko": "추천서는 필수가 아니에요. 자동 입학 기준에 못 미치면 2장까지 내라고 권하고, 학업을 잘 아는 분에게 받으라고 해요. 2장 넘게는 보내지 마세요.",
+    "rule_en": "Letters are not required. If you do not meet the automatic admission standards, you are encouraged to send up to two, from people who know your schoolwork. Do not send more than two.",
+    "source_url": "https://www.boisestate.edu/admissions/apply/nonresident/",
+    "short_ko": "선택 (최대 2장)",
+    "short_en": "Optional (up to 2)"
+   },
+   "other": null
+  },
+  {
+   "id": 287,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.unomaha.edu/undergraduate-admissions/apply/first-year/how-to-apply.php"
+   },
+   "platforms": null,
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 289,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "self_report",
+    "system": null,
+    "summary_ko": "지원할 때 누적 GPA를 직접 적어 내요. 공식 성적표는 졸업한 뒤 고등학교가 대학으로 바로 보내요.",
+    "summary_en": "You report your own cumulative GPA when you apply. Your high school sends the official transcript after you graduate.",
+    "source_url": "https://www.montana.edu/admissions/apply/freshman.html"
+   },
+   "platforms": null,
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 290,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "NIU는 고등학교 성적표에 적힌 GPA를 봐요. 성적표에 가중치 있는 GPA가 있으면 그것도 반영해요.",
+    "summary_en": "NIU looks at the GPA shown on your high school transcript. If the transcript has a weighted GPA, NIU considers it.",
+    "source_url": "https://www.niu.edu/admissions/path/first-year/test-free.shtml",
+    "short_ko": "성적표의 GPA 사용 (가중·비가중 모두)",
+    "short_en": "Uses transcript GPA (weighted or unweighted)"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.niu.edu/admissions/path/first-year/index.shtml"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.niu.edu/admissions/path/first-year/index.shtml"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 291,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.oakland.edu/futurestudents/apply/freshmen/"
+   },
+   "platforms": null,
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "신입생 지원에 추천서는 필수가 아니에요.",
+    "rule_en": "Oakland does not require letters of recommendation for freshman admission.",
+    "source_url": "https://www.oakland.edu/futurestudents/apply/freshmen/",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": null
+  },
+  {
+   "id": 292,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.usm.edu/undergraduate-admissions/applicants.php"
+   },
+   "platforms": null,
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 293,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": "UIW 지원 포털에 비공식 성적표를 올려도 돼요. 합격한 뒤에는 공식 최종 성적표를 내야 해요.",
+    "summary_en": "You can upload an unofficial transcript in the UIW application portal. An official final transcript is needed after you are accepted.",
+    "source_url": "https://www.uiw.edu/admissions/freshman-admissions/admission-to-uiw.html"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "applytexas",
+     "common_app"
+    ],
+    "source_url": "https://www.uiw.edu/admissions/freshman-admissions/admission-to-uiw.html"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 294,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "either",
+    "system": "STARS",
+    "summary_ko": "모든 지원자는 공식 고등학교 성적표를 내야 해요. STARS에 과목과 성적을 직접 입력하면 성적표를 낸 것과 같게 쳐 줘요.",
+    "summary_en": "Every applicant must send an official high school transcript, but Kean says completing a STARS report counts the same as sending the transcript.",
+    "source_url": "https://www.kean.edu/offices/admissions-0/freshman-application-instructions"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.kean.edu/offices/admissions-0/freshman-application-instructions"
+   },
+   "recs": {
+    "counselor": null,
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "SAT 점수 없이 지원하면 추천서 2장이 필수예요. 선생님, 카운슬러, 고용주, 코치 등 누구에게 받아도 돼요. 그 밖의 지원자와 국제학생에게는 권장 사항이에요.",
+    "rule_en": "If you apply without SAT scores, 2 letters are required. They can be from a teacher, counselor, employer or coach. For other applicants and international applicants they are recommended.",
+    "source_url": "https://www.kean.edu/offices/admissions-0/freshman-application-instructions",
+    "short_ko": "SAT 없이 지원하면 2장",
+    "short_en": "2 if applying without SAT"
+   },
+   "other": {
+    "summary_ko": "국제학생은 고등학교 성적표를 NACES 소속 기관에서 과목별로 평가받아(GPA 포함) 그 결과를 내야 해요.",
+    "summary_en": "International applicants must send a course-by-course evaluation of their high school transcript, including GPA, done by a NACES member agency.",
+    "source_url": "https://www.kean.edu/offices/admissions/international-freshmen-applicants"
+   }
+  },
+  {
+   "id": 296,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.georgiasouthern.edu/admissions-aid/international-students/admission-requirements-for-international-students"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.georgiasouthern.edu/admissions-aid/international-students/admission-requirements-for-international-students"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 297,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.odu.edu/admission/undergraduate"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.odu.edu/admission/undergraduate/hs-counselors"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "추천서는 선택이에요. 활동 이력서, 자기소개 글과 함께 선택 서류로 안내해요.",
+    "rule_en": "Letters of recommendation are optional. ODU lists them, with an activity resume and a personal statement, as optional items.",
+    "source_url": "https://www.odu.edu/admission/undergraduate",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": null
+  },
+  {
+   "id": 298,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.cau.edu/admissions/undergraduate-admissions"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.cau.edu/admissions/undergraduate-admissions"
+   },
+   "recs": {
+    "counselor": null,
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "국제학생은 서류를 낼 때 추천서와 자기소개 글도 함께 보내라고 안내해요. 몇 장인지는 나와 있지 않아요.",
+    "rule_en": "International applicants are asked to send letters of recommendation and a personal statement with their documents. The page does not say how many letters.",
+    "source_url": "https://www.cau.edu/admissions/undergraduate-admissions/international-admissions",
+    "short_ko": "국제학생은 추천서 필요",
+    "short_en": "Required for international applicants"
+   },
+   "other": {
+    "summary_ko": "국제학생은 성적표를 World Education Services(WES)에서 평가받아야 한다고 국제학생 입학 안내에 나와 있어요.",
+    "summary_en": "For international applicants, CAU's international admissions page says transcripts must be evaluated through World Education Services (WES).",
+    "source_url": "https://www.cau.edu/admissions/undergraduate-admissions/international-admissions"
+   }
+  },
+  {
+   "id": 299,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.mercy.edu/admissions-aid/first-time-freshman-admissions/admissions-requirements"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.mercy.edu/admissions-aid/first-time-freshman-admissions/admissions-requirements"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "추천서는 필수 서류 목록에 없어요. 다만 추천서도 심사에서 함께 보는 요소라고 밝혔어요.",
+    "rule_en": "Letters of recommendation are not on the required list. Mercy says letters are one of the other things it considers.",
+    "source_url": "https://ug.catalog.mercy.edu/admissions/undergraduate",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": null
+  },
+  {
+   "id": 300,
+   "gpa": {
+    "recalculates": "yes",
+    "years": null,
+    "courses": "core",
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "Kennesaw State는 필수 고교 과목 17단위(영어·수학·과학·사회, 그리고 외국어나 미국 수어 또는 컴퓨터 과학)만으로 고등학교 GPA를 다시 계산해요.",
+    "summary_en": "Kennesaw State recalculates your high school GPA using only the 17 required high school courses: English, math, science, social science, and foreign language (or American Sign Language or computer science).",
+    "source_url": "https://www.kennesaw.edu/admissions/undergraduate/high-school-counselors/index.php"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.kennesaw.edu/admissions/undergraduate/admission-requirements/freshman.php"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://www.kennesaw.edu/admissions/undergraduate/apply.php"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 301,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "성적표에 가중 GPA와 비가중 GPA가 둘 다 있으면, Missouri State는 둘 중 더 높은 쪽으로 봐요.",
+    "summary_en": "If your transcript shows both a weighted and an unweighted GPA, Missouri State considers whichever is higher.",
+    "source_url": "https://www.missouristate.edu/Admissions/admission-requirements.htm",
+    "short_ko": "성적표 GPA 중 더 높은 쪽 사용",
+    "short_en": "Uses the higher transcript GPA"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": "국제학생은 평가용으로 비공식 성적표를 지원 포털에 올릴 수 있어요. 원어 성적표와 영어 번역본을 함께 내야 해요.",
+    "summary_en": "International students can upload unofficial transcripts to the application portal for evaluation. Send them in the original language together with an English translation.",
+    "source_url": "https://www.missouristate.edu/InternationalServices/intlfreshapp.htm"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.missouristate.edu/FutureStudents/undergraduate-application.htm"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 302,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://louisiana.edu/admissions-aid/application-process"
+   },
+   "platforms": null,
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 306,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "Anderson은 고등학교 성적표에 적힌 가중치 있는 GPA를 봐요.",
+    "summary_en": "Anderson considers the weighted GPA shown on your high school transcript.",
+    "source_url": "https://andersonuniversity.edu/admission-enrollment/undergraduate/on-campus/",
+    "short_ko": "성적표의 가중 GPA 사용",
+    "short_en": "Uses transcript weighted GPA"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://andersonuniversity.edu/admission-enrollment/undergraduate/on-campus/"
+   },
+   "platforms": null,
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "추천서는 선택이에요. 이력서와 에세이(또는 글 샘플)도 선택이에요.",
+    "rule_en": "A letter of recommendation is optional. A résumé and an essay or writing sample are optional too.",
+    "source_url": "https://andersonuniversity.edu/admission-enrollment/undergraduate/on-campus/",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": null
+  },
+  {
+   "id": 307,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://admissions.appstate.edu/apply/application-requirements"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://admissions.appstate.edu/apply/first-year-student"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 308,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.bentley.edu/undergraduate/apply/first-year-applicant"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "coalition"
+    ],
+    "source_url": "https://www.bentley.edu/undergraduate/apply/first-year-applicant"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 1,
+    "extra_allowed": null,
+    "rule_ko": "추천서는 2장이에요. 카운슬러 1장, 그리고 내 강점과 재능을 말해 줄 수 있는 선생님 1장이에요.",
+    "rule_en": "Two letters: one from your counselor and one from a teacher who can speak to your strengths and talents.",
+    "source_url": "https://www.bentley.edu/undergraduate/apply/first-year-applicant"
+   },
+   "other": null
+  },
+  {
+   "id": 309,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": "학교가 공식 성적표를 보내요. 미국·캐나다 밖에서 공부했다면 성적표를 Berklee에 바로 보내지 말고, 먼저 성적 평가 기관의 평가(credential evaluation)를 받아야 할 수 있어요. IB Diploma를 받은 학생은 이 평가가 면제돼요.",
+    "summary_en": "Your school sends an official transcript. If you studied outside the United States or Canada, do not send it straight to Berklee: you may need a credential evaluation first (IB Diploma holders are exempt).",
+    "source_url": "https://college.berklee.edu/admissions/undergraduate/supportingmaterials"
+   },
+   "platforms": {
+    "list": [
+     "own"
+    ],
+    "source_url": "https://college.berklee.edu/admissions/undergraduate/how-to-apply"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": 2,
+    "rule_ko": "추천서는 필수가 아니에요. 원하면 선택 자료로 2장까지 낼 수 있어요.",
+    "rule_en": "Recommendation letters are not required. You may send up to two as optional supplemental materials.",
+    "source_url": "https://college.berklee.edu/admissions/undergraduate/how-to-apply",
+    "short_ko": "선택 (최대 2장)",
+    "short_en": "Optional (up to 2)"
+   },
+   "other": {
+    "summary_ko": "Berklee는 Common App을 받지 않고 에세이도 요구하지 않아요. 대신 Bachelor of Music 지원자는 실시간 오디션과 인터뷰를 봐요.",
+    "summary_en": "Berklee does not take the Common App and asks for no essay. Instead, Bachelor of Music applicants do a live audition and interview.",
+    "source_url": "https://college.berklee.edu/admissions/undergraduate/how-to-apply"
+   }
+  },
+  {
+   "id": 310,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.bryant.edu/undergraduate/undergraduate-admission/applying-bryant/first-year-students"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://www.bryant.edu/undergraduate/undergraduate-admission/applying-bryant/first-year-students"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "카운슬러가 학교 보고서(secondary school report)를 보내고, 학업 추천서 1장이 필요해요.",
+    "rule_en": "Your counselor sends the secondary school report, and you need one academic letter of reference.",
+    "source_url": "https://www.bryant.edu/undergraduate/undergraduate-admission/applying-bryant/first-year-students",
+    "any_required": 1,
+    "short_ko": "카운슬러 서류 + 학업 추천서 1장",
+    "short_en": "Counselor report + 1 academic letter"
+   },
+   "other": null
+  },
+  {
+   "id": 311,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://enrollmentmanagement.baruch.cuny.edu/undergraduate-admissions/how-to-apply/"
+   },
+   "platforms": null,
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "추천서는 선택이지만, Baruch는 추천서와 에세이를 권장 자료로 안내해요. CUNY Application의 'Recommendation' 칸에서 추천인에게 요청을 보내요.",
+    "rule_en": "Recommendation letters are optional, but Baruch lists them and an essay as recommended materials. You request a letter in the 'Recommendation' section of the CUNY Application.",
+    "source_url": "https://www.cuny.edu/admissions/undergraduate/apply/application-review/",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": null
+  },
+  {
+   "id": 312,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.brooklyn.edu/admissions-aid/first-year/how-to-apply/requirements-and-deadlines/"
+   },
+   "platforms": null,
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "일반 전형에서는 추천서가 선택이에요. 지원하려는 전공이 추가 자료를 요구하는지는 따로 확인해요.",
+    "rule_en": "Recommendation letters are optional for general admission. Check whether your intended major asks for extra materials.",
+    "source_url": "https://www.cuny.edu/admissions/undergraduate/apply/application-review/",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": null
+  },
+  {
+   "id": 313,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.cuny.edu/admissions/undergraduate/apply/"
+   },
+   "platforms": null,
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "일반 전형에서는 추천서가 선택이에요. 지원하려는 전공이 추가 자료를 요구하는지는 따로 확인해요.",
+    "rule_en": "Recommendation letters are optional for general admission. Check whether your intended major asks for extra materials.",
+    "source_url": "https://www.cuny.edu/admissions/undergraduate/apply/application-review/",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": null
+  },
+  {
+   "id": 314,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.citytech.cuny.edu/admissions/"
+   },
+   "platforms": null,
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "일반 전형에서는 추천서가 선택이에요. 지원하려는 전공이 추가 자료를 요구하는지는 따로 확인해요.",
+    "rule_en": "Recommendation letters are optional for general admission. Check whether your intended major asks for extra materials.",
+    "source_url": "https://www.cuny.edu/admissions/undergraduate/apply/application-review/",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": null
+  },
+  {
+   "id": 315,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.qc.cuny.edu/admissions/apply-to-queens-college/"
+   },
+   "platforms": null,
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "일반 전형에서는 추천서가 선택이에요. 지원하려는 전공이 추가 자료를 요구하는지는 따로 확인해요.",
+    "rule_en": "Recommendation letters are optional for general admission. Check whether your intended major asks for extra materials.",
+    "source_url": "https://www.cuny.edu/admissions/undergraduate/apply/application-review/",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": null
+  },
+  {
+   "id": 316,
+   "gpa": {
+    "recalculates": "yes",
+    "years": "9-11",
+    "courses": null,
+    "weighting": "weighted",
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "Cal Poly는 9~11학년의 대학 준비 과목(college-prep)으로 가중치 있는 GPA를 계산해요. 지원서에 내가 입력한 과목이 기준이에요. Honors·대학 수준·AP·IB 수업은 최대 8학기까지 가중치를 받아요.",
+    "summary_en": "Cal Poly uses a weighted GPA from your 9th-11th grade college-prep courses, as you enter them on the application. Honors, college-level, AP and IB courses get extra weight for up to eight semesters.",
+    "source_url": "https://www.calpoly.edu/admissions/first-year-student/selection-criteria"
+   },
+   "grades": {
+    "method": "self_report",
+    "system": null,
+    "summary_ko": "Cal State Apply 지원서에 과목과 성적을 직접 입력해요. 공식 성적표는 Cal Poly가 요청할 때만 보내요.",
+    "summary_en": "You enter your courses and grades yourself on Cal State Apply. Do not send official transcripts unless Cal Poly asks for them.",
+    "source_url": "https://www.calpoly.edu/admissions/first-year-student/selection-criteria"
+   },
+   "platforms": {
+    "list": [
+     "csu"
+    ],
+    "source_url": "https://www.calpoly.edu/admissions/first-year-student/how-to-apply"
+   },
+   "recs": {
+    "counselor": "not_accepted",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "추천서와 에세이는 Cal Poly 선발에 쓰이지 않아요.",
+    "rule_en": "Recommendation letters and essays are not part of Cal Poly's selection.",
+    "source_url": "https://www.calpoly.edu/admissions/not-selected/admission-decision-appeals"
+   },
+   "other": {
+    "summary_ko": "지원할 때 전공을 꼭 정해야 해요. 같은 전공에 지원한 학생들끼리 비교해요.",
+    "summary_en": "You must choose a major when you apply, and you are compared with other applicants to that same major.",
+    "source_url": "https://www.calpoly.edu/admissions/first-year-student/selection-criteria"
+   }
+  },
+  {
+   "id": 321,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": "지원할 때는 비공식 고등학교 성적표면 돼요. 입학처에 이메일로 보내거나, 카운슬러가 Common App으로 보내면 돼요.",
+    "summary_en": "An unofficial high school transcript is enough to apply. You can email it to admissions or have your counselor send it through the Common App.",
+    "source_url": "https://calvin.edu/admissions/first-year-students"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://calvin.edu/admissions/first-year-students"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 322,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.cedarville.edu/admissions/undergraduate/admission-requirements"
+   },
+   "platforms": null,
+   "recs": {
+    "counselor": null,
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "Cedarville는 기독교 지도자(Christian leader)의 추천이 꼭 필요해요. 지원 요건 페이지에는 선생님이나 카운슬러 추천서 요구가 없어요.",
+    "rule_en": "Cedarville requires a recommendation from a Christian leader. The requirements page does not ask for teacher or counselor letters.",
+    "source_url": "https://www.cedarville.edu/admissions/undergraduate/admission-requirements",
+    "short_ko": "기독교 지도자 추천서 필수",
+    "short_en": "Christian leader recommendation"
+   },
+   "other": {
+    "summary_ko": "기독교 대학이에요. 모든 지원자는 예수 그리스도와의 개인적인 관계를 보여 주는 내용과 기독교 지도자의 추천을 내야 해요.",
+    "summary_en": "This is a Christian university: every applicant must show evidence of a personal relationship with Jesus Christ and give a Christian leader recommendation.",
+    "source_url": "https://www.cedarville.edu/admissions/undergraduate/admission-requirements"
+   }
+  },
+  {
+   "id": 323,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": "학교가 보내는 공식 성적표나 내가 직접 보내는 비공식 성적표 중 어느 쪽으로도 지원서 심사를 받을 수 있어요.",
+    "summary_en": "Coastal can review your application with either an official transcript (sent by your school) or a non-official one (sent by you).",
+    "source_url": "https://www.coastal.edu/admissions/freshman/freshmanapp/"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.coastal.edu/admissions/freshman/freshmanapp/"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "추천서는 필수가 아니에요. 원하면 추천서·에세이·이력서를 추가 자료로 낼 수 있어요.",
+    "rule_en": "Recommendation letters are not required. You may add them, an essay or a resume as additional materials.",
+    "source_url": "https://www.coastal.edu/admissions/freshman/freshmanapp/",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": null
+  },
+  {
+   "id": 324,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "다른 주 학생은 보통 성적표에 적힌 가중치 있는 GPA를 그대로 써요. 지원자의 약 5%만 새로 계산하는데, 성적표에 GPA가 없거나, 다른 성적 체계를 쓰거나, 해외(international) 성적표인 경우가 그 예예요.",
+    "summary_en": "For out-of-state students, the College typically uses the weighted GPA on your transcript. It works out a new weighted GPA for about 5% of applicants, for example when the transcript shows no GPA, uses another grading scale, or is an international transcript.",
+    "source_url": "https://charleston.edu/admission/school-counselor-info.php",
+    "short_ko": "성적표의 가중 GPA 사용 (일부는 다시 계산)",
+    "short_en": "Uses transcript weighted GPA (recalculates some)"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": "비공식 성적표(PDF)를 내가 직접 올려도 되고, 학교가 공식 성적표를 보내도 돼요. 어느 쪽이든 똑같이 받아요. 공식 최종 성적표는 졸업 후 고등학교가 보내요.",
+    "summary_en": "You can upload an unofficial transcript (PDF) yourself, or your school can send an official one. The College has no preference. The official final transcript comes from your high school after graduation.",
+    "source_url": "https://charleston.edu/admission/apply/undergraduate/index.php"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://charleston.edu/admission/apply/undergraduate/index.php"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": 2,
+    "rule_ko": "추천서는 선택이에요. 낸다면 2장까지만, 카운슬러나 선생님에게 받아요.",
+    "rule_en": "Letters are optional. If you send them, keep it to two, from your college counselor and/or teachers.",
+    "source_url": "https://charleston.edu/admission/apply/undergraduate/index.php",
+    "short_ko": "선택 (최대 2장)",
+    "short_en": "Optional (up to 2)"
+   },
+   "other": null
+  },
+  {
+   "id": 325,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.colum.edu/admissions/requirements/freshman"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.colum.edu/admissions/requirements/freshman"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 326,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "EKU는 4.0 만점의 가중치 없는 고등학교 GPA를 기준으로 입학 단계를 나눠요.",
+    "summary_en": "EKU's admission levels are based on your unweighted high school GPA on a 4.0 scale.",
+    "source_url": "https://www.eku.edu/admissions/",
+    "short_ko": "가중치 없는 GPA를 씀",
+    "short_en": "Uses an unweighted GPA"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.eku.edu/admissions/"
+   },
+   "platforms": null,
+   "recs": null,
+   "other": {
+    "summary_ko": "성적표가 영어가 아니거나 4.0 만점 체계가 아니면, 공식 평가(evaluation)와 번역본을 내야 해요.",
+    "summary_en": "If your transcript is not in English or not on a 4.0 grade scale, EKU asks for an official evaluation and translation.",
+    "source_url": "https://www.eku.edu/admissions/"
+   }
+  },
+  {
+   "id": 329,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "Embry-Riddle는 정해진 최저 GPA 기준이 없다고 밝혔어요.",
+    "summary_en": "Embry-Riddle says there is no hard minimum GPA cutoff.",
+    "source_url": "https://erau.edu/admissions/undergraduate-admissions/first-time-students",
+    "short_ko": "정해진 GPA 커트라인 없음",
+    "short_en": "No hard GPA cutoff"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://erau.edu/admissions/undergraduate-admissions/first-time-students"
+   },
+   "platforms": null,
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": 2,
+    "rule_ko": "추천서는 필수가 아니에요. 원하면 에세이·이력서와 함께 추천서 2장을 낼 수 있고, 심사에 참고해요.",
+    "rule_en": "Recommendation letters are not required. You may send two, along with an essay and a resume, to help the school assess you.",
+    "source_url": "https://erau.edu/admissions/undergraduate-admissions/first-time-students",
+    "short_ko": "선택 (최대 2장)",
+    "short_en": "Optional (up to 2)"
+   },
+   "other": {
+    "summary_ko": "비행(flight) 전공 학생은 비행 수업에 등록하기 전에 FAA 신체검사 증명서(medical certificate)를 내야 해요. 입학 심사에는 필요 없지만, 일찍 준비하라고 권해요.",
+    "summary_en": "Flight students must show an FAA medical certificate before they can enroll in flight classes. It is not needed for admission, but the school suggests starting early.",
+    "source_url": "https://erau.edu/admissions/undergraduate-admissions/first-time-students"
+   }
+  },
+  {
+   "id": 330,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "Embry-Riddle는 정해진 최저 GPA 기준이 없다고 밝혔어요.",
+    "summary_en": "Embry-Riddle says there is no hard minimum GPA cutoff.",
+    "source_url": "https://erau.edu/admissions/undergraduate-admissions/first-time-students",
+    "short_ko": "정해진 GPA 커트라인 없음",
+    "short_en": "No hard GPA cutoff"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://erau.edu/admissions/undergraduate-admissions/first-time-students"
+   },
+   "platforms": null,
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": 2,
+    "rule_ko": "추천서는 필수가 아니에요. 원하면 에세이·이력서와 함께 추천서 2장을 낼 수 있고, 심사에 참고해요.",
+    "rule_en": "Recommendation letters are not required. You may send two, along with an essay and a resume, to help the school assess you.",
+    "source_url": "https://erau.edu/admissions/undergraduate-admissions/first-time-students",
+    "short_ko": "선택 (최대 2장)",
+    "short_en": "Optional (up to 2)"
+   },
+   "other": {
+    "summary_ko": "비행(flight) 전공 학생은 비행 수업에 등록하기 전에 FAA 신체검사 증명서(medical certificate)를 내야 해요. 입학 심사에는 필요 없지만, 일찍 준비하라고 권해요.",
+    "summary_en": "Flight students must show an FAA medical certificate before they can enroll in flight classes. It is not needed for admission, but the school suggests starting early.",
+    "source_url": "https://erau.edu/admissions/undergraduate-admissions/first-time-students"
+   }
+  },
+  {
+   "id": 331,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://emerson.edu/admission-aid/undergraduate-admission/undergraduate-application-process/first-year-application-process/"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "own"
+    ],
+    "source_url": "https://emerson.edu/admission-aid/undergraduate-admission/undergraduate-application-process/first-year-application-process/"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "카운슬러가 성적표·School Report와 함께 평가서를 보내요. 선생님 평가서는 공식 페이지 제목에 '선택'이라고 적혀 있지만, 같은 칸에 선생님 평가서를 한 장 이상 내라는 안내도 있어요. 지원 전에 학교에 확인하세요.",
+    "rule_en": "Your counselor sends an evaluation with your transcript and School Report. The teacher evaluation is headed 'optional' on the official page, but the same section also says to submit at least one. Check with Emerson before you apply.",
+    "source_url": "https://emerson.edu/admission-aid/undergraduate-admission/undergraduate-application-process/first-year-application-process/",
+    "short_ko": "카운슬러 평가서 필수",
+    "short_en": "Counselor evaluation required"
+   },
+   "other": {
+    "summary_ko": "Emerson의 일부 전공은 창작 샘플(creative sample)을 꼭 내야 하고, 다른 전공은 선택이에요. 지원서를 낸 뒤 Admission Portal에 올려요.",
+    "summary_en": "Some Emerson programs require a creative sample (others make it optional). You upload it in the Admission Portal after you submit your application.",
+    "source_url": "https://emerson.edu/admission-aid/undergraduate-admission/undergraduate-application-process/first-year-application-process/"
+   }
+  },
+  {
+   "id": 332,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.endicott.edu/admission/undergraduate-admission/how-to-apply"
+   },
+   "platforms": {
+    "list": [
+     "own"
+    ],
+    "source_url": "https://www.endicott.edu/admission/undergraduate-admission/how-to-apply"
+   },
+   "recs": {
+    "counselor": null,
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "추천서 1장이 필요해요. 카운슬러나 선생님 중 한 분에게 받으면 돼요.",
+    "rule_en": "One letter of recommendation is needed. It can come from your school counselor or a teacher.",
+    "source_url": "https://www.endicott.edu/admission/undergraduate-admission/how-to-apply",
+    "any_required": 1
+   },
+   "other": null
+  },
+  {
+   "id": 333,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "성적표에 적힌 가중치 있는 GPA를 그대로 써요. 학교가 가중치 있는 GPA를 주지 않으면 FGCU가 직접 계산하는데, C 이상을 받은 AP·IB·AICE·Dual Enrollment 수업에는 1점, Honors 수업에는 0.5점을 더해요.",
+    "summary_en": "FGCU uses the weighted GPA shown on your high school transcript. If your school does not give one, FGCU calculates it, adding 1 point for AP, IB, AICE and Dual Enrollment courses and half a point for Honors courses (grades of C or higher).",
+    "source_url": "https://www.fgcu.edu/admissionsandaid/undergraduateadmissions/freshmanadmissions",
+    "short_ko": "성적표의 가중 GPA 사용 (없으면 다시 계산)",
+    "short_en": "Uses transcript weighted GPA (calculates if none)"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.fgcu.edu/admissionsandaid/undergraduateadmissions/freshmanadmissions"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "own"
+    ],
+    "source_url": "https://www.fgcu.edu/admissionsandaid/undergraduateadmissions/freshmanadmissions"
+   },
+   "recs": null,
+   "other": {
+    "summary_ko": "다른 나라 고등학교 성적표는 국제 성적 평가 기관의 평가를 받아야 하고, 그 평가서를 FGCU에 보내야 해요.",
+    "summary_en": "If your high school is in another country, your transcript must be evaluated by an international transcript evaluation agency, and the report is sent to FGCU.",
+    "source_url": "https://www.fgcu.edu/admissionsandaid/undergraduateadmissions/freshmanadmissions"
+   }
+  },
+  {
+   "id": 334,
+   "gpa": {
+    "recalculates": "yes",
+    "years": null,
+    "courses": "core",
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "GGC는 GPA를 다시 계산해요. 필수 고교 과목(Required High School Curriculum) 17단위의 성적만 넣어요.",
+    "summary_en": "GGC recalculates your GPA. Only the grades in the 17 required high school course units (the Required High School Curriculum) are counted.",
+    "source_url": "https://www.ggc.edu/admission-aid/admissions/how-to-apply/freshmen-admission-never-attended-college"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.ggc.edu/admission-aid/admissions/how-to-apply/freshmen-admission-never-attended-college"
+   },
+   "platforms": null,
+   "recs": null,
+   "other": {
+    "summary_ko": "미국 밖 고등학교를 다녔다면 성적표를 GGC에 직접 보내지 않아요. 승인된 성적 평가 기관(NACES 회원 기관 또는 InCred)에 보내고, 그 평가서를 GGC에 내요.",
+    "summary_en": "If you went to high school outside the U.S., do not send the transcript to GGC. Send it to an approved credential evaluation service (a NACES member or InCred) and have the evaluation sent to GGC.",
+    "source_url": "https://www.ggc.edu/admission-aid/admissions/how-to-apply/freshmen-admission-never-attended-college"
+   }
+  },
+  {
+   "id": 335,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.gvsu.edu/admissions/undergraduate-application-12"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.gvsu.edu/admissions/undergraduate-application-12"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 336,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://home.hamptonu.edu/admissions/freshmen/"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://home.hamptonu.edu/admissions/freshmen/"
+   },
+   "recs": {
+    "counselor": null,
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "카운슬러, 선생님, 코치 중 한 분의 추천서 1장이 필요해요. 레터헤드가 있는 용지에 써야 하고, 가족이나 친구가 쓴 추천서는 받지 않아요.",
+    "rule_en": "One letter of recommendation from a counselor, teacher or coach, written on letterhead. Letters from family members or friends are not accepted.",
+    "source_url": "https://home.hamptonu.edu/admissions/freshmen/",
+    "any_required": 1,
+    "short_ko": "추천서 1장",
+    "short_en": "1 letter"
+   },
+   "other": {
+    "summary_ko": "글로 쓰는 에세이 대신, \"Character Matters\"가 나에게 어떤 의미인지 말하는 90초 이내 영상을 낼 수 있어요.",
+    "summary_en": "Instead of a written essay, you may send a video of up to 90 seconds about what \"Character Matters\" means to you.",
+    "source_url": "https://home.hamptonu.edu/admissions/freshmen/"
+   }
+  },
+  {
+   "id": 338,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.ithaca.edu/admission/undergraduate-admission/apply-ic/required-supporting-documents"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "coalition"
+    ],
+    "source_url": "https://www.ithaca.edu/admission/undergraduate-admission/apply-ithaca/what-we-consider"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "학교에서 학교 보고서와 공식 성적표를 보내야 해요. 추천서와 선생님 평가서는 선택이에요.",
+    "rule_en": "Your school must send the secondary school report with your official transcript. Letters of recommendation and teacher evaluations are optional.",
+    "source_url": "https://www.ithaca.edu/admission/undergraduate-admission/apply-ic/required-supporting-documents",
+    "short_ko": "카운슬러 1장 (선생님 추천서는 필수 아님)",
+    "short_en": "Counselor only (teacher letter not required)"
+   },
+   "other": null
+  },
+  {
+   "id": 340,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://liu.edu/admissions/first-year/requirements"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "own"
+    ],
+    "source_url": "https://liu.edu/admissions/first-year/requirements"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "추천서는 필수가 아니에요. 선생님이나 카운슬러 한 분의 추천서를 낼 수 있어요.",
+    "rule_en": "A recommendation is not required. You may send one from a teacher or a school counselor.",
+    "source_url": "https://liu.edu/admissions/first-year/requirements",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": null
+  },
+  {
+   "id": 341,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "9학년부터의 모든 성적을 보고, 11·12학년 성적을 더 무겁게 봐요.",
+    "summary_en": "Loyola looks at all your grades starting from 9th grade and gives extra weight to your 11th- and 12th-grade results.",
+    "source_url": "https://www.loyola.edu/admission/undergraduate/application-process/first-year/",
+    "short_ko": "9학년부터 전부 · 11~12학년에 더 무게",
+    "short_en": "All grades from 9th · more weight on 11–12"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.loyola.edu/admission/undergraduate/application-process/first-year/"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://www.loyola.edu/admission/undergraduate/application-process/first-year/"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 0,
+    "extra_allowed": 1,
+    "rule_ko": "카운슬러 추천서 1장이 필수예요. 아팠던 기간이나 개인적인 어려움처럼 특별한 사정이 있으면 카운슬러, 선생님 등이 쓴 추천서를 1장 더 낼 수 있어요.",
+    "rule_en": "One recommendation from your school counselor is required. If you have special circumstances (such as an illness or personal difficulties), one more letter from a counselor, teacher or another person can be sent.",
+    "source_url": "https://www.loyola.edu/admission/undergraduate/application-process/first-year/",
+    "short_ko": "카운슬러 1장 (선생님 추천서는 필수 아님)",
+    "short_en": "Counselor only (teacher letter not required)"
+   },
+   "other": null
+  },
+  {
+   "id": 342,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.marist.edu/admission/undergraduate/apply"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "own"
+    ],
+    "source_url": "https://www.marist.edu/admission/undergraduate/apply"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 0,
+    "extra_allowed": 1,
+    "rule_ko": "카운슬러 추천서 1장이 필수예요. 선생님 추천서는 선택이에요.",
+    "rule_en": "A counselor's letter of recommendation is required. A teacher's letter is optional.",
+    "source_url": "https://www.marist.edu/admission/undergraduate/apply",
+    "short_ko": "카운슬러 1장 (선생님 추천서는 필수 아님)",
+    "short_en": "Counselor only (teacher letter not required)"
+   },
+   "other": null
+  },
+  {
+   "id": 344,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": "지원할 때 고등학교 성적표는 공식 성적표와 비공식 성적표 모두 받아요.",
+    "summary_en": "Merrimack accepts either an official or an unofficial high school transcript when you apply.",
+    "source_url": "https://www.merrimack.edu/admission/undergraduate/application-process/"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "own"
+    ],
+    "source_url": "https://www.merrimack.edu/admission/undergraduate/application-process/"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "학교에서 보내는 Common App 학교 보고서(Secondary School Report)는 꼭 있어야 해요. 추천서는 필수가 아니고, 원하면 낼 수 있어요.",
+    "rule_en": "The Common App Secondary School Report from your school is part of a complete application. Letters of recommendation are not required; you may send one if you wish.",
+    "source_url": "https://www.merrimack.edu/admission/undergraduate/application-process/",
+    "short_ko": "카운슬러 1장 (선생님 추천서는 필수 아님)",
+    "short_en": "Counselor only (teacher letter not required)"
+   },
+   "other": {
+    "summary_ko": "지원할 때 에세이는 필수가 아니에요. 원하면 낼 수 있어요.",
+    "summary_en": "No essay is required to apply. You may add one if you wish.",
+    "source_url": "https://www.merrimack.edu/admission/undergraduate/application-process/"
+   }
+  },
+  {
+   "id": 345,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.mtsu.edu/how-to-apply/undergraduate/"
+   },
+   "platforms": null,
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 346,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.mnsu.edu/become-a-student/undergraduate-students/undergraduate-application-process-calendar/"
+   },
+   "platforms": null,
+   "recs": {
+    "counselor": null,
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "자동 입학 기준을 충족하면 추천서가 필요 없어요. 종합 심사를 받게 되면 추천인을 1명 이상 지정해야 하고, 그분이 대학 공부 준비 정도에 관한 질문에 답해요.",
+    "rule_en": "No recommendation is needed if you meet the automatic admission standards. If your application goes to comprehensive review, you name at least one recommender, who answers questions about your readiness for college.",
+    "source_url": "https://www.mnsu.edu/become-a-student/undergraduate-students/requirements/",
+    "short_ko": "자동 합격 기준을 넘으면 필요 없음",
+    "short_en": "Not needed if you meet automatic admission"
+   },
+   "other": {
+    "summary_ko": "자동 입학 기준에 못 미칠 때 다른 지원자들이 신청할 수 있는 종합 심사를 F-1·J-1 비자 학생은 이용할 수 없어요.",
+    "summary_en": "Students on F-1 or J-1 visas cannot use the comprehensive review that other applicants may ask for when they do not meet the automatic admission standards.",
+    "source_url": "https://www.mnsu.edu/become-a-student/undergraduate-students/requirements/"
+   }
+  },
+  {
+   "id": 347,
+   "gpa": {
+    "recalculates": "yes",
+    "years": "9-11",
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "모든 지원자의 GPA를 9~11학년 최종 성적으로 다시 계산하고 100점 만점으로 나타내요. 성적표에 적힌 GPA와 다를 수 있어요.",
+    "summary_en": "Molloy recalculates every applicant's GPA using final grades from 9th to 11th grade and shows it on a 100-point scale. It may differ from the GPA on your transcript.",
+    "source_url": "https://www.molloy.edu/admissions-aid/first-year-admissions/admissions-criteria"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.molloy.edu/admissions-aid/first-year-admissions/faqs"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "own"
+    ],
+    "source_url": "https://admissions.molloy.edu/apply/"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 348,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://oru.edu/admissions/complete-enrollment/application-checklist/freshmen-application-checklist.php"
+   },
+   "platforms": null,
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 349,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "PLNU는 가중치 있는 누적 GPA를 써요. 고등학교 8학기 동안 들은 모든 수업(주요 과목이 아닌 수업 포함)이 들어가고, Honors·AP·IB HL 수업은 4.0이 아닌 5.0 만점으로 계산해요.",
+    "summary_en": "PLNU uses a cumulative, weighted GPA. Every course (academic or not) from all eight semesters of high school counts, and Honors, AP and IB HL courses are counted on a 5.0 scale instead of 4.0.",
+    "source_url": "https://www.pointloma.edu/undergraduate/admissions/how-apply",
+    "short_ko": "가중 GPA 사용 (Honors·AP·IB HL은 5.0 만점)",
+    "short_en": "Weighted GPA (Honors, AP, IB HL on a 5.0 scale)"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.pointloma.edu/undergraduate/admissions/checklists-deadlines"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.pointloma.edu/undergraduate/admissions/how-apply"
+   },
+   "recs": {
+    "counselor": null,
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "추천인 2명이 필요해요. 한 명은 신앙 지도자(spiritual leader), 다른 한 명은 학업 추천인이에요. 지원서에 두 분의 이메일 주소를 입력해요.",
+    "rule_en": "Two references are required: one from your spiritual leader and one academic recommendation. You enter their email addresses in the application.",
+    "source_url": "https://www.pointloma.edu/undergraduate/admissions/checklists-deadlines",
+    "any_required": 2,
+    "short_ko": "2장 (신앙 지도자 1 + 학업 1)",
+    "short_en": "2 (spiritual leader + academic)"
+   },
+   "other": {
+    "summary_ko": "PLNU는 다른 나라 성적표를 직접 번역하거나 평가하지 않아요. 이런 성적표를 가진 신입생 지원자는 평가 기관에서 과목별 평가서(GPA 포함)를 받아 내야 해요.",
+    "summary_en": "PLNU does not translate or evaluate transcripts from other countries. First-year applicants with such transcripts are asked for a course-by-course evaluation with a GPA from an evaluation service.",
+    "source_url": "https://www.pointloma.edu/undergraduate/admissions/how-apply"
+   }
+  },
+  {
+   "id": 350,
+   "gpa": {
+    "recalculates": "yes",
+    "years": null,
+    "courses": "core",
+    "weighting": "unweighted",
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "모든 지원자의 GPA를 가중치 없는 4.0 만점으로 다시 계산해요. 주요 과목 성적만 들어가고, 학교에 Religion 수업이 있으면 그 수업과 Honors·AP·IB 수준의 선택 과목도 포함돼요.",
+    "summary_en": "Providence recalculates every applicant's GPA on an unweighted 4.0 scale. Only core academic subjects count, plus Religion courses where a school has them and electives taken at Honors, AP or IB level.",
+    "source_url": "https://admission.providence.edu/apply/review-process/"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://admission.providence.edu/apply/"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://admission.providence.edu/apply/"
+   },
+   "recs": {
+    "counselor": "required",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "카운슬러나 대입 지도 선생님의 추천서 1장이 필수예요. 선생님 추천서는 선택인데, 영어 선생님이나 희망 전공과 관련된 과목 선생님의 추천서를 더 의미 있게 본다고 해요. 코치, 멘토, 직장 상사의 추천서도 낼 수 있어요.",
+    "rule_en": "One letter from your school counselor or college advisor is required. Teacher letters are optional; the committee finds more value in one from an English teacher or a teacher in a subject related to your intended major. Letters from coaches, mentors or employers are also welcome.",
+    "source_url": "https://admission.providence.edu/apply/review-process/",
+    "short_ko": "카운슬러 1장 (선생님 추천서는 필수 아님)",
+    "short_en": "Counselor only (teacher letter not required)"
+   },
+   "other": null
+  },
+  {
+   "id": 351,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.rider.edu/admissions/first-year/how-to-apply"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "own"
+    ],
+    "source_url": "https://www.rider.edu/admissions/first-year/how-to-apply"
+   },
+   "recs": {
+    "counselor": null,
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "카운슬러나 지원자의 학업 가능성을 설명해 줄 수 있는 분의 추천서를 내요. 코치나 직장 상사 같은 분의 추천서도 받아요.",
+    "rule_en": "Rider asks for a letter of recommendation from your school counselor or someone who can describe your academic potential. Letters from people such as coaches or employers are also accepted.",
+    "source_url": "https://www.rider.edu/admissions/first-year/how-to-apply",
+    "any_required": 1,
+    "short_ko": "추천서 1장",
+    "short_en": "1 letter"
+   },
+   "other": null
+  },
+  {
+   "id": 352,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "성적만 보지 않고, 들은 수업과 다니는 학교가 얼마나 어려운지도 함께 본다고 밝혔어요.",
+    "summary_en": "RWU says it looks at your grades together with how demanding your courses and your school are.",
+    "source_url": "https://www.rwu.edu/undergraduate/admission-aid/first-year-applicants"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.rwu.edu/undergraduate/admission-aid/first-year-applicants"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://www.rwu.edu/undergraduate/admission-aid/first-year-applicants"
+   },
+   "recs": {
+    "counselor": null,
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "추천서가 최소 1장 필요해요. 더 내도 돼요.",
+    "rule_en": "At least one letter of recommendation is required. More letters are welcome.",
+    "source_url": "https://www.rwu.edu/undergraduate/admission-aid/first-year-applicants",
+    "any_required": 1,
+    "short_ko": "추천서 1장 이상",
+    "short_en": "At least 1 letter"
+   },
+   "other": null
+  },
+  {
+   "id": 353,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.sxu.edu/admission/freshman/index.html"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.sxu.edu/admission/freshman/index.html"
+   },
+   "recs": {
+    "counselor": null,
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "신입생 안내에는 추천서 요구가 없어요. 국제학생은 대학 공부를 해낼 수 있는지와 영어 실력을 말해 주는 추천서 1장을 내야 해요.",
+    "rule_en": "The first-year page does not ask for recommendation letters. International applicants send one letter that speaks to their ability to succeed in college and their English.",
+    "source_url": "https://www.sxu.edu/admission/international/index.html",
+    "short_ko": "국제학생은 1장",
+    "short_en": "International: 1 letter"
+   },
+   "other": {
+    "summary_ko": "국제학생은 성적표를 ECE, WES, Incred, Educational Perspectives 중 한 곳에서 과목별로 평가받아야 해요. 평가 결과는 그 기관이 학교로 직접 보내요.",
+    "summary_en": "International applicants must have their transcript evaluated course by course by ECE, WES, Incred or Educational Perspectives. The service sends the result straight to Saint Xavier.",
+    "source_url": "https://www.sxu.edu/admission/international/index.html"
+   }
+  },
+  {
+   "id": 354,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.shsu.edu/admissions/apply/freshmen-steps-checklist"
+   },
+   "platforms": {
+    "list": [
+     "applytexas",
+     "common_app"
+    ],
+    "source_url": "https://www.shsu.edu/admissions/apply/freshmen-steps-checklist"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 355,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.siena.edu/apply/application-process/"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "own"
+    ],
+    "source_url": "https://www.siena.edu/apply/application-process/"
+   },
+   "recs": {
+    "counselor": null,
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "카운슬러나 선생님 추천서 1장을 권하지만 필수는 아니에요. 국제학생은 선생님·어드바이저·교장·카운슬러 중 한 분의 추천서 1장이 필수이고, 그분이 학교에서 직접 보내야 해요.",
+    "rule_en": "One recommendation from a school counselor or teacher is recommended, not required. International applicants must send one letter from a teacher, advisor, headmaster or counselor, submitted directly by that school official.",
+    "source_url": "https://www.siena.edu/apply/application-process/",
+    "short_ko": "권장 (국제학생은 1장 필수)",
+    "short_en": "Recommended (international: 1 required)"
+   },
+   "other": {
+    "summary_ko": "국제학생은 Siena에 관심을 갖게 된 이유와 미국에서 공부하려는 목표를 담은 1~2쪽 분량의 에세이도 내야 해요.",
+    "summary_en": "International applicants also send a 1–2 page personal essay about why they are interested in Siena and their goals for studying in the United States.",
+    "source_url": "https://www.siena.edu/offices/admissions/international-students/how-to-apply/"
+   }
+  },
+  {
+   "id": 356,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": null,
+   "platforms": null,
+   "recs": {
+    "counselor": null,
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "추천 양식 1장이 필요해요. 가족이 아니면서 나를 6개월 넘게 알고 지낸 분이 Southeastern 입학처에서 주는 양식에 써 주셔야 해요.",
+    "rule_en": "One reference form is needed. It must be filled in by someone outside your family who has known you for more than six months, on the form Southeastern's admission office provides.",
+    "source_url": "https://catalog.seu.edu/policies/admission-policies",
+    "any_required": 1,
+    "short_ko": "추천인 양식 1장",
+    "short_en": "1 reference form"
+   },
+   "other": {
+    "summary_ko": "기독교 대학이라, 하나님과의 관계와 내가 SEU와 잘 맞는 이유를 400단어 이상 에세이로 써야 해요. 학교의 공동체 생활 서약에도 동의해야 해요.",
+    "summary_en": "Southeastern is a Christian university. Applicants write an essay of at least 400 words about their relationship with God and why they fit SEU, and must agree to its community life covenant.",
+    "source_url": "https://catalog.seu.edu/policies/admission-policies"
+   }
+  },
+  {
+   "id": 358,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "심사에서 주요 과목 다섯 가지의 성적을 가장 비중 있게 본다고 밝혔어요.",
+    "summary_en": "Stevenson says your grades in the five core academic subjects carry the most weight in its review.",
+    "source_url": "https://www.stevenson.edu/admissions-aid/admission-requirements/",
+    "short_ko": "주요 5과목 성적에 가장 큰 비중",
+    "short_en": "Five core subjects weigh most"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.stevenson.edu/admissions-aid/how-apply/"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "own"
+    ],
+    "source_url": "https://www.stevenson.edu/admissions-aid/how-apply/"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "신입생 지원자에게 추천서는 선택이에요. 원하면 카운슬러나 선생님이 Stevenson 지원서나 Common App으로 보낼 수 있어요.",
+    "rule_en": "Recommendation letters are optional for first-year applicants. If you want one, a school counselor or teacher can send it through the Stevenson application or the Common App.",
+    "source_url": "https://www.stevenson.edu/admissions-aid/how-apply/",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": {
+    "summary_ko": "국제학생은 Common App으로만 지원할 수 있어요. 영어가 아닌 성적표는 NACES 소속 평가 기관에서 GPA를 포함한 과목별 평가를 받아야 해요.",
+    "summary_en": "International students must apply through the Common App. A transcript that is not in English needs a course-by-course evaluation, including GPA, from a NACES member service.",
+    "source_url": "https://www.stevenson.edu/admissions-aid/getting-started/international-students/"
+   }
+  },
+  {
+   "id": 359,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.tarleton.edu/firsttimeincollege/apply-for-admission/"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "applytexas",
+     "common_app"
+    ],
+    "source_url": "https://www.tarleton.edu/firsttimeincollege/apply-for-admission/"
+   },
+   "recs": null,
+   "other": {
+    "summary_ko": "미국 밖 고등학교 출신 학생에게는 석차 기준 입학 규정을 적용하지 않아요. GPA 등을 보고 한 명씩 따로 심사해요.",
+    "summary_en": "Students coming from a high school outside the U.S. are not put through Tarleton's class-rank admission rules. Each one is reviewed individually, including GPA.",
+    "source_url": "https://www.tarleton.edu/admissions/first-time-in-college-requirements/"
+   }
+  },
+  {
+   "id": 360,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.ut.edu/admissions/first-year-admissions"
+   },
+   "platforms": {
+    "list": [
+     "common_app",
+     "coalition",
+     "own"
+    ],
+    "source_url": "https://www.ut.edu/admissions/first-year-admissions"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "카운슬러나 선생님 추천서는 선택이에요.",
+    "rule_en": "A recommendation from a counselor or teacher is optional.",
+    "source_url": "https://www.ut.edu/admissions/first-year-admissions",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": null
+  },
+  {
+   "id": 361,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "보통은 공식 성적표에 적힌 가중치 없는 GPA와 가중치 있는 GPA를 그대로 써요. 성적 체계나 성적 규정이 다른 고등학교는 GPA를 다시 계산해요.",
+    "summary_en": "Towson normally uses the unweighted and weighted GPAs shown on your official transcript. It recalculates the GPA for high schools that use a different grading scale or grading policy.",
+    "source_url": "https://www.towson.edu/admissions/undergrad/freshmen/profile.html",
+    "short_ko": "성적표 GPA 사용 (채점 방식이 다르면 다시 계산)",
+    "short_en": "Uses transcript GPA (recalculates for other scales)"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.towson.edu/admissions/undergrad/freshmen/"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://www.towson.edu/admissions/undergrad/freshmen/faq.html"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 363,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "UNG가 정한 필수 고교 과목(Required High School Curriculum)만 넣어 GPA를 계산해요. 입학 기준은 이 과목들의 가중치 없는 GPA로 봐요.",
+    "summary_en": "UNG calculates your GPA from the Required High School Curriculum courses only. Its admission minimums use the unweighted GPA in those courses.",
+    "source_url": "https://ung.edu/undergraduate-admissions/how-to-apply/new-freshmen.php",
+    "short_ko": "필수 교과(RHSC) 과목의 GPA를 봄",
+    "short_en": "GPA in required curriculum courses"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://ung.edu/undergraduate-admissions/how-to-apply/new-freshmen.php"
+   },
+   "platforms": null,
+   "recs": null,
+   "other": {
+    "summary_ko": "미국 밖 고등학교를 다녔다면 NACES나 AICE 소속 평가 기관에서 성적표 평가를 받아야 해요. 평가서는 그 기관이 UNG로 직접 보내요.",
+    "summary_en": "If you went to high school outside the U.S., your transcript must be evaluated by a NACES or AICE member service. The service sends the evaluation straight to UNG.",
+    "source_url": "https://ung.edu/undergraduate-admissions/international-student.php"
+   }
+  },
+  {
+   "id": 364,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.utc.edu/seniors"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.utc.edu/apply"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 365,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://wit.edu/admissions/undergraduate/parents-families"
+   },
+   "platforms": {
+    "list": [
+     "common_app"
+    ],
+    "source_url": "https://wit.edu/admissions/undergraduate/faq"
+   },
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": 2,
+    "rule_ko": "추천서는 선택이고, 카운슬러·선생님·고용주·코치에게서 2장까지 낼 수 있다고 안내해요. 다만 FAQ 페이지에는 추천서 2장이 제출 목록에 들어 있으니, 지원 전에 학교에 확인하세요.",
+    "rule_en": "Wentworth's admissions pages say letters of recommendation are optional, up to two, from counselors, teachers, employers or coaches. Its FAQ, however, lists two letters among the materials, so check with the school before you apply.",
+    "source_url": "https://wit.edu/admissions/international/undergraduate",
+    "short_ko": "선택 (최대 2장)",
+    "short_en": "Optional (up to 2)"
+   },
+   "other": null
+  },
+  {
+   "id": 366,
+   "gpa": {
+    "recalculates": "context",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": "가중치 있는 GPA와 없는 GPA, 주요 과목 성적, 같은 학교 학생들과 견준 성적을 함께 본다고 밝혔어요. 최근 성적을 더 비중 있게 봐요.",
+    "summary_en": "WCU says it looks at both your weighted and unweighted GPA, your grades in core subjects and how your grades compare with classmates at your school. Your most recent work counts more.",
+    "source_url": "https://www.wcu.edu/apply/undergraduate-admissions/first-year-students/admission-requirements.aspx"
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.wcu.edu/apply/undergraduate-admissions/first-year-students/admission-requirements.aspx"
+   },
+   "platforms": null,
+   "recs": {
+    "counselor": "optional",
+    "teacher_required": 0,
+    "extra_allowed": null,
+    "rule_ko": "추천서는 모든 지원자에게 필수가 아니에요. 내면 성적 기록을 보완하는 자료로 쓰이지만, 성적을 대신하지는 않아요.",
+    "rule_en": "Reference letters are not required of all applicants. If you send them, they add to your academic records but do not replace them.",
+    "source_url": "https://www.wcu.edu/apply/undergraduate-admissions/first-year-students/admission-requirements.aspx",
+    "short_ko": "선택 (필수 아님)",
+    "short_en": "Optional"
+   },
+   "other": null
+  },
+  {
+   "id": 367,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.wku.edu/admissions/freshmen.php"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.wku.edu/admissions/"
+   },
+   "recs": null,
+   "other": null
+  },
+  {
+   "id": 368,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": "고등학교 성적표는 비공식 사본이어도 돼요. 지원서나 WWU Admissions Portal에 직접 올리면 돼요.",
+    "summary_en": "You can upload an unofficial copy of your high school transcript to your application or to the WWU Admissions Portal.",
+    "source_url": "https://admissions.wwu.edu/first-year"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://admissions.wwu.edu/first-year"
+   },
+   "recs": null,
+   "other": {
+    "summary_ko": "에세이와 활동 목록은 필수는 아니지만, 내는 것을 권해요.",
+    "summary_en": "The essay and activities list are not required, but Western recommends sending them.",
+    "source_url": "https://admissions.wwu.edu/first-year"
+   }
+  },
+  {
+   "id": 369,
+   "gpa": {
+    "recalculates": "not_stated",
+    "years": null,
+    "courses": null,
+    "weighting": null,
+    "plus_minus": null,
+    "calc": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": null
+   },
+   "grades": {
+    "method": "transcript",
+    "system": null,
+    "summary_ko": null,
+    "summary_en": null,
+    "source_url": "https://www.ycp.edu/admissions/undergraduate-admissions"
+   },
+   "platforms": {
+    "list": [
+     "own",
+     "common_app"
+    ],
+    "source_url": "https://www.ycp.edu/admissions/undergraduate-admissions/faq"
+   },
+   "recs": {
+    "counselor": null,
+    "teacher_required": null,
+    "extra_allowed": null,
+    "rule_ko": "지원할 때 추천서를 내지 않아도 돼요. 지원서를 검토한 뒤 학교가 에세이나 추천서를 요청할 수 있어요. 국제학생은 추천서가 1장 이상 필요하고, SAT 점수를 내지 않으면 2장이 필요해요.",
+    "rule_en": "You do not need a recommendation to apply; York may ask for an essay or a letter after it reviews your application. International applicants need at least one letter, or two if they send no SAT score.",
+    "source_url": "https://www.ycp.edu/admissions/undergraduate-admissions/faq",
+    "short_ko": "국제학생은 1장 이상",
+    "short_en": "International: at least 1"
+   },
+   "other": {
+    "summary_ko": "국제학생은 250~650단어 분량의 Statement of Purpose도 써야 해요. STEM 전공 지원자에게는 수학 선생님의 추천서를 권해요.",
+    "summary_en": "International applicants also write a Statement of Purpose of 250 to 650 words. For STEM majors, York recommends a letter from a math teacher.",
+    "source_url": "https://www.ycp.edu/admissions/international-students"
+   }
   }
  ],
  "uc_guide": [
