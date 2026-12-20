@@ -3,6 +3,7 @@ import { t } from '../i18n'
 import { majorLabel } from '../data/majors'
 import schoolsIndex from '../data/schools.index.json'
 import { USNEWS_EDITION } from '../browse/rankGroups'
+import SchoolLogo from '../browse/SchoolLogo'
 import type { AdmitCase, CaseData, CaseResult, KE, SourcedRank } from './admitCases'
 
 // 합격 사례 목록 카드와 프로필 화면이 같이 쓰는 조각들
@@ -21,6 +22,19 @@ export const aboutLine = (d: CaseData) => [
   L(d.hs_type),
 ].filter(Boolean).join(' · ')
 
+// 학교 한 곳 = 로고 + 그 밑에 학교 이름 (+ 결과 표시). 합격 사례를 보여 주는 모든 곳에서 같은 모양으로 씀
+export function SchoolTile({ id, badge, tone, note, size = 48, onClick, label }: { id: number; badge?: string; tone?: string; note?: string; size?: number; onClick: () => void; label?: string }) {
+  const name = schoolName(id)
+  return (
+    <button data-case-school={id} onClick={onClick} aria-label={label} title={label} className="flex w-full flex-col items-center gap-1 rounded-xl px-1 py-1.5 text-center hover:bg-gray-50 active:bg-gray-50">
+      <SchoolLogo schoolId={id} name={name} size={size} />
+      <span className="line-clamp-2 break-keep text-[12px] font-semibold leading-tight text-gray-900">{name}</span>
+      {badge && <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${tone ?? ''}`}>{badge}</span>}
+      {note && <span className="text-[11px] font-semibold text-blue-700">{note}</span>}
+    </button>
+  )
+}
+
 // 발표 기관·연도판·출처 링크가 붙은 순위 한 칸
 function SourcedRankItem({ label, m }: { label: string; m: SourcedRank }) {
   return (
@@ -34,6 +48,7 @@ function SourcedRankItem({ label, m }: { label: string; m: SourcedRank }) {
 }
 
 // 학교 순위(US News, 없으면 출처가 있는 다른 순위) + 전공 순위(출처가 있을 때만)
+export const hasRanks = (r: AdmitCase['data']['results'][number]) => { const s = idx.get(r.school_id); return (s?.lac_rank ?? s?.usnews_rank) != null || !!r.school_rank || !!r.major_rank }
 export function Ranks({ r }: { r: AdmitCase['data']['results'][number] }) {
   const s = idx.get(r.school_id)
   const lac = s?.lac_rank != null

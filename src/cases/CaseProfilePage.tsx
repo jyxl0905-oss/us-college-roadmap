@@ -1,13 +1,12 @@
 import { useEffect, type ReactNode } from 'react'
-import { ChevronRight, LockKeyhole } from 'lucide-react'
+import { LockKeyhole } from 'lucide-react'
 import { t } from '../i18n'
 import { goBack, navigate, slugify } from '../lib/router'
-import SchoolLogo from '../browse/SchoolLogo'
 import EmailStep from '../auth/EmailStep'
 import { PageSkeleton } from '../ui/Skeleton'
 import { nthLabel } from './nth'
-import { mainResult, useCases, type KE } from './admitCases'
-import { L, Ranks, aboutLine, caseMajor, idx, resultLabel, resultTone, schoolName } from './caseParts'
+import { useCases, type KE } from './admitCases'
+import { L, ORDER, Ranks, SchoolTile, aboutLine, caseMajor, hasRanks, idx, resultLabel, resultTone, schoolName } from './caseParts'
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -49,7 +48,7 @@ export default function CaseProfilePage({ id, loggedIn }: { id: number; loggedIn
     )
 
   const d = { ...c.data, ...c.detail }
-  const r = mainResult(c)
+  const results = [...c.data.results].sort((a, b) => ORDER.indexOf(a.result) - ORDER.indexOf(b.result))
   const major = caseMajor(d)
   const aps = d.ap_names ?? []
   const missing = d.ap_count && aps.length ? d.ap_count - aps.length : 0
@@ -66,18 +65,21 @@ export default function CaseProfilePage({ id, loggedIn }: { id: number; loggedIn
 
         <div data-case-profile={c.id} className="mt-4 flex flex-col gap-3">
           <section className="rounded-2xl border-2 border-gray-200 bg-white px-4 py-4">
-            <button onClick={() => navigate(`/schools/${slugify(idx.get(r.school_id)?.name ?? '')}`)} className="flex w-full items-center gap-3.5 text-left">
-              <SchoolLogo schoolId={r.school_id} name={schoolName(r.school_id)} size={52} />
-              <span className="min-w-0 flex-1">
-                <span className="flex items-start justify-between gap-2">
-                  <span className="text-base font-bold leading-snug text-gray-900">{schoolName(r.school_id)}<ChevronRight size={16} strokeWidth={2.2} className="-mt-0.5 ml-0.5 inline text-gray-400" /></span>
-                  <span className={`mt-0.5 shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${resultTone[r.result]}`}>{r.round ? `${r.round} ` : ''}{resultLabel(r.result)}</span>
-                </span>
-                {major && <span className="mt-0.5 block text-sm font-semibold text-gray-700">{major}</span>}
-                <span className="mt-0.5 block text-xs text-gray-500">{aboutLine(d)}</span>
-              </span>
-            </button>
-            <Ranks r={r} />
+            {major && <h2 className="text-[15px] font-bold text-gray-900">{major}</h2>}
+            <p className="mt-0.5 text-xs text-gray-500">{aboutLine(d)}</p>
+            <ul data-case-schools className={`mt-3 grid gap-1 ${results.length === 1 ? 'grid-cols-1' : results.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}>
+              {results.map((r) => (
+                <li key={`${r.school_id}-${r.round ?? ''}`}>
+                  <SchoolTile id={r.school_id} size={52} badge={`${r.round ? `${r.round} ` : ''}${resultLabel(r.result)}`} tone={resultTone[r.result]} note={r.enrolled ? t('진학', 'Enrolled') : undefined} onClick={() => navigate(`/schools/${slugify(idx.get(r.school_id)?.name ?? '')}`)} label={t(`${schoolName(r.school_id)} 학교 정보 보기`, `About ${schoolName(r.school_id)}`)} />
+                </li>
+              ))}
+            </ul>
+            {results.filter((r) => r.result === 'accepted' && hasRanks(r)).map((r) => (
+              <div key={r.school_id} data-case-rank-of={r.school_id}>
+                {results.length > 1 && <p className="mt-3 text-xs font-semibold text-gray-700">{schoolName(r.school_id)}</p>}
+                <div className={results.length > 1 ? '-mt-1.5' : ''}><Ranks r={r} /></div>
+              </div>
+            ))}
           </section>
 
           {!loggedIn && c.has_detail && (

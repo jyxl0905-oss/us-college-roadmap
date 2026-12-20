@@ -2,50 +2,31 @@ import { useEffect, useState } from 'react'
 import { ChevronRight, UserCheck } from 'lucide-react'
 import { t } from '../i18n'
 import { goBack, navigate, slugify } from '../lib/router'
-import SchoolLogo from '../browse/SchoolLogo'
 import { PageSkeleton } from '../ui/Skeleton'
 import { nthLabel } from './nth'
 import { acceptedAt, useCases, type AdmitCase } from './admitCases'
-import { ORDER, Ranks, aboutLine, caseMajor, idx, resultLabel, resultTone, schoolName } from './caseParts'
+import { ORDER, Ranks, SchoolTile, aboutLine, caseMajor, idx, resultLabel, resultTone, schoolName } from './caseParts'
 
 // 목록 카드에는 학교·전공·순위만. 성적·시험·활동은 '프로필 자세히 보기' 화면(/guide/cases/번호)에서
 function CaseCard({ c }: { c: AdmitCase }) {
   const d = c.data
   const results = [...d.results].sort((a, b) => ORDER.indexOf(a.result) - ORDER.indexOf(b.result))
   const major = caseMajor(d)
-  const only = results.length === 1 ? results[0] : null // 학교가 한 곳이면 로고를 크게
+  const only = results.length === 1 ? results[0] : null // 학교가 한 곳이면 순위도 카드에 바로 보여 줌
   const toSchool = (id: number) => navigate(`/schools/${slugify(idx.get(id)?.name ?? '')}`)
   const aboutSchool = (id: number) => t(`${schoolName(id)} 학교 정보 보기`, `About ${schoolName(id)}`)
   return (
     <article data-case={c.id} className="rounded-2xl border-2 border-gray-200 bg-white px-4 py-4">
       {d.no && <p className="mb-3 border-b border-gray-100 pb-2.5 text-sm font-bold text-blue-700">{t(`${nthLabel(d.no)} 합격 사례자`, `Admitted student ${nthLabel(d.no)}`)}</p>}
-      {only ? (
-        <div className="flex items-center gap-3.5">
-          <button data-case-school onClick={() => toSchool(only.school_id)} aria-label={aboutSchool(only.school_id)} title={aboutSchool(only.school_id)} className="shrink-0 rounded-full hover:opacity-80 active:opacity-70"><SchoolLogo schoolId={only.school_id} name={schoolName(only.school_id)} size={52} /></button>
-          <div className="min-w-0 flex-1">
-            <div className="flex items-start justify-between gap-2">
-              <button onClick={() => toSchool(only.school_id)} className="min-w-0 text-left text-base font-bold leading-snug text-gray-900">{schoolName(only.school_id)}<ChevronRight size={16} strokeWidth={2.2} className="-mt-0.5 ml-0.5 inline text-gray-400" /></button>
-              <span className={`mt-0.5 shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${resultTone[only.result]}`}>{only.round ? `${only.round} ` : ''}{resultLabel(only.result)}</span>
-            </div>
-            {major && <h2 className="mt-0.5 text-sm font-semibold text-gray-700">{major}</h2>}
-            <p className="mt-0.5 text-xs text-gray-500">{aboutLine(d)}</p>
-          </div>
-        </div>
-      ) : (<>
-      <p className="text-xs text-gray-500">{aboutLine(d)}</p>
-      {major && <h2 className="mt-0.5 text-[15px] font-bold text-gray-900">{major}</h2>}
-      <ul className="mt-2.5 flex flex-col gap-1.5">
+      {major && <h2 className="text-[15px] font-bold text-gray-900">{major}</h2>}
+      <p className="mt-0.5 text-xs text-gray-500">{aboutLine(d)}</p>
+      <ul data-case-schools className={`mt-3 grid gap-1 ${results.length === 1 ? 'grid-cols-1' : results.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}>
         {results.map((r) => (
-          <li key={`${r.school_id}-${r.round ?? ''}`} className="flex items-center gap-2">
-            <button data-case-school onClick={() => toSchool(r.school_id)} aria-label={aboutSchool(r.school_id)} title={aboutSchool(r.school_id)} className="shrink-0 rounded-full hover:opacity-80 active:opacity-70"><SchoolLogo schoolId={r.school_id} name={schoolName(r.school_id)} size={22} /></button>
-            <button onClick={() => toSchool(r.school_id)} className={`min-w-0 truncate text-left text-sm ${r.result === 'accepted' ? 'font-semibold text-gray-900' : 'text-gray-600'}`}>{schoolName(r.school_id)}</button>
-            {r.enrolled && <span className="shrink-0 text-[11px] font-semibold text-blue-700">{t('진학', 'Enrolled')}</span>}
-            <span className="ml-auto shrink-0 text-xs text-gray-500">{r.round}</span>
-            <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${resultTone[r.result]}`}>{resultLabel(r.result)}</span>
+          <li key={`${r.school_id}-${r.round ?? ''}`}>
+            <SchoolTile id={r.school_id} size={52} badge={`${r.round ? `${r.round} ` : ''}${resultLabel(r.result)}`} tone={resultTone[r.result]} note={r.enrolled ? t('진학', 'Enrolled') : undefined} onClick={() => toSchool(r.school_id)} label={aboutSchool(r.school_id)} />
           </li>
         ))}
       </ul>
-      </>)}
       {only && <Ranks r={only} />}
       {c.has_detail ? (
         <button data-case-open={c.id} onClick={() => navigate(`/guide/cases/${c.id}`)} className="mt-3 flex w-full items-center justify-center gap-1 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white active:bg-blue-700">{t('합격자 프로필 자세히 보기', 'See the full profile')}<ChevronRight size={16} strokeWidth={2.2} /></button>
