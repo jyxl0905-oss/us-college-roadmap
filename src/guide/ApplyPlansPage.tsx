@@ -352,7 +352,7 @@ export default function ApplyPlansPage({ profile }: { profile: ProfileRow | null
         {tab === 'whatif' && <WhatIfTab />}
         {tab === 'rank' && <PlanBuilderTab profile={profile} schools={schools} />}
         {tab === 'commonapp' && <CommonAppTab />}
-        {tab === 'uc' && <UcAppTab loggedIn={!!profile} />}
+        {tab === 'uc' && <UcAppTab profile={profile} />}
 
         <h2 className="mt-8 text-sm font-bold text-gray-900">{t('출처', 'Sources')}</h2>
         <ul className="mt-1.5 flex flex-col gap-1 text-[12px]">

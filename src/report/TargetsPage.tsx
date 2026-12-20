@@ -17,6 +17,7 @@ import MusicSchoolRecs from '../browse/MusicSchoolRecs'
 import AidRanking from './AidRanking'
 import SatSubmitHelper from './SatSubmitHelper'
 import { useMine } from '../lib/useMine'
+import { TargetPolicyCard } from '../board/PolicyDigest'
 
 // 목표 학교 전용 페이지 — 상단 바에서 바로 진입 (리포트 스크롤 없이). 카드 내용은 리포트의 목표 학교 섹션과 동일
 export default function TargetsPage({ userId, profile }: { userId: string; profile: ProfileRow }) {
@@ -136,6 +137,7 @@ export default function TargetsPage({ userId, profile }: { userId: string; profi
             {/* 학교 카드 */}
             {tab === 'cards' && (
               <div className="mt-3">
+                {profile.target_mode === 'schools' && <TargetPolicyCard userId={userId} schools={schools} className="mb-3" />}
                 <SchoolCards
                   schools={schools}
                   satBand={profile.sat_status === 'taken' ? profile.sat_band : null}

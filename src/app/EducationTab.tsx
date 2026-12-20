@@ -14,6 +14,7 @@ import { currentGrade } from './apPending'
 import { levelFromName } from '../lib/courseSuggest'
 import MajorCourseRecs from './MajorCourseRecs'
 import TargetReqsCheck from './TargetReqsCheck'
+import TargetGpaBox from './TargetGpaBox'
 import { isDemoUser } from '../demo/demoData'
 import { ladders, ibMathLadder, subjectLabel, gradeGuide } from '../data/courseGuide'
 import { navigate } from '../lib/router'
@@ -188,6 +189,7 @@ export default function EducationTab({ userId, profile, onProfileChange }: Educa
           </div>
         )
       })()}
+      {courses && courses.length > 0 && <TargetGpaBox courses={courses} profile={profile} />}
 
       {/* % → 레터 기준 (College Board 표준) — 성적 입력칸 옆에서 바로 참고 */}
       <div className="mt-2 overflow-x-auto rounded-lg bg-gray-100 px-3 py-2">

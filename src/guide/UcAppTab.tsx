@@ -2,15 +2,40 @@ import { useEffect, useState } from 'react'
 import { ExternalLink } from 'lucide-react'
 import { t } from '../i18n'
 import { navigate } from '../lib/router'
-import { loadUcGuide, type UcItem } from '../lib/schoolPolicy'
+import { loadUcGuide, loadSchoolPolicy, type UcItem, type SchoolPolicy } from '../lib/schoolPolicy'
+import { loadSchools } from '../lib/schoolsCache'
+import { loadAppRecords, type Course } from '../app/appData'
+import { myPolicyGpa, shortName as nm } from '../board/PolicyDigest'
+import type { ProfileRow } from '../lib/profile'
+import type { School } from '../lib/types'
 import VerifiedBadge from '../ui/VerifiedBadge'
 
 // 지원 방식 가이드 → UC 원서: UC(캘리포니아대)와 CSU는 Common App을 쓰지 않아서, 뭐가 다른지 항목별로 나란히 (UC·CSU 공식 페이지 기준)
-export default function UcAppTab({ loggedIn }: { loggedIn: boolean }) {
+export default function UcAppTab({ profile }: { profile: ProfileRow | null }) {
+  const loggedIn = !!profile
   const [d, setD] = useState<{ uc: UcItem[]; csu: UcItem[]; verified_at: string } | null>(null)
   const [sys, setSys] = useState<'uc' | 'csu'>('uc')
   useEffect(() => { void loadUcGuide().then(setD) }, [])
+  // 내 목표 학교 중 UC·CSU가 있으면 그 학교들 기준으로 먼저 알려 줌
+  const [mine, setMine] = useState<{ uc: { s: School; p: SchoolPolicy }[]; csu: { s: School; p: SchoolPolicy }[]; total: number } | null>(null)
+  const [courses, setCourses] = useState<Course[] | null>(null)
+  const ids = profile?.target_mode === 'schools' ? profile.target_school_ids : []
+  useEffect(() => {
+    if (ids.length === 0) { setMine(null); return }
+    let off = false
+    void Promise.all([loadSchools(), loadSchoolPolicy()]).then(([all, map]) => {
+      if (off) return
+      const rows = all.filter((s) => ids.includes(s.id)).map((s) => ({ s, p: map.get(s.id) })).filter((x) => x.p) as { s: School; p: SchoolPolicy }[]
+      const uc = rows.filter((x) => x.p.platforms?.list.includes('uc')); const csu = rows.filter((x) => x.p.platforms?.list.includes('csu'))
+      setMine({ uc, csu, total: ids.length })
+      if (uc.length === 0 && csu.length > 0) setSys('csu')
+    })
+    if (profile?.user_id) loadAppRecords(profile.user_id).then((r) => { if (!off) setCourses(r.courses) }).catch(() => { /* GPA 참고치만 빠짐 */ })
+    return () => { off = true }
+  }, [ids.join(','), profile?.user_id]) // eslint-disable-line react-hooks/exhaustive-deps
   if (!d) return null
+  const mineNow = mine ? (sys === 'uc' ? mine.uc : mine.csu) : []
+  const myGpa = mineNow.length > 0 ? myPolicyGpa(courses, mineNow[0].p) : null
   const items = sys === 'uc' ? d.uc : d.csu
   const compare = items.some((it) => it.ca_ko)
   return (
@@ -25,6 +50,17 @@ export default function UcAppTab({ loggedIn }: { loggedIn: boolean }) {
           <button key={k} role="tab" aria-selected={sys === k} data-uc-sys={k} onClick={() => setSys(k)} className={`rounded-lg px-2 py-1.5 text-[12.5px] font-semibold ${sys === k ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600'}`}>{k === 'uc' ? t('UC 원서', 'UC Application') : 'Cal State Apply (CSU)'}</button>
         ))}
       </div>
+
+      {mine && (mineNow.length > 0 ? (
+        <div data-uc-mine className="mt-3 rounded-xl border-2 border-blue-200 bg-blue-50/60 px-4 py-3 text-[13px] leading-relaxed text-gray-800">
+          <strong className="font-semibold text-gray-900">{t(`내 목표 학교 중 ${sys === 'uc' ? 'UC' : 'CSU'}가 ${mineNow.length}곳 있어요.`, `${mineNow.length} of your target schools ${mineNow.length === 1 ? 'is a' : 'are'} ${sys === 'uc' ? 'UC' : 'CSU'} campus${mineNow.length === 1 ? '' : 'es'}.`)}</strong>{' '}
+          {mineNow.map((x) => nm(x.s)).join(', ')}
+          {t(` — 아래 내용이 그대로 적용돼요. 원서 하나로 ${mineNow.length > 1 ? '이 학교들에 한 번에' : '이 학교에'} 지원해요.`, ` — everything below applies. One application covers ${mineNow.length > 1 ? 'all of them' : 'it'}.`)}
+          {myGpa != null && <span className="mt-1.5 block"><span className="rounded bg-white px-2 py-0.5 font-semibold tabular-nums text-blue-900">{t(`${sys === 'uc' ? 'UC' : 'CSU'} 방식으로 본 내 GPA ${myGpa.toFixed(2)}`, `My GPA the ${sys === 'uc' ? 'UC' : 'CSU'} way: ${myGpa.toFixed(2)}`)}</span> <span className="text-[11.5px] text-gray-500">{t('학업 탭에 적은 과목으로 계산한 참고치예요.', 'An estimate from the courses you entered.')}</span></span>}
+        </div>
+      ) : mine.uc.length + mine.csu.length === 0 ? (
+        <p data-uc-mine="none" className="mt-3 rounded-xl bg-gray-100 px-4 py-2.5 text-[12.5px] leading-relaxed text-gray-600">{t(`내 목표 학교 ${mine.total}곳에는 UC·CSU가 없어요. 추가할 생각이 있을 때만 읽어도 돼요.`, `None of your ${mine.total} target schools is a UC or CSU campus. Read this only if you may add one.`)}</p>
+      ) : null)}
 
       <div className="mt-3 overflow-hidden rounded-2xl border-2 border-gray-200 bg-white">
         {compare && (

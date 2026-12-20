@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { ChevronDown, Scale } from 'lucide-react'
 import { t, getLang } from '../i18n'
-import { navigate } from '../lib/router'
 import type { School } from '../lib/types'
 import type { Course } from '../app/appData'
 import SchoolLogo from '../browse/SchoolLogo'
+import PolicyDigest from './PolicyDigest'
 import { loadSchoolPolicy, gpaShort, recsShort, gradesShort, platformText, needsOtherApp, policyGpa, type SchoolPolicy } from '../lib/schoolPolicy'
 
 // 지원 표 아래: 내 목표 학교가 GPA·성적·추천서·원서를 어떻게 다루는지 한 표로 (공식 페이지에 적힌 것만, 없으면 "안내 없음")
@@ -17,8 +17,6 @@ export default function PolicyTable({ schools, courses, onOpen }: { schools: Sch
   const rows = schools.map((s) => ({ s, p: map.get(s.id) })).filter((x) => x.p) as { s: School; p: SchoolPolicy }[]
   if (rows.length === 0) return null
   const missing = schools.length - rows.length
-  const other = rows.filter((x) => needsOtherApp(x.p))
-  const hasUc = rows.some((x) => x.p.platforms?.list.includes('uc'))
   const name = (s: School) => (getLang() === 'ko' && s.name_ko ? s.name_ko : s.name)
   const none = <span className="text-gray-400">{t('안내 없음', 'Not stated')}</span>
   const th = 'px-2 py-2 text-left text-[11.5px] font-semibold text-gray-500'
@@ -35,13 +33,7 @@ export default function PolicyTable({ schools, courses, onOpen }: { schools: Sch
       </button>
       {open && (
         <div className="border-t border-gray-100 px-4 pb-3.5 pt-3">
-          {other.length > 0 && (
-            <div data-board-policy-otherapp className="mb-3 rounded-lg bg-amber-50 px-3 py-2.5 text-[12.5px] leading-relaxed text-amber-900">
-              <strong>{t(`Common App으로 지원할 수 없는 학교가 ${other.length}곳 있어요.`, `${other.length} of your schools ${other.length === 1 ? 'is' : 'are'} not on the Common App.`)}</strong>{' '}
-              {other.map((x) => `${name(x.s)} (${platformText(x.p.platforms)})`).join(', ')}
-              {hasUc && <button onClick={() => navigate('/guide/apply?tab=uc')} className="ml-1 font-semibold underline">{t('UC 원서는 뭐가 다른가요? →', 'How is the UC application different? →')}</button>}
-            </div>
-          )}
+          <PolicyDigest rows={rows} courses={courses} className="mb-2 rounded-lg bg-gray-50 px-3" />
           {/* 폰: 학교마다 카드 한 장 (옆으로 밀지 않아도 다 보이게) */}
           <ul className="divide-y divide-gray-100 md:hidden">
             {rows.map(({ s, p }) => {
