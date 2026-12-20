@@ -13,6 +13,7 @@ export interface GpaRule {
   plus_minus: 'counted' | 'ignored' | null
   // 숫자로 분명히 공개된 학교만: Honors·AP/IB 가산점과 상한(학기 수). 없으면 "내 GPA 다시 계산"을 하지 않음
   calc: { honors: number; ap: number; cap_semesters: number | null; cap_g10_semesters: number | null; min_letter: string | null } | null
+  short_ko?: string; short_en?: string // 칩에 쓸 한 줄을 직접 정한 경우 (다시 계산 여부와 상관없는 공식 설명)
   summary_ko: string | null; summary_en: string | null
   source_url: string | null
 }
@@ -59,6 +60,7 @@ export const needsOtherApp = (p: SchoolPolicy | undefined) => !!p?.platforms?.li
 // "GPA를 어떻게 보나" 한 줄 (표·칩용)
 export function gpaShort(g: GpaRule | null | undefined): { label: string; tone: 'yes' | 'no' | 'none' } {
   if (!g || g.recalculates === 'not_stated') return { label: t('공식 안내 없음', 'Not stated'), tone: 'none' }
+  if (g.short_ko) return { label: t(g.short_ko, g.short_en ?? g.short_ko), tone: 'no' }
   if (g.recalculates === 'no') return { label: t('다시 계산 안 함', 'Not recalculated'), tone: 'no' }
   if (g.recalculates === 'context') return { label: t('고등학교 상황에 맞춰 봄', 'Read in school context'), tone: 'no' }
   const parts = [
@@ -97,13 +99,15 @@ const PLAIN: Record<string, number> = { A: 4, B: 3, C: 2, D: 1, F: 0 }
 export function policyGpa(courses: Course[], g: GpaRule | null | undefined): PolicyGpa | null {
   // 방법을 하나도 밝히지 않은 학교는 계산하지 않음. 학년을 밝히지 않았으면 적어 둔 모든 학년으로 계산
   if (!g || g.recalculates !== 'yes' || !(g.years || g.courses || g.weighting || g.plus_minus)) return null
+  if (!g.weighting && (g.courses || g.years)) return null // 가중치를 주는지 밝히지 않은 학교는 어림하지 않음
   if ((g.weighting === 'weighted' || g.weighting === 'both') && !g.calc) return null // 가산점 규칙을 숫자로 확인하지 못한 학교는 어림하지 않음
   const [lo, hi] = g.years ? g.years.split('-').map(Number) : [9, 12]
   let uw = 0, bonus = 0, credits = 0, skipped = 0
   // 가산점 상한: 한 해짜리 과목(1학점) = 2학기로 셈
   let capLeft = g.calc?.cap_semesters ?? Infinity
   let capG10 = g.calc?.cap_g10_semesters ?? Infinity
-  const minPts = g.calc?.min_letter ? PLAIN[g.calc.min_letter] : 0
+  // 가산점을 받는 최저 성적: +/−를 구분하지 않는 학교는 글자만(C−도 C), 구분하는 학교는 적힌 성적 그대로(C−면 1.7)
+  const minPts = g.calc?.min_letter ? (g.plus_minus === 'ignored' ? PLAIN[g.calc.min_letter[0]] : LETTER_POINTS[g.calc.min_letter] ?? PLAIN[g.calc.min_letter[0]]) : 0
   for (const c of [...courses].sort((a, b) => b.grade - a.grade)) {
     const letter = courseLetter(c)
     if (letter === null || c.grade < lo || c.grade > hi) continue
