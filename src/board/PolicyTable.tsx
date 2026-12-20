@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ChevronDown, Scale } from 'lucide-react'
+import { Scale } from 'lucide-react'
 import { t, getLang } from '../i18n'
 import type { School } from '../lib/types'
 import type { Course } from '../app/appData'
@@ -7,15 +7,21 @@ import SchoolLogo from '../browse/SchoolLogo'
 import PolicyDigest from './PolicyDigest'
 import { loadSchoolPolicy, gpaShort, recsShort, gradesShort, platformText, needsOtherApp, policyGpa, type SchoolPolicy } from '../lib/schoolPolicy'
 
-// 지원 표 아래: 내 목표 학교가 GPA·성적·추천서·원서를 어떻게 다루는지 한 표로 (공식 페이지에 적힌 것만, 없으면 "안내 없음")
-const KEY = 'board_policy_open'
+// 지원 학교 화면의 '학교마다 다른 점' 보기: 내 목표 학교가 GPA·성적·추천서·원서를 어떻게 다루는지 한 표로 (공식 페이지에 적힌 것만, 없으면 "안내 없음")
+// 위쪽 전환 버튼으로 바로 여는 화면이라 접지 않고 항상 펼쳐 둠
 export default function PolicyTable({ schools, courses, onOpen }: { schools: School[]; courses: Course[] | null; onOpen: (id: number) => void }) {
   const [map, setMap] = useState<Map<number, SchoolPolicy> | null>(null)
-  const [open, setOpen] = useState(() => { try { return localStorage.getItem(KEY) !== '0' } catch { return true } })
   useEffect(() => { void loadSchoolPolicy().then(setMap) }, [])
-  if (!map) return null
+  if (!map) return <div className="skeleton mt-4 h-40 rounded-xl" />
   const rows = schools.map((s) => ({ s, p: map.get(s.id) })).filter((x) => x.p) as { s: School; p: SchoolPolicy }[]
-  if (rows.length === 0) return null
+  if (rows.length === 0)
+    return (
+      <p data-board-policy className="mt-4 rounded-xl border-2 border-dashed border-gray-200 px-4 py-8 text-center text-sm leading-relaxed text-gray-500">
+        {schools.length === 0
+          ? t('목표 학교를 정하면 그 학교들 기준으로 학교마다 다른 점을 보여 줘요.', 'Pick target schools and this view shows how each of them differs.')
+          : t('내 목표 학교는 아직 공식 페이지를 정리하지 못했어요.', 'We have not covered your target schools yet.')}
+      </p>
+    )
   const missing = schools.length - rows.length
   const name = (s: School) => (getLang() === 'ko' && s.name_ko ? s.name_ko : s.name)
   const none = <span className="text-gray-400">{t('안내 없음', 'Not stated')}</span>
@@ -23,15 +29,13 @@ export default function PolicyTable({ schools, courses, onOpen }: { schools: Sch
   const td = 'px-2 py-2.5 align-top text-[12.5px] text-gray-800'
   return (
     <div data-board-policy className="mt-4 rounded-xl border-2 border-gray-200 bg-white">
-      <button onClick={() => setOpen((v) => { try { localStorage.setItem(KEY, v ? '0' : '1') } catch { /* 저장 못 해도 접기는 됨 */ } return !v })} aria-expanded={open} className="flex w-full items-center gap-2 px-4 py-3 text-left">
+      <div className="flex items-center gap-2 px-4 py-3">
         <Scale size={16} strokeWidth={2} className="shrink-0 text-gray-700" />
         <span className="min-w-0 flex-1">
-          <span className="block text-sm font-semibold text-gray-900">{t('학교마다 다른 점', 'How each school differs')}</span>
-          <span className="block text-xs text-gray-500">{t('GPA를 다시 계산하는지, 성적은 어떻게 내는지, 추천서는 몇 장인지, 어떤 원서를 쓰는지', 'GPA recalculation, grade reporting, letters and which application')}</span>
+          <span className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-gray-900">{t('학교마다 다른 점', 'How each school differs')}<span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900">{t('중요', 'Important')}</span></span>
+          <span className="block text-xs text-gray-500">{t(`내 목표 학교 ${schools.length}곳 기준 · GPA를 다시 계산하는지, 성적은 어떻게 내는지, 추천서는 몇 장인지, 어떤 원서를 쓰는지`, `Based on your ${schools.length} target school${schools.length === 1 ? '' : 's'} · GPA recalculation, grade reporting, letters and which application`)}</span>
         </span>
-        <ChevronDown size={16} className={`shrink-0 text-gray-400 transition-transform ${open ? 'rotate-180' : ''}`} />
-      </button>
-      {open && (
+      </div>
         <div className="border-t border-gray-100 px-4 pb-3.5 pt-3">
           <PolicyDigest rows={rows} courses={courses} className="mb-2 rounded-lg bg-gray-50 px-3" />
           {/* 폰: 학교마다 카드 한 장 (옆으로 밀지 않아도 다 보이게) */}
@@ -100,7 +104,6 @@ export default function PolicyTable({ schools, courses, onOpen }: { schools: Sch
             {missing > 0 && t(` 아직 정리하지 못한 학교 ${missing}곳은 표에 없어요.`, ` ${missing} of your schools are not covered yet.`)}
           </p>
         </div>
-      )}
     </div>
   )
 }

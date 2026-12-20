@@ -43,6 +43,8 @@ export default function BoardPage({ userId, profile }: BoardPageProps) {
   const [newTask, setNewTask] = useState('')
   const [prep, setPrep] = useState<PrepCtx | null>(null) // 학교별 준비물을 만드는 공식 자료
   const [feeOpen, setFeeOpen] = useState(false) // 표 아래 원서 총비용 계산기
+  // 지원 표 ↔ 학교마다 다른 점: 위쪽 버튼으로 바로 전환 (주소에 ?view=policy가 있으면 처음부터 그 보기)
+  const [view, setView] = useState<'board' | 'policy'>(() => (new URLSearchParams(window.location.search).get('view') === 'policy' ? 'policy' : 'board'))
   useEffect(() => { void loadPrepCtx().then(setPrep) }, [])
   const [taskBusy, setTaskBusy] = useState(false) // 커스텀 항목 추가 중복 방지 (Enter 연타·더블탭)
 
@@ -485,6 +487,21 @@ export default function BoardPage({ userId, profile }: BoardPageProps) {
         </p>
       )}
 
+      {/* 보기 전환: 스크롤하지 않고 '학교마다 다른 점'으로 바로 */}
+      {schools.length > 0 && (
+        <div data-board-view role="tablist" className="mt-3 grid grid-cols-2 gap-1 rounded-xl bg-gray-100 p-1">
+          {([['board', t('지원 표', 'Application list')], ['policy', t('학교마다 다른 점', 'How schools differ')]] as const).map(([k, label]) => (
+            <button key={k} role="tab" aria-selected={view === k} data-board-view-tab={k} onClick={() => setView(k)}
+              className={`flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-[13px] font-semibold ${view === k ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600'}`}>
+              {label}{k === 'policy' && <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[10.5px] font-bold text-amber-900">{t('중요', 'Important')}</span>}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {view === 'policy' && schools.length > 0 ? (
+        <PolicyTable schools={byTiming(schools)} courses={records?.courses ?? null} onOpen={setOpenId} />
+      ) : (<>
       {/* 경고 3종 (표시, 차단 아님) */}
       {warnings.length > 0 && (
         <div className="mt-3 flex flex-col gap-2">
@@ -519,8 +536,6 @@ export default function BoardPage({ userId, profile }: BoardPageProps) {
       <BoardTable userId={userId} demo={demo} profile={profile} schools={byTiming(schools)} essays={records?.essays ?? []} appFor={appFor} completion={completion}
           onPatch={(id, patch) => void upsertApp(id, patch)} onOpen={setOpenId} />
 
-      <PolicyTable schools={byTiming(schools)} courses={records?.courses ?? null} onOpen={setOpenId} />
-
       <button data-board-plan-link onClick={() => navigate('/guide/apply?tab=rank')} className="mt-3 text-xs font-semibold text-blue-600 underline">{t('어느 학교를 ED·EA로 쓸지 고민되면 → 순위별 지원 계획에서 정하고 이 표에 옮기기', 'Not sure which school gets ED/EA? → Plan by priority, then copy it here')}</button>
 
       {profile.target_mode === 'schools' && schools.length > 0 && (
@@ -536,6 +551,7 @@ export default function BoardPage({ userId, profile }: BoardPageProps) {
           {feeOpen && <div className="mt-2"><AppFeeCalculator profile={profile} schools={schools} /></div>}
         </div>
       )}
+      </>)}
 
     </AppShell>
   )

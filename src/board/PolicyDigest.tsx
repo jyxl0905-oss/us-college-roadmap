@@ -34,7 +34,7 @@ export default function PolicyDigest({ rows, courses, className = '' }: { rows: 
   const maxTeacher = Math.max(0, ...rows.map((x) => x.p.recs?.teacher_required ?? 0))
   const recalc = rows.filter((x) => x.p.gpa?.recalculates === 'yes')
   const row = (Icon: typeof Scale, key: string, body: React.ReactNode, tone: 'plain' | 'warn' = 'plain') => (
-    <li data-digest={key} className="flex gap-2.5 py-2">
+    <li key={key} data-digest={key} className="flex gap-2.5 py-2">
       <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${tone === 'warn' ? 'bg-amber-100 text-amber-800' : 'bg-gray-100 text-gray-600'}`}><Icon size={13} strokeWidth={2.2} /></span>
       <p className="min-w-0 text-[13px] leading-relaxed text-gray-700">{body}</p>
     </li>
@@ -80,7 +80,7 @@ export function TargetPolicyCard({ userId, schools, className = '' }: { userId: 
     <div data-target-policy className={`rounded-2xl border-2 border-gray-200 bg-white px-4 pb-2 pt-3.5 ${className}`}>
       <div className="flex items-baseline justify-between gap-2">
         <p className="flex items-center gap-1.5 text-sm font-semibold text-gray-900"><Scale size={16} strokeWidth={2} />{t('내 목표 학교에 맞춘 준비', 'What my target schools need')}</p>
-        <button onClick={() => navigate('/app/colleges')} className="shrink-0 text-[12px] font-semibold text-blue-600 underline">{t('학교별로 보기 →', 'By school →')}</button>
+        <button onClick={() => navigate('/app/colleges?view=policy')} className="shrink-0 text-[12px] font-semibold text-blue-600 underline">{t('학교별로 보기 →', 'By school →')}</button>
       </div>
       <PolicyDigest rows={rows} courses={courses} className="mt-1" />
       {rows.length < schools.length && <p className="pb-1.5 text-[11px] text-gray-400">{t(`공식 페이지를 정리한 ${rows.length}곳 기준이에요.`, `Based on the ${rows.length} schools we have covered.`)}</p>}
