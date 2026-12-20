@@ -87,7 +87,8 @@ export default function Dashboard({ userId, profile, onOpenGuide, demo = false }
 
   return (
     <div className="pb-10">
-        {!demo && <CaseNotice className="mb-4" />}
+        {/* 폰·태블릿에서는 바로 아래 '실제 합격 사례' 로고 칸과 겹쳐서 넓은 화면에서만 */}
+        {!demo && <div className="hidden lg:block"><CaseNotice className="mb-4" /></div>}
         {/* 헤더 */}
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">

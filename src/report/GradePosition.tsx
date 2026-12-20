@@ -31,7 +31,8 @@ export default function GradePosition({ userId, profile, className = '' }: { use
   const [more, setMore] = useState<Record<Group, boolean>>({ within: false, below: false, above: false })
   const [adding, setAdding] = useState<number | null>(null)
   // 접기 — 고른 상태를 이 브라우저에 기억
-  const [open, setOpen] = useState(() => { try { return localStorage.getItem('grade_pos_open') !== '0' } catch { return true } })
+  // 폰에서는 목록이 길어 목표 학교가 한참 아래로 밀리므로, 고른 적이 없으면 접어 둔 채로 시작
+  const [open, setOpen] = useState(() => { try { const v = localStorage.getItem('grade_pos_open'); return v === null ? window.matchMedia('(min-width: 768px)').matches : v !== '0' } catch { return true } })
   const toggle = () => setOpen((v) => { try { localStorage.setItem('grade_pos_open', v ? '0' : '1') } catch { /* 저장 못 해도 접기는 됨 */ } return !v })
   const demo = isDemoUser(userId)
 
@@ -110,7 +111,7 @@ export default function GradePosition({ userId, profile, className = '' }: { use
         <SchoolLogo schoolId={s.id} name={s.name} size={26} />
         <button onClick={() => navigate(`/schools/${slugify(s.name)}`)} className="min-w-0 flex-1 text-left">
           <span className="block truncate text-sm font-semibold text-gray-900 underline decoration-gray-300 underline-offset-2">{getLang() === 'ko' ? s.name_ko ?? s.name : s.name}</span>
-          <span className="block text-[11px] leading-snug text-gray-500">{[rank, range, avg, rate].filter(Boolean).join(' · ')}</span>
+          <span className="block text-xs leading-snug text-gray-500">{[rank, range, avg, rate].filter(Boolean).join(' · ')}</span>
         </button>
         {!demo && (
           <button onClick={() => void addTarget(s.id)} disabled={mine || adding !== null} aria-label={mine ? t('목표에 담았어요', 'In my targets') : t('목표에 담기', 'Add to targets')}
@@ -143,7 +144,7 @@ export default function GradePosition({ userId, profile, className = '' }: { use
           <input data-grade-input="sat" inputMode="numeric" value={satText} onChange={(e) => setSatText(e.target.value.replace(/[^0-9]/g, '').slice(0, 4))} placeholder="1400" className={box} />
         </label>
       </div>
-      <p className="mt-1.5 text-[11px] leading-relaxed text-gray-400">
+      <p className="mt-1.5 text-xs leading-relaxed text-gray-500">
         {fromRecord.gpa || fromRecord.sat ? t('내 원서에 적어 둔 기록에서 가져왔어요. 숫자를 바꿔서 볼 수 있고, 여기서 바꾼 값은 저장되지 않아요.', 'Filled from your records. Change the numbers to explore — nothing here is saved.') : t('숫자를 적으면 바로 나와요. 여기 적은 값은 저장되지 않아요.', 'Type your numbers to see the list. Nothing here is saved.')}
       </p>
 
@@ -172,7 +173,7 @@ export default function GradePosition({ userId, profile, className = '' }: { use
               <div key={g} data-grade-group={g} className="mt-3">
                 <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                   <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${tone[g]}`}>{title[g]} · {t(`${list.length}곳`, `${list.length}`)}</span>
-                  <span className="text-[11px] text-gray-400">{hint[g]}</span>
+                  <span className="text-xs text-gray-500">{hint[g]}</span>
                 </p>
                 <div className="mt-1">{shown.map(row)}</div>
                 {list.length > SHOW && (
@@ -186,7 +187,7 @@ export default function GradePosition({ userId, profile, className = '' }: { use
         </>
       )}
 
-      <p className="mt-3 text-[11px] leading-relaxed text-gray-400">
+      <p className="mt-3 text-xs leading-relaxed text-gray-500">
         {t('숫자의 위치만 보여 주는 참고용 목록이에요. 합격 가능성을 뜻하지 않아요 — 합격률이 낮은 학교는 점수가 범위 안이어도 떨어지는 지원자가 훨씬 많고, 학교는 과목 난이도·활동·에세이·추천서를 함께 봐요. SAT 범위는 등록한 신입생의 중간 50%(Common Data Set), 평균 GPA는 학교가 발표한 값이에요. 숫자를 공개하지 않은 학교, 시험을 안 보는 학교, 미술·디자인 전문학교는 빠져 있어요.', 'A reference list showing only where your numbers sit. It says nothing about admission chances — at low-admit-rate schools far more applicants are denied than admitted even within the range, and schools also weigh course rigor, activities, essays and recommendations. SAT ranges are the middle 50% of enrolled first-years (Common Data Set); average GPAs are as published by each school. Schools that publish no numbers, test-free schools and art & design schools are left out.')}
       </p>
       </>}

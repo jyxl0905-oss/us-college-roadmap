@@ -123,13 +123,13 @@ export default function AppNav() {
             const on = it.active(path)
             const Icon = it.icon
             return (
-              <button key={it.to} onClick={() => navigate(it.to)} aria-current={on ? 'page' : undefined} className={`flex flex-col items-center justify-center gap-1 text-[10.5px] font-semibold ${on ? 'text-gray-900' : 'text-gray-400'}`}>
+              <button key={it.to} onClick={() => navigate(it.to)} aria-current={on ? 'page' : undefined} className={`flex flex-col items-center justify-center gap-1 text-[11px] font-semibold ${on ? 'text-gray-900' : 'text-gray-400'}`}>
                 <Icon size={21} strokeWidth={on ? 2.1 : 1.8} className={on ? 'text-blue-600' : ''} />
                 {it.label}
               </button>
             )
           })}
-          <button onClick={() => setMoreOpen((v) => !v)} aria-expanded={moreOpen} className={`flex flex-col items-center justify-center gap-1 text-[10.5px] font-semibold ${moreActive || moreOpen ? 'text-gray-900' : 'text-gray-400'}`}>
+          <button onClick={() => setMoreOpen((v) => !v)} aria-expanded={moreOpen} className={`flex flex-col items-center justify-center gap-1 text-[11px] font-semibold ${moreActive || moreOpen ? 'text-gray-900' : 'text-gray-400'}`}>
             <Menu size={21} strokeWidth={moreActive ? 2.1 : 1.8} className={moreActive ? 'text-blue-600' : ''} />
             {t('더보기', 'More')}
           </button>

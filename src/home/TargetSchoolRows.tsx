@@ -71,7 +71,7 @@ export default function TargetSchoolRows({ schools, profile, mySat, satExact, ro
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-1.5">
                     <span className="truncate text-sm font-semibold text-gray-900">{s.name}</span>
-                    {rounds[s.id] && <span className="shrink-0 rounded-full bg-blue-50 px-1.5 py-0.5 text-[10px] font-bold text-blue-700">{rounds[s.id]}</span>}
+                    {rounds[s.id] && <span className="shrink-0 rounded-full bg-blue-50 px-1.5 py-0.5 text-[11px] font-bold text-blue-700">{rounds[s.id]}</span>}
                   </span>
                   <span className="mt-0.5 block truncate text-xs text-gray-500">
                     {testFree ? t('SAT 반영 안 함', 'Test-free')
@@ -81,7 +81,7 @@ export default function TargetSchoolRows({ schools, profile, mySat, satExact, ro
                 </span>
                 <span className="shrink-0 text-right">
                   <span className="block text-sm font-bold tabular-nums text-gray-900">{rate ? `${rate.v}%` : '—'}</span>
-                  <span className="block text-[10px] text-gray-400">{rate ? rate.label : t('합격률', 'Admit rate')}</span>
+                  <span className="block text-[11px] text-gray-500">{rate ? rate.label : t('합격률', 'Admit rate')}</span>
                 </span>
               </button>
             )
@@ -94,7 +94,7 @@ export default function TargetSchoolRows({ schools, profile, mySat, satExact, ro
         </div>
       )}
       {schools.length > 0 && (
-        <p className="mt-auto border-t border-gray-100 px-4 py-2.5 text-[11px] leading-relaxed text-gray-400">
+        <p className="mt-auto border-t border-gray-100 px-4 py-2.5 text-xs leading-relaxed text-gray-500">
           {satText
             ? t(`'범위 아래·안·위'는 합격자 가운데 50%의 SAT 범위(공식 자료)에서 내 SAT ${satText}의 자리예요. 합격 가능성이 아니에요.`, `“Below / within / above” is where your SAT ${satText} sits on the middle-50% range of admitted students (official data), not a prediction.`)
             : t('SAT 범위는 합격자 가운데 50%의 점수(공식 자료)예요. SAT 점수를 적으면 내 자리가 보여요.', 'SAT range = middle 50% of admitted students (official data). Add an SAT score to see where yours sits.')}

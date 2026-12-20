@@ -200,14 +200,14 @@ export default function TestingTab({ userId, profile, onProfileChange }: Testing
   return (
     <AppShell tab="testing" title={t('시험', 'Testing')}>
       <p className="mt-3 text-sm text-gray-500">
-        {t('앞으로 볼 시험 날짜를 미리 적어 두고, 본 뒤에는 점수를 기록해요. 아직 날짜가 없으면 "준비 중이에요"만 눌러도 돼요. 점수가 생기면 리포트의 SAT 위치·밴드가 자동으로 바뀌어요.', 'Add upcoming test dates ahead of time, then record scores after. No date yet? Just tap “I’m preparing.” Once a score is recorded, the SAT position and band in your report update automatically.')}
+        {t('앞으로 볼 시험 날짜를 미리 적어 두고, 본 뒤에는 점수를 기록해요. 아직 날짜가 없으면 "준비 중이에요"만 눌러도 돼요. 점수를 적으면 홈과 목표 학교 화면의 내 점수도 같이 바뀌어요.', 'Add upcoming test dates ahead of time, then record scores after. No date yet? Just tap “I’m preparing.” Once you record a score, your numbers on Home and Targets update too.')}
       </p>
 
       {best && best.total !== null && (
         <div className="mt-4 rounded-xl border-2 border-blue-200 bg-blue-50 px-4 py-3">
           <p className="text-xs font-medium text-blue-600">{t('SAT 최고 총점 (회차 기준)', 'Best SAT total (single sitting)')}</p>
           <p className="text-2xl font-bold text-blue-900">{best.total}</p>
-          <p className="text-xs text-blue-700">{t('리포트 밴드: ', 'Report band: ')}{satBandFromScore(Number(best.total))}{t(' · 학교별 제출 여부는 시험 정책 확인', ' · check each school’s test policy before submitting')}</p>
+          <p className="text-xs text-blue-700">{t('점수 구간: ', 'Score band: ')}{satBandFromScore(Number(best.total))}{t(' · 학교별 제출 여부는 시험 정책 확인', ' · check each school’s test policy before submitting')}</p>
         </div>
       )}
 

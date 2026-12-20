@@ -122,7 +122,7 @@ export default function ReadinessCard({ r, intro = false, compact = false, onTog
               <button key={i.key} onClick={() => navigate(i.path)} className={`flex w-full items-center gap-2.5 rounded-xl bg-gray-50 px-3 text-left active:bg-gray-100 ${compact ? 'py-2' : 'py-2.5'}`}>
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">{n + 1}</span>
                 <span className="min-w-0 flex-1 text-sm text-gray-800">{i.hint || i.label}</span>
-                <span className="shrink-0 rounded-full bg-blue-50 px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-blue-700">+{i.gain}%</span>
+                <span className="shrink-0 rounded-full bg-blue-50 px-1.5 py-0.5 text-xs font-semibold tabular-nums text-blue-700">+{i.gain}%</span>
                 {!compact && <ChevronRight size={16} className="shrink-0 text-gray-300" />}
               </button>
             ))}
@@ -149,7 +149,7 @@ export default function ReadinessCard({ r, intro = false, compact = false, onTog
         </div>
       )}
       {/* 옆 칸과 높이를 맞춰 늘어날 때 안내문은 맨 아래에 붙음 */}
-      <p className="mt-auto pt-3 text-[11px] leading-relaxed text-gray-400">
+      <p className="mt-auto pt-3 text-xs leading-relaxed text-gray-500">
         {compact ? t('원서에 넣을 것이 얼마나 갖춰졌는지 보여 주는 숫자예요. 합격 가능성과는 관계없어요.', 'Shows how much of your application is in place. It says nothing about your chances of admission.') : t('내 원서에 적어 둔 기록을 세어서 계산해요. 원서에 넣을 것이 얼마나 갖춰졌는지를 보여주는 숫자이고, 합격 가능성과는 관계없어요.', 'Counted from what you have recorded in your application. It shows how complete your materials are — it says nothing about admission chances.')}
       </p>
     </div>

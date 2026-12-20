@@ -33,9 +33,9 @@ export default function DashboardStats({ rec, profile }: { rec: AppRecords; prof
   const apNames = [...apNow.map((c) => c.name), ...apSelf.map((x) => x.subject!), ...apNext.map((c) => c.name.trim())].map((n) => n.replace(/^AP\s+/i, ''))
 
   const tile = 'rounded-xl border-2 border-gray-200 bg-white px-3 py-3 text-left active:bg-gray-50'
-  const label = 'text-[11px] font-medium text-gray-500'
+  const label = 'text-xs font-medium text-gray-500'
   const big = 'mt-0.5 text-xl font-extrabold tabular-nums text-gray-900'
-  const sub = 'mt-0.5 text-[11px] leading-snug text-gray-500'
+  const sub = 'mt-0.5 text-xs leading-snug text-gray-500'
   const none = 'mt-0.5 text-sm font-semibold text-gray-400'
   // 준비 중 표시 — 여러 시험을 한 칸에 묶은 곳에서는 어느 시험인지 이름을 붙임
   const prepChip = (kinds: TestKind[], named = true) => kinds.filter((k) => prep.includes(k)).map((k) => (
@@ -131,7 +131,7 @@ export default function DashboardStats({ rec, profile }: { rec: AppRecords; prof
           </div>
         </button>
       )}
-      <p className="mt-1.5 text-[11px] text-gray-400">{t('GPA는 적어 둔 성적으로 계산한 참고 값이에요(학교 공식 GPA와 다를 수 있어요).', 'GPA is an estimate from the grades you entered and may differ from your school’s official GPA.')}</p>
+      <p className="mt-1.5 text-xs leading-relaxed text-gray-500">{t('GPA는 적어 둔 성적으로 계산한 참고 값이에요(학교 공식 GPA와 다를 수 있어요).', 'GPA is an estimate from the grades you entered and may differ from your school’s official GPA.')}</p>
     </div>
   )
 }

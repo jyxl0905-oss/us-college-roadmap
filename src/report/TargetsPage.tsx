@@ -82,22 +82,22 @@ export default function TargetsPage({ userId, profile }: { userId: string; profi
           </div>
         ) : (
           <>
-            <div className="mt-3 flex gap-2">
-              <button onClick={() => navigate('/schools')} className="inline-flex items-center gap-1 rounded-full border-2 border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 active:bg-gray-50">
+            <div data-targets-actions className="mt-3 grid grid-cols-2 gap-2 sm:flex">
+              <button onClick={() => navigate('/schools')} className="inline-flex items-center justify-center gap-1 rounded-full border-2 border-gray-200 bg-white px-3 py-2 text-[13px] font-semibold text-gray-700 active:bg-gray-50 sm:py-1.5 sm:text-xs">
                 <Search size={13} strokeWidth={2} />{t('둘러보기 · 추가/제거', 'Browse · add/remove')}
               </button>
               {schools.length >= 2 && (
                 <button
                   onClick={() => navigate(`/compare?ids=${schools.map((s) => s.id).join(',')}`)}
-                  className="inline-flex items-center gap-1 rounded-full border-2 border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 active:bg-gray-50"
+                  className="inline-flex items-center justify-center gap-1 rounded-full border-2 border-gray-200 bg-white px-3 py-2 text-[13px] font-semibold text-gray-700 active:bg-gray-50 sm:py-1.5 sm:text-xs"
                 >
                   <Scale size={13} strokeWidth={2} />{t('비교하기', 'Compare')}
                 </button>
               )}
-              <button onClick={() => navigate('/map')} className="inline-flex items-center gap-1 rounded-full border-2 border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 active:bg-gray-50">
+              <button onClick={() => navigate('/map')} className="inline-flex items-center justify-center gap-1 rounded-full border-2 border-gray-200 bg-white px-3 py-2 text-[13px] font-semibold text-gray-700 active:bg-gray-50 sm:py-1.5 sm:text-xs">
                 <MapIcon size={13} strokeWidth={2} />{t('지도로 보기', 'Map view')}
               </button>
-              <button onClick={() => navigate('/app/colleges')} className="inline-flex items-center gap-1 rounded-full border-2 border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 active:bg-blue-100">
+              <button onClick={() => navigate('/app/colleges')} className="inline-flex items-center justify-center gap-1 rounded-full border-2 border-blue-200 bg-blue-50 px-3 py-2 text-[13px] font-semibold text-blue-700 active:bg-blue-100 sm:py-1.5 sm:text-xs">
                 <ClipboardList size={13} strokeWidth={2} />{t('지원 준비 표', 'Application table')}
               </button>
             </div>

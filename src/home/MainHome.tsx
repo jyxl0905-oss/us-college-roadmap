@@ -57,7 +57,7 @@ export default function MainHome({ userId, profile, onProfileChange }: { userId:
   return (
     <div className="min-h-dvh bg-gray-50">
       <div className="mx-auto max-w-md px-5 py-6 lg:max-w-2xl">
-        <CaseNotice className="mb-4" />
+        <div className="hidden lg:block"><CaseNotice className="mb-4" /></div>
         <h1 className="text-xl font-bold text-gray-900">
           {nickname ? t(`${nickname}님의 기록`, `${nickname}'s record`) : t('내 기록', 'My record')}
         </h1>
@@ -94,7 +94,7 @@ export default function MainHome({ userId, profile, onProfileChange }: { userId:
               ] as [string, number, string][]).map(([label, n, to]) => (
                 <button key={label} onClick={() => navigate(to)} className="rounded-xl border border-gray-100 bg-gray-50 px-2 py-2.5 active:bg-gray-100">
                   <span className="block text-lg font-bold text-gray-900">{n}</span>
-                  <span className="block text-[11px] text-gray-500">{label}</span>
+                  <span className="block text-xs text-gray-500">{label}</span>
                 </button>
               ))}
             </div>

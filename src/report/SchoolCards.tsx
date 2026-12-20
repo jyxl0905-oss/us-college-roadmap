@@ -1,6 +1,6 @@
 import { directAdmitParent } from '../data/majors'
 import RankTag from '../browse/RankTag'
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { Palette, AlertTriangle, MapPin } from 'lucide-react'
 import { regionLabels, schoolRegion } from '../browse/region'
 import { US_STATES } from '../data/usStates'
@@ -25,6 +25,20 @@ interface SchoolCardsProps {
 }
 
 // 목표 학교 카드 (모바일 우선이라 테이블 대신 카드 목록)
+// '이 학교가 보는 것' — 폰에서는 세 줄만 보이고 '더 보기'로 펼침 (카드가 너무 길어지지 않게). 넓은 화면·인쇄에서는 전부 보임
+function ValueNote({ text }: { text: string }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <div data-value-note className="mt-2">
+      <p className={`text-xs leading-relaxed text-gray-500 ${open ? '' : 'line-clamp-3 md:line-clamp-none print:line-clamp-none'}`}>
+        <span className="font-medium text-gray-600">{t('이 학교가 보는 것:', 'What this school looks for:')}</span>{' '}
+        {text}
+      </p>
+      {text.length > 90 && <button onClick={() => setOpen((v) => !v)} aria-expanded={open} className="no-print mt-0.5 py-1 text-xs font-semibold text-blue-600 md:hidden">{open ? t('접기', 'Show less') : t('더 보기', 'Show more')}</button>}
+    </div>
+  )
+}
+
 export default function SchoolCards({ schools, satBand, majorPrimary, aidStatus = null, twoColumn = false, mine = null, myState = null }: SchoolCardsProps) {
   const mySat = mine?.sat ?? (satBand ? (satBandMid[satBand] ?? null) : null)
   const myGpa = mine?.gpa ?? null
@@ -189,10 +203,7 @@ export default function SchoolCards({ schools, satBand, majorPrimary, aidStatus 
             {aidStatus !== null && <div className="mt-2"><AidBlock school={s} status={aidStatus} compact /></div>}
             {aidStatus === 'domestic' && <div className="mt-1 empty:hidden"><DomAidLine schoolId={s.id} /></div>}
             {s.what_they_value && s.what_they_value !== 'PLACEHOLDER' && (
-              <p className="mt-2 text-xs leading-relaxed text-gray-500">
-                <span className="font-medium text-gray-600">{t('이 학교가 보는 것:', 'What this school looks for:')}</span>{' '}
-                {s.what_they_value}
-              </p>
+              <ValueNote text={s.what_they_value} />
             )}
           </div>
         )

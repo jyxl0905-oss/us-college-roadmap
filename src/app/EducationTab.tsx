@@ -114,7 +114,7 @@ export default function EducationTab({ userId, profile, onProfileChange }: Educa
 
   return (
     <AppShell tab="education" title={t('학업', 'Education')} wide>
-      <p className="mt-3 text-sm text-gray-500">{t('리포트의 교과 난이도(rigor) 축은 아래 과목·성적 기록으로 계산돼요 — 과목과 성적을 채울수록 정확해져요.', 'The rigor axis in your report is calculated from the courses and grades below — the more you fill in, the more accurate it gets.')}</p>
+      <p className="mt-3 text-sm text-gray-500">{t('학년별로 들은 과목과 성적을 적어 두세요. GPA가 자동으로 계산되고, 많이 적을수록 정확해져요.', 'Log the courses and grades for each year. Your GPA is calculated automatically, and it gets more accurate the more you add.')}</p>
 
       {/* 지금 학년 — 설문에서 잘못 골랐거나 학년이 바뀌었으면 여기서 바로 고침 */}
       <GradeCard
