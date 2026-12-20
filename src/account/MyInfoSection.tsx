@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { PhoneFold } from '../ui/PhoneFold'
 import type { ProfileRow } from '../lib/profile'
 import { majorsByTrack, majorDisplay } from '../data/majors'
 import { gpaBandLabels, mathCourseLabels } from '../onboarding/labels'
@@ -43,8 +44,10 @@ export default function MyInfoSection({ userId, profile, onProfileChange, save }
     </label>
   )
   return (
-    <section id="my-info" className="mt-6">
-      <h2 className="mb-2 px-1 text-xs font-semibold text-gray-500">{t('내 정보', 'My info')}</h2>
+    <section id="my-info" className="mt-6 scroll-mt-20 max-md:mt-2.5">
+      <h2 className="mb-2 hidden px-1 text-xs font-semibold text-gray-500 md:block">{t('내 정보', 'My info')}</h2>
+      {/* 폰: 접힌 줄로 시작 (다른 화면에서 '내 정보 고치기'로 넘어온 경우는 펼친 채로) */}
+      <PhoneFold title={t('내 정보', 'My info')} note={t('학년·전공·성적·지원 신분', 'Grade, major, scores, applicant status')} defaultOpen={window.location.hash === '#my-info'}>
       <div className="divide-y divide-gray-100 overflow-hidden rounded-xl border-2 border-gray-200 bg-white">
         <div className="px-4 py-3.5">
           <p className="text-sm font-semibold text-gray-900">{t('학년', 'Grade')}</p>
@@ -97,6 +100,7 @@ export default function MyInfoSection({ userId, profile, onProfileChange, save }
           </select>
         </Field>
       </div>
+      </PhoneFold>
     </section>
   )
 }

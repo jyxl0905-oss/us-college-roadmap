@@ -13,6 +13,7 @@ import ShareLinkCard from '../share/ShareLinkCard'
 import DeleteAccount from './DeleteAccount'
 import MyInfoSection from './MyInfoSection'
 import { US_STATES } from '../data/usStates'
+import { PhoneFold } from '../ui/PhoneFold'
 
 interface SettingsPageProps {
   userId: string
@@ -41,10 +42,13 @@ function Row({ title, sub, children }: { title: string; sub?: string; children?:
   )
 }
 
-const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <section className="mt-6">
-    <h2 className="mb-2 px-1 text-xs font-semibold text-gray-500">{title}</h2>
-    <div className="divide-y divide-gray-100 overflow-hidden rounded-xl border-2 border-gray-200 bg-white">{children}</div>
+// 폰: 묶음 이름 줄만 보이고 누르면 펼쳐짐 ('계정'만 처음부터 펼침). 넓은 화면은 예전처럼 전부 보임
+const Section = ({ title, children, open = false }: { title: string; children: React.ReactNode; open?: boolean }) => (
+  <section className="mt-6 max-md:mt-2.5">
+    <h2 className="mb-2 hidden px-1 text-xs font-semibold text-gray-500 md:block">{title}</h2>
+    <PhoneFold title={title} defaultOpen={open}>
+      <div className="divide-y divide-gray-100 overflow-hidden rounded-xl border-2 border-gray-200 bg-white">{children}</div>
+    </PhoneFold>
   </section>
 )
 
@@ -91,7 +95,7 @@ export default function SettingsPage({ userId, email, profile, onProfileChange }
         <h1 className="flex items-center gap-2 text-xl font-bold text-gray-900"><Settings size={22} strokeWidth={2} />{t('설정', 'Settings')}</h1>
         {error && <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{t('저장하지 못했어요. 네트워크를 확인하고 다시 시도해 주세요.', 'Couldn’t save. Check your connection and try again.')}</p>}
 
-        <Section title={t('계정', 'Account')}>
+        <Section title={t('계정', 'Account')} open>
           <Row title={t('로그인 이메일', 'Login email')}>
             <span className="min-w-0 truncate text-sm text-gray-500">{email ?? '—'}</span>
           </Row>
@@ -160,9 +164,9 @@ export default function SettingsPage({ userId, email, profile, onProfileChange }
           </Row>
         </Section>
 
-        <section className="mt-6">
-          <h2 className="mb-2 px-1 text-xs font-semibold text-gray-500">{t('공유', 'Sharing')}</h2>
-          <ShareLinkCard userId={userId} />
+        <section className="mt-6 max-md:mt-2.5">
+          <h2 className="mb-2 hidden px-1 text-xs font-semibold text-gray-500 md:block">{t('공유', 'Sharing')}</h2>
+          <PhoneFold title={t('공유', 'Sharing')}><ShareLinkCard userId={userId} /></PhoneFold>
         </section>
 
         {canResearch && (

@@ -766,6 +766,8 @@ function AppRoutes() {
     return <Redirect to="/" />
   }
   if (path === '/deadlines' || path === '/deadlines/') {
+    // 개발 전용: /deadlines?deadlinestest 로 로그인 없이 화면 확인 (예시 학생, 프로덕션 빌드에서 제거됨)
+    if (import.meta.env.DEV && window.location.search.includes('deadlinestest')) return <DeadlinesPage userId={DEMO_USER_ID} profile={demoProfile()} />
     if (profileErrorScreen) return profileErrorScreen
     if (session && profile) return <DeadlinesPage userId={session.user.id} profile={profile} />
     return (

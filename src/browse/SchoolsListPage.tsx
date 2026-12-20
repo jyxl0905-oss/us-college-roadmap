@@ -15,7 +15,9 @@ import RankTag from './RankTag'
 import { saveProfile, type ProfileRow } from '../lib/profile'
 import { setPrefillSchoolIds } from './prefill'
 import { t, bilingual, getLang } from '../i18n'
-import { Map as MapIcon, Palette, GraduationCap, Scale } from 'lucide-react'
+import { Map as MapIcon, Palette, GraduationCap, Scale, SlidersHorizontal, ChevronDown } from 'lucide-react'
+import BottomSheet from '../ui/BottomSheet'
+import { usePhone } from '../ui/PhoneFold'
 
 const lacTierTitles: Record<Tier, string> = bilingual(
   { 1: 'LAC Top 12', 2: 'LAC 13–24위', 3: 'LAC 25위 이하' },
@@ -51,6 +53,13 @@ export default function SchoolsListPage({ profile, userId, onProfileChange }: Sc
   }
   const toggleCompare = (id: number) => setCompareIds(toggleCompareId(compareIds, id))
   const [targetPending, setTargetPending] = useState(false)
+  // 폰 전용: 필터는 아래에서 올라오는 시트로, 순위 묶음은 한 번에 하나만(탭), 묶음 안에서는 20곳씩 이어 보기
+  const phone = usePhone()
+  const [filterOpen, setFilterOpen] = useState(false)
+  const [activeGroup, setActiveGroup] = useState<number | null>(null)
+  const [limit, setLimit] = useState(20)
+  useEffect(() => { setLimit(20) }, [kind, activeGroup, query, sortByIntl, sortByInterest, needBlindOnly, myStateOnly, testPolicy, region, testWeight, directAdmitMine])
+  const activeFilters = [sortByIntl, sortByInterest, needBlindOnly, myStateOnly, directAdmitMine, testPolicy !== 'all', testWeight !== 'all', region !== 'all'].filter(Boolean).length
 
   // ＋ 추가: 로그인 시 목표 학교에 추가/제거 (상세 페이지와 같은 로직), 비로그인 시 이 학교로 온보딩 시작
   const toggleTarget = async (s: School) => {
@@ -151,10 +160,75 @@ export default function SchoolsListPage({ profile, userId, onProfileChange }: Sc
   const REGIONAL_ORDER = ['ru-north', 'ru-south', 'ru-midwest', 'ru-west', 'rc-north', 'rc-south', 'rc-midwest', 'rc-west']
   const regionalOrder = (s: School) => { const i = REGIONAL_ORDER.indexOf(s.regional_list ?? ''); return i < 0 ? 99 : i }
 
+  // 폰에서 검색어가 없을 때는 순위 묶음을 하나씩만 보여 줌 (369곳을 한 줄로 늘어놓지 않게)
+  const oneGroup = phone && !query.trim() && groups.length > 1
+  const shownGroup = oneGroup ? (groups.find((g) => g === activeGroup && filtered.some((s) => groupOf(s) === g)) ?? groups.find((g) => filtered.some((s) => groupOf(s) === g)) ?? null) : null
+
   const chip = (on: boolean) =>
     `shrink-0 rounded-full border-2 px-3 py-1.5 text-sm font-medium transition-colors ${
       on ? 'border-blue-600 bg-blue-50 text-blue-700' : 'border-gray-200 bg-white text-gray-600'
     }`
+
+  const filterControls = (
+    <>
+          {!domestic && (<>
+            <button data-intl-top-link onClick={() => navigate('/schools/international')} className="shrink-0 rounded-full border-2 border-blue-200 bg-blue-50 px-3 py-1.5 text-sm font-medium text-blue-700 active:bg-blue-100">
+              {t('국제학생 많이 뽑은 학교 →', 'Most international students →')}
+            </button>
+            <button onClick={() => { setSortByIntl(!sortByIntl); setSortByInterest(false) }} className={chip(sortByIntl)}>
+              {t('국제학생 합격률순', 'Sort by intl. accept rate')}
+            </button>
+          </>)}
+          {myState && (
+            <button data-my-state onClick={() => setMyStateOnly(!myStateOnly)} className={chip(myStateOnly)}>
+              {t(`내 주(${myState}) 학교만`, `My state (${myState}) only`)}
+            </button>
+          )}
+          <button data-sort-interest onClick={() => { setSortByInterest(!sortByInterest); setSortByIntl(false) }} className={chip(sortByInterest)}>
+            {t('관심 표현 많이 보는 순', 'Sort by demonstrated interest')}
+          </button>
+          {!domestic && (
+            <button onClick={() => setNeedBlindOnly(!needBlindOnly)} className={chip(needBlindOnly)}>
+              {t('Need-blind만', 'Need-blind only')}
+            </button>
+          )}
+          {myMajor && (
+            <button onClick={() => setDirectAdmitMine(!directAdmitMine)} className={chip(directAdmitMine)}>
+              {t('내 전공 직접 선발', 'Direct admit for my major')}
+            </button>
+          )}
+          <select
+            value={testPolicy}
+            onChange={(e) => setTestPolicy(e.target.value as typeof testPolicy)}
+            className="shrink-0 rounded-full border-2 border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-600"
+          >
+            <option value="all">{t('시험 정책 전체', 'All test policies')}</option>
+            <option value="test-required">{t('SAT/ACT 필수', 'SAT/ACT required')}</option>
+            <option value="test-optional">Test-optional</option>
+            <option value="test-free">{t('시험 미반영', 'Test-free')}</option>
+          </select>
+          <select
+            value={testWeight}
+            onChange={(e) => setTestWeight(e.target.value as typeof testWeight)}
+            className="shrink-0 rounded-full border-2 border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-600"
+          >
+            <option value="all">{t('시험 점수 비중 전체', 'Any test score weight')}</option>
+            {LEVELS.map((lv) => <option key={lv} value={lv}>{t(`시험 점수 ${levelLabel(lv)}`, `Test scores: ${levelLabel(lv).toLowerCase()}`)}</option>)}
+          </select>
+          <select
+            value={region}
+            onChange={(e) => setRegion(e.target.value as typeof region)}
+            className="shrink-0 rounded-full border-2 border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-600"
+          >
+            <option value="all">{t('지역 전체', 'All regions')}</option>
+            {(Object.keys(regionLabels) as Region[]).map((r) => (
+              <option key={r} value={r}>
+                {regionLabels[r]}
+              </option>
+            ))}
+          </select>
+    </>
+  )
 
   return (
     <div className="min-h-dvh bg-gray-50">
@@ -230,71 +304,33 @@ export default function SchoolsListPage({ profile, userId, onProfileChange }: Sc
           </div>
         )}
 
-        {/* 필터 칩 */}
-        <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
-          {!domestic && (<>
-            <button data-intl-top-link onClick={() => navigate('/schools/international')} className="shrink-0 rounded-full border-2 border-blue-200 bg-blue-50 px-3 py-1.5 text-sm font-medium text-blue-700 active:bg-blue-100">
-              {t('국제학생 많이 뽑은 학교 →', 'Most international students →')}
-            </button>
-            <button onClick={() => { setSortByIntl(!sortByIntl); setSortByInterest(false) }} className={chip(sortByIntl)}>
-              {t('국제학생 합격률순', 'Sort by intl. accept rate')}
-            </button>
-          </>)}
-          {myState && (
-            <button data-my-state onClick={() => setMyStateOnly(!myStateOnly)} className={chip(myStateOnly)}>
-              {t(`내 주(${myState}) 학교만`, `My state (${myState}) only`)}
-            </button>
-          )}
-          <button data-sort-interest onClick={() => { setSortByInterest(!sortByInterest); setSortByIntl(false) }} className={chip(sortByInterest)}>
-            {t('관심 표현 많이 보는 순', 'Sort by demonstrated interest')}
-          </button>
-          {!domestic && (
-            <button onClick={() => setNeedBlindOnly(!needBlindOnly)} className={chip(needBlindOnly)}>
-              {t('Need-blind만', 'Need-blind only')}
-            </button>
-          )}
-          {myMajor && (
-            <button onClick={() => setDirectAdmitMine(!directAdmitMine)} className={chip(directAdmitMine)}>
-              {t('내 전공 직접 선발', 'Direct admit for my major')}
-            </button>
-          )}
-          <select
-            value={testPolicy}
-            onChange={(e) => setTestPolicy(e.target.value as typeof testPolicy)}
-            className="shrink-0 rounded-full border-2 border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-600"
-          >
-            <option value="all">{t('시험 정책 전체', 'All test policies')}</option>
-            <option value="test-required">{t('SAT/ACT 필수', 'SAT/ACT required')}</option>
-            <option value="test-optional">Test-optional</option>
-            <option value="test-free">{t('시험 미반영', 'Test-free')}</option>
-          </select>
-          <select
-            value={testWeight}
-            onChange={(e) => setTestWeight(e.target.value as typeof testWeight)}
-            className="shrink-0 rounded-full border-2 border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-600"
-          >
-            <option value="all">{t('시험 점수 비중 전체', 'Any test score weight')}</option>
-            {LEVELS.map((lv) => <option key={lv} value={lv}>{t(`시험 점수 ${levelLabel(lv)}`, `Test scores: ${levelLabel(lv).toLowerCase()}`)}</option>)}
-          </select>
-          <select
-            value={region}
-            onChange={(e) => setRegion(e.target.value as typeof region)}
-            className="shrink-0 rounded-full border-2 border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-600"
-          >
-            <option value="all">{t('지역 전체', 'All regions')}</option>
-            {(Object.keys(regionLabels) as Region[]).map((r) => (
-              <option key={r} value={r}>
-                {regionLabels[r]}
-              </option>
-            ))}
-          </select>
+        {/* 필터 칩 — 넓은 화면은 한 줄, 폰은 '필터' 버튼 하나로 줄이고 누르면 아래에서 올라옴 */}
+        <div className="mt-3 hidden gap-2 overflow-x-auto pb-1 md:flex">
+          {filterControls}
           <button
             onClick={() => navigate('/map')}
             className="shrink-0 rounded-full border-2 border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-gray-600 active:bg-gray-50"
           >
             <MapIcon size={14} strokeWidth={2} className="mr-1 inline -mt-0.5" />{t('지도로 보기', 'Map view')}
           </button>
+        
         </div>
+        <div data-phone-filter-row className="mt-3 flex gap-2 md:hidden">
+          <button data-filter-open onClick={() => setFilterOpen(true)} className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl border-2 px-3 py-2.5 text-sm font-semibold ${activeFilters > 0 ? 'border-blue-600 bg-blue-50 text-blue-700' : 'border-gray-200 bg-white text-gray-700'}`}>
+            <SlidersHorizontal size={16} strokeWidth={2} />{t('필터·정렬', 'Filter & sort')}{activeFilters > 0 && <span className="rounded-full bg-blue-600 px-1.5 py-0.5 text-[11px] leading-none text-white">{activeFilters}</span>}
+          </button>
+          <button onClick={() => navigate('/map')} className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border-2 border-gray-200 bg-white px-3 py-2.5 text-sm font-semibold text-gray-700 active:bg-gray-50">
+            <MapIcon size={16} strokeWidth={2} />{t('지도로 보기', 'Map view')}
+          </button>
+        </div>
+        <BottomSheet open={filterOpen} onClose={() => setFilterOpen(false)} title={t('필터·정렬', 'Filter & sort')}>
+          <div data-filter-sheet className="flex flex-wrap gap-2 [&_select]:w-full [&_select]:rounded-xl [&_select]:py-2.5">
+            {filterControls}
+          </div>
+          <button onClick={() => setFilterOpen(false)} className="mt-4 w-full rounded-xl bg-gray-900 py-3.5 text-[15px] font-semibold text-white active:bg-gray-700">
+            {t(`학교 ${filtered.length}곳 보기`, `Show ${filtered.length} schools`)}
+          </button>
+        </BottomSheet>
 
         {kind !== 'art' && (
           <p className="mt-2 text-[11px] text-gray-400">
@@ -310,7 +346,7 @@ export default function SchoolsListPage({ profile, userId, onProfileChange }: Sc
 
         {/* F2 안내: 비교 진입점 */}
         {schools.length > 0 && compareIds.length === 0 && (
-          <p className="mt-3 rounded-xl bg-blue-50 px-3.5 py-2.5 text-xs text-blue-800">
+          <p className="mt-3 hidden rounded-xl bg-blue-50 px-3.5 py-2.5 text-xs text-blue-800 md:block">
             <Scale size={14} strokeWidth={2} className="mr-1 inline -mt-0.5" />{t('카드의', 'Tap')} <span className="font-semibold">{t('[＋ 비교]', '[＋ Compare]')}</span>{t('를 눌러 2~3개 학교를 나란히 비교할 수 있어요.', ' on a card to compare 2–3 schools side by side.')}
           </p>
         )}
@@ -318,10 +354,17 @@ export default function SchoolsListPage({ profile, userId, onProfileChange }: Sc
         {schools.length === 0 && <PageSkeleton compact />}
 
         {schools.length > 0 && filtered.length > 0 && (
-          <div className="mt-3 flex gap-1.5 overflow-x-auto">
+          <div data-group-tabs className={`mt-3 flex gap-1.5 ${oneGroup ? 'flex-wrap' : 'overflow-x-auto'}`}>
             {groups.map((g) => {
               const n = filtered.filter((s) => groupOf(s) === g).length
               if (n === 0) return null
+              // 폰: 묶음을 고르는 탭(한 번에 한 묶음만 보여 줌) / 넓은 화면·검색 중: 그 묶음으로 내려가는 바로가기
+              if (oneGroup) return (
+                <button key={g} data-group-tab={g} onClick={() => setActiveGroup(g)} aria-pressed={g === shownGroup}
+                  className={`rounded-full px-3 py-1.5 text-[13px] font-semibold ${g === shownGroup ? 'bg-gray-900 text-white' : 'bg-gray-100 text-gray-600 active:bg-gray-200'}`}>
+                  {groupTitle(g)} <span className="font-normal opacity-70">{n}</span>
+                </button>
+              )
               return (
                 <button
                   key={g}
@@ -336,11 +379,12 @@ export default function SchoolsListPage({ profile, userId, onProfileChange }: Sc
         )}
 
         {groups.map((g) => {
-          const list = sortGroup(filtered.filter((s) => groupOf(s) === g))
-          if (list.length === 0) return null
+          const all = sortGroup(filtered.filter((s) => groupOf(s) === g))
+          if (all.length === 0 || (oneGroup && g !== shownGroup)) return null
+          const list = phone && all.length > limit + 5 ? all.slice(0, limit) : all // 몇 곳 안 남았으면 그냥 다 보여 줌
           return (
-            <div key={g} id={`tier-${g}`} className="mt-6 scroll-mt-24">
-              <h2 className="font-semibold text-gray-900">{groupTitle(g)}</h2>
+            <div key={g} id={`tier-${g}`} className={`scroll-mt-24 ${oneGroup ? 'mt-4' : 'mt-6'}`}>
+              <h2 className={`font-semibold text-gray-900 ${oneGroup ? 'sr-only' : ''}`}>{groupTitle(g)}</h2>
               <div className="mt-3 grid grid-cols-1 gap-2.5 md:grid-cols-2 lg:grid-cols-3">
                 {list.map((s) => (
                   <button
@@ -424,6 +468,11 @@ export default function SchoolsListPage({ profile, userId, onProfileChange }: Sc
                   </button>
                 ))}
               </div>
+              {all.length > list.length && (
+                <button data-show-more onClick={() => setLimit((n) => n + 20)} className="mt-3 flex w-full items-center justify-center gap-1 rounded-xl border-2 border-gray-200 bg-white py-3 text-sm font-semibold text-gray-700 active:bg-gray-50">
+                  {t(`더 보기 (${all.length - list.length}곳 남음)`, `Show more (${all.length - list.length} left)`)}<ChevronDown size={16} />
+                </button>
+              )}
             </div>
           )
         })}

@@ -8,6 +8,8 @@ import { loadSchools } from '../lib/schoolsCache'
 import SchoolLogo from '../browse/SchoolLogo'
 import RankTag from '../browse/RankTag'
 import VerifiedBadge from '../ui/VerifiedBadge'
+import { useShowMore } from '../ui/ShowMore'
+import { usePhone } from '../ui/PhoneFold'
 import schData from '../data/scholarships.json'
 
 // 국제학생 장학금 찾기 — 각 대학 공식 장학금 페이지를 요약한 설명(merit_note)에서 뽑은 구조화 값으로 필터 (사용자 승인)
@@ -79,6 +81,9 @@ export default function ScholarshipsPage({ profile, embedded = false, onShowAid 
       return top(rb) - top(ra) || rank(a) - rank(b)
     })
     .sort((a, b) => Number(targetIds.has(b.id)) - Number(targetIds.has(a.id))) // 내 목표 학교를 위로
+  // 폰: 처음엔 15곳만, '더 보기'로 이어 보기 (넓은 화면은 전부)
+  const phone = usePhone()
+  const { visible, more } = useShowMore(list, phone ? 15 : 9999, `${proc}|${amt}|${full}|${noTest}|${need}|${mine}|${sort}`)
 
   const chip = (on: boolean, label: string, onClick: () => void) => (
     <button key={label} onClick={onClick} aria-pressed={on} className={`inline-flex items-center gap-1 rounded-full border-2 px-3 py-1 text-xs font-semibold ${on ? 'border-gray-900 bg-gray-900 text-white' : 'border-gray-200 bg-white text-gray-600'}`}>
@@ -140,7 +145,7 @@ export default function ScholarshipsPage({ profile, embedded = false, onShowAid 
           <p className="mt-6 text-center text-sm text-gray-400">{t('불러오는 중…', 'Loading…')}</p>
         ) : (
           <div className="mt-2 flex flex-col gap-2.5">
-            {list.map((s) => {
+            {visible.map((s) => {
               const r = byId.get(s.id)!
               const isOpen = !!open[s.id]
               return (
@@ -181,6 +186,7 @@ export default function ScholarshipsPage({ profile, embedded = false, onShowAid 
                 </div>
               )
             })}
+            {more}
             {list.length === 0 && <p className="py-8 text-center text-sm text-gray-400">{t('조건에 맞는 학교가 없어요. 필터를 줄여 보세요.', 'No schools match. Try fewer filters.')}</p>}
           </div>
         )}

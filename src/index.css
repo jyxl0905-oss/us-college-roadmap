@@ -59,6 +59,8 @@ h1.text-xl, h1.text-2xl { font-weight: 800; }
 .ai-fab { bottom: 1.25rem; }
 @media print { .ai-fab { display: none; } }
 /* 폰 전용 배치 (사용자 요청) — 아래에서 올라오는 시트, 폰에서 접어 두는 상세 */
+/* 폰에서만 접히는 칸(PhoneFold): 내용이 없으면 제목 줄까지 통째로 숨김 */
+.phone-fold:has(> .phone-fold-body:empty) { display: none; }
 .sheet-up { animation: sheet-up 0.2s ease-out; }
 @keyframes sheet-up { from { transform: translateY(24px); opacity: 0.6; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .sheet-up { animation: none; } }

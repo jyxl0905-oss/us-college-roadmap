@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { PenLine, ExternalLink, Check, Lightbulb } from 'lucide-react'
 import { t } from '../i18n'
 import { goBack } from '../lib/router'
+import { PhoneFold, usePhone } from '../ui/PhoneFold'
 import data from '../data/essays-that-worked.json'
 
 // 대학이 자기 공식 사이트에 공개한 합격 에세이 분석 — 원문은 옮기지 않고 요약·분석 + 공식 원문 링크 (사용자 승인 2026-09-29)
@@ -46,13 +47,15 @@ export default function EssaysThatWorkedPage() {
   const [tech, setTech] = useState('all')
   const [intl, setIntl] = useState(false)
   const [aoOnly, setAoOnly] = useState(false)
-  const [shown, setShown] = useState(20)
+  const phone = usePhone()
+  const first = phone ? 6 : 20 // 폰은 6편씩
+  const [shown, setShown] = useState(first)
 
   useEffect(() => {
     document.title = t('대학이 공개한 합격 에세이 분석 | 미국 대입 로드맵', 'College essays that worked — analyzed | US College Roadmap')
     return () => { document.title = t('미국 대입 로드맵 — 미국 대학 입시 무료 관리 툴', 'US College Roadmap — free US college admissions planner') }
   }, [])
-  useEffect(() => { setShown(20) }, [type, topic, st, tech, intl, aoOnly])
+  useEffect(() => { setShown(first) }, [type, topic, st, tech, intl, aoOnly, first])
 
   const list = useMemo(() => essays.filter((e) =>
     (type === 'all' || (type === 'supplement' ? e.type !== 'personal' : e.type === type)) &&
@@ -87,7 +90,8 @@ export default function EssaysThatWorkedPage() {
           {t('대학이 골라 공개한 에세이라 전체 합격생을 대표하지 않아요. 패턴은 참고용이고, "이렇게 쓰면 합격한다"는 뜻이 아니에요.', 'These essays were chosen by the colleges and don’t represent all admitted students. Use the patterns as ideas — not a formula for admission.')}
         </p>
 
-        <h2 className="mt-5 flex items-center gap-1.5 text-sm font-bold text-gray-900"><Lightbulb size={16} strokeWidth={2} />{t('입학처 코멘트에서 반복되는 8가지', '8 things admissions comments keep saying')}</h2>
+        <PhoneFold className="mt-5" title={t('입학처 코멘트에서 반복되는 8가지', '8 things admissions comments keep saying')} icon={<Lightbulb size={18} strokeWidth={2} />}>
+        <h2 className="hidden items-center gap-1.5 text-sm font-bold text-gray-900 md:flex"><Lightbulb size={16} strokeWidth={2} />{t('입학처 코멘트에서 반복되는 8가지', '8 things admissions comments keep saying')}</h2>
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
           {INSIGHTS.map(([hk, bk, he, be], n) => (
             <div key={n} className="rounded-xl border-2 border-gray-200 bg-white px-3.5 py-3">
@@ -96,6 +100,7 @@ export default function EssaysThatWorkedPage() {
             </div>
           ))}
         </div>
+        </PhoneFold>
 
         <div className="mt-5 rounded-2xl border-2 border-gray-200 bg-white px-4 py-3.5">
           <div className="flex flex-wrap gap-1.5">
@@ -143,7 +148,7 @@ export default function EssaysThatWorkedPage() {
           ))}
           {list.length === 0 && <p className="py-8 text-center text-sm text-gray-400">{t('조건에 맞는 에세이가 없어요.', 'No essays match.')}</p>}
           {list.length > shown && (
-            <button onClick={() => setShown((n) => n + 20)} className="rounded-xl border-2 border-gray-200 bg-white py-2.5 text-sm font-semibold text-gray-700 active:bg-gray-50">
+            <button data-show-more onClick={() => setShown((n) => n + first)} className="rounded-xl border-2 border-gray-200 bg-white py-2.5 text-sm font-semibold text-gray-700 active:bg-gray-50">
               {t(`더 보기 (${list.length - shown}편 남음)`, `Show more (${list.length - shown} left)`)}
             </button>
           )}

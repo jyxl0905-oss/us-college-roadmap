@@ -5,6 +5,8 @@ import apData from '../data/ap.json'
 import { Laptop, PenLine, FolderOpen, FileText, Sparkles, Banknote, BarChart3, type LucideIcon } from 'lucide-react'
 import VerifiedBadge from '../ui/VerifiedBadge'
 import ApCreditTable from './ApCreditTable'
+import { useShowMore } from '../ui/ShowMore'
+import { PhoneFold, usePhone } from '../ui/PhoneFold'
 
 // AP 가이드 — 전 과목(배우는 내용·선수 과목·시험 형식·점수 분포) + 최근 정책 변화. 모든 내용 College Board 공식 출처 (2026-09-24 확인, 사용자 승인)
 interface ApCourse {
@@ -159,6 +161,9 @@ export default function ApGuidePage() {
     )
   }, [cat, q])
   const newCourses = data.courses.filter((c) => c.status !== 'existing')
+  // 폰: 과목 카드는 처음엔 8개만, '더 보기'로 이어 보기 (과목으로 바로 온 링크 #ap-… 는 전부 펼침)
+  const phone = usePhone()
+  const { visible: shownCourses, more: moreCourses } = useShowMore(courses, phone && !window.location.hash ? 8 : 9999, `${cat}|${q}`, '과목')
 
   const chip = (on: boolean) => `shrink-0 rounded-full px-3 py-1.5 text-sm ${on ? 'bg-gray-900 font-semibold text-white' : 'border border-gray-200 bg-white text-gray-600'}`
 
@@ -174,8 +179,9 @@ export default function ApGuidePage() {
           {t(`AP ${data.courses.length - newCourses.filter((c) => c.status === 'pilot').length}개 과목의 배우는 내용·시험 형식·점수 분포와 최근 정책 변화를 College Board 공식 자료로 정리했어요.`, `What you learn, exam format and score distribution for every AP course, plus recent policy changes — all from official College Board sources.`)}
         </p>
 
-        {/* 새 AP 한눈에 */}
-        <div className="mt-4 rounded-xl border-2 border-blue-200 bg-blue-50/60 px-4 py-3.5">
+        {/* 새 AP 한눈에 — 폰에서는 접어 둠 */}
+        <PhoneFold className="mt-4" title={t('최근 새로 생긴 AP', 'Newly added AP courses')} note={t(`${newCourses.length}과목`, `${newCourses.length} courses`)} icon={<Sparkles size={18} strokeWidth={2} />}>
+        <div className="rounded-xl border-2 border-blue-200 bg-blue-50/60 px-4 py-3.5">
           <p className="flex items-center gap-1.5 text-sm font-semibold text-gray-900"><Sparkles size={16} strokeWidth={2} className="text-blue-600" />{t('최근 새로 생긴 AP', 'Recently added APs')}</p>
           <ul className="mt-1.5 flex flex-col gap-1 text-sm text-gray-800">
             {newCourses.map((c) => (
@@ -192,6 +198,7 @@ export default function ApGuidePage() {
             ))}
           </ul>
         </div>
+        </PhoneFold>
 
         {/* 탭 */}
         <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -230,7 +237,7 @@ export default function ApGuidePage() {
 
             <div className="mt-3 flex flex-col gap-2.5">
               {courses.length === 0 && <p className="py-8 text-center text-sm text-gray-400">{t('검색 결과가 없어요', 'No results')}</p>}
-              {courses.map((c) => (
+              {shownCourses.map((c) => (
                 <div key={c.key} id={`ap-${c.key}`} className="scroll-mt-20 rounded-xl border-2 border-gray-200 bg-white px-4 py-3.5">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <p className="font-semibold text-gray-900">{c.name}</p>
@@ -253,6 +260,7 @@ export default function ApGuidePage() {
                   <a href={c.source_url} target="_blank" rel="noreferrer" className="mt-2 inline-block text-[11px] text-blue-600 underline">{t('College Board 공식 페이지 ↗', 'Official College Board page ↗')}</a>
                 </div>
               ))}
+              {moreCourses}
             </div>
             <p className="mt-3 text-[11px] text-gray-400">
               {t('점수 분포 출처', 'Score source')}: <a href={data.scores_source} target="_blank" rel="noreferrer" className="underline">College Board — AP Score Distributions ↗</a> · {t(`${data.verified_at} 확인, 매년 바뀌어요`, `checked ${data.verified_at}, changes yearly`)}

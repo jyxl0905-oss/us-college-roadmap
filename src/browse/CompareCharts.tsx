@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
-import { BarChart3, ScatterChart, Wallet, GraduationCap, Trophy, PencilLine, MapPin, Banknote } from 'lucide-react'
+import { BarChart3, ScatterChart, Wallet, GraduationCap, Trophy, PencilLine, MapPin, Banknote, ChevronDown } from 'lucide-react'
 import { t } from '../i18n'
 import { navigate } from '../lib/router'
 import type { School } from '../lib/types'
@@ -30,12 +30,20 @@ const usd = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`
 const kUsd = (n: number) => `$${Math.round(n / 1000)}K`
 const short = (s: School) => t(s.name_ko ?? s.name, s.name).replace(/\s*\(.*?\)\s*/g, '').replace(/^University of California, /, 'UC ')
 
+// 폰: 제목을 누르면 접고 펼침. 성적·합격률 그래프는 펼친 채로, 비용·졸업 후·전공·지도는 접힌 채로 시작 (넓은 화면은 늘 전부 보임)
+const FOLDED_FIRST = new Set(['tuition', 'cost', 'outcomes', 'major', 'location'])
 function Box({ icon: Icon, title, hint, children, id }: { icon: typeof BarChart3; title: string; hint?: string; children: React.ReactNode; id: string }) {
+  const [open, setOpen] = useState(!FOLDED_FIRST.has(id))
   return (
     <section data-chart={id} className="rounded-2xl border-2 border-gray-200 bg-white px-4 py-4">
-      <h2 className="flex items-center gap-1.5 text-[15px] font-bold text-gray-900"><Icon size={17} strokeWidth={2} className="shrink-0 text-blue-600" />{title}</h2>
-      {hint && <p className="mt-0.5 text-xs leading-relaxed text-gray-500">{hint}</p>}
-      <div className="mt-3">{children}</div>
+      <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className="flex w-full items-center gap-2 text-left md:pointer-events-none">
+        <h2 className="flex min-w-0 flex-1 items-center gap-1.5 text-[15px] font-bold text-gray-900"><Icon size={17} strokeWidth={2} className="shrink-0 text-blue-600" />{title}</h2>
+        <ChevronDown size={18} strokeWidth={2.2} className={`shrink-0 text-gray-400 md:hidden ${open ? 'rotate-180' : ''}`} />
+      </button>
+      <div className={`phone-detail ${open ? 'is-open' : ''}`}>
+        {hint && <p className="mt-0.5 text-xs leading-relaxed text-gray-500">{hint}</p>}
+        <div className="mt-3">{children}</div>
+      </div>
     </section>
   )
 }

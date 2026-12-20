@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { navigate } from '../lib/router'
 import { Compass, TrendingUp, MessageSquarePlus } from 'lucide-react'
 import FeedbackModal from '../nav/FeedbackModal'
+import { PhoneFold } from '../ui/PhoneFold'
 import { t, getLang } from '../i18n'
 import { majorsByTrack, majorDisplay, majorClusters, majorCategories, type MajorCategory } from '../data/majors'
 import careersData from '../data/major-careers.json'
@@ -117,9 +118,11 @@ export default function MajorsIndexPage() {
     return (
       <div className="mt-5">
         <h2 className="text-sm font-semibold text-gray-500">{title}</h2>
-        {clusters.map(({ c, list }) => (
-          <div key={c.ko} className="mt-3">
-            <p className="text-xs font-medium text-gray-400">{t(c.ko, c.en)}</p>
+        {clusters.map(({ c, list }) => {
+          // 폰(검색 전): 계열 이름 줄만 보이고, 누르면 그 계열의 전공이 펼쳐짐 — 74개 전공을 한 줄로 늘어놓지 않게
+          const body = (
+          <div key={c.ko} className={q ? 'mt-3' : 'md:mt-3'}>
+            <p className={`text-xs font-medium text-gray-400 ${q ? '' : 'hidden md:block'}`}>{t(c.ko, c.en)}</p>
             <div className={q ? 'mt-1.5 flex flex-col gap-2' : 'mt-1.5 flex flex-wrap gap-1.5'}>
               {list.map((m) =>
                 q ? (
@@ -145,7 +148,13 @@ export default function MajorsIndexPage() {
               )}
             </div>
           </div>
-        ))}
+          )
+          return q ? body : (
+            <PhoneFold key={c.ko} className="mt-3 max-md:mt-2" title={t(c.ko, c.en)} note={t(`${list.length}개 · ${list.slice(0, 3).map((m) => majorDisplay(m).replace(/ \(.*\)$/, '')).join(' · ')}${list.length > 3 ? ' …' : ''}`, `${list.length} · ${list.slice(0, 3).map((m) => majorDisplay(m)).join(' · ')}${list.length > 3 ? ' …' : ''}`)}>
+              {body}
+            </PhoneFold>
+          )
+        })}
       </div>
     )
   }

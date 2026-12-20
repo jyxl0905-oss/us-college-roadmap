@@ -7,6 +7,7 @@ import { majorClusters, majorParent } from '../data/majors'
 import schoolsIndex from '../data/schools.index.json'
 import data from '../data/programs.json'
 import VerifiedBadge from '../ui/VerifiedBadge'
+import { PhoneFold, usePhone } from '../ui/PhoneFold'
 import AdmissionsTakeaways, { type Statement } from './AdmissionsTakeaways'
 import { loadPlans, cycleSeasons, type Plan } from '../app/plans'
 import { insertRow } from '../app/appData'
@@ -123,6 +124,10 @@ export default function ProgramsGuidePage({ profile, userId }: { profile: Profil
   }, [cluster, kind, hideUs, q, startMajor, fmt, domestic])
 
   const usOnlyCount = programs.filter((p) => p.intl_eligibility === 'us_only').length
+  // 폰: 참가 방식 묶음마다 처음엔 6개만, '더 보기'로 이어 보기 (찾아온 항목이 있으면 전부)
+  const phone = usePhone()
+  const [lim, setLim] = useState<Record<string, number>>({})
+  useEffect(() => { setLim({}) }, [cluster, kind, hideUs, q, fmt])
 
   const PlanPicker = ({ p }: { p: Program }) => {
     const mine = plans.filter((x) => x.ref === programRef(p.key))
@@ -225,7 +230,9 @@ export default function ProgramsGuidePage({ profile, userId }: { profile: Profil
         <VerifiedBadge className="mt-3" date={(data as { verified_at: string }).verified_at} sources={t('각 프로그램 공식 사이트 · 대학 입학처', 'Program sites · college admissions pages')} />
 
         {/* 입학처 공식 입장 — 핵심 한 줄씩 */}
-        <AdmissionsTakeaways statements={statements} />
+        <PhoneFold className="max-md:mt-3" title={t('대학 입학처는 이렇게 말해요', 'What admissions offices say')} note={t('꼭 해야 하는 프로그램은 없어요 — 공식 근거 보기', 'No program is required — see the official statements')} icon={<Landmark size={18} strokeWidth={2} />}>
+          <AdmissionsTakeaways statements={statements} />
+        </PhoneFold>
 
         {/* 필터 */}
         <div className="relative mt-5">
@@ -272,7 +279,14 @@ export default function ProgramsGuidePage({ profile, userId }: { profile: Profil
                     </div>
                   </div>
                 )}
-                <div className="flex flex-col gap-2">{list.map(card)}</div>
+                <div className="flex flex-col gap-2">
+                  {(phone && !openParam && list.length > (lim[f] ?? 6) + 2 ? list.slice(0, lim[f] ?? 6) : list).map(card)}
+                  {phone && !openParam && list.length > (lim[f] ?? 6) + 2 && (
+                    <button data-show-more onClick={() => setLim((m) => ({ ...m, [f]: (m[f] ?? 6) + 10 }))} className="flex w-full items-center justify-center gap-1 rounded-xl border-2 border-gray-200 bg-white py-3 text-sm font-semibold text-gray-700 active:bg-gray-50">
+                      {t(`더 보기 (${list.length - (lim[f] ?? 6)}개 남음)`, `Show more (${list.length - (lim[f] ?? 6)} left)`)}<ChevronDown size={16} />
+                    </button>
+                  )}
+                </div>
               </section>
             )
           })}

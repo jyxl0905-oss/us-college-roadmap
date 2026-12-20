@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Calculator, Compass, Paperclip, FileText, ImageIcon, X } from 'lucide-react'
+import { PhoneFold } from '../ui/PhoneFold'
 import AppShell from './AppShell'
 import { t } from '../i18n'
 import { saveProfile, profileGrade, type ProfileRow } from '../lib/profile'
@@ -31,7 +32,7 @@ const GRADES = [9, 10, 11, 12]
 // F5 학업 — 프로필의 GPA·수학·AP 수강 편집 + 학년별 수강 과목 목록 (참고 표시, 점수 반영은 v2)
 export default function EducationTab({ userId, profile, onProfileChange }: EducationTabProps) {
   const [courses, setCourses] = useState<Course[] | null>(null)
-  const [courseHelp, setCourseHelp] = useState<'next' | 'trend' | 'reqs'>('next') // 수업 고르기 도움: 한 번에 하나만 보여 줌
+  const [courseHelp, setCourseHelp] = useState<'next' | 'trend' | 'reqs' | null>(() => (window.matchMedia('(max-width: 767px)').matches ? null : 'next')) // 폰은 접은 채로 시작 — 과목 목록이 먼저 보이게 // 수업 고르기 도움: 한 번에 하나만 보여 줌
   const [newCourse, setNewCourse] = useState<{ grade: number; name: string; level: CourseLevel }>({
     grade: Math.min(12, Math.max(9, profileGrade(profile))), name: '', level: 'regular',
   })
@@ -191,8 +192,9 @@ export default function EducationTab({ userId, profile, onProfileChange }: Educa
       })()}
       {courses && courses.length > 0 && <TargetGpaBox courses={courses} profile={profile} />}
 
-      {/* % → 레터 기준 (College Board 표준) — 성적 입력칸 옆에서 바로 참고 */}
-      <div className="mt-2 overflow-x-auto rounded-lg bg-gray-100 px-3 py-2">
+      {/* % → 레터 기준 (College Board 표준) — 성적 입력칸 옆에서 바로 참고. 폰에서는 접어 둠 */}
+      <PhoneFold className="mt-2" title={t('점수 → 레터 기준표', 'Score → letter scale')}>
+      <div className="overflow-x-auto rounded-lg bg-gray-100 px-3 py-2">
         <p className="text-[11px] font-medium text-gray-500">{t('점수 → 레터 기준 (College Board 표준)', 'Score → letter scale (College Board standard)')}</p>
         <p className="text-[11px] text-gray-400">{t('가장 널리 쓰이는 일반 기준이에요 — 학교마다 기준이 달라 결과가 다를 수 있어요.', 'The most widely used general scale — your school’s scale may differ.')}</p>
         <p className="mt-1 whitespace-nowrap text-[11px] leading-relaxed text-gray-500">
@@ -202,6 +204,7 @@ export default function EducationTab({ userId, profile, onProfileChange }: Educa
           {t('환산점', 'Points')}: A+/A 4.0 · A- 3.7 · B+ 3.3 · B 3.0 · B- 2.7 · C+ 2.3 · C 2.0 · C- 1.7 · D+ 1.3 · D 1.0 · F 0
         </p>
       </div>
+      </PhoneFold>
       </div>{/* /왼쪽 열 */}
 
       <div className="lg:col-span-3">
@@ -216,7 +219,7 @@ export default function EducationTab({ userId, profile, onProfileChange }: Educa
       {courses && courses.length > 0 && (
         <div data-course-help className="mt-3 grid grid-cols-3 gap-1 rounded-xl bg-gray-200/70 p-1" role="tablist">
           {([['next', t('다음 학년 추천', 'Next year')], ['trend', t('난이도 추이', 'Rigor trend')], ['reqs', t('목표 학교 요건', 'School reqs')]] as ['next' | 'trend' | 'reqs', string][]).map(([k, label]) => (
-            <button key={k} role="tab" aria-selected={courseHelp === k} data-course-help-tab={k} onClick={() => setCourseHelp(k)} className={`rounded-lg px-1.5 py-1.5 text-[12.5px] font-semibold ${courseHelp === k ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600'}`}>{label}</button>
+            <button key={k} role="tab" aria-selected={courseHelp === k} data-course-help-tab={k} onClick={() => setCourseHelp(courseHelp === k ? null : k)} className={`rounded-lg px-1.5 py-1.5 text-[12.5px] font-semibold ${courseHelp === k ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600'}`}>{label}</button>
           ))}
         </div>
       )}
