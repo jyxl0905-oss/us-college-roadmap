@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useShowMore } from '../ui/ShowMore'
 import { Search, ChevronDown } from 'lucide-react'
 import { t } from '../i18n'
 import { goBack, navigate, slugify } from '../lib/router'
@@ -52,6 +53,7 @@ export default function EnglishGuidePage({ profile }: { profile: ProfileRow | nu
       .filter((r) => !needle || `${r.name} ${nameOf.get(r.id)?.name_ko ?? ''}`.toLowerCase().includes(needle))
       .sort((a, b) => (nameOf.get(a.id)?.usnews_rank ?? 999) - (nameOf.get(b.id)?.usnews_rank ?? 999))
   }, [proc, scoreOnly, mine, q, targets])
+  const paged = useShowMore(list, 40, `${proc}|${scoreOnly}|${mine}|${q}`)
 
   const faqs: [string, string, string, string][] = [
     [
@@ -142,7 +144,7 @@ export default function EnglishGuidePage({ profile }: { profile: ProfileRow | nu
         </details>
         <p className="mt-3 text-xs text-gray-500">{t(`${list.length}개 학교`, `${list.length} schools`)}</p>
         <div className="mt-1.5 flex flex-col gap-2">
-          {list.map((r) => {
+          {paged.visible.map((r) => {
             const s = nameOf.get(r.id)
             const P = PROCESS[r.waiver_process]
             const PIcon = P.icon
@@ -166,6 +168,7 @@ export default function EnglishGuidePage({ profile }: { profile: ProfileRow | nu
               </button>
             )
           })}
+          {paged.more}
         </div>
 
         <p className="mt-4 text-[11px] leading-relaxed text-gray-400">

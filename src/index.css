@@ -58,6 +58,10 @@ h1.text-xl, h1.text-2xl { font-weight: 800; }
 /* AI 도우미 버튼: 폰은 하단 탭 바 위, 컴퓨터는 오른쪽 아래 */
 .ai-fab { bottom: 1.25rem; }
 @media print { .ai-fab { display: none; } }
+/* 폰: 10px·10.5px로 쓴 아주 작은 글씨는 11px로 (읽기 어렵다는 의견 — 사용자 요청) */
+@media screen and (max-width: 767px) {
+  .text-\[10px\], .text-\[10\.5px\] { font-size: 11px; }
+}
 @media screen and (max-width: 767px) {
   html.has-bottom-nav .ai-fab { bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
   html.has-bottom-nav #app-main { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }

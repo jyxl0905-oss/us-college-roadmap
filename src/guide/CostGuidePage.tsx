@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
+import { useShowMore } from '../ui/ShowMore'
 import { ChevronDown, Pin, Check, X, AlertTriangle, Globe, Briefcase } from 'lucide-react'
 import { t } from '../i18n'
 import { goBack, navigate, slugify } from '../lib/router'
@@ -84,6 +85,7 @@ function CostTab({ profile }: { profile: ProfileRow | null }) {
     const rank = (x: CostRow) => nameOf.get(x.id)?.usnews_rank ?? 999
     return [...r].sort((a, b) => sort === 'rank' ? rank(a) - rank(b) : sort === 'asc' ? a.total! - b.total! : b.total! - a.total!)
   }, [sort, kind, mine, targets])
+  const paged = useShowMore(rows, 40, `${sort}|${kind}|${mine}`)
 
   const chip = (on: boolean, label: string, onClick: () => void) => (
     <button onClick={onClick} className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium ${on ? 'bg-gray-900 text-white' : 'border border-gray-200 bg-white text-gray-600'}`}>{label}</button>
@@ -119,7 +121,7 @@ function CostTab({ profile }: { profile: ProfileRow | null }) {
 
       <p className="mt-2 text-xs text-gray-500">{t(`${rows.length}개 학교`, `${rows.length} schools`)}</p>
       <div className="mt-1.5 flex flex-col gap-2">
-        {rows.map((r) => {
+        {paged.visible.map((r) => {
           const s = nameOf.get(r.id)
           const name = s ? t(s.name_ko ?? s.name, s.name) : ''
           const isOpen = open === r.id
@@ -153,6 +155,7 @@ function CostTab({ profile }: { profile: ProfileRow | null }) {
             </div>
           )
         })}
+        {paged.more}
         {rows.length === 0 && <p className="rounded-xl bg-white px-4 py-6 text-center text-sm text-gray-500 ring-1 ring-gray-200">{t('조건에 맞는 학교가 없어요.', 'No schools match.')}</p>}
       </div>
 

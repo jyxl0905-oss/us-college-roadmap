@@ -1,7 +1,7 @@
 import { directAdmitParent } from '../data/majors'
 import RankTag from '../browse/RankTag'
-import { lazy, Suspense, useState } from 'react'
-import { Palette, AlertTriangle, MapPin } from 'lucide-react'
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { Palette, AlertTriangle, Calculator, MapPin } from 'lucide-react'
 import { regionLabels, schoolRegion } from '../browse/region'
 import { US_STATES } from '../data/usStates'
 import { navigate } from '../lib/router'
@@ -11,6 +11,8 @@ import SchoolLogo from '../browse/SchoolLogo'
 import { t, getLang } from '../i18n'
 import { DomAidLine } from '../browse/DomAidDeadline'
 import AidBlock from '../browse/AidBlock'
+import { loadAppRecords, type Course } from '../app/appData'
+import { loadSchoolPolicy, gpaShort, policyGpa, type SchoolPolicy } from '../lib/schoolPolicy'
 
 const MiniUsMap = lazy(() => import('../browse/MiniUsMap'))
 
@@ -22,6 +24,7 @@ interface SchoolCardsProps {
   twoColumn?: boolean // 데스크톱(md+)에서 카드 2열 그리드
   mine?: { gpa: number | null; sat: number | null; loaded: boolean } | null // 내 원서에 적어 둔 UW GPA·SAT (주면 카드에 내 자리를 표시)
   myState?: string | null // 내가 사는 주 (시민권·영주권자)
+  policyFor?: string | null // 주면(사용자 id) 카드마다 '이 학교가 GPA 보는 법'과 그 방식으로 계산한 내 GPA를 한 줄로 보여 줌 (목표 학교 화면)
 }
 
 // 목표 학교 카드 (모바일 우선이라 테이블 대신 카드 목록)
@@ -39,7 +42,25 @@ function ValueNote({ text }: { text: string }) {
   )
 }
 
-export default function SchoolCards({ schools, satBand, majorPrimary, aidStatus = null, twoColumn = false, mine = null, myState = null }: SchoolCardsProps) {
+export default function SchoolCards({ schools, satBand, majorPrimary, aidStatus = null, twoColumn = false, mine = null, myState = null, policyFor = null }: SchoolCardsProps) {
+  // 학교마다 다른 GPA 계산 방식 (공식 페이지에 적힌 것만) + 학업 탭에 적은 과목
+  const [policy, setPolicy] = useState<Map<number, SchoolPolicy> | null>(null)
+  const [courses, setCourses] = useState<Course[] | null>(null)
+  useEffect(() => {
+    if (!policyFor) return
+    let off = false
+    void loadSchoolPolicy().then((m) => { if (!off) setPolicy(m) })
+    loadAppRecords(policyFor).then((r) => { if (!off) setCourses(r.courses) }).catch(() => { /* 과목을 못 불러오면 계산 값만 빠짐 */ })
+    return () => { off = true }
+  }, [policyFor])
+  const rule = (s: School) => {
+    const g = policy?.get(s.id)?.gpa
+    const short = gpaShort(g)
+    if (!g || short.tone === 'none') return null
+    const r = courses ? policyGpa(courses, g) : null
+    return { label: short.label, mine: r ? (r.weighted != null && g.weighting !== 'unweighted' ? r.weighted : r.unweighted) : null }
+  }
+  const anyRuleGpa = policy != null && schools.some((s) => rule(s)?.mine != null)
   const mySat = mine?.sat ?? (satBand ? (satBandMid[satBand] ?? null) : null)
   const myGpa = mine?.gpa ?? null
   // GPA 눈금은 모든 카드가 같게 — 카드끼리 점의 자리를 그대로 견줄 수 있게 (4.0 만점으로 발표한 학교만)
@@ -55,6 +76,7 @@ export default function SchoolCards({ schools, satBand, majorPrimary, aidStatus 
         <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded-full border-2 border-white bg-blue-600 shadow" />{t('나', 'Me')}</span>
         {anyGpa && <span className="inline-flex items-center gap-1.5"><span className="h-3 w-1.5 rounded-full bg-blue-300" />{t('학교 신입생 평균 GPA', 'School’s average GPA')}</span>}
         <span className="inline-flex items-center gap-1.5"><span className="h-2 w-4 rounded-full bg-blue-200" />{t('합격자 가운데 50%의 SAT', 'Middle 50% SAT')}</span>
+        {anyRuleGpa && <span data-card-rule-note className="basis-full">{t('“이 학교의 GPA 계산” 옆 내 GPA는 학업 탭에 적은 과목으로 계산한 참고 값이에요. 실제로는 학교가 성적표를 보고 다시 계산해요.', 'The GPA next to “How this school reads GPA” is an estimate from the courses in your Education tab. The school recalculates from your transcript.')}</span>}
       </p>
     )}
     <div className={twoColumn ? "flex flex-col gap-3 md:grid md:grid-cols-2 md:items-start" : "flex flex-col gap-3"}>
@@ -129,6 +151,18 @@ export default function SchoolCards({ schools, satBand, majorPrimary, aidStatus 
                 )}
               </div>
             )}
+            {(() => {
+              const g = rule(s)
+              if (!g) return null
+              return (
+                <p data-card-gpa-rule className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 rounded-lg bg-gray-50 px-2.5 py-1.5 text-xs leading-snug text-gray-600">
+                  <Calculator size={13} strokeWidth={2} className="shrink-0 text-gray-500" />
+                  <span className="shrink-0 font-medium text-gray-500">{t('이 학교의 GPA 계산', 'How this school reads GPA')}</span>
+                  <span className="min-w-0 font-semibold text-gray-800">{g.label}</span>
+                  {g.mine != null && <span data-card-gpa-rule-mine className="ml-auto shrink-0 whitespace-nowrap rounded-full bg-blue-50 px-2 py-0.5 font-bold tabular-nums text-blue-900">{t('내 GPA ', 'Mine ')}{g.mine.toFixed(2)}</span>}
+                </p>
+              )
+            })()}
             {s.test_policy === 'test-free' ? (
               <p className="mt-3 rounded-lg bg-blue-50 px-3 py-2 text-xs text-blue-900">
                 {t('이 학교는 SAT/ACT를 심사에 반영하지 않아요 (test-free)', 'This school does not consider SAT/ACT (test-free)')}

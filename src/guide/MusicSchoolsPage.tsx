@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useShowMore } from '../ui/ShowMore'
 import { Music, Check, ExternalLink, ChevronDown } from 'lucide-react'
 import { t, getLang } from '../i18n'
 import { goBack, navigate, slugify } from '../lib/router'
@@ -118,6 +119,7 @@ export default function MusicSchoolsPage({ profile }: { profile: ProfileRow | nu
     .filter((s) => (type === 'all' || s.type === type) && (area === 'all' || (s.areas ?? []).includes(area)) && (!recorded || s.audition === 'both' || s.audition === 'recorded_ok') && (!single || s.dual_admission !== true))
     .sort((a, b) => Number(!!(b.school_id && targets.has(b.school_id))) - Number(!!(a.school_id && targets.has(a.school_id)))),
   [type, area, recorded, single]) // eslint-disable-line react-hooks/exhaustive-deps
+  const paged = useShowMore(list, 15, `${type}|${area}|${recorded}|${single}`)
   const areaCount = (a: string) => musicSchools.filter((s) => (s.areas ?? []).includes(a)).length
   const chip = (on: boolean, label: string, onClick: () => void) => (
     <button key={label} onClick={onClick} aria-pressed={on} className={`inline-flex items-center gap-1 rounded-full border-2 px-3 py-1 text-xs font-semibold ${on ? 'border-gray-900 bg-gray-900 text-white' : 'border-gray-200 bg-white text-gray-600'}`}>
@@ -163,7 +165,8 @@ export default function MusicSchoolsPage({ profile }: { profile: ProfileRow | nu
 
         <p className="mt-4 text-sm font-semibold text-gray-900">{t(`${list.length}개 과정`, `${list.length} program${list.length === 1 ? '' : 's'}`)}</p>
         <div className="mt-2 flex flex-col gap-2.5">
-          {list.map((s) => <MusicSchoolCard key={s.key} s={s} />)}
+          {paged.visible.map((s) => <MusicSchoolCard key={s.key} s={s} />)}
+          {paged.more}
           {list.length === 0 && <p className="py-8 text-center text-sm text-gray-400">{t('조건에 맞는 학교가 없어요.', 'No schools match.')}</p>}
         </div>
         <p className="mt-4 text-[11px] leading-relaxed text-gray-400">

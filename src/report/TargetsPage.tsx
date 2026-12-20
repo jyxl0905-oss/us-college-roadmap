@@ -144,6 +144,7 @@ export default function TargetsPage({ userId, profile }: { userId: string; profi
                   majorPrimary={profile.major_primary}
                   aidStatus={profile.applicant_status === 'domestic' ? 'domestic' : null}
                   mine={mine}
+                  policyFor={profile.target_mode === 'schools' ? userId : null}
                   myState={profile.applicant_status === 'domestic' && profile.us_state && profile.us_state !== 'outside' ? profile.us_state : null}
                 />
               </div>
