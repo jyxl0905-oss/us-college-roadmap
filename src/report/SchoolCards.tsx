@@ -63,12 +63,14 @@ export default function SchoolCards({ schools, satBand, majorPrimary, aidStatus 
     if (!g || short.tone === 'none') return null
     const r = courses ? policyGpa(courses, g) : null
     const bonus = !!r && r.weighted != null && g.weighting !== 'unweighted' // AP·IB 가산점이 들어간 값인지
-    return { label: short.label, mine: r ? (bonus ? r.weighted : r.unweighted) : null, bonus }
+    // plain = 같은 방식(보는 학년·과목·+/− 규칙)에서 가산점만 뺀 값 — 가산점 없는 학교 평균과 견줄 때 씀
+    return { label: short.label, mine: r ? (bonus ? r.weighted : r.unweighted) : null, plain: r ? r.unweighted : null, bonus }
   }
   const anyRuleGpa = policy != null && schools.some((s) => rule(s)?.mine != null)
   // GPA 눈금은 모든 카드가 같게. 학교 방식으로 계산한 내 GPA가 4.0을 넘으면(AP·IB 가산) 오른쪽 끝을 4.5·5.0으로 넓힘
   const ruleVals = schools.map((s) => (gpa4(s) != null ? rule(s)?.mine ?? null : null)).filter((v): v is number => v != null)
-  const gLo = Math.min(3, Math.floor((Math.min(4, ...schools.map((s) => gpa4(s) ?? 4), myGpa ?? 4, ...ruleVals) - 0.05) * 2) / 2)
+  const anyBonus = schools.some((s) => gpa4(s) != null && rule(s)?.mine != null && rule(s)!.bonus)
+  const gLo = Math.min(3, Math.floor((Math.min(4, ...schools.map((s) => gpa4(s) ?? 4), myGpa ?? 4, ...ruleVals, ...schools.map((s) => (gpa4(s) != null ? rule(s)?.plain ?? 4 : 4))) - 0.05) * 2) / 2)
   const gHi = Math.max(4, Math.ceil(Math.max(4, ...ruleVals) * 2 - 1e-9) / 2)
   const gx = (v: number) => Math.max(0, Math.min(100, ((v - gLo) / (gHi - gLo)) * 100))
   const anyGpa = schools.some((s) => gpa4(s) != null)
@@ -77,9 +79,9 @@ export default function SchoolCards({ schools, satBand, majorPrimary, aidStatus 
     <>
     {mine && (anyGpa || mySat != null) && (
       <p data-card-legend className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-gray-500">
-        <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded-full border-2 border-white bg-blue-600 shadow" />{t('나', 'Me')}</span>
+        <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded-full border-2 border-white bg-blue-600 shadow" />{anyRuleGpa ? t('나 (계산 방식을 밝힌 학교는 그 방식으로)', 'Me (by the school’s method where published)') : t('나', 'Me')}</span>
         {anyGpa && <span className="inline-flex items-center gap-1.5"><span className="h-3 w-1.5 rounded-full bg-blue-300" />{t('학교 신입생 평균 GPA', 'School’s average GPA')}</span>}
-        {ruleVals.length > 0 && <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded-full border-[3px] border-blue-600 bg-white" />{t('그 학교 방식으로 계산한 내 GPA', 'My GPA, this school’s way')}</span>}
+        {anyBonus && <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded-full border-[3px] border-blue-600 bg-white" />{t('그 학교 방식 + AP·IB 가산점', 'This school’s way + AP/IB bonus')}</span>}
         <span className="inline-flex items-center gap-1.5"><span className="h-2 w-4 rounded-full bg-blue-200" />{t('합격자 가운데 50%의 SAT', 'Middle 50% SAT')}</span>
         {anyRuleGpa && <span data-card-rule-note className="basis-full">{t('“이 학교의 GPA 계산” 옆 내 GPA는 학업 탭에 적은 과목으로 계산한 참고 값이에요. 실제로는 학교가 성적표를 보고 다시 계산해요.', 'The GPA next to “How this school reads GPA” is an estimate from the courses in your Education tab. The school recalculates from your transcript.')}</span>}
       </p>
@@ -88,6 +90,9 @@ export default function SchoolCards({ schools, satBand, majorPrimary, aidStatus 
       {schools.map((s) => {
         const g4 = gpa4(s)
         const pr = rule(s)
+        // '평균 이상/아래'는 그 학교 방식으로 계산한 내 GPA로 견줌 (방식이 공개된 학교만, 아니면 UW). 가산점을 주는 학교는 가산점을 뺀 값으로 — 학교 평균이 가산점 없는 숫자라서
+        const byRule = pr?.plain != null
+        const cmp = byRule ? pr!.plain! : myGpa
         const stName = s.state ? US_STATES.find(([c]) => c === s.state)?.[1] ?? s.state : null
         const reg = schoolRegion(s)
         const place = [s.city, stName].filter(Boolean).join(', ')
@@ -135,10 +140,10 @@ export default function SchoolCards({ schools, satBand, majorPrimary, aidStatus 
                   <span>{t('신입생 평균 GPA', 'Avg. GPA')} <span className="font-semibold text-gray-800">{g4 != null ? g4.toFixed(2) : s.avg_gpa}{s.avg_gpa_scale === '100 scale' ? '/100' : ''}</span>
                   {s.avg_gpa_scale === 'weighted' && <span className="text-gray-400"> (weighted)</span>}
                   {s.avg_gpa_year && <span className="text-gray-400"> · {s.avg_gpa_year}</span>}</span>
-                  {g4 != null && myGpa != null && (<>
+                  {g4 != null && cmp != null && (<>
                     <span className="text-gray-300">|</span>
-                    <span>{t('내 UW GPA', 'My UW GPA')} <span className="font-semibold text-gray-800">{myGpa.toFixed(2)}</span></span>
-                    <span data-card-gpa-pos className={`rounded-full px-1.5 py-0.5 text-[10.5px] font-semibold ${myGpa >= g4 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>{myGpa >= g4 ? t('평균 이상', 'At or above avg.') : t('평균 아래', 'Below avg.')}</span>
+                    <span>{byRule ? t('이 학교 방식 내 GPA', 'My GPA, this school’s way') : t('내 UW GPA', 'My UW GPA')} <span className="font-semibold text-gray-800">{cmp.toFixed(2)}</span>{byRule && pr?.bonus && <span className="text-gray-400"> {t('(가산점 빼고)', '(before bonus)')}</span>}</span>
+                    <span data-card-gpa-pos data-basis={byRule ? 'rule' : 'uw'} className={`rounded-full px-1.5 py-0.5 text-[10.5px] font-semibold ${cmp >= g4 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>{cmp >= g4 ? t('평균 이상', 'At or above avg.') : t('평균 아래', 'Below avg.')}</span>
                   </>)}
                 </p>
                 {g4 != null && (
@@ -147,8 +152,8 @@ export default function SchoolCards({ schools, satBand, majorPrimary, aidStatus 
                       <div className="absolute -inset-x-2 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-gray-100" />
                       <div className="absolute top-1/2 h-3.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-300" style={{ left: `${gx(g4)}%` }} title={t(`학교 평균 ${g4.toFixed(2)}`, `School average ${g4.toFixed(2)}`)} />
                       {gHi > 4 && <div className="absolute top-1/2 h-3 w-px -translate-y-1/2 bg-gray-300" style={{ left: `${gx(4)}%` }} />}
-                      {pr?.mine != null && <div data-card-gpa-rule-dot className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-blue-600 bg-white shadow" style={{ left: `${gx(pr.mine)}%` }} title={t(`이 학교 방식으로 계산한 내 GPA ${pr.mine.toFixed(2)}`, `My GPA, this school’s way ${pr.mine.toFixed(2)}`)} />}
-                      {myGpa != null && <div data-card-gpa-me className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-blue-600 shadow" style={{ left: `${gx(myGpa)}%` }} title={t(`내 UW GPA ${myGpa.toFixed(2)}`, `My UW GPA ${myGpa.toFixed(2)}`)} />}
+                      {pr?.mine != null && pr.bonus && <div data-card-gpa-rule-dot className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-blue-600 bg-white shadow" style={{ left: `${gx(pr.mine)}%` }} title={t(`이 학교 방식으로 계산한 내 GPA ${pr.mine.toFixed(2)}`, `My GPA, this school’s way ${pr.mine.toFixed(2)}`)} />}
+                      {cmp != null && <div data-card-gpa-me className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-blue-600 shadow" style={{ left: `${gx(cmp)}%` }} title={byRule ? t(`이 학교 방식으로 계산한 내 GPA ${cmp.toFixed(2)}${pr?.bonus ? ' (가산점 빼고)' : ''}`, `My GPA, this school’s way ${cmp.toFixed(2)}${pr?.bonus ? ' (before bonus)' : ''}`) : t(`내 UW GPA ${cmp.toFixed(2)}`, `My UW GPA ${cmp.toFixed(2)}`)} />}
                     </div>
                     <div className="relative mx-2 flex justify-between text-[10.5px] tabular-nums text-gray-400">
                       <span className="-ml-2">GPA {gLo.toFixed(1)}</span>
@@ -157,7 +162,7 @@ export default function SchoolCards({ schools, satBand, majorPrimary, aidStatus 
                     </div>
                   </div>
                 )}
-                {g4 != null && pr?.mine != null && pr.bonus && <p data-card-gpa-bonus-note className="mt-0.5 text-[11px] leading-snug text-gray-400">{t('○ 는 AP·IB 가산점이 들어간 값이라, 학교 평균과 바로 견주기는 어려워요.', '○ includes AP/IB bonus points, so it isn’t directly comparable with the school average.')}</p>}
+                {g4 != null && pr?.mine != null && pr.bonus && <p data-card-gpa-bonus-note className="mt-0.5 text-[11px] leading-snug text-gray-400">{t(`○ 는 AP·IB 가산점이 들어간 값이에요. 학교 평균은 가산점이 없는 숫자라, 평균과 견줄 때는 가산점을 뺀 값(${pr.plain!.toFixed(2)})을 썼어요.`, `○ includes AP/IB bonus points. The school average has none, so the comparison uses ${pr.plain!.toFixed(2)} (before bonus).`)}</p>}
                 {s.avg_gpa_scale === 'weighted' && mine && <p className="mt-0.5 text-[11px] text-gray-400">{t('가중치를 넣은 평균이라 내 UW GPA와 바로 견줄 수 없어요.', 'This is a weighted average, so it can’t be compared with your UW GPA.')}</p>}
                 {g4 != null && mine?.loaded && myGpa == null && (
                   <button onClick={() => navigate('/app/education')} className="mt-0.5 text-xs text-blue-600 underline">{t('내 원서에 과목 성적을 적으면 내 자리가 표시돼요 →', 'Add your grades in My App to see where you sit →')}</button>
