@@ -15,6 +15,7 @@ import ReadinessCard, { useReadiness } from '../app/ReadinessCard'
 import DashboardStats from '../app/DashboardStats'
 import AiKitNotice from '../guide/AiKitNotice'
 import CaseNotice from '../cases/CaseNotice'
+import MajorNudge from './MajorNudge'
 import CaseListCard from '../cases/CaseListCard'
 import InstallPrompt from '../report/InstallPrompt'
 import MustDoCard from '../report/MustDoCard'
@@ -105,6 +106,9 @@ export default function Dashboard({ userId, profile, onOpenGuide, demo = false }
             <button onClick={() => navigate('/settings')} className="inline-flex shrink-0 items-center gap-1 text-sm text-gray-400 underline"><Settings size={14} strokeWidth={2} />{t('설정', 'Settings')}</button>
           )}
         </div>
+
+        {/* 희망 전공을 아직 안 골랐으면 한 줄 알림 — 그 자리에서 바로 고름 */}
+        {!demo && <MajorNudge userId={userId} profile={profile} className="mt-4" />}
 
         {/* 맨 위 줄: 원서 준비도 · 목표 학교 · (넓은 화면) 내 원서 — 같은 높이의 낮은 칸 세 개. 아래 줄(본문 | 바로 가기)도 같은 세로 칸 나눔을 써서 세로선이 맞음. 폰에서는 위아래로(내 원서는 아래 탭 줄) */}
         <div ref={topRow} data-dash-top style={rowH != null ? ({ '--row-h': `${rowH}px` } as CSSProperties) : undefined} className={`mt-4 grid gap-4 ${demo ? 'lg:grid-cols-2' : COLS} ${rowH != null ? 'lg:items-start lg:[&>*]:min-h-[var(--row-h)]' : ''}`}>
