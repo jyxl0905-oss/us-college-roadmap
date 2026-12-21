@@ -57,18 +57,33 @@ export default function EssaysThatWorkedPage() {
   }, [])
   useEffect(() => { setShown(first) }, [type, topic, st, tech, intl, aoOnly, first])
 
-  const list = useMemo(() => essays.filter((e) =>
+  // 한 가지 조건(skip)만 빼고 나머지 조건에 맞는지 — 고르는 칸의 숫자를 '지금 고른 다른 조건 안에서' 세기 위함
+  const match = (e: Essay, skip?: string) =>
     (type === 'all' || (type === 'supplement' ? e.type !== 'personal' : e.type === type)) &&
-    (topic === 'all' || e.topic === topic) && (st === 'all' || e.st === st) && (tech === 'all' || e.tech.includes(tech)) &&
-    (!intl || e.intl) && (!aoOnly || !!e.ao)), [type, topic, st, tech, intl, aoOnly])
+    (skip === 'topic' || topic === 'all' || e.topic === topic) && (skip === 'st' || st === 'all' || e.st === st) &&
+    (skip === 'tech' || tech === 'all' || e.tech.includes(tech)) && (!intl || e.intl) && (!aoOnly || !!e.ao)
+  const list = useMemo(() => essays.filter((e) => match(e)), [type, topic, st, tech, intl, aoOnly]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const count = (k: string, v: string) => essays.filter((e) => (k === 'topic' ? e.topic === v : k === 'st' ? e.st === v : e.tech.includes(v))).length
-  const select = (value: string, onChange: (v: string) => void, map: Record<string, [string, string]>, k: string, allLabel: string) => (
-    <select value={value} onChange={(e) => onChange(e.target.value)} className="min-w-0 rounded-lg border-2 border-gray-200 bg-white px-2 py-1.5 text-xs font-semibold text-gray-700">
-      <option value="all">{allLabel}</option>
-      {Object.keys(map).filter((v) => count(k, v) > 0).sort((a, b) => count(k, b) - count(k, a)).map((v) => <option key={v} value={v}>{L(map[v])} ({count(k, v)})</option>)}
-    </select>
-  )
+  // 예: 소재를 '가족'으로 고르면 구조 칸은 '구조 전체 (14)'와 가족 에세이 안에서의 구조별 편수만 보여 줌
+  const select = (value: string, onChange: (v: string) => void, map: Record<string, [string, string]>, k: string, allLabel: string, cls = '') => {
+    const pool = essays.filter((e) => match(e, k))
+    const count = (v: string) => pool.filter((e) => (k === 'topic' ? e.topic === v : k === 'st' ? e.st === v : e.tech.includes(v))).length
+    const n: Record<string, number> = {}
+    for (const v of Object.keys(map)) n[v] = count(v)
+    return (
+      <select data-essay-filter={k} value={value} onChange={(e) => onChange(e.target.value)} className={`min-w-0 rounded-lg border-2 bg-white px-2 py-1.5 text-xs font-semibold max-md:py-2 ${cls} ${value === 'all' ? 'border-gray-200 text-gray-700' : 'border-gray-900 text-gray-900'}`}>
+        <option value="all">{allLabel} ({pool.length})</option>
+        {Object.keys(map).filter((v) => n[v] > 0 || v === value).sort((a, b) => n[b] - n[a]).map((v) => <option key={v} value={v}>{L(map[v])} ({n[v]})</option>)}
+      </select>
+    )
+  }
+  // 소재나 기법을 고른 뒤에는 그 안의 구조별 편수를 한 줄로 보여 주고, 눌러서 바로 좁힘 (사용자 피드백: 가족 → 구조 찾기가 불편)
+  const structChips: [string, number][] = topic === 'all' && tech === 'all' ? [] : (() => {
+    const pool = essays.filter((e) => match(e, 'st'))
+    return Object.keys(STRUCT).map((v): [string, number] => [v, pool.filter((e) => e.st === v).length]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1])
+  })()
+  const filtered = type !== 'all' || topic !== 'all' || st !== 'all' || tech !== 'all' || intl || aoOnly
+  const reset = () => { setType('all'); setTopic('all'); setSt('all'); setTech('all'); setIntl(false); setAoOnly(false) }
   const chip = (on: boolean, label: string, onClick: () => void) => (
     <button key={label} onClick={onClick} aria-pressed={on} className={`inline-flex items-center gap-1 rounded-full border-2 px-3 py-1 text-xs font-semibold ${on ? 'border-gray-900 bg-gray-900 text-white' : 'border-gray-200 bg-white text-gray-600'}`}>
       {on && <Check size={12} strokeWidth={2.5} />}{label}
@@ -109,10 +124,10 @@ export default function EssaysThatWorkedPage() {
             {chip(type === 'supplement', t('보충·짧은 답변', 'Supplements & short answers'), () => setType('supplement'))}
             {chip(type === 'why_us', 'Why us', () => setType('why_us'))}
           </div>
-          <div className="mt-2.5 grid grid-cols-3 gap-1.5">
+          <div className="mt-2.5 grid grid-cols-3 gap-1.5 max-md:grid-cols-2">
             {select(topic, setTopic, TOPIC, 'topic', t('소재 전체', 'Any topic'))}
             {select(st, setSt, STRUCT, 'st', t('구조 전체', 'Any structure'))}
-            {select(tech, setTech, TECH, 'tech', t('기법 전체', 'Any technique'))}
+            {select(tech, setTech, TECH, 'tech', t('기법 전체', 'Any technique'), 'max-md:col-span-2')}
           </div>
           <div className="mt-2.5 flex flex-wrap gap-1.5">
             {chip(intl, t('국제·이중문화 배경', 'International/bicultural'), () => setIntl((v) => !v))}
@@ -120,7 +135,26 @@ export default function EssaysThatWorkedPage() {
           </div>
         </div>
 
-        <p className="mt-4 text-sm font-semibold text-gray-900">{t(`${list.length}편`, `${list.length} essay${list.length === 1 ? '' : 's'}`)}</p>
+        <div className="mt-4 flex items-center justify-between gap-2">
+          <p className="min-w-0 text-sm font-semibold text-gray-900">
+            {t(`${list.length}편`, `${list.length} essay${list.length === 1 ? '' : 's'}`)}
+            {(topic !== 'all' || st !== 'all' || tech !== 'all') && (
+              <span data-essay-picked className="ml-1.5 text-[12px] font-medium text-gray-500">{[topic !== 'all' && L(TOPIC[topic]), st !== 'all' && L(STRUCT[st]), tech !== 'all' && L(TECH[tech])].filter(Boolean).join(' · ')}</span>
+            )}
+          </p>
+          {filtered && <button data-essay-reset onClick={reset} className="shrink-0 rounded-lg px-2 py-1 text-[12px] font-semibold text-blue-600 active:bg-blue-50">{t('조건 지우기', 'Clear filters')}</button>}
+        </div>
+        {structChips.length > 1 && (
+          <div data-essay-structs className="-mx-5 mt-2 flex gap-1.5 overflow-x-auto px-5 pb-0.5 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:px-0">
+            <span className="shrink-0 self-center text-[11px] font-semibold text-gray-400">{t('구조별', 'By structure')}</span>
+            {structChips.map(([v, n]) => (
+              <button key={v} onClick={() => setSt(st === v ? 'all' : v)} aria-pressed={st === v}
+                className={`shrink-0 rounded-full border-2 px-2.5 py-1 text-[12px] font-semibold ${st === v ? 'border-gray-900 bg-gray-900 text-white' : 'border-gray-200 bg-white text-gray-700'}`}>
+                {L(STRUCT[v])} <span className={st === v ? 'text-gray-300' : 'text-gray-400'}>{n}</span>
+              </button>
+            ))}
+          </div>
+        )}
         <div className="mt-2 flex flex-col gap-2.5">
           {list.slice(0, shown).map((e) => (
             <article key={e.i} className="rounded-xl border-2 border-gray-200 bg-white px-4 py-3.5">
